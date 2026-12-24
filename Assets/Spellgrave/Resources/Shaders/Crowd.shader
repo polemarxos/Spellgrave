@@ -1,6 +1,6 @@
 Shader "Spellgrave/Crowd"
 {
-    Properties { _MainTex ("Texture", 2D) = "white" {} _BoneTex ("Bones", 2D) = "black" {} _BoneSize ("Size", Vector) = (1,1,0,0) _Glow ("Glow", Color) = (1,1,1,1) _Rim ("Rim", Color) = (0,0,0,1) _Skin ("Hero colours", Vector) = (0,1,1,0) }
+    Properties { _MainTex ("Texture", 2D) = "white" {} _BoneTex ("Bones", 2D) = "black" {} _BoneSize ("Size", Vector) = (1,1,0,0) _Glow ("Glow", Color) = (1,1,1,1) _Rim ("Rim", Color) = (0,0,0,1) _Skin ("Hero colours", Vector) = (0,1,1,0) _Dye ("Weapon colour", Vector) = (0,0,0,0) _DyeGlow ("Weapon glow", Float) = 0 }
     SubShader
     {
         Tags { "RenderType"="Opaque" }
@@ -8,7 +8,7 @@ Shader "Spellgrave/Crowd"
         #pragma surface surf Lambert vertex:vert finalcolor:fin addshadow noforwardadd nolightmap nodynlightmap nodirlightmap nometa nofog
         #pragma target 3.5
         #include "SgCommon.cginc"
-        sampler2D _MainTex; sampler2D _BoneTex; float4 _BoneSize; float4 _Glow, _Rim, _Skin;
+        sampler2D _MainTex; sampler2D _BoneTex; float4 _BoneSize; float4 _Glow, _Rim, _Skin, _Dye; float _DyeGlow;
         UNITY_INSTANCING_BUFFER_START(P)
             UNITY_DEFINE_INSTANCED_PROP(float4, _Anim)
             UNITY_DEFINE_INSTANCED_PROP(float4, _Tint)
@@ -34,9 +34,9 @@ Shader "Spellgrave/Crowd"
         }
         void surf(Input IN, inout SurfaceOutput o)
         {
-            float3 c = tex2D(_MainTex, IN.uv_MainTex).rgb; if (_Skin.w > .5) c = recolor(c); c = lerp(c, IN.tint.rgb, IN.tint.a); float3 n = normalize(IN.worldNormal);
+            float3 c = tex2D(_MainTex, IN.uv_MainTex).rgb; if (_Skin.w > .5) c = recolor(c); float lum = dot(c, float3(.35, .5, .15)); c = lerp(c, _Dye.rgb * (lum * 2.2 + .05), _Dye.w); c = lerp(c, IN.tint.rgb, IN.tint.a); float3 n = normalize(IN.worldNormal);
             o.Albedo = c; float rf = pow(1 - saturate(dot(n, normalize(IN.viewDir))), 2.5);
-            o.Emission = _Glow.rgb * IN.gf.x * 4 + float3(1, .86, .7) * IN.gf.y + IN.tint.rgb * IN.tint.a * .3 + _Rim.rgb * rf * (.4 + .6 * saturate(n.y)) + c * SgLights(IN.worldPos, n);
+            o.Emission = _Glow.rgb * IN.gf.x * 4 + float3(1, .86, .7) * IN.gf.y + IN.tint.rgb * IN.tint.a * .3 + _Rim.rgb * rf * (.4 + .6 * saturate(n.y)) + _Dye.rgb * _DyeGlow * (.12 + lum * .9 + rf * 1.4) + c * SgLights(IN.worldPos, n);
         }
         void fin(Input IN, SurfaceOutput o, inout fixed4 color) { color.rgb = SgFog(color.rgb, IN.worldPos); }
         ENDCG

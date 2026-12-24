@@ -44,7 +44,7 @@ namespace Spellgrave
     }
     public class Foe { public float x, z, vx, vz, l, dmg, home; public bool orb; public int col = 0xffe0a0; }
     public class Meteor { public float x, z, l, L, r, d, rx, fx, fz, stun; public Mk k; public string src; public Action<Meteor> land; }
-    public class Warn { public float x, z, r, l, L, dmg; public bool slam, lava; public int col; public float P => Math.Max(0, Math.Min(1, 1 - l / L)); }
+    public class Warn { public float x, z, r, l, L, dmg; public bool slam, lava, ball; public float sx, sz; public int col; public float P => Math.Max(0, Math.Min(1, 1 - l / L)); }
     public class Wave { public float x, z, r = 1, sp = 10, dmg = 18; public bool hit; public int col; }
     public class Gem { public float x, y = .5f, z, vy = 3, a, pull; public int v, kind; public bool gone; }
     public class Zone { public Zk k; public string src; public float x, z, r, l, L, d, tick, age; public int lv; }
@@ -58,7 +58,7 @@ namespace Spellgrave
 
     public class Hero
     {
-        public Cls cls; public ClassDef D; public float x, z, vx, vz, rot = 2.6f, hp, max, xp, inv, dash, dcd, dx, dz = 1, flash, dead, block, orbA, spin, spinT, cry, dropT, shieldT, kills12; public int need = 5, lv = 1, charges = 1, shield, rerolls, revive;
+        public Cls cls; public ClassDef D; public float x, z, vx, vz, rot = 2.6f, hp, max, xp, inv, dash, dcd, dx, dz = 1, flash, dead, block, orbA, chill, spin, spinT, cry, dropT, shieldT, kills12; public int need = 5, lv = 1, charges = 1, shield, rerolls, revive;
         public int[] sk = new int[(int)Sk.Count], tal = new int[5]; public bool[] fu = new bool[(int)Fu.Count]; public float[] cd = new float[(int)Sk.Count];
         public HashSet<Enemy> dashHit = new HashSet<Enemy>(); public List<Orb> orbs = new List<Orb>(); public List<Enemy> beams = new List<Enemy>(); public List<Hawk> hawks = new List<Hawk>(); public List<float> bones = new List<float>(); public Enemy hunted;
         public string cast; public float castSpeed; public int castN; public float hx, hy = 1.6f, hz; public bool leap;
@@ -82,15 +82,15 @@ namespace Spellgrave
 
         public Sim(Cls cls, int seed, Loadout lo = null)
         {
-            load = lo ?? new Loadout(); map = MapDef.All[load.map]; level = LevelDef.All[load.diff]; rng = new Random(seed); for (int i = 0; i < grid.Length; i++) grid[i] = new List<Enemy>(); var d = ClassDef.Of(cls);
-            H = new Hero { cls = cls, D = d, charges = d.dashes }; H.sk[(int)d.start] = 1; Calc(); H.hp = H.max; H.rerolls = S.rerolls; H.revive = S.revive; for (int i = 0; i < H.cd.Length; i++) H.cd[i] = .8f; queue = S.startLevel; H.lv += S.startLevel; H.need = Need(H.lv);
+            load = lo ?? new Loadout(); map = MapDef.All[load.map]; level = Spellgrave.Abyss.Level(load.diff); rng = new Random(seed); for (int i = 0; i < grid.Length; i++) grid[i] = new List<Enemy>(); var d = ClassDef.Of(cls);
+            H = new Hero { cls = cls, D = d, charges = d.dashes }; H.sk[(int)d.start] = 1; Calc(); H.charges = MaxDash; foreach (var (k, l) in S.known) H.sk[(int)k] = Math.Max(H.sk[(int)k], l); foreach (var f in S.freeFu) H.fu[(int)f] = true; H.hp = H.max; H.rerolls = S.rerolls; H.revive = S.revive; for (int i = 0; i < H.cd.Length; i++) H.cd[i] = .8f; queue = S.startLevel; H.lv += S.startLevel; H.need = Need(H.lv);
             info.cls = cls; info.map = load.map; info.diff = load.diff; info.charm = CharmDef.All[load.charm].id; Build(); if (cls == Cls.Warlock) Summon(Al.Demon, 1.5f, -1);
         }
         /// <summary>Hero numbers from bought upgrades, the charm and the talents picked in this run.</summary>
         void Calc()
         {
             S = new Stats { crit = H.D.crit }; for (int i = 0; i < load.ups.Length; i++) for (int k = 0; k < load.ups[i]; k++) UpgradeDef.All[i].add(S); CharmDef.All[load.charm].add(S); var T = TalentDef.All[(int)H.cls]; for (int i = 0; i < 5; i++) for (int k = 0; k < H.tal[i]; k++) T[i].add(S);
-            float m = Math.Max(30, H.D.hp + S.hp); if (H.max > 0 && m > H.max) H.hp += m - H.max; H.max = m; H.hp = Math.Min(H.hp, H.max);
+            Gear.Add(S, load.gear); foreach (int i in relics) RelicDef.All[i].perk.add(S); S.haste = Math.Max(S.haste, .3f); S.taken = Math.Max(S.taken, .25f); float m = Math.Max(30, (H.D.hp + S.hp) * S.hpK); if (H.max > 0 && m > H.max) H.hp += m - H.max; H.max = m; H.hp = Math.Min(H.hp, H.max);
         }
 
         // ---------- maps ----------
@@ -131,12 +131,12 @@ namespace Spellgrave
 
         // ---------- numbers ----------
         public int Lv(Sk s) => H.sk[(int)s]; public bool Has(Fu f) => H.fu[(int)f];
-        bool banner; float Power() { float p = S.power * H.D.might; if (H.cls == Cls.Warlock) p *= 1.3f; if (H.cls == Cls.Barbarian) p *= 1 + .7f * (1 - H.hp / H.max); if (H.cls == Cls.Ranger && Len(H.vx, H.vz) > 2) p *= 1.25f; if (banner) p *= Lv(Sk.Banner) > 3 ? 1.4f : 1.25f; if (H.cry > 0) p *= 1.3f; return p; }
-        public float DashMax => 2.4f * S.dash; public float Speed => H.D.speed * S.speed;
-        bool Ready(Sk s) => H.sk[(int)s] > 0 && H.cd[(int)s] <= 0; void Cool(Sk s, float v) => H.cd[(int)s] = v * S.haste;
-        void Pay(float v) { if (H.cls != Cls.Warlock || god) return; H.hp = Math.Max(Math.Min(H.hp, 20), H.hp - v * .55f); }
+        bool banner; float Power() { float p = S.power * H.D.might; if (H.cls == Cls.Warlock) p *= 1.3f; if (H.cls == Cls.Barbarian) p *= 1 + .7f * S.strength * Math.Max(On(Fl.RageAlways) ? .5f : 0, 1 - H.hp / H.max); if (H.cls == Cls.Ranger && (Len(H.vx, H.vz) > 2 || On(Fl.AlwaysMoving))) p *= 1 + .25f * S.strength; if (banner) p *= Lv(Sk.Banner) > 3 ? 1.4f : 1.25f; if (H.cry > 0) p *= 1.3f; if (mightT > 0) p *= 1.4f; if (dashMight > 0) p *= 2; if (demonT > 0) p *= 1.5f; return p; }
+        public float DashMax => 2.4f * S.dash; public float Speed => H.D.speed * S.speed * (H.chill > 0 ? .62f : 1);
+        bool Ready(Sk s) => H.sk[(int)s] > 0 && H.cd[(int)s] <= 0; void Cool(Sk s, float v) { int i = (int)s; H.cd[i] = v * S.haste * S.skC[i] * (hasteT > 0 ? .65f : 1); if (s == Sk.Drain) return; if (R() < Math.Min(.6f, S.echo + S.skE[i])) H.cd[i] = Math.Min(H.cd[i], .2f); Trigger(Tr.Cast, s); }
+        void Pay(float v) { if (H.cls != Cls.Warlock || god || demonT > 0) return; if (On(Fl.CheapSpells)) v *= .5f; H.hp = Math.Max(Math.Min(H.hp, 20), H.hp - v * .55f); }
         void Cast(string clip, float speed) { H.cast = clip; H.castSpeed = speed; H.castN++; }
-        void Heal(float v) { H.hp = Math.Min(H.max, H.hp + v); }
+        void Heal(float v) { if (Abyss >= 20) v *= .5f; float over = H.hp + v - H.max; H.hp = Math.Min(H.max, H.hp + v); if (over > 0 && On(Fl.Overheal)) { ward = Math.Min(ward + over, H.max * .5f); wardMax = Math.Max(ward, 1); } }
         void Souls(float v) => souls += v * S.souls * level.souls * map.souls;
 
         // ---------- enemies ----------
@@ -144,8 +144,8 @@ namespace Spellgrave
         float Grow { get { float m = Math.Min(t, BossAt) / 60; return 1 + m * .34f + m * m * .06f; } }
         public Enemy Spawn(Ty ty, float x, float z)
         {
-            var T = EnemyDef.Of(ty); if (en.Count >= MaxE && !T.boss && ty != Ty.Thief) return null; float k = (T.boss ? 30000 : Grow) * level.hp * map.hp;
-            var e = new Enemy { ty = ty, T = T, x = x, z = z, hp = T.hp * k, max = T.hp * k, dmg = T.dmg * (1 + (T.boss ? .6f : t / 900 * 1.1f)) * level.dmg * map.dmg, rot = Atan(H.x - x, H.z - z), sc = T.sc * R(.94f, 1.06f), sp = T.sp * R(.92f, 1.08f) * level.speed * (1 + t / 900 * .16f), side = R() < .5f ? -1 : 1, cd = R(.4f, 1.6f) }; en.Add(e);
+            var T = EnemyDef.Of(ty); if (en.Count >= MaxE && !T.boss && ty != Ty.Thief) return null; float k = (T.boss && !T.mini ? 30000 : Grow) * level.hp * map.hp;
+            var e = new Enemy { ty = ty, T = T, x = x, z = z, hp = T.hp * k, max = T.hp * k, dmg = T.dmg * (1 + (T.boss && !T.mini ? .6f : t / 900 * 1.1f)) * level.dmg * map.dmg, rot = Atan(H.x - x, H.z - z), sc = T.sc * R(.94f, 1.06f), sp = T.sp * R(.92f, 1.08f) * level.speed * (1 + t / 900 * .16f), side = R() < .5f ? -1 : 1, cd = R(.4f, 1.6f) }; en.Add(e);
             if (!T.fly) fx.Smoke(x, z, T.boss ? 22 : 3, T.boss ? 3 : .6f, 0x5a4034, .3f); return e;
         }
         void Stun(Enemy e, float s) { if (e.Boss) return; e.stun = Math.Max(e.stun, s * (e.T.big ? .5f : 1)); }
@@ -153,7 +153,7 @@ namespace Spellgrave
         void Push(Enemy e, float k, float fromX, float fromZ) { float a = Atan(e.x - fromX, e.z - fromZ); k *= e.T.kb; e.kx += Sin(a) * k; e.kz += Cos(a) * k; }
         public void Hurt(Enemy e, float d, float kb = 0, float fromX = float.NaN, float fromZ = 0, float freeze = 0, float burn = 0, int col = 0xffffff, bool quiet = false, string by = null, bool crit = false)
         {
-            if (!e.Solid) return; crit |= R() < S.crit || (e.smoke > 0 && Lv(Sk.Smoke) > 2); d *= Power() * (crit ? S.critD : 1) * (e.vuln > 0 ? 1.25f : 1) * R(.9f, 1.1f); by = by ?? src; dealt[by] = (dealt.TryGetValue(by, out var o) ? o : 0) + Math.Min(d, e.hp); if (S.leech > 0) Heal(Math.Min(d, e.hp) * S.leech); e.hp -= d; e.fl = 1;
+            if (!e.Solid) return; crit |= R() < S.crit || (e.smoke > 0 && Lv(Sk.Smoke) > 2); d *= Power() * (crit ? S.critD : 1) * (e.vuln > 0 ? 1.25f : 1) * (e.T.big || e.Boss ? 1 + S.big : 1) * R(.9f, 1.1f); if (crit && !quiet) { Trigger(Tr.Crit); if (On(Fl.CritPoison)) { e.poison = 3 * S.dur; e.poisonD = Math.Max(e.poisonD, 7 + H.lv * .4f); } } by = by ?? src; dealt[by] = (dealt.TryGetValue(by, out var o) ? o : 0) + Math.Min(d, e.hp); if (S.leech > 0) Heal(Math.Min(d, e.hp) * S.leech); e.hp -= d; e.fl = 1;
             if (kb != 0) Push(e, kb * S.knock, float.IsNaN(fromX) ? H.x : fromX, float.IsNaN(fromX) ? H.z : fromZ);
             if (freeze > 0 && !e.Boss) e.freeze = Math.Max(e.freeze, freeze * S.dur * (e.T.big ? .5f : 1)); if (burn > 0) { e.burn = 3 * S.dur; e.burnD = Math.Max(e.burn > 0 ? e.burnD : 0, burn); }
             if (!quiet) { fx.Num(e.x, 2.3f * e.sc, e.z, d, crit ? 0xffe08a : col, crit); fx.Snd("hit_bone", .22f); }
@@ -166,8 +166,9 @@ namespace Spellgrave
             if (e.T.big && clock - rattle > 1.2f) { rattle = clock; fx.Snd("growl", .3f); } else if (clock - rattle > .4f && R() < .35f) { rattle = clock; fx.Snd("rattle", .3f); }
             fx.Burst(e.x, 1, e.z, 6, 0xfff0d0, 0xd8c8a8, 5, .5f, .28f, .9f, 0, 12, true);
             if (fz) { fx.Burst(e.x, 1, e.z, 12, 0x9fe0ff, 0x4fa8ff, 7, .5f, .34f, 1.1f, 0, 8); if (Has(Fu.Shatter)) { fx.Snd("ice", .4f); for (int i = 0; i < 5; i++) { var s = Shoot(Look.Shard, R(Tau), 17, .5f, 16, "Shatterstorm", e.x, e.z); s.pierce = 2; s.col = 0xa8f0ff; s.hit.Add(e); } } e.freeze = 0; }
-            if (e.Boss) { won = .01f; stop = .25f; Souls(120); info.untouched = untouched; fx.Shake(1.4f); foes.Clear(); warns.Clear(); foreach (var q in en.ToArray()) if (q != e) Kill(q); int c = e.T.glow != 0 ? e.T.glow : 0xff7a2a; fx.Burst(e.x, 3, e.z, 160, c, 0xfff0d0, 17, 1.6f, .7f, 2); fx.Ring(e.x, e.z, 1, 22, 1.2f, c, 1.4f); fx.Snd("boom", 1); fx.Snd("roar", .8f); return; }
-            if (won > 0) return; if (cursed) CurseSpread(e); if (e.T.xp > 0) { if (gems.Count < 690) gems.Add(new Gem { x = e.x, z = e.z, v = e.T.xp, a = R(Tau) }); else { var g = gems[rng.Next(gems.Count)]; if (g.kind == 0) g.v += e.T.xp; } }
+            if (e.T.mini) { MiniDown(e); return; }
+            if (e.Boss) { won = .01f; loot.Add(0); loot.Add(0); stop = .25f; Souls(120); info.untouched = untouched; fx.Shake(1.4f); foes.Clear(); warns.Clear(); foreach (var q in en.ToArray()) if (q != e) Kill(q); int c = e.T.glow != 0 ? e.T.glow : 0xff7a2a; fx.Burst(e.x, 3, e.z, 160, c, 0xfff0d0, 17, 1.6f, .7f, 2); fx.Ring(e.x, e.z, 1, 22, 1.2f, c, 1.4f); fx.Snd("boom", 1); fx.Snd("roar", .8f); return; }
+            if (won > 0) return; Trigger(Tr.Kill); if (e.T.boom) { float bx = e.x, bz = e.z, bd = 22 * Grow; In(.05f, () => { src = "Exploding cultists"; Explode(bx, bz, 2.4f, bd, kb: 6); fx.Snd("boom", .2f); }); } if (e.T.big && Abyss >= 10) AddWarn(e.x, e.z, 2.6f, 1, 16, true); if (cursed) CurseSpread(e); if (e.T.xp > 0) { if (gems.Count < 690) gems.Add(new Gem { x = e.x, z = e.z, v = e.T.xp, a = R(Tau) }); else { var g = gems[rng.Next(gems.Count)]; if (g.kind == 0) g.v += e.T.xp; } }
             if (R() < .0045f) gems.Add(new Gem { x = e.x + .5f, z = e.z, v = 20, kind = 1, vy = 4 }); if (R() < (e.T.big ? .16f : .0035f)) gems.Add(new Gem { x = e.x - .5f, z = e.z, v = e.T.big ? 2 : 1, kind = 2, vy = 4 }); OnKill(e);
         }
         int Cell(float x, float z) { int i = (int)Clamp((x + 52) / 2, 0, G - 1), j = (int)Clamp((z + 52) / 2, 0, G - 1); return i * G + j; }
@@ -181,9 +182,9 @@ namespace Spellgrave
         Enemy Dense(float range, float r) { Enemy best = null; int bn = 0; if (en.Count == 0) return null; for (int i = 0; i < 10; i++) { var q = en[rng.Next(en.Count)]; if (!q.Solid || Len(q.x - H.x, q.z - H.z) > range) continue; int n = 0; Near(q.x, q.z, r, _ => n++); if (q.Boss) n += 6; if (n > bn) { bn = n; best = q; } } if (best == null) best = Closest(H.x, H.z, range); return best; }
         public void HeroHit(float d, Enemy from = null)
         {
-            if (god || H.inv > 0 || H.dash > 0 || H.dead > 0 || won > 0) return; if (from != null && from.smoke > 0 && R() < .5f) { H.inv = .1f; return; } if (Guard()) return;
-            untouched = false; H.hp -= d * H.D.taken * S.taken; H.inv = .3f; H.flash = 1; fx.Shake(.35f); fx.Snd("pain", .45f); fx.Burst(H.x, 1.3f, H.z, 9, 0xff5a5a, 0xffb0a0, 5, .4f, .25f, 1.4f); if (H.hp > 0) return;
-            if (H.revive > 0) { H.revive--; H.hp = H.max * .5f; H.inv = 2.5f; src = "Second Life"; Explode(H.x, H.z, 9, 120, kb: 16); fx.Ring(H.x, H.z, 1, 16, .9f, 0xffd27a, 2); fx.Say("Not yet", "You rise again"); fx.Snd("chime", 1); return; }
+            if (god || H.inv > 0 || H.dash > 0 || H.dead > 0 || won > 0) return; if (from != null && from.smoke > 0 && R() < .5f) { H.inv = .1f; return; } if (Guard()) return; if (On(Fl.DashReset) && H.charges > 0) { H.charges--; if (H.dcd <= 0) H.dcd = DashMax; H.inv = .5f; fx.Burst(H.x, 1.2f, H.z, 24, 0x8a90a8, 0xffffff, 6, .5f, .5f, 1.2f); fx.Num(H.x, 3, H.z, 0, 0xc0c8e0, true); fx.Snd("whoosh_heavy", .4f); return; }
+            if (from != null && from.T.chill > 0) H.chill = from.T.chill; Trigger(Tr.Hurt); d *= H.D.taken * S.taken; if (ward > 0) { float w = Math.Min(ward, d); ward -= w; d -= w; if (d <= .5f) { H.inv = .25f; fx.Num(H.x, 3, H.z, 0, 0x9fd8ff, true); fx.Snd("hit_metal", .3f); return; } } untouched = false; H.hp -= d; H.inv = .3f; H.flash = 1; fx.Shake(.35f); fx.Snd("pain", .45f); fx.Burst(H.x, 1.3f, H.z, 9, 0xff5a5a, 0xffb0a0, 5, .4f, .25f, 1.4f); if (H.hp > 0) return;
+            if (Cheat()) return;
             H.hp = 0; H.dead = .01f; fx.Say("You have fallen"); fx.Snd("death", .7f);
         }
         void StepEnemies(float dt)
@@ -214,7 +215,7 @@ namespace Spellgrave
                 else if (e.st == St.Atk)
                 {
                     if (e.tm < T.wind * .8f || T.range > 0) e.rot += Clamp(Turn(e.rot, aim), -6 * dt, 6 * dt);
-                    if (!e.hit && e.tm > T.wind) { e.hit = true; if (T.range > 0) { bool orb = e.ty == Ty.Caster; float a = aim, v = orb ? 5.2f : 11; foes.Add(new Foe { x = e.x + Sin(a), z = e.z + Cos(a), vx = Sin(a) * v, vz = Cos(a) * v, l = orb ? 4 : 1.4f, dmg = e.dmg, orb = orb, home = orb ? .9f : 0, col = orb ? 0xc86aff : 0xffb0a0 }); e.cd = orb ? 3.2f : 2.6f; fx.Snd(orb ? "whoosh_light" : "swing", .15f); } else if (d < T.reach + .55f) { if (ta != null) { ta.hp -= e.dmg; ta.fl = 1; } else HeroHit(e.dmg, e); } if (T.big) { fx.Smoke(e.x + Sin(e.rot) * 2, e.z + Cos(e.rot) * 2, 5, .8f); fx.Shake(.12f); } }
+                    if (!e.hit && e.tm > T.wind) { e.hit = true; if (T.range > 0) { bool orb = e.ty == Ty.Caster; float a = aim, v = orb ? 5.2f : 11; if (T.lob) { float lt = .95f; warns.Add(new Warn { x = tx + H.vx * .35f, z = tz + H.vz * .35f, r = 1.9f, l = lt, L = lt, dmg = e.dmg, ball = true, sx = e.x, sz = e.z, col = 0xb8e4ff }); } else for (int sh = 0; sh < T.spread; sh++) foes.Add(new Foe { x = e.x + Sin(a = aim + (sh - (T.spread - 1) / 2f) * .3f), z = e.z + Cos(a), vx = Sin(a) * v, vz = Cos(a) * v, l = orb ? 4 : 1.4f, dmg = e.dmg, orb = orb || T.spread > 1, home = orb ? .9f : 0, col = T.spread > 1 ? 0xff7a2a : orb ? 0xc86aff : 0xffb0a0 }); e.cd = orb || T.lob || T.spread > 1 ? 3.2f : 2.6f; fx.Snd(orb ? "whoosh_light" : "swing", .15f); } else if (T.boom) { Explode2(e); } else if (d < T.reach + .55f) { if (ta != null) { ta.hp -= e.dmg; ta.fl = 1; } else HeroHit(e.dmg, e); } if (T.big) { fx.Smoke(e.x + Sin(e.rot) * 2, e.z + Cos(e.rot) * 2, 5, .8f); fx.Shake(.12f); } }
                     if (e.tm > Math.Min(T.dur[(int)Cl.Atk], 1.25f)) { e.st = St.Move; e.Play(Cl.Walk, .2f); }
                 }
                 moved: if (e.st == St.Boss) { wx = e.wx * slow; wz = e.wz * slow; }
@@ -228,6 +229,8 @@ namespace Spellgrave
             }
             en.RemoveAll(e => e.Dead && e.tm > (e.Boss ? 9 : 2.3f));
         }
+        /// <summary>A cultist who reached you: he blows himself up.</summary>
+        void Explode2(Enemy e) { if (Len(H.x - e.x, H.z - e.z) < 2.9f) HeroHit(e.dmg, e); foreach (var a in allies) if (Len(a.x - e.x, a.z - e.z) < 2.9f) a.hp -= e.dmg; fx.Shake(.2f); e.hp = 0; Kill(e); }
         void Dots(Enemy e, float dt)
         {
             if (e.Dead || (e.burn <= 0 && e.poison <= 0 && e.curse <= 0)) return; if (e.burn > 0) e.burn -= dt; if (e.poison > 0) e.poison -= dt; if (e.curse > 0) e.curse -= dt;
@@ -249,7 +252,7 @@ namespace Spellgrave
         void StepHero(float dt)
         {
             float x = ix, z = iz; if (H.dead > 0 || won > 0) x = z = 0; float m = Len(x, z); if (m > 1) { x /= m; z /= m; m = 1; } float sp = Speed; H.inv -= dt; H.block -= dt; H.cry -= dt; H.flash = Math.Max(0, H.flash - dt * 4); if (H.dead <= 0 && won <= 0) Heal(S.regen * dt);
-            if (H.charges < H.D.dashes) { H.dcd -= dt; if (H.dcd <= 0) { H.charges++; H.dcd = H.charges < H.D.dashes ? DashMax : 0; } }
+            if (H.charges < MaxDash) { H.dcd -= dt; if (H.dcd <= 0) { H.charges++; H.dcd = H.charges < MaxDash ? DashMax : 0; } }
             if (H.dash > 0)
             {
                 H.dash -= dt; float ds = H.cls == Cls.Knight ? 23 : H.cls == Cls.Barbarian ? 19 : 21; H.vx = H.dx * ds; H.vz = H.dz * ds; int c = H.D.color; for (int i = 0; i < 3; i++) fx.Part(H.x + R(-.4f, .4f), R(.2f, 1.9f), H.z + R(-.4f, .4f), 0, .4f, 0, .35f, R(.5f, 1), i % 2 == 0 ? c : 0xffe6c0, 1.1f, -1);
@@ -264,13 +267,13 @@ namespace Spellgrave
         void Block(ref float x, ref float z, float r) { foreach (var c in cols) { float dx = x - c.x, dz = z - c.z, rr = c.r + r; if (dx > rr || dx < -rr || dz > rr || dz < -rr) continue; float m = Math.Max(Len(dx, dz), .01f); if (m < rr) { x = c.x + dx / m * rr; z = c.z + dz / m * rr; } } float a = Len(x, z); if (a > Arena - .5f) { x *= (Arena - .5f) / a; z *= (Arena - .5f) / a; } }
         public void Dash()
         {
-            if (H.dead > 0 || H.charges <= 0 || H.dash > 0 || won > 0) return; if (H.charges == H.D.dashes) H.dcd = DashMax; H.charges--; H.dashHit.Clear(); H.rot = Atan(H.dx, H.dz); fx.Snd("whoosh_heavy", .5f); fx.Ring(H.x, H.z, .3f, 2, .3f, H.D.color, 1.4f); float sx = H.x, sz = H.z;
+            if (H.dead > 0 || H.charges <= 0 || H.dash > 0 || won > 0) return; if (H.charges >= MaxDash) H.dcd = DashMax; H.charges--; H.dashHit.Clear(); if (On(Fl.DashMight)) dashMight = 3.2f; Trigger(Tr.Dash); H.rot = Atan(H.dx, H.dz); fx.Snd("whoosh_heavy", .5f); fx.Ring(H.x, H.z, .3f, 2, .3f, H.D.color, 1.4f); float sx = H.x, sz = H.z;
             switch (H.cls)
             {
                 case Cls.Mage: fx.Burst(sx, 1.2f, sz, 26, 0x9a7cff, 0xffb04a, 6, .5f, .5f, 1.5f); for (int i = 0; i < 4; i++) AddZone(Zk.Fire, sx + H.dx * i * 1.5f, sz + H.dz * i * 1.5f, 1.5f, 2.6f, 5, "Blink fire"); H.dash = .1f; H.x += H.dx * 3.4f; H.z += H.dz * 3.4f; Block(ref H.x, ref H.z, .5f); fx.Burst(H.x, 1.2f, H.z, 26, 0x9a7cff, 0xe0d0ff, 6, .5f, .5f, 1.5f); break;
                 case Cls.Barbarian: H.dash = .34f; H.leap = true; break;
                 case Cls.Knight: H.dash = .27f; break;
-                case Cls.Paladin: H.dash = .24f; Heal(3); fx.Pool(sx, sz, 3, .5f, 0xffd45a, .7f); break;
+                case Cls.Paladin: H.dash = .24f; Heal(On(Fl.DashHeal) ? 9 : 3); if (On(Fl.DashHeal)) Ward(12); fx.Pool(sx, sz, 3, .5f, 0xffd45a, .7f); break;
                 case Cls.Ranger: H.dash = .22f; Trap(sx, sz); break;
                 case Cls.Necromancer: { Ally best = null; float bd = 1.5f; foreach (var a in allies) if (a.gone <= 0 && a.tm > 0 && a.k == Al.Skel) { float k = (a.x - sx) * H.dx + (a.z - sz) * H.dz + Len(a.x - sx, a.z - sz) * .4f; if (k > bd) { bd = k; best = a; } } H.dash = .2f; if (best != null) { fx.Burst(sx, 1.2f, sz, 24, 0x5fe0d8, 0xffffff, 5, .5f, .5f, 1.5f); H.x = best.x; H.z = best.z; best.x = sx; best.z = sz; best.target = null; H.dash = .08f; H.inv = .4f; fx.Burst(H.x, 1.2f, H.z, 24, 0x5fe0d8, 0xffffff, 5, .5f, .5f, 1.5f); fx.Ring(H.x, H.z, .4f, 3.6f, .35f, 0x5fe0d8, 1.6f); src = "Grave Swap"; Near(H.x, H.z, 3, e => Hurt(e, 18, 9, col: 0xb0fff4)); } break; }
                 default: H.dash = .22f; break;
@@ -280,32 +283,34 @@ namespace Spellgrave
         {
             float mr = 2.6f + S.magnet; foreach (var g in gems)
             {
-                g.a += dt * 3; g.vy -= 14 * dt; g.y += g.vy * dt; if (g.y < .45f) { g.y = .45f; g.vy = 0; } float dx = H.x - g.x, dz = H.z - g.z, d = Len(dx, dz); if (!(d < mr || g.pull > 0 || won > 0)) continue;
+                g.a += dt * 3; g.vy -= 14 * dt; g.y += g.vy * dt; if (g.y < .45f) { g.y = .45f; g.vy = 0; } float dx = H.x - g.x, dz = H.z - g.z, d = Len(dx, dz); if (g.kind == 3) { if (d < 1.6f) { g.gone = true; OpenChest(); } continue; } if (!(d < mr || g.pull > 0 || won > 0)) continue;
                 g.pull = (g.pull > 0 ? g.pull : 5) + dt * 34; float s = Math.Min(g.pull * dt, d); if (d > 0) { g.x += dx / d * s; g.z += dz / d * s; } if (d >= .8f) continue; g.gone = true;
                 if (g.kind == 1) { Heal(g.v); fx.Burst(H.x, 1.5f, H.z, 14, 0x8affa0, 0xd0ffd8, 4, .5f, .3f, 1.5f); fx.Snd("heal", .6f); } else if (g.kind == 2) { Souls(g.v); fx.Snd("gem", .3f); fx.Burst(H.x, 1.5f, H.z, 5, 0xf0e8ff, 0xb8a0ff, 3, .4f, .3f, 1.5f); } else { Gain(g.v); fx.Snd("gem", .22f); }
             }
-            gems.RemoveAll(g => g.gone);
+            MeltGems(); gems.RemoveAll(g => g.gone);
         }
         static int Need(int lv) => (int)Math.Round(4 + lv * 5 + lv * lv * 1.05 + (lv > 20 ? (lv - 20) * (lv - 20) * 2.2 : 0));
-        void Gain(int v) { H.xp += v * S.xp; while (H.xp >= H.need) { H.xp -= H.need; H.lv++; H.need = Need(H.lv); queue++; } }
+        void Gain(int v) { H.xp += v * S.xp; while (H.xp >= H.need) { H.xp -= H.need; H.lv++; H.need = Need(H.lv); queue++; Trigger(Tr.Level); } }
 
         // ---------- choices ----------
-        public List<Card> Options(bool blessed)
+        /// <summary>Set by the game once an item has dropped.</summary>
+        public bool found;
+        public int FuseAt => On(Fl.FuseEarly) ? 1 : H.cls == Cls.Mage ? 2 : 3; public List<Card> Options(bool blessed)
         {
-            var o = new List<Card>(); int need = H.cls == Cls.Mage ? 2 : 3, c0 = (int)H.cls, have = 0; for (int i = c0 * 6; i < c0 * 6 + 6; i++) if (H.sk[i] > 0) have++;
+            var o = new List<Card>(); int need = FuseAt, c0 = (int)H.cls, have = 0; for (int i = c0 * 6; i < c0 * 6 + 6; i++) if (H.sk[i] > 0) have++;
             for (int i = c0 * 3; i < c0 * 3 + 3; i++) { var f = FusionDef.All[i]; int k = i; if (H.fu[i] || Lv(f.a) < need || Lv(f.b) < need) continue; o.Add(new Card { w = 9, name = f.name, tag = $"Fusion: {SkillDef.Of(f.a).name} + {SkillDef.Of(f.b).name}", text = f.text, color = f.color, icon = "f_" + ((Fu)i).ToString().ToLower(), go = () => { H.fu[k] = true; info.fusions++; } }); }
             for (int i = c0 * 6; i < c0 * 6 + 6; i++) { var s = SkillDef.All[i]; int l = H.sk[i], k = i; if (l >= 5) continue; int n = Math.Min(5, l == 0 ? 1 : l + (blessed ? 2 : 1)); o.Add(new Card { w = l > 0 ? 2.4f : have < 4 ? 2.6f : 1.2f, name = s.name, tag = l > 0 ? $"Level {l} to {n}" : "New skill", text = s.text[l] + (n > l + 1 ? ". " + s.text[l + 1] : ""), color = s.color, icon = "s_" + ((Sk)i).ToString().ToLower(), go = () => { H.sk[k] = n; H.cd[k] = Math.Min(H.cd[k], .3f); } }); }
             var T = TalentDef.All[c0]; for (int i = 0; i < 5; i++) { var p = T[i]; int k = i, n = Math.Min(blessed ? 2 : 1, 5 - H.tal[i]); if (n <= 0) continue; o.Add(new Card { w = 1.1f, name = p.name, tag = blessed && n > 1 ? "Counts twice" : $"Talent, rank {H.tal[i] + 1}", text = p.text, color = H.D.color, icon = "p_" + p.icon, go = () => { H.tal[k] += n; Calc(); } }); }
             var r = new List<Card>(); while (r.Count < 3 && o.Count > 0) { float s = 0; foreach (var c in o) s += c.w; s = R(s); int i = 0; while ((s -= o[i].w) > 0 && i < o.Count - 1) i++; r.Add(o[i]); o.RemoveAt(i); }
             if (r.Count == 0) { r.Add(new Card { name = "Rest", tag = "Everything learned", text = "Heal 40 health", color = 0x8affa0, icon = "p_heart", go = () => Heal(40) }); r.Add(new Card { name = "Pocket the souls", tag = "Everything learned", text = "+5 souls", color = 0xc8b0ff, icon = "p_souls", go = () => Souls(5) }); } return r;
         }
-        public bool Waiting => (queue > 0 || bless > 0 || free > 0) && H.dead <= 0 && won <= 0;
-        public List<Card> Next(out bool blessed) { blessed = bless > 0; if (blessed) bless--; else if (free > 0) free--; else queue--; return Options(blessed); }
+        public bool Waiting => (queue > 0 || bless > 0 || free > 0 || relic > 0) && H.dead <= 0 && won <= 0;
+        public List<Card> Next(out bool blessed) { blessed = false; picking = 0; if (relic > 0) { relic--; picking = 2; var rc = RelicCards(); if (rc.Count > 0) return rc; } blessed = bless > 0; if (blessed) { bless--; picking = 1; } else if (free > 0) free--; else queue--; return Options(blessed); }
         public void Chosen(Card c) { c?.go(); H.inv = Math.Max(H.inv, .5f); fx.Ring(H.x, H.z, .5f, 7, .5f, 0xffe0a0, 1.6f); Near(H.x, H.z, 5, e => Push(e, 7, H.x, H.z)); }
 
         public void Step(float dt)
         {
-            if (stop > 0) { stop -= dt; dt *= .08f; } clock += dt; if (boss == null && H.dead <= 0) t += dt; StepHero(dt); StepEnemies(dt); StepAllies(dt); Director(dt); StepEvents(dt); Attacks(dt); StepShots(dt); StepZones(dt); StepFoes(dt); StepBossStuff(dt); StepGems(dt);
+            if (stop > 0) { stop -= dt; dt *= .08f; } clock += dt; if (boss == null && H.dead <= 0) t += dt; StepPowers(dt); StepHero(dt); StepEnemies(dt); Minis(); StepAllies(dt); Director(dt); StepEvents(dt); Attacks(dt); StepShots(dt); StepZones(dt); StepFoes(dt); StepBossStuff(dt); StepGems(dt);
             if (over && info.time == 0) { info.time = t; info.kills = kills; info.level = H.lv; info.win = won > 0; info.hp = H.hp; Souls(t / 60 * 3 + kills * .004f); info.souls = (int)souls; }
         }
     }

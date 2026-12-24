@@ -13,7 +13,7 @@ namespace Spellgrave
 
         public WorldView()
         {
-            for (int i = 0; i < crowd.Length; i++) { var T = EnemyDef.All[i]; var sk = Art.Skeleton(T.skel); for (int c = 0; c < T.clips.Length; c++) { var k = sk.Get(T.clips[c]); T.dur[c] = k.dur; T.foot[c] = k.foot; } crowd[i] = new Crowd(T.skel, T.mesh, T.tex, T.glow, T.rim, T.clips); }
+            for (int i = 0; i < crowd.Length; i++) { var T = EnemyDef.All[i]; var sk = Art.Skeleton(T.skel); for (int c = 0; c < T.clips.Length; c++) { var k = sk.Get(T.clips[c]); T.dur[c] = k.dur; T.foot[c] = k.foot; } if (T.run > 0) T.foot[0] = T.run; crowd[i] = new Crowd(T.skel, T.mesh, T.tex, T.glow, T.rim, T.clips); }
             for (int i = 0; i < ally.Length; i++) { var D = AllyDef.All[i]; if (D.skel != null) ally[i] = new Crowd(D.skel, D.mesh, D.tex, D.glow, D.rim, new[] { D.spawn, D.idle, D.run, D.atk, D.die }); } rider = new Crowd("kay", "knight", "knight", 0, 0xb0e0ff, new[] { "Running_A" });
             for (int i = 0; i < rigs.Length; i++) rigs[i] = new HeroRig(ClassDef.All[i]); var kay = Art.Skeleton("kay");
             for (int i = 0; i < 4; i++) { propMat[i] = W("props" + i); lampMat[i] = W("props" + i); lampMat[i].SetFloat("_Lamp", 1); dynMat[i] = W("props" + i); } grassMat = Art.Mat("Grass"); groundMat = Art.Mat("Ground");
@@ -100,7 +100,7 @@ namespace Spellgrave
                 if (m.k == Mk.Hammer) { hammer.Add(Matrix4x4.TRS(new Vector3(m.x, 1.7f + k * k * 20, m.z), Quaternion.Euler(90, 30, 0), Vector3.one * (m.r > 3 ? 3.4f : 2.8f)), new Vector4(1, .75f, .25f, .3f)); continue; }
                 glow.Add(Matrix4x4.TRS(new Vector3(m.x + k * 7, k * 22 + .5f, m.z + k * 7), Quaternion.Euler(k * 400 + m.rx * 50, k * 250, 0), Vector3.one * 1.05f), m.k == Mk.Ice ? new Vector4(.16f, .5f, 1.1f, 1) : new Vector4(1.3f, .26f, .04f, 1));
             }
-            foreach (var g in s.gems) { float k = g.kind == 1 ? .3f : g.kind == 2 ? .25f : g.v > 4 ? .28f : .18f; var c = Hot(g.kind == 1 ? 0x5aff7a : g.kind == 2 ? 0xe8e0ff : g.v > 4 ? 0xff7ad8 : g.v > 1 ? 0x3fe0a0 : 0x2f9dff, (g.kind == 2 ? 1.9f : 1.35f) + .25f * Mathf.Sin(g.a * 2)); c.w = 1; gem.Add(Matrix4x4.TRS(new Vector3(g.x, g.y + Mathf.Sin(g.a) * .08f, g.z), Quaternion.Euler(0, g.a * Mathf.Rad2Deg, 0), new Vector3(k, k * (g.kind == 2 ? 2 : 1.3f), k)), c); if (g.kind == 2) fx.Mark(3, g.x, g.z, .9f, Art.Hex(0xb8a0ff), .5f); }
+            foreach (var g in s.gems) { if (g.kind == 3) { Dyn("chest_gold").Add(At(g.x, Mathf.Abs(Mathf.Sin(time * 3)) * .12f, g.z, Mathf.PI, 1.7f), Vector4.zero); fx.Mark(3, g.x, g.z, 4, Art.Hex(0xffc83a, 1.3f), .8f); fx.Mark(4, g.x, g.z, 2.6f, Art.Hex(0xffd27a, 1.4f), .9f, .001f); if (UnityEngine.Random.value < .3f) fx.Part(g.x + UnityEngine.Random.Range(-1f, 1f), .5f, g.z + UnityEngine.Random.Range(-1f, 1f), 0, 2.4f, 0, 1, .3f, 0xffd27a, 1.6f, -.2f, 0, 1, false); continue; } float k = g.kind == 1 ? .3f : g.kind == 2 ? .25f : g.v > 4 ? .28f : .18f; var c = Hot(g.kind == 1 ? 0x5aff7a : g.kind == 2 ? 0xe8e0ff : g.v > 4 ? 0xff7ad8 : g.v > 1 ? 0x3fe0a0 : 0x2f9dff, (g.kind == 2 ? 1.9f : 1.35f) + .25f * Mathf.Sin(g.a * 2)); c.w = 1; gem.Add(Matrix4x4.TRS(new Vector3(g.x, g.y + Mathf.Sin(g.a) * .08f, g.z), Quaternion.Euler(0, g.a * Mathf.Rad2Deg, 0), new Vector3(k, k * (g.kind == 2 ? 2 : 1.3f), k)), c); if (g.kind == 2) fx.Mark(3, g.x, g.z, .9f, Art.Hex(0xb8a0ff), .5f); }
             foreach (var p in fx.spikes) { float u = .9f - p.l, k = Mathf.Min(1, u / .08f) * Mathf.Min(1, p.l / .25f); spike.Add(Matrix4x4.TRS(new Vector3(p.x, -.1f, p.z), Quaternion.Euler(Mathf.Sin(p.r) * 13, p.r * Mathf.Rad2Deg, Mathf.Cos(p.r) * 13), new Vector3(p.s, Mathf.Max(.01f, k * p.s), p.s)), new Vector4(p.c.r, p.c.g, p.c.b, 1)); }
             foreach (var z in s.zones)
             {
@@ -125,7 +125,7 @@ namespace Spellgrave
                 for (int i = 0; i < H.shield; i++) for (int k = 0; k < 6; k++) { float a = time * 2.4f + k * Mathf.PI / 3 + i * .5f; gem.Add(Matrix4x4.TRS(new Vector3(H.x + Mathf.Sin(a) * (1.15f + i * .3f), 1.2f, H.z + Mathf.Cos(a) * (1.15f + i * .3f)), Quaternion.Euler(0, a * Mathf.Rad2Deg, 0), new Vector3(.2f, .3f, .05f)), Hot(0xffc84a, 1.8f)); } if (H.cry > 0) fx.Mark(0, H.x, H.z, 1.5f, Art.Hex(0xff5a2a, 1.5f), .8f);
             }
             if (s.boss != null) Shader.SetGlobalVector("_BossPos", new Vector4(s.boss.x, 1, s.boss.z, s.won > 0 ? 0 : 1)); Event(s, fx, time); foreach (var c in crowd) c.batch.Flush(); foreach (var c in ally) c?.batch.Flush(); rider.batch.Flush(); foreach (var b in new[] { glow, gem, spike, knife, axe, bolt, shield, blade, hammer, star, wing, body, bow }) b.Flush(); foreach (var b in dyn.Values) b.Flush();
-            foreach (var w in s.warns) fx.Mark(1, w.x, w.z, w.r, Art.Hex(0xff3a34), .85f * Mathf.Min(1, w.P * 8 + .1f), w.P, .06f);
+            foreach (var w in s.warns) { if (w.ball) { float k = w.P; glow.Add(Matrix4x4.TRS(new Vector3(Mathf.Lerp(w.sx, w.x, k), 1.6f + Mathf.Sin(k * Mathf.PI) * 4.5f - k * 1.2f, Mathf.Lerp(w.sz, w.z, k)), Quaternion.identity, Vector3.one * .55f), new Vector4(.62f, .75f, .95f, 1)); fx.Mark(1, w.x, w.z, w.r, Art.Hex(0xff5a50), .7f * Mathf.Min(1, k * 8 + .1f), k, .06f); } else fx.Mark(1, w.x, w.z, w.r, Art.Hex(0xff3a34), .85f * Mathf.Min(1, w.P * 8 + .1f), w.P, .06f); }
         }
         void Event(Sim s, FxView fx, float time)
         {

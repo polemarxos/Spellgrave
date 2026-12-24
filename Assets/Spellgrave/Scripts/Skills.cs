@@ -6,7 +6,7 @@ namespace Spellgrave
     public partial class Sim
     {
         // ---------- building blocks ----------
-        float hx, hy, hz; float Ar => S.area; float Dm(Sk s, float d) => d * (1 + .17f * (Lv(s) - 1)); bool At(Sk s, int l) => Lv(s) >= l; int Up(Sk s, params int[] at) { int n = 0; foreach (int a in at) if (Lv(s) >= a) n++; return n; }
+        float hx, hy, hz; float Ar => S.area; float Dm(Sk s, float d) => d * (1 + .17f * Math.Max(0, Lv(s) - 1)) * (1 + S.skD[(int)s]); bool At(Sk s, int l) => Lv(s) >= l; int Up(Sk s, params int[] at) { int n = 0; foreach (int a in at) if (Lv(s) >= a) n++; return n; }
         float Aim(Enemy e, float lead = .22f) => Atan(e.x + e.vx * lead - H.x, e.z + e.vz * lead - H.z);
         Shot Shoot(Look k, float a, float speed, float life, float d, string name, float x = float.NaN, float z = 0) { var s = new Shot { k = k, src = name, x = float.IsNaN(x) ? hx : x, z = float.IsNaN(x) ? hz : z, vx = Sin(a) * speed, vz = Cos(a) * speed, l = life, d = d }; shots.Add(s); return s; }
         Zone AddZone(Zk k, float x, float z, float r, float l, float d, string name, int lv = 1) { var q = new Zone { k = k, x = x, z = z, r = r, l = l * (k == Zk.Trap || k == Zk.Lava ? 1 : S.dur), d = d, src = name, lv = lv }; q.L = q.l; zones.Add(q); return q; }
@@ -27,10 +27,10 @@ namespace Spellgrave
         /// <summary>A straight beam that hits everything on its line at once.</summary>
         void Beam(float x, float z, float a, float len, float w, float d, float burn, string name) { float s = Sin(a), c = Cos(a); fx.Ray(x, z, x + s * len, z + c * len, w, 0xffe48a, .32f); var hit = new HashSet<Enemy>(); for (float i = 0; i <= len; i += 1.2f) Near(x + s * i, z + c * i, w, e => { if (hit.Add(e)) Hurt(e, d, 2, x, z, burn: burn, col: 0xfff0b0, by: name); }); }
         float CurseD => Dm(Sk.Curse, 5.4f);
-        void Curse(Enemy e, float d) { e.curse = 6 * S.dur; e.curseD = d; if (At(Sk.Curse, 5)) Slow(e, .65f, 6); fx.Burst(e.x, 1.4f * e.sc, e.z, 5, 0xe0306a, 0x8a2aff, 2.4f, .45f, .4f, 1.3f, -.5f); }
+        void Curse(Enemy e, float d) { e.curse = 6 * S.dur * (On(Fl.CurseLong) ? 1.3f : 1); e.curseD = d; if (At(Sk.Curse, 5)) Slow(e, .65f, 6); fx.Burst(e.x, 1.4f * e.sc, e.z, 5, 0xe0306a, 0x8a2aff, 2.4f, .45f, .4f, 1.3f, -.5f); }
         void CurseSpread(Enemy e)
         {
-            float d = Math.Max(e.curseD, 6), ex = e.x, ez = e.z; int n = 2 + (At(Sk.Curse, 4) ? 1 : 0); bool boom = Has(Fu.Hellfire); if (Lv(Sk.Curse) == 0) return;
+            float d = Math.Max(e.curseD, 6), ex = e.x, ez = e.z; int n = 2 + (At(Sk.Curse, 4) ? 1 : 0) + (On(Fl.CurseJump) ? 1 : 0); bool boom = Has(Fu.Hellfire); if (H.cls != Cls.Warlock) return;
             In(.09f, () => { int left = n; Near(ex, ez, At(Sk.Curse, 3) ? 6 : 4.4f, q => { if (left > 0 && q.curse <= 0) { left--; Curse(q, d); fx.Bolt(ex, 1, ez, q.x, 1.2f * q.sc, q.z, 0xe0306a, .05f, .3f); } }); if (boom) { src = "Hellfire Plague"; Explode(ex, ez, 2f * Ar, 13, burn: 3, kb: 3); } });
         }
         void Trap(float x, float z) => AddZone(Zk.Trap, x, z, (At(Sk.Traps, 2) ? 4 : 3.1f) * Ar, 9, Dm(Sk.Traps, 54), "Explosive Traps", Lv(Sk.Traps)).tick = .25f;
@@ -38,7 +38,7 @@ namespace Spellgrave
         /// <summary>Things that stop a blow. True when it was stopped.</summary>
         bool Guard()
         {
-            if (H.cls == Cls.Knight && H.block <= 0) { H.block = 6; H.inv = .35f; fx.Snd("hit_metal", .7f); fx.Ring(H.x, H.z, .5f, 2.6f, .3f, 0xbfd8ff, 1.6f); fx.Num(H.x, 3, H.z, 0, 0xbfd8ff, true); Near(H.x, H.z, 2.6f, e => Push(e, 6, H.x, H.z)); return true; }
+            if (H.cls == Cls.Knight && H.block <= 0) { H.block = On(Fl.FastBlock) ? 3 : 6; H.inv = .35f; if (On(Fl.BlockNova)) { src = "Oathbound"; Explode(H.x, H.z, 4.4f * Ar, Pd(34), kb: 9, c1: 0xbfd8ff, c2: 0x3a5aa0); } fx.Snd("hit_metal", .7f); fx.Ring(H.x, H.z, .5f, 2.6f, .3f, 0xbfd8ff, 1.6f); fx.Num(H.x, 3, H.z, 0, 0xbfd8ff, true); Near(H.x, H.z, 2.6f, e => Push(e, 6, H.x, H.z)); return true; }
             if (H.shield > 0)
             {
                 H.shield--; H.inv = .45f; src = "Sun Shield"; Explode(H.x, H.z, (At(Sk.SunShield, 2) ? 5.4f : 4) * Ar, Dm(Sk.SunShield, 42), kb: 10, c1: 0xffe08a, c2: 0xffa02a); fx.Num(H.x, 3, H.z, 0, 0xffe08a, true); fx.Snd("chime", .6f); if (At(Sk.SunShield, 4)) Heal(8); if (Has(Fu.Archangel)) for (int i = 0; i < 14; i++) Feather(i / 14f * Tau); return true;
@@ -48,10 +48,10 @@ namespace Spellgrave
         }
         void OnKill(Enemy e)
         {
-            if (H.cls == Cls.Paladin && ++H.kills12 >= 12) { H.kills12 = 0; Heal(2); }
+            if (H.cls == Cls.Paladin && ++H.kills12 >= (On(Fl.KillHeal) ? 6 : 12)) { H.kills12 = 0; Heal(2); }
             if (H.cls != Cls.Necromancer) return; float ex = e.x, ez = e.z; int L = Lv(Sk.Burst);
             if (L > 0 && R() < (L > 3 ? .24f : L > 1 ? .18f : .12f)) { float r = (L > 2 ? 3 : 2.3f) * Ar, d = Dm(Sk.Burst, 20); if (L > 4) Heal(.4f); In(.16f, () => { src = "Bursting Corpses"; Explode(ex, ez, r, d, kb: 4, c1: 0xff8a7a, c2: 0xa02a4a); fx.Snd("boom", .22f); }); }
-            if (e.T.fly || e.T.xp <= 0) return; int cap = (3 + H.lv / 7) * (Has(Fu.Legion) ? 2 : 1), n = 0; foreach (var a in allies) if (a.k == Al.Skel && a.gone <= 0) n++; if (n < cap && R() < .14f + (n == 0 ? .3f : 0)) Summon(Al.Skel, ex, ez);
+            if (e.T.fly || e.T.xp <= 0) return; int cap = (3 + H.lv / 7) * (Has(Fu.Legion) ? 2 : 1), n = 0; foreach (var a in allies) if (a.k == Al.Skel && a.gone <= 0) n++; if (n < cap && R() < (.14f + (n == 0 ? .3f : 0)) * (On(Fl.MoreDead) ? 2 : 1)) Summon(Al.Skel, ex, ez);
         }
         void Feather(float a) { var s = Shoot(Look.Feather, a, 13, 2.2f, Dm(Sk.Feathers, 14), "Seraph Feathers", H.x + Sin(a), H.z + Cos(a)); s.home = 7; s.col = 0xffe8a8; s.heal = At(Sk.Feathers, 3) ? .35f : 0; }
         void Star(float x, float z, float a, float d, int bounce) { var s = Shoot(Look.Star, a, 20, 1.3f, d, "Bouncing Star", x, z); s.bounce = bounce; s.col = 0xe8f0f8; }
@@ -108,7 +108,7 @@ namespace Spellgrave
             if (Ready(Sk.Star) && (e = Closest(H.x, H.z, 12)) != null) { Cool(Sk.Star, 1.7f); fx.Snd("whoosh_light", .35f); int n = 1 + Up(Sk.Star, 3, 5); for (int i = 0; i < n; i++) Star(hx, hz, Aim(e) + (i - (n - 1) / 2f) * .4f, Dm(Sk.Star, 24), 4 + 2 * Up(Sk.Star, 2) + 3 * Up(Sk.Star, 4)); }
             if (Ready(Sk.Backstab) && Closest(H.x, H.z, 11) != null)
             {
-                Cool(Sk.Backstab, At(Sk.Backstab, 3) ? 2.1f : 3.1f); int n = 1 + Up(Sk.Backstab, 2, 4); var used = new HashSet<Enemy>(); fx.Snd("swing", .4f); void Stab(Enemy q, float d) { fx.Bolt(H.x, 1.2f, H.z, q.x, 1.1f * q.sc, q.z, 0xff5a6a, .05f, .22f); fx.Arc(q.x, q.z, q.rot, 1.7f, 1.6f, 0xff7a7a); Hurt(q, d, 2, col: 0xffa0a0, by: "Backstab", crit: true); if (q.Dead && At(Sk.Backstab, 5) && H.charges < H.D.dashes) H.charges++; }
+                Cool(Sk.Backstab, At(Sk.Backstab, 3) ? 2.1f : 3.1f); int n = 1 + Up(Sk.Backstab, 2, 4); var used = new HashSet<Enemy>(); fx.Snd("swing", .4f); void Stab(Enemy q, float d) { fx.Bolt(H.x, 1.2f, H.z, q.x, 1.1f * q.sc, q.z, 0xff5a6a, .05f, .22f); fx.Arc(q.x, q.z, q.rot, 1.7f, 1.6f, 0xff7a7a); Hurt(q, d, 2, col: 0xffa0a0, by: "Backstab", crit: true); if (q.Dead && At(Sk.Backstab, 5) && H.charges < MaxDash) H.charges++; }
                 for (int i = 0; i < n; i++) { Enemy b = null; foreach (var q in en) if (q.Solid && !used.Contains(q) && Len(q.x - H.x, q.z - H.z) < 11 && (b == null || q.hp > b.hp)) b = q; if (b == null) break; used.Add(b); Stab(b, Dm(Sk.Backstab, 58)); }
                 if (Has(Fu.Vanish)) { src = "Vanishing Act"; int left = 14; foreach (var q in en.ToArray()) if (left > 0 && q.Solid && q.smoke > 0 && !used.Contains(q)) { left--; Stab(q, Dm(Sk.Backstab, 32)); } }
             }
@@ -116,16 +116,16 @@ namespace Spellgrave
         void Warlock(float dt)
         {
             Enemy e; if (Ready(Sk.Curse)) { int n = 3 + 2 * Up(Sk.Curse, 2), c = 0; for (int i = 0; i < n; i++) { e = Closest(H.x, H.z, 11, q => q.curse <= 0); if (e == null) break; Curse(e, CurseD); fx.Bolt(hx, hy, hz, e.x, 1.2f * e.sc, e.z, 0xe0306a, .05f, .3f); c++; } if (c > 0) { Cool(Sk.Curse, 1.3f); Pay(.9f); Cast("Spellcast_Shoot", 1.7f); fx.Snd("whoosh_light", .3f); } }
-            if (Lv(Sk.Drain) > 0) { float reach = (At(Sk.Drain, 2) ? 9.5f : 7) * (.5f + .5f * Ar); bool tick = H.cd[(int)Sk.Drain] <= 0; for (int i = 0; i <= Up(Sk.Drain, 3); i++) { Enemy b = null; foreach (var q in en) if (q.Solid && q.st != St.Rise && !H.beams.Contains(q) && Len(q.x - H.x, q.z - H.z) - q.T.r < reach && (b == null || q.hp > b.hp)) b = q; if (b == null) break; H.beams.Add(b); if (tick) { float d = Dm(Sk.Drain, At(Sk.Drain, 4) ? 13 : 8); Hurt(b, d, quiet: true, by: "Life Drain"); Heal((At(Sk.Drain, 5) ? .75f : .38f) * (1 + .02f * H.lv)); } } if (tick) Cool(Sk.Drain, .25f); }
+            if (Lv(Sk.Drain) > 0) { float reach = (On(Fl.DrainReach) ? 1.25f : 1) * (At(Sk.Drain, 2) ? 9.5f : 7) * (.5f + .5f * Ar); bool tick = H.cd[(int)Sk.Drain] <= 0; for (int i = 0; i <= Up(Sk.Drain, 3); i++) { Enemy b = null; foreach (var q in en) if (q.Solid && q.st != St.Rise && !H.beams.Contains(q) && Len(q.x - H.x, q.z - H.z) - q.T.r < reach && (b == null || q.hp > b.hp)) b = q; if (b == null) break; H.beams.Add(b); if (tick) { float d = Dm(Sk.Drain, At(Sk.Drain, 4) ? 13 : 8); Hurt(b, d, quiet: true, by: "Life Drain"); Heal((At(Sk.Drain, 5) ? .75f : .38f) * (1 + .02f * H.lv)); } } if (tick) Cool(Sk.Drain, .25f); }
             if (Ready(Sk.Flame) && (e = Closest(H.x, H.z, 14)) != null) { Cool(Sk.Flame, 1.9f); Pay(.8f); Cast("Spellcast_Shoot", 1.7f); fx.Snd("fire", .3f); int n = 1 + Up(Sk.Flame, 2, 4); float a = Aim(e), r = (At(Sk.Flame, 3) ? 3 : 2.1f) * Ar, d = Dm(Sk.Flame, 30); bool trail = At(Sk.Flame, 5); for (int i = 0; i < n; i++) { var s = Shoot(Look.Skull, a + (i - (n - 1) / 2f) * .8f, 11, 2.4f, 0, "Black Flame"); s.home = 5; s.y = 1.4f; s.onHit = (q, _) => { q.l = 0; Explode(q.x, q.z, r, d, burn: 5, kb: 5, c1: 0xc07aff, c2: 0x5a1ad0); if (trail) AddZone(Zk.Fire, q.x, q.z, r * .8f, 3, 7, "Black Flame"); }; } }
-            if (Ready(Sk.Hex) && (e = Dense(12, 3.5f)) != null) { Cool(Sk.Hex, 6); Pay(1.2f); Cast("Spellcast_Raise", 1.7f); for (int i = 0; i <= Up(Sk.Hex, 5); i++) { AddZone(Zk.Hex, e.x, e.z, (At(Sk.Hex, 2) ? 4.6f : 3.5f) * Ar, At(Sk.Hex, 4) ? 6 : 4, Dm(Sk.Hex, 7), "Hex Circle", Lv(Sk.Hex)); var f = e; e = Closest(H.x, H.z, 14, q => Len(q.x - f.x, q.z - f.z) > 5) ?? e; } }
+            if (Ready(Sk.Hex) && (e = Dense(12, 3.5f)) != null) { Cool(Sk.Hex, 6); Pay(1.2f); Cast("Spellcast_Raise", 1.7f); for (int i = 0; i <= Up(Sk.Hex, 5); i++) { AddZone(Zk.Hex, e.x, e.z, (At(Sk.Hex, 2) ? 4.6f : 3.5f) * Ar, (At(Sk.Hex, 4) ? 6 : 4) * (On(Fl.HexLong) ? 1.5f : 1), Dm(Sk.Hex, 7), "Hex Circle", Lv(Sk.Hex)); var f = e; e = Closest(H.x, H.z, 14, q => Len(q.x - f.x, q.z - f.z) > 5) ?? e; } }
             if (Ready(Sk.Imps) && Closest(H.x, H.z, 10) != null) { Cool(Sk.Imps, At(Sk.Imps, 5) ? 8 : 12); Pay(1.5f); Cast("Spellcast_Raise", 1.7f); fx.Snd("fire", .4f); int n = 2 + Up(Sk.Imps, 2, 4); for (int i = 0; i < n; i++) Imp(H.x + Sin(i * 2.1f) * 2, H.z + Cos(i * 2.1f) * 2); }
             if (Ready(Sk.Dread) && Closest(H.x, H.z, 12) != null) { Cool(Sk.Dread, 5); Pay(1); Cast("Spellcast_Shoot", 1.6f); int n = 1 + Up(Sk.Dread, 3, 5); for (int i = 0; i < n; i++) { Enemy b = null; foreach (var q in en) if (q.Solid && q.marked <= 0 && Len(q.x - H.x, q.z - H.z) < 12 && (b == null || q.hp > b.hp)) b = q; if (b == null) break; Mark(b, 0); } }
         }
         void Mark(Enemy b, int chain)
         {
             float wait = At(Sk.Dread, 4) ? 1.2f : 2; b.marked = wait; fx.Bolt(b.x, 6, b.z, b.x, 1.5f, b.z, 0xff3a5a, .07f, .3f);
-            In(wait, () => { src = "Dread Mark"; float x = b.x, z = b.z; Explode(x, z, (At(Sk.Dread, 2) ? 4 : 2.9f) * Ar, Dm(Sk.Dread, 66), kb: 7, c1: 0xff5a7a, c2: 0x9a0a3a); fx.Snd("boom", .35f); if (!Has(Fu.Harvest)) return; Heal(3); if (chain < 2) { var q = Closest(x, z, 8, w => w != b && w.marked <= 0); if (q != null) Mark(q, chain + 1); } });
+            In(wait, () => { src = "Dread Mark"; float x = b.x, z = b.z; Explode(x, z, (At(Sk.Dread, 2) ? 4 : 2.9f) * Ar, Dm(Sk.Dread, 66), kb: 7, c1: 0xff5a7a, c2: 0x9a0a3a); fx.Snd("boom", .35f); if (On(Fl.DreadTwice)) In(.45f, () => { src = "Dread Mark"; Explode(x, z, (At(Sk.Dread, 2) ? 4 : 2.9f) * Ar, Dm(Sk.Dread, 66), kb: 5, c1: 0xff5a7a, c2: 0x9a0a3a); }); if (!Has(Fu.Harvest)) return; Heal(3); if (chain < 2) { var q = Closest(x, z, 8, w => w != b && w.marked <= 0); if (q != null) Mark(q, chain + 1); } });
         }
         void Imp(float x, float z) { int n = 0; foreach (var a in allies) if (a.k == Al.Imp && a.gone <= 0) n++; if (n < 9) Summon(Al.Imp, x, z); }
         void Axe(float a, float d) { var s = Shoot(Look.Axe, a, 17, .5f, d, "Spinning Axes"); s.boomerang = true; s.pierce = 999; s.kb = 4; s.r = (At(Sk.Axes, 3) ? 1.15f : .8f) * (.5f + .5f * Ar); s.col = 0xffd0a0; }
@@ -272,7 +272,7 @@ namespace Spellgrave
         static bool life0(Al k) => k == Al.Skel || k == Al.Imp || k == Al.Shadow || k == Al.Ballista;
         float demonBack; void StepAllies(float dt)
         {
-            if (H.cls == Cls.Warlock && (demonBack -= dt) <= 0) { bool any = false; foreach (var a in allies) any |= a.k == Al.Demon; if (!any) Summon(Al.Demon, H.x + R(-1.5f, 1.5f), H.z + 1.5f); }
+            if (H.cls == Cls.Warlock && (demonBack -= dt) <= 0) { int any = 0; foreach (var a in allies) if (a.k == Al.Demon) any++; if (any < (On(Fl.TwoDemons) ? 2 : 1)) Summon(Al.Demon, H.x + R(-1.5f, 1.5f), H.z + 1.5f); }
             for (int ai = 0; ai < allies.Count; ai++)
             {
                 var a = allies[ai]; var D = a.D; a.tm += dt; a.fl = Math.Max(0, a.fl - dt * 6); a.life -= dt; a.cd -= dt; a.ct += dt * a.rate; if (a.mix < 1) { a.mix = Math.Min(1, a.mix + dt / .15f); a.pt += dt * a.rate; }

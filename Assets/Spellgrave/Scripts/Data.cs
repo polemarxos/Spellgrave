@@ -13,13 +13,16 @@ namespace Spellgrave
     }
     /// <summary>Three fusions per hero: owner = index / 3.</summary>
     public enum Fu { Sunfire, Shatter, Comet, Tempest, Rebound, Cavalry, Venom, Cuts, Vanish, Hellfire, Harvest, Gate, StormAxes, Earth, Escape, Storm, Minefield, Hunt, Prison, Haunt, Legion, Dawnfall, SunHammer, Archangel, Count }
-    public enum Ty { Minion, Rogue, Warrior, Wraith, Caller, Archer, Caster, Raider, Cinder, King, Forge, Thief, Count }
+    public enum Ty { Minion, Rogue, Warrior, Wraith, Caller, Archer, Caster, Raider, Cinder, King, Forge, Thief, Imp, Yeti, Cultist, Drake, Breaker, Shade, Fang, Thane, Mother, Mask, Count }
     public enum Cl { Walk, Rise, Die, Hit, Atk, Idle, Cast, Long, Summon, Count }
     public enum Look { Fire, Shard, Shield, Dagger, Star, Skull, Axe, Boulder, Hook, Bolt, Splinter, Hawk, Spirit, Hammer, Feather, Rider, Blade, Shard2 }
 
     public class Stats
     {
-        public float power = 1, haste = 1, speed = 1, hp, taken = 1, crit, critD = 2, area = 1, magnet, regen, dash = 1, leech, summon = 1, dur = 1, xp = 1, souls = 1, knock = 1; public int revive, rerolls, startLevel;
+        public float power = 1, haste = 1, speed = 1, hp, taken = 1, crit, critD = 2, area = 1, magnet, regen, dash = 1, leech, summon = 1, dur = 1, xp = 1, souls = 1, knock = 1, echo, big, hpK = 1, eventK, strength = 1; public int revive, rerolls, startLevel, dashes;
+        // per skill: extra damage, cooldown factor, chance to come again at once
+        public float[] skD = new float[(int)Sk.Count], skC = new float[(int)Sk.Count], skE = new float[(int)Sk.Count]; public bool[] fl = new bool[(int)Fl.Count]; public List<Power> powers = new List<Power>(); public List<Fu> freeFu = new List<Fu>(); public List<(Sk, int)> known = new List<(Sk, int)>();
+        public Stats() { for (int i = 0; i < skC.Length; i++) skC[i] = 1; }
     }
     public class ClassDef
     {
@@ -143,7 +146,7 @@ namespace Spellgrave
 
     public class EnemyDef
     {
-        public string name; public float hp, sp, dmg, r, sc, reach, wind, kb, range; public int xp; public bool fly, big, boss; public string skel = "kay", mesh, tex; public int glow, rim = 0x4a3a78;
+        public string name; public float hp, sp, dmg, r, sc, reach, wind, kb, range; public int xp; public bool fly, big, boss, mini, lob, boom; public float chill, run; public int spread = 1; public string[] pool; public string skel = "kay", mesh, tex; public int glow, rim = 0x4a3a78;
         public float[] dur = new float[(int)Cl.Count], foot = new float[(int)Cl.Count]; public string[] clips;
         const string Slice = "1H_Melee_Attack_Slice_Diagonal", Chop = "1H_Melee_Attack_Chop", Chop2 = "2H_Melee_Attack_Chop", Up = "Spawn_Ground_Skeletons", Bones = "Death_C_Skeletons", I = "Idle_Combat", H = "Hit_A", D = "Death_A";
         static string[] Boss(string walk, string atk) => new[] { walk, "Spawn_Ground", D, H, atk, I, "Spellcast_Raise", "Spellcast_Long", "Spellcast_Summon" };
@@ -161,18 +164,28 @@ namespace Spellgrave
             new EnemyDef { name = "The Winter King", hp = 1.15f, sp = 3f, dmg = 30, r = 1.7f, sc = 2.6f, reach = 4.4f, wind = .7f, boss = true, mesh = "warrior", tex = "skelice", glow = 0x7ae8ff, rim = 0x4a9ae0, clips = Boss("Walking_A", Chop2) },
             new EnemyDef { name = "The Forge Lord", hp = 1.35f, sp = 2.9f, dmg = 34, r = 1.7f, sc = 2.6f, reach = 4.6f, wind = .7f, boss = true, mesh = "forgelord", tex = "cinder", rim = 0xff5a14, clips = Boss("Walking_A", Chop2) },
             new EnemyDef { name = "Grave Robber", hp = 260, sp = 5.6f, dmg = 0, r = .6f, sc = 1.1f, xp = 25, reach = 0, wind = 1, kb = .3f, mesh = "skelrogue", tex = "skeleton", glow = 0xffd23a, rim = 0xd8a020, clips = new[] { "Running_C", Up, Bones, H, Slice, I } },
+            new EnemyDef { name = "Ice Imp", hp = 11, sp = 4.6f, dmg = 7, r = .5f, sc = .42f, xp = 1, reach = 1.6f, wind = .35f, kb = 1.2f, chill = 1.3f, run = 5, skel = "imp", mesh = "imp", tex = "atlas", rim = 0x5ab8ff, clips = new[] { "Run", "Jump", "Death", "HitReact", "Punch", "Idle" } },
+            new EnemyDef { name = "Yeti", hp = 105, sp = 3.1f, dmg = 20, r = .95f, sc = .95f, xp = 8, reach = 2.6f, wind = .55f, kb = .2f, range = 10, big = true, lob = true, run = 5, skel = "yeti", mesh = "yeti", tex = "atlas", rim = 0x9ad8ff, clips = new[] { "Run", "Jump", "Death", "HitReact", "Weapon", "Idle" } },
+            new EnemyDef { name = "Fire Cultist", hp = 16, sp = 5, dmg = 20, r = .5f, sc = .46f, xp = 2, reach = 1.9f, wind = .55f, kb = 1, boom = true, run = 5, skel = "tribal", mesh = "tribal", tex = "atlas", rim = 0xff6a1a, clips = new[] { "Run", "Jump", "Death", "HitReact", "Jump", "Idle" } },
+            new EnemyDef { name = "Ember Drake", hp = 40, sp = 3.9f, dmg = 12, r = .75f, sc = .62f, xp = 4, reach = 1.9f, wind = .5f, kb = .7f, range = 10, spread = 3, fly = true, skel = "drake", mesh = "drake", tex = "atlas", rim = 0xff8a30, clips = new[] { "Fast_Flying", "Flying_Idle", "Death", "HitReact", "Headbutt", "Flying_Idle" } },
+            new EnemyDef { name = "Old Bonebreaker", hp = 1500, sp = 3, dmg = 22, r = 1.4f, sc = 2.1f, reach = 3.6f, wind = .7f, boss = true, mini = true, pool = new[] { "charge", "wave", "lines" }, mesh = "warrior", tex = "skeleton", glow = 0xff5a2a, rim = 0xc88a3a, clips = Boss("Walking_A", Chop2) },
+            new EnemyDef { name = "The Howling Shade", hp = 1400, sp = 3.6f, dmg = 22, r = 1.3f, sc = 1.75f, reach = 3.6f, wind = .6f, boss = true, mini = true, fly = true, pool = new[] { "bullets", "ring", "charge" }, skel = "wraith", mesh = "wraith", tex = "atlas", glow = 0x9affc8, rim = 0x4ac0a0, clips = new[] { "Fast_Flying", "Flying_Idle", "Death", "HitReact", "Punch", "Flying_Idle", "Punch", "Punch", "Punch" } },
+            new EnemyDef { name = "Hoarfang", hp = 1600, sp = 3.2f, dmg = 24, r = 1.5f, sc = 1.7f, reach = 3.6f, wind = .6f, boss = true, mini = true, run = 5, pool = new[] { "rain", "charge", "wave" }, skel = "yeti", mesh = "yeti", tex = "atlas", rim = 0x9ad8ff, clips = new[] { "Run", "Jump", "Death", "HitReact", "Weapon", "Idle", "Wave", "Wave", "Wave" } },
+            new EnemyDef { name = "The Frost Thane", hp = 1650, sp = 3.2f, dmg = 24, r = 1.3f, sc = 2.1f, reach = 3.6f, wind = .6f, boss = true, mini = true, pool = new[] { "lines", "charge", "ring" }, mesh = "barbarian", tex = "raider", rim = 0x5ab0ff, clips = Boss("Walking_A", "Dualwield_Melee_Attack_Chop") },
+            new EnemyDef { name = "Mother of Cinders", hp = 1700, sp = 3.4f, dmg = 25, r = 1.4f, sc = 1.55f, reach = 3.6f, wind = .6f, boss = true, mini = true, fly = true, pool = new[] { "bullets", "lava", "charge" }, skel = "drake", mesh = "drake", tex = "atlas", rim = 0xff7a20, clips = new[] { "Fast_Flying", "Flying_Idle", "Death", "HitReact", "Headbutt", "Flying_Idle", "Headbutt", "Headbutt", "Headbutt" } },
+            new EnemyDef { name = "Ironmask", hp = 1750, sp = 3.1f, dmg = 26, r = 1.3f, sc = 2.1f, reach = 3.6f, wind = .6f, boss = true, mini = true, pool = new[] { "cross", "charge", "wave" }, mesh = "knight", tex = "cinder", rim = 0xff5a14, clips = Boss("Walking_A", Chop2) },
         };
         public static EnemyDef Of(Ty t) => All[(int)t];
     }
 
     public class MapDef
     {
-        public string name, text; public Ty boss, elite; public string tex; public float hp = 1, dmg = 1, souls = 1; public int glow;
+        public string name, text; public Ty boss, elite; public Ty[] minis; public string tex; public float hp = 1, dmg = 1, souls = 1; public int glow;
         public static readonly MapDef[] All =
         {
-            new MapDef { name = "The Old Graveyard", text = "Where the dead first woke. Home of the Grave Caller.", boss = Ty.Caller, elite = Ty.Warrior, tex = "skeleton", glow = 0xffc23a },
-            new MapDef { name = "Frosthollow Village", text = "Snowed in and silent. Frost Raiders roam, and more archers.", boss = Ty.King, elite = Ty.Raider, tex = "skeleton", hp = 1.22f, dmg = 1.1f, souls = 1.35f, glow = 0x7ae8ff },
-            new MapDef { name = "The Ember Forge", text = "The fires never went out. Cinder Knights, and more bone mages.", boss = Ty.Forge, elite = Ty.Cinder, tex = "skeleton", hp = 1.45f, dmg = 1.2f, souls = 1.75f, glow = 0xff7a2a },
+            new MapDef { name = "The Old Graveyard", text = "Where the dead first woke. Home of the Grave Caller.", boss = Ty.Caller, elite = Ty.Warrior, minis = new[] { Ty.Breaker, Ty.Shade }, tex = "skeleton", glow = 0xffc23a },
+            new MapDef { name = "Frosthollow Village", text = "Snowed in and silent. Frost Raiders, yetis and ice imps roam here.", boss = Ty.King, elite = Ty.Raider, minis = new[] { Ty.Fang, Ty.Thane }, tex = "skeleton", hp = 1.22f, dmg = 1.1f, souls = 1.35f, glow = 0x7ae8ff },
+            new MapDef { name = "The Ember Forge", text = "The fires never went out. Cinder Knights, fire cultists and drakes live here.", boss = Ty.Forge, elite = Ty.Cinder, minis = new[] { Ty.Mask, Ty.Mother }, tex = "skeleton", hp = 1.45f, dmg = 1.2f, souls = 1.75f, glow = 0xff7a2a },
         };
     }
 
@@ -187,6 +200,14 @@ namespace Spellgrave
             new LevelDef { name = "Torment", text = "Every mistake hurts", hp = 2.5f, dmg = 1.7f, speed = 1.12f, count = 1.2f, souls = 3.6f, color = 0xff4a4a },
             new LevelDef { name = "Oblivion", text = "Nobody is meant to win this", hp = 3.5f, dmg = 2f, speed = 1.16f, count = 1.25f, souls = 5.5f, color = 0xc05aff },
         };
+    }
+
+    public static class Abyss
+    {
+        public static readonly string[] Rules = { "Mini-bosses come in pairs", "Big enemies explode when they die", "The boss has a third phase", "You heal only half as much", "Twice as many archers and mages", "They surround you more often" };
+        /// <summary>The five difficulties, then Abyss 1, 2, 3 and on without end.</summary>
+        public static LevelDef Level(int d) { if (d < 5) return LevelDef.All[d]; int n = d - 4; var o = LevelDef.All[4]; return new LevelDef { name = "Abyss " + n, text = Rule(n), hp = o.hp * (float)Math.Pow(1.15, n), dmg = o.dmg * (float)Math.Pow(1.08, n), speed = Math.Min(1.35f, o.speed + n * .01f), count = o.count, souls = o.souls * (float)Math.Pow(1.2, n), color = 0xff3a7a }; }
+        public static string Rule(int n) { int k = n / 5; return k == 0 ? "No end from here on" : k <= Rules.Length && n % 5 == 0 ? "New: " + Rules[k - 1] : k >= Rules.Length ? "All six dark rules" : k == 1 ? "1 dark rule: " + Rules[0] : k + " dark rules, latest: " + Rules[k - 1]; }
     }
 
     public class UpgradeDef
@@ -225,12 +246,12 @@ namespace Spellgrave
             F("First Blood", "Defeat 300 enemies in one run", 30, null, r => r.kills >= 300), F("Night Shift", "Survive 5 minutes", 40, "tooth", r => r.time >= 300), F("Almost Dawn", "Survive 10 minutes", 80, "candle", r => r.time >= 600), F("Two Become One", "Make a fusion", 40, null, r => r.fusions >= 1), F("Grand Design", "Have all 3 fusions in one run", 120, "glass", r => r.fusions >= 3),
             F("Helping Hand", "Finish 3 events in one run", 50, "feather", r => r.events >= 3), F("Busy Night", "Finish 8 events in one run", 120, null, r => r.events >= 8), F("Seen It All", "Finish 5 different kinds of events in one run", 100, "coin", r => r.kinds.Count >= 5), F("Bone Collector", "Defeat 5,000 enemies in one run", 100, null, r => r.kills >= 5000), F("One Against All", "Defeat 10,000 enemies in one run", 200, "crown", r => r.kills >= 10000), F("Old Hand", "Reach level 30", 100, null, r => r.level >= 30),
             F("Silence the Caller", "Defeat the Grave Caller", 200, "ring", r => r.win && r.map == 0), F("Thaw", "Defeat the Winter King", 250, "vial", r => r.win && r.map == 1), F("Cold Iron", "Defeat the Forge Lord", 300, "ash", r => r.win && r.map == 2),
-            F("Cruel Victory", "Win on Cruel", 300, null, r => r.win && r.diff >= 1), F("Wide Awake", "Win on Nightmare", 500, null, r => r.win && r.diff >= 2), F("Beyond Pain", "Win on Torment", 800, null, r => r.win && r.diff >= 3), F("Nobody Told You", "Win on Oblivion", 1500, null, r => r.win && r.diff >= 4),
+            F("Cruel Victory", "Win on Cruel", 300, null, r => r.win && r.diff >= 1), F("Wide Awake", "Win on Nightmare", 500, null, r => r.win && r.diff >= 2), F("Beyond Pain", "Win on Torment", 800, null, r => r.win && r.diff >= 3), F("Nobody Told You", "Win on Oblivion", 1500, null, r => r.win && r.diff >= 4), F("Into the Abyss", "Win on Abyss 1", 2000, null, r => r.win && r.diff >= 5), F("Rock Bottom", "Win on Abyss 10", 10000, null, r => r.win && r.diff >= 14),
             F("Close Call", "Win with 10 health or less", 150, null, r => r.win && r.hp <= 10), F("No Lucky Charms", "Win without a charm", 150, null, r => r.win && r.charm == "none"), F("Full House", "Have 12 allies at the same time", 100, null, r => r.allies >= 12), F("Greedy", "Bring home 400 souls from one run", 100, null, r => r.souls >= 400),
         };
     }
 
-    public class Loadout { public int map, diff; public int[] ups = new int[UpgradeDef.All.Length]; public int charm; }
+    public class Loadout { public Item[] gear = new Item[7]; public int map, diff; public int[] ups = new int[UpgradeDef.All.Length]; public int charm; }
 
     /// <summary>Everything the rules want shown or heard. The balance test uses NoFx.</summary>
     public interface IFx

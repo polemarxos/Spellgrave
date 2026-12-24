@@ -85,7 +85,14 @@ namespace Spellgrave
         public HeroRig(ClassDef d)
         {
             sk = Art.Skeleton("kay"); pose = new float[sk.bones * 10]; tmp = new float[sk.bones * 10]; world = new float[sk.bones * 12]; upper = sk.Mask("chest", .85f); hand = sk.Bone("handslotr"); left = sk.Bone("handslotl"); reader = d.model == "warlock"; if (reader) { leftArm = sk.Mask("upperarml"); hold = sk.Get("2H_Ranged_Aiming"); } idle = d.model == "mage" || d.model == "skelmage" ? "2H_Melee_Idle" : d.model == "ranger" ? "2H_Ranged_Aiming" : d.model == "barbarian" || d.model == "knight" || d.model == "paladin" ? "Idle_Combat" : "Idle";
-            Add(d.model, d.tex, d.model == "skelmage" ? 0x5fffe8 : 0); if (d.model == "warlock") Add("warlockbook", "mage", 0); Play("idle", 0);
+            name = d.model; Add(reader ? "warlock" : "b_" + name, d.tex, name == "skelmage" ? 0x5fffe8 : 0); Weapon(0, 0x8a8494); Play("idle", 0);
+        }
+        readonly string name; string held = "";
+        /// <summary>Common and Rare gear and the first two Epic sets use one weapon shape, the rest the other. The set gives the colour.</summary>
+        public void Weapon(int kind, int color)
+        {
+            string shape = kind < 4 || name == "ranger" ? "a" : "b", mesh = reader ? "warlockbook" : $"w_{name}_{shape}", tex = reader ? "mage" : name == "ranger" ? "rogue" : name == "skelmage" ? (shape == "a" ? "skeleton" : "mage") : shape == "b" && (name == "barbarian" || name == "rogue" || name == "mage") ? "skeleton" : name;
+            if (held != mesh) { if (parts.Count > 1) parts.RemoveAt(1); Add(mesh, tex, 0); held = mesh; } var c = Art.Hex(color); parts[1].mat.SetVector("_Dye", new Vector4(c.r, c.g, c.b, kind < 1 ? 0 : kind < 2 ? .3f : .62f)); parts[1].mat.SetFloat("_DyeGlow", kind < 2 ? 0 : kind < 6 ? .35f : .9f);
         }
         void Add(string mesh, string tex, int glow) { var d = Art.Data(mesh, sk); var t = new Texture2D(d.slots * 3, 1, TextureFormat.RGBAFloat, false, true) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp }; var m = Art.Mat("Crowd"); m.enableInstancing = true; m.SetTexture("_MainTex", Art.Tex(tex)); m.SetTexture("_BoneTex", t); m.SetVector("_BoneSize", new Vector4(d.slots * 3, 1)); m.SetColor("_Glow", Art.Ui(glow)); m.SetColor("_Rim", new Color(.72f, .56f, .4f)); parts.Add((d, Art.Build(d), m, t, new float[d.slots * 12])); }
         public void Play(string n, float fade = .14f) { if (clip == n) return; clip = n; prev = cur; pt = ct; prevLoop = loop; string real = n == "idle" ? idle : n == "run" ? "Running_A" : n == "dash" ? "Dodge_Forward" : n == "leap" ? "1H_Melee_Attack_Jump_Chop" : n == "die" ? "Death_A" : n == "cheer" ? "Cheer" : n == "spin" ? "2H_Melee_Attack_Spin" : n; cur = sk.Get(real); loop = n == "idle" || n == "run" || n == "cheer" || n == "spin"; ct = 0; mix = prev == null || fade <= 0 ? 1 : 0; fadeT = fade; }

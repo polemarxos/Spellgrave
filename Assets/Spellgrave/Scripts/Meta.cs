@@ -16,7 +16,7 @@ namespace Spellgrave
         public static int Souls { get => G("souls", 0); set => S("souls", value); } public static int Up(int i) => G("up" + i, 0); public static bool Buy(int i) { var u = UpgradeDef.All[i]; int l = Up(i); if (l >= u.max || Souls < u.Price(l)) return false; Souls -= u.Price(l); S("up" + i, l + 1); Save(); return true; }
         public static int Spent { get { int n = 0; for (int i = 0; i < UpgradeDef.All.Length; i++) for (int k = 0; k < Up(i); k++) n += UpgradeDef.All[i].Price(k); return n; } } public static void Refund() { Souls += Spent; for (int i = 0; i < UpgradeDef.All.Length; i++) S("up" + i, 0); Save(); }
         // ---- maps and difficulties: a win opens the next difficulty on that map, and the next map ----
-        public static int Open(int map) => G("open" + map, map == 0 ? 0 : -1); public static bool MapOpen(int map) => Open(map) >= 0; public static int Map { get => Mathf.Clamp(G("map", 0), 0, 2); set => S("map", value); } public static int Diff { get => Mathf.Clamp(G("diff", 0), 0, 4); set => S("diff", value); }
+        public static int Open(int map) => G("open" + map, map == 0 ? 0 : -1); public static bool MapOpen(int map) => Open(map) >= 0; public static int Map { get => Mathf.Clamp(G("map", 0), 0, 2); set => S("map", value); } public static int Diff { get => Mathf.Max(0, G("diff", 0)); set => S("diff", value); }
         // ---- achievements, charms, hero colours ----
         public static bool Feat(int i) => G("feat" + i, 0) == 1; public static int Feats { get { int n = 0; for (int i = 0; i < FeatDef.All.Length; i++) if (Feat(i)) n++; return n; } }
         public static bool CharmOpen(int i) { if (i == 0) return true; for (int k = 0; k < FeatDef.All.Length; k++) if (FeatDef.All[k].charm == CharmDef.All[i].id) return Feat(k); return false; } public static int Charm { get { int c = Mathf.Clamp(G("charm", 0), 0, CharmDef.All.Length - 1); return CharmOpen(c) ? c : 0; } set => S("charm", value); }
@@ -25,7 +25,7 @@ namespace Spellgrave
         public static bool SkinOpen(int c, int k) => k == 0 || (k == 1 && Wins(c) >= 1) || (k == 2 && Wins(c) >= 3) || (k == 3 && Best(c) >= 1); public static readonly string[] SkinName = { "First colours", "Dusk", "Verdant", "Royal" }, SkinHow = { "", "Win once with this hero", "Win three times with this hero", "Win on Cruel with this hero" }; public static readonly int[] SkinCol = { 0xf3e6d0, 0x8a6ad8, 0x6ac86a, 0xffd45a };
         static readonly Vector4[] Shift = { new Vector4(0, 1, 1, 0), new Vector4(.42f, .85f, .72f, 1), new Vector4(.2f, 1.05f, .95f, 1), new Vector4(.72f, 1.25f, 1.12f, 1) }; public static Vector4 SkinVec(int c) => Shift[Mathf.Clamp(Skin(c), 0, 3)];
 
-        public static Loadout Load() { var l = new Loadout { map = Map, diff = Mathf.Min(Diff, Mathf.Max(0, Open(Map))), charm = Charm }; for (int i = 0; i < l.ups.Length; i++) l.ups[i] = Up(i); return l; }
+        public static Loadout Load() { var l = new Loadout { map = Map, diff = Mathf.Min(Diff, Mathf.Max(0, Open(Map))), charm = Charm, gear = Bag.Worn(Class) }; for (int i = 0; i < l.ups.Length; i++) l.ups[i] = Up(i); return l; }
         /// <summary>Banks a finished run and returns what it opened.</summary>
         public static List<(string icon, string a, string b, int col)> Finish(Sim s)
         {
@@ -34,7 +34,7 @@ namespace Spellgrave
             {
                 bool[] had = { SkinOpen(c, 1), SkinOpen(c, 2), SkinOpen(c, 3) }; S("w2_" + c, Wins(c) + 1); if (r.diff > Best(c)) S("d2_" + c, r.diff); for (int k = 1; k < 4; k++) if (!had[k - 1] && SkinOpen(c, k)) o.Add(("p_area", "New colours: " + SkinName[k], "For the " + ClassDef.All[c].name + ", in the menu", SkinCol[k]));
                 if (!Necro) { Necro = true; o.Add(("s_bones", "New hero: the Necromancer", "Raises an army of the fallen", 0x5fe0d8)); } if (r.map < 2 && !MapOpen(r.map + 1)) { S("open" + (r.map + 1), 0); o.Add(("e_shrine", "New map: " + MapDef.All[r.map + 1].name, MapDef.All[r.map + 1].text, 0x8ac8ff)); }
-                if (r.diff >= Open(r.map) && r.diff < 4) { S("open" + r.map, r.diff + 1); var d = LevelDef.All[r.diff + 1]; o.Add(("s_dread", "New difficulty: " + d.name, $"On {MapDef.All[r.map].name}. {d.souls:0.#} times the souls", d.color)); }
+                if (r.diff >= Open(r.map)) { S("open" + r.map, r.diff + 1); var d = Abyss.Level(r.diff + 1); o.Add(("s_dread", (r.diff >= 4 ? "Deeper: " : "New difficulty: ") + d.name, $"On {MapDef.All[r.map].name}. {d.souls:0.#} times the souls", d.color)); }
             }
             for (int i = 0; i < FeatDef.All.Length; i++) { var f = FeatDef.All[i]; if (Feat(i) || !f.test(r)) continue; S("feat" + i, 1); Souls += f.souls; CharmDef ch = null; foreach (var q in CharmDef.All) if (f.charm == q.id) ch = q; o.Add((ch != null ? ch.icon : "feat", "Achievement: " + f.name, $"+{f.souls} souls" + (ch != null ? $" and the charm {ch.name}" : ""), 0xffc46a)); }
             Save(); return o;

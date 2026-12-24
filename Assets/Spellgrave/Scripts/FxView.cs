@@ -10,7 +10,7 @@ namespace Spellgrave
         struct P { public float x, y, z, vx, vy, vz, l, L, s, e, g, a; public Color c; public bool solid; }
         class D { public int kind; public float x, y, z, r0, r1, l, L, a, k, w; public Color c; public bool even; }
         class B { public List<Vector3> p = new List<Vector3>(); public float l, L, w; public Color c; }
-        public class N { public Vector3 p; public string v; public float l; public Color c; public bool big; }
+        public class N { public Vector3 p; public string v; public float l, sum, age; public Color c; public bool big; }
         public class Sp { public float x, z, l = .9f, r, s; public Color c; }
         const int PN = 4200, DN = 260, BN = 1400; readonly P[] ps = new P[PN]; int pi; readonly List<D> ds = new List<D>(); readonly List<B> bs = new List<B>(); public readonly List<N> nums = new List<N>(); public readonly List<Sp> spikes = new List<Sp>();
         readonly Quads part, dec; public float shake, dim = 1; public System.Action<string, string> onSay; public System.Action<string, float> onSnd; readonly Vector4[] lp = new Vector4[4], lc = new Vector4[4]; readonly float[] li = new float[4]; int ln; public bool showNums = true;
@@ -43,7 +43,7 @@ namespace Spellgrave
         public void Ray(float x0, float z0, float x1, float z1, float w, int col, float life) { for (int k = 0; k < 2; k++) { var b = new B { l = life, L = life, w = k == 0 ? w * .4f : w * .09f, c = Art.Hex(k == 0 ? col : 0xfff0c0, k == 0 ? .28f : .7f) }; for (int i = 0; i <= 6; i++) b.p.Add(Vector3.Lerp(new Vector3(x0, 1.1f, z0), new Vector3(x1, 1.1f, z1), i / 6f)); bs.Add(b); } for (int i = 0; i < 12; i++) { float u = i / 11f; Part(Mathf.Lerp(x0, x1, u), 1.1f, Mathf.Lerp(z0, z1, u), R(-1, 1), R(0, 2), R(-1, 1), .5f, R(.3f, .6f), col, 1.4f, -.8f, 0, 1, false); } Light(Mathf.Lerp(x0, x1, .4f), Mathf.Lerp(z0, z1, .4f), col, 1.1f); }
         public void Light(float x, float z, int col, float power) { ln = (ln + 1) % 3; lp[1 + ln] = new Vector4(x, 2.2f, z, 13); lc[1 + ln] = Art.Hex(col); li[1 + ln] = power * 1.1f * dim; }
         public void Spike(float x, float z, int col) { if (spikes.Count < 240) spikes.Add(new Sp { x = x, z = z, r = R(0, 6.283f), s = R(.8f, 1.25f), c = Art.Hex(col) }); }
-        public void Num(float x, float y, float z, float v, int col, bool big) { if (!showNums) return; if (nums.Count > 80) nums.RemoveAt(0); nums.Add(new N { p = new Vector3(x + R(-.4f, .4f), y, z), v = v <= 0 ? "Blocked" : Mathf.Max(1, Mathf.RoundToInt(v)).ToString(), l = .7f, c = Art.Ui(col), big = big }); }
+        public void Num(float x, float y, float z, float v, int col, bool big) { if (!showNums) return; if (v > 0) foreach (var n in nums) if (n.big == big && n.sum > 0 && n.age < (nums.Count > 24 ? .45f : .3f)) { float dx = n.p.x - x, dz = n.p.z - z, m = nums.Count > 24 ? 3.2f : 1.3f; if (dx * dx + dz * dz > m) continue; n.sum += v; n.v = Mathf.RoundToInt(n.sum).ToString(); n.l = Mathf.Max(n.l, .55f); return; } if (nums.Count > 42) { if (!big) return; nums.RemoveAt(0); } nums.Add(new N { p = new Vector3(x + R(-.4f, .4f), y, z), sum = v, v = v <= 0 ? "Blocked" : Mathf.Max(1, Mathf.RoundToInt(v)).ToString(), l = .7f, c = Art.Ui(col), big = big }); }
         public void Shake(float v) => shake = Mathf.Max(shake, v);
         public void Snd(string name, float vol) => onSnd?.Invoke(name, vol);
         public void Say(string a, string b) => onSay?.Invoke(a, b);
@@ -64,7 +64,7 @@ namespace Spellgrave
             bs.RemoveAll(b => b.l <= 0);
             foreach (var d in ds) { d.l -= dt; float u = Mathf.Clamp01(1 - d.l / d.L), e = d.even ? u : 1 - Mathf.Pow(1 - u, 3), r = Mathf.Lerp(d.r0, d.r1, e), a = d.a * (d.kind == 2 ? Mathf.Min(1, (1 - u) * 2) : d.kind == 5 ? 1 : 1 - u); if (dec.Full) break; Quad(d.kind, d.x, d.y > 0 ? d.y : d.kind == 2 ? .03f : .05f, d.z, r, new Color(d.c.r, d.c.g, d.c.b, a), u, d.kind == 5 ? d.k : r, d.w); } ds.RemoveAll(d => d.l <= 0);
             for (int i = 1; i < 4; i++) { li[i] *= Mathf.Exp(-dt * 9); lc[i].w = 0; } for (int i = spikes.Count - 1; i >= 0; i--) if ((spikes[i].l -= dt) <= 0) spikes.RemoveAt(i);
-            for (int i = nums.Count - 1; i >= 0; i--) { nums[i].l -= dt; nums[i].p.y += dt * 1.9f; if (nums[i].l <= 0) nums.RemoveAt(i); }
+            for (int i = nums.Count - 1; i >= 0; i--) { nums[i].l -= dt; nums[i].age += dt; nums[i].p.y += dt * 1.9f; if (nums[i].l <= 0) nums.RemoveAt(i); }
         }
         public void Draw(Vector3 hero) { lp[0] = new Vector4(hero.x, 3, hero.z + .3f, 11); lc[0] = new Vector4(1, .55f, .2f, 0) * .75f; var c = new Vector4[4]; c[0] = lc[0]; for (int i = 1; i < 4; i++) c[i] = lc[i] * li[i]; Shader.SetGlobalVectorArray("_PLP", lp); Shader.SetGlobalVectorArray("_PLC", c); dec.Draw(2990); part.Draw(3010); }
     }
