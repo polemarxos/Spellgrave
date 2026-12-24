@@ -9,7 +9,7 @@ namespace Spellgrave
     {
         readonly Dictionary<string, (Mesh m, int tex)> props = Art.Props(); readonly List<GameObject> ground = new List<GameObject>(); readonly Material[] propMat = new Material[4], lampMat = new Material[4], dynMat = new Material[4]; readonly Material grassMat, groundMat; readonly List<(Mesh m, Material mat, Matrix4x4[] x)> still = new List<(Mesh, Material, Matrix4x4[])>(); readonly MaterialPropertyBlock none = new MaterialPropertyBlock();
         readonly Crowd[] crowd = new Crowd[(int)Ty.Count], ally = new Crowd[AllyDef.All.Length]; readonly Crowd rider; readonly Batch glow, gem, spike, knife, axe, bolt, shield, blade, hammer, star, wing, body, bow; readonly Dictionary<string, Batch> dyn = new Dictionary<string, Batch>(); public readonly HeroRig[] rigs = new HeroRig[ClassDef.All.Length]; int map;
-        static readonly Vector4 Ice = new Vector4(.17f, .6f, 1, .62f), Fire = new Vector4(1, .1f, .007f, .28f), Venom = new Vector4(.12f, .6f, .04f, .22f), Hex = new Vector4(.55f, .02f, .25f, .3f), Dazed = new Vector4(1, .85f, .4f, .3f), Ghost = new Vector4(.2f, .5f, 1, .8f), Soul = new Vector4(.35f, .85f, 1, .75f), Smoked = new Vector4(.2f, .25f, .24f, .35f);
+        static readonly Vector4 Ice = new Vector4(.17f, .6f, 1, .62f), Fire = new Vector4(1, .1f, .007f, .28f), Venom = new Vector4(.12f, .6f, .04f, .22f), Hex = new Vector4(.55f, .02f, .25f, .3f), Dazed = new Vector4(.85f, .6f, .15f, .22f), Ghost = new Vector4(.2f, .5f, 1, .8f), Soul = new Vector4(.35f, .85f, 1, .75f), Smoked = new Vector4(.2f, .25f, .24f, .35f);
 
         public WorldView()
         {
@@ -62,7 +62,7 @@ namespace Spellgrave
             var H = s.H; foreach (var e in s.en)
             {
                 var C = crowd[(int)e.ty]; float y = e.y; bool big = e.Boss; if (e.Dead && !big && e.tm > 1.5f) y -= (e.tm - 1.5f) * 1.1f; if (e.T.fly && e.st == St.Rise) y -= (1 - Mathf.Min(1, e.tm / .6f)) * 2.6f; string A = e.T.clips[(int)e.c], B = e.T.clips[(int)e.p];
-                Vector4 t = e.freeze > 0 ? Ice : e.stun > 0 ? Dazed : e.curse > 0 ? Hex : e.burn > 0 ? Fire : e.poison > 0 ? Venom : e.smoke > 0 ? Smoked : Vector4.zero; if (big && e.freeze <= 0) t.w *= .25f; C.batch.Add(At(e.x, y, e.z, e.rot, e.sc), t, new Vector4(C.Row(A, e.ct), C.Row(B, e.pt), Smooth(e.mix), e.fl * (big ? .035f : .2f)));
+                Vector4 t = e.freeze > 0 ? Ice : e.stun > 0 ? Dazed : e.curse > 0 ? Hex : e.burn > 0 ? Fire : e.poison > 0 ? Venom : e.smoke > 0 ? Smoked : Vector4.zero; if (big && e.freeze <= 0) t.w *= .25f; C.batch.Add(At(e.x, y, e.z, e.rot, e.sc), t, new Vector4(C.Row(A, e.ct), C.Row(B, e.pt), Smooth(e.mix), e.fl * (big ? .03f : .09f)));
                 if (e.marked > 0) fx.Mark(1, e.x, e.z, 1.5f + e.T.r, Art.Hex(0xff2a5a), .9f, 1 - e.marked / 2, .06f); if (e.ty == Ty.Thief && !e.Dead) { fx.Mark(0, e.x, e.z, 1.5f, Art.Hex(0xffd23a, 1.6f), .9f); fx.Mark(3, e.x, e.z, 2.6f, Art.Hex(0xffc02a), .5f); }
             }
             foreach (var a in s.allies)

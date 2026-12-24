@@ -28,6 +28,7 @@ namespace Spellgrave
         /// <summary>Light, sky and mist of a map.</summary>
         void Look(int map)
         {
+            fx.dim = map == 1 ? .6f : 1; // glow adds up quickly over snow
             int[] fog = { 0x3a2348, 0x3a5284, 0x2c1a22 }, back = { 0x2b1b3d, 0x2c4270, 0x1c1016 }, light = { 0xffa862, 0xffd2a8, 0xffb27a }, sky = { 0x6f72b2, 0x6a80c0, 0x8a7084 }, side = { 0x565280, 0x50629a, 0x6c4c50 }, low = { 0x392939, 0x3c4668, 0x5a3428 };
             Shader.SetGlobalVector("_FogC", Art.Hex(fog[map])); Shader.SetGlobalVector("_FogR", new Vector4(map == 1 ? 30 : 34, map == 1 ? 74 : 78, 1)); cam.backgroundColor = Art.Ui(back[map]); sun.color = Art.Ui(light[map]); sun.intensity = map == 0 ? .97f : map == 1 ? .95f : 1f; RenderSettings.ambientSkyColor = Art.Ui(sky[map]); RenderSettings.ambientEquatorColor = Art.Ui(side[map]); RenderSettings.ambientGroundColor = Art.Ui(low[map]);
         }
