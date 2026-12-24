@@ -144,7 +144,7 @@ namespace Spellgrave
         float Grow { get { float m = Math.Min(t, BossAt) / 60; return 1 + m * .34f + m * m * .06f; } }
         public Enemy Spawn(Ty ty, float x, float z)
         {
-            var T = EnemyDef.Of(ty); if (en.Count >= MaxE && !T.boss && ty != Ty.Thief) return null; float k = (T.boss && !T.mini ? 30000 : Grow) * level.hp * map.hp;
+            var T = EnemyDef.Of(ty); if (en.Count >= MaxE && !T.boss && ty != Ty.Thief) return null; float k = (T.boss && !T.mini ? 30000 : Grow * (1 + .2f * Clamp((t - 300) / 300, 0, 1))) * level.hp * map.hp;
             var e = new Enemy { ty = ty, T = T, x = x, z = z, hp = T.hp * k, max = T.hp * k, dmg = T.dmg * (1 + (T.boss && !T.mini ? .6f : t / 900 * 1.1f)) * level.dmg * map.dmg, rot = Atan(H.x - x, H.z - z), sc = T.sc * R(.94f, 1.06f), sp = T.sp * R(.92f, 1.08f) * level.speed * (1 + t / 900 * .16f), side = R() < .5f ? -1 : 1, cd = R(.4f, 1.6f) }; en.Add(e);
             if (!T.fly) fx.Smoke(x, z, T.boss ? 22 : 3, T.boss ? 3 : .6f, 0x5a4034, .3f); return e;
         }

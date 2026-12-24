@@ -194,7 +194,7 @@ namespace Spellgrave
         public string name, text; public float hp, dmg, speed, count, souls; public int color;
         public static readonly LevelDef[] All =
         {
-            new LevelDef { name = "Grim", text = "Hard from the start", hp = 1.18f, dmg = 1, speed = 1, count = 1, souls = 1, color = 0x9fd08a },
+            new LevelDef { name = "Grim", text = "Hard from the start", hp = 1, dmg = 1, speed = 1, count = 1, souls = 1, color = 0x9fd08a },
             new LevelDef { name = "Cruel", text = "Tougher and faster", hp = 1.35f, dmg = 1.2f, speed = 1.04f, count = 1.1f, souls = 1.6f, color = 0xf0c85a },
             new LevelDef { name = "Nightmare", text = "Bosses barely rest between attacks", hp = 1.85f, dmg = 1.42f, speed = 1.08f, count = 1.15f, souls = 2.4f, color = 0xff8a4a },
             new LevelDef { name = "Torment", text = "Every mistake hurts", hp = 2.5f, dmg = 1.7f, speed = 1.12f, count = 1.2f, souls = 3.6f, color = 0xff4a4a },
