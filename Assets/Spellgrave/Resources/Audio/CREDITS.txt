@@ -13,19 +13,13 @@ clank_2.ogg | "Knight Left Footstep Forest/Grass 4 (With Chainmail)" by Ali_6868
 click_1.ogg | "hint.wav" by dland | https://freesound.org/s/320181/ | CC0
 click_2.ogg | "SFX UI Button Click" by suntemple | https://freesound.org/s/253168/ | CC0
 death_1.ogg | "rip_tear FLESH!.wav" by aust_paul | https://freesound.org/s/30931/ | CC0
-death_2.ogg | "Slime Death" by qubodup | https://freesound.org/s/751340/ | CC0
 death_3.ogg | "monster_sound_medium_death.wav" by Leadstarson | https://freesound.org/s/559621/ | CC0
 death_4.ogg | "enemy death.mp3" by Loyalty_Freak_Music | https://freesound.org/s/407474/ | CC0
-enemy_death_1.ogg | "Wilhelm Scream" by qubodup | https://freesound.org/s/813308/ | CC0
-enemy_death_2.ogg | "Man screaming being murdered.wav" by EricSueiro | https://freesound.org/s/220819/ | CC0
-enemy_death_3.ogg | "Male_Death_04" by Artmasterrich | https://freesound.org/s/345456/ | CC0
-enemy_death_4.ogg | "Victim Screaming" by qubodup | https://freesound.org/s/813310/ | CC0
 fire_1.ogg | "Sliding Trailer Woosh" by qubodup | https://freesound.org/s/171255/ | CC0
 fire_2.ogg | "Fire.wav" by danielpodlovics | https://freesound.org/s/530355/ | CC0
 fire_3.ogg | "ESE - WHOOSH - CALM - Fire Flame.wav" by EpicSoundEffects | https://freesound.org/s/475879/ | CC0
 fire_4.ogg | "flameclic.wav" by j1987 | https://freesound.org/s/111331/ | CC0
 fire_5.ogg | "Power Up" by NearTheAtmoshphere | https://freesound.org/s/683185/ | CC0
-growl_1.ogg | "ouch screem.wav" by samueleunimancer | https://freesound.org/s/386893/ | CC0
 growl_2.ogg | "Dinosaur 5.wav" by JarredGibb | https://freesound.org/s/233284/ | CC0
 growl_3.ogg | "Weird_Shark_Noise.wav" by Shaddius | https://freesound.org/s/450619/ | CC0
 growl_4.ogg | "Slow Zombie Death" by scorpion67890 | https://freesound.org/s/169058/ | CC0
@@ -58,7 +52,6 @@ music_dungeon_1.ogg | "Dungeon Air" by Flamiffer | https://freesound.org/s/53016
 pain_1.ogg | "Grunt2 - Death Pain.wav" by tonsil5 | https://freesound.org/s/416838/ | CC0
 pain_2.ogg | "Grunt1 - Death Pain.wav" by tonsil5 | https://freesound.org/s/416839/ | CC0
 pain_3.ogg | "Major punch" by janbezouska | https://freesound.org/s/399183/ | CC0
-pain_4.ogg | "Wounded man scream" by joseppujol | https://freesound.org/s/221544/ | CC0
 pain_5.ogg | "gruntsound.wav" by snaginneb | https://freesound.org/s/90164/ | CC0
 pain_6.ogg | "Hurt  1 - (Male)" by Christopherderp | https://freesound.org/s/342229/ | CC0
 roar_1.ogg | "DRAGON_ROAR.wav" by JoelAudio | https://freesound.org/s/85568/ | CC0
@@ -93,3 +86,10 @@ whoosh_light_4.ogg | "Knife Swish 3.wav" by potentjello | https://freesound.org/
 zap_1.ogg | "ELECTRIC_ZAP_001.wav" by JoelAudio | https://freesound.org/s/136542/ | CC0
 zap_2.ogg | "Electric zap.wav" by michael_grinnell | https://freesound.org/s/512471/ | CC0
 zap_3.ogg | "Spark" by elliott.klein | https://freesound.org/s/189630/ | CC0
+
+rattle_1.ogg | mixed from hit_bone and "Thud / Falling on wooden floor / Snapping, breaking neck" by Breviceps | https://freesound.org/s/447922/ | CC0
+rattle_2.ogg | mixed from hit_bone and "Slash1.ogg" by Wenpire | https://freesound.org/s/574821/ | CC0
+rattle_3.ogg | mixed from hit_bone and "Tap on Shoulder" by njjjjjjjjjjjjjjjjjjjjjjjj | https://freesound.org/s/566685/ | CC0
+rattle_4.ogg | mixed from hit_bone and "body_hit.wav" by insanity54 | https://freesound.org/s/276600/ | CC0
+
+Icons: game-icons.net by Lorc, Delapouite and contributors, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), recoloured

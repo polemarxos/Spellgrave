@@ -1,0 +1,132 @@
+using System;
+using System.Collections.Generic;
+
+namespace Spellgrave
+{
+    public partial class Sim
+    {
+        // ---------- waves ----------
+        int surge; float eliteAt = 75;
+        public int Minute => (int)(t / 60);
+        Ty Roll(float m)
+        {
+            bool big = m > 1.2f && R() < .022f + m * .0055f; if (big) return load.map > 0 && R() < .65f ? map.elite : Ty.Warrior; float r = R();
+            float caster = m < (load.map == 2 ? 3.5f : 6) ? 0 : load.map == 2 ? .05f : .035f, archer = m < (load.map == 1 ? 2 : 3.5f) ? 0 : load.map == 1 ? .1f : .06f, wraith = m < 2 ? 0 : Math.Min(.16f, .04f + m * .012f), runner = m < .4f ? 0 : .26f;
+            return (r -= caster) < 0 ? Ty.Caster : (r -= archer) < 0 ? Ty.Archer : (r -= wraith) < 0 ? Ty.Wraith : (r -= runner) < 0 ? Ty.Rogue : Ty.Minion;
+        }
+        void Director(float dt)
+        {
+            if (boss != null || won > 0 || H.dead > 0) return; float m = t / 60; int alive = 0; foreach (var e in en) if (!e.Dead && e.tag == null) alive++; float want = Math.Min(300, (13 + m * 17 + m * m * .5f) * level.count), lull = m % 2.5f < .35f && m > 1 ? .5f : 1; spawnAcc += dt * (alive < want * lull ? 2.6f + m * 2.4f : 0);
+            while (spawnAcc > 1) { spawnAcc--; var (x, z) = RingPos(); Spawn(Roll(m), x, z); }
+            if (t > eliteAt) { eliteAt += Math.Max(24, 58 - m * 2.6f); for (int i = 0; i < 1 + (int)(m / 5); i++) { var (x, z) = RingPos(); Spawn(load.map > 0 ? map.elite : Ty.Warrior, x, z); } }
+            // every two and a half minutes the dead come from all sides at once
+            if ((int)(t / 150) > surge && t < BossAt - 20) { surge = (int)(t / 150); string[] say = { "They come from all sides", "The ground opens", "No way out", "The night thickens", "They smell the dawn" }; fx.Say(say[(surge - 1) % 5], "Break through the ring"); fx.Snd("roar", .5f); fx.Shake(.5f); int n = 34 + surge * 9; for (int i = 0; i < n; i++) { float a = i / (float)n * Tau, r = 13.5f, x = H.x + Sin(a) * r, z = H.z + Cos(a) * r; if (Len(x, z) < Arena - 1) Spawn(i % 11 == 0 ? (load.map > 0 ? map.elite : Ty.Warrior) : i % 3 == 0 ? Ty.Rogue : Ty.Minion, x, z); } }
+            if (t < BossAt) return; foreach (var e in en.ToArray()) Kill(e); if (ev != null) EndEvent(false); foes.Clear(); float b = Math.Abs(H.x) + Math.Abs(H.z) > .1f ? Atan(-H.x, -H.z) : 0; boss = Spawn(map.boss, H.x + Sin(b) * 9, H.z + Cos(b) * 9); boss.cd = 1.2f; fx.Say(boss.T.name, "Watch the marks on the ground, and dash"); fx.Shake(1); fx.Snd("roar", .9f); fx.Snd("boom", .7f);
+        }
+
+        // ---------- map events ----------
+        public MapEvent ev; float nextEv = 32; int lastEv = -1, lastPl = -1;
+        static readonly string[] EvName = { "The old shrine", "A cursed chest", "A grave robber", "The dead lanterns", "A dark ritual", "A trapped soul" }, EvTip = { "Stand in the circle until it wakes", "Open it, then survive the ambush", "Catch him before he gets away", "Light all four lanterns", "Break it: defeat all three mages", "Keep it safe until it is free" };
+        public static readonly string[] EvPrize = { "Double upgrade", "Free upgrade and souls", "Souls", "Full heal and souls", "Free upgrade", "Free upgrade and souls" };
+        /// <summary>Put an event on the map. The kind can be forced by the self-test.</summary>
+        public void StartEvent(int kind = -1)
+        {
+            int k = kind; if (k < 0) do k = rng.Next((int)Ev.Count); while (k == lastEv || (k == (int)Ev.Ritual && t < 100)); lastEv = k; float x = 0, z = 0; int p; do p = rng.Next(3); while (p == lastPl); lastPl = p;
+            if (k == (int)Ev.Shrine || k == (int)Ev.Ritual) (x, z) = plazas[p]; else { bool ok = false; for (int i = 0; i < 40 && !ok; i++) { float a = R(Tau), r = R(13, 24); x = H.x + Sin(a) * r; z = H.z + Cos(a) * r; ok = Len(x, z) < Arena - 7; if (ok) foreach (var c in cols) if (Len(c.x - x, c.z - z) < c.r + 2.2f) { ok = false; break; } } if (!ok) (x, z) = plazas[p]; }
+            ev = new MapEvent { k = (Ev)k, x = x, z = z, name = EvName[k], tip = EvTip[k], left = k == (int)Ev.Thief ? 32 : 55 }; ev.L = ev.left;
+            if (ev.k == Ev.Thief) { ev.thief = Spawn(Ty.Thief, x, z); if (ev.thief == null) { ev = null; return; } ev.thief.tag = ev; ev.on = true; }
+            if (ev.k == Ev.Lanterns) { ev.spots = new List<(float, float, bool)>(); for (int i = 0; i < 4; i++) { float a = i / 4f * Tau + .6f, r = R(7, 9.5f), lx = x + Sin(a) * r, lz = z + Cos(a) * r; float o = Len(lx, lz); if (o > Arena - 3) { lx *= (Arena - 3) / o; lz *= (Arena - 3) / o; } Block(ref lx, ref lz, 1.2f); ev.spots.Add((lx, lz, false)); } }
+            fx.Say(ev.name, ev.tip); fx.Snd("chime", .5f); fx.Ring(x, z, 1, 9, .9f, 0xffd27a, 1.8f);
+        }
+        void Ambush(int n, float r0, float r1, object tag, bool elite) { for (int i = 0; i < n; i++) { float a = i / (float)n * Tau, r = R(r0, r1); var e = Spawn(elite && i % 9 == 0 ? (load.map > 0 ? map.elite : Ty.Warrior) : i % 5 == 4 && t > 90 ? Ty.Wraith : i % 3 != 0 ? Ty.Minion : Ty.Rogue, Clamp(ev.x + Sin(a) * r, -43, 43), Clamp(ev.z + Cos(a) * r, -43, 43)); if (e != null) e.tag = tag; } }
+        int Tagged() { int n = 0; foreach (var e in en) if (!e.Dead && e.tag == ev) n++; return n; }
+        void EndEvent(bool good)
+        {
+            var q = ev; ev = null; nextEv = t + R(34, 50); foreach (var e in en) if (e.tag == q) { e.tag = null; e.still = false; } if (q.soul != null && !good) q.soul.hp = 0;
+            if (!good) { if (boss == null && t < BossAt) fx.Say(q.k == Ev.Thief ? "He got away" : q.k == Ev.Soul && q.on ? "The soul is lost" : q.k == Ev.Ritual ? "The ritual is complete" : "Too late", q.k == Ev.Ritual ? "Something big climbs out" : ""); if (q.k == Ev.Ritual && t < BossAt) for (int i = 0; i < 2 + Minute / 4; i++) Spawn(load.map > 0 ? map.elite : Ty.Warrior, q.x + R(-3, 3), q.z + R(-3, 3)); if (q.thief != null && !q.thief.Dead) { fx.Smoke(q.thief.x, q.thief.z, 14, 1.4f); en.Remove(q.thief); } return; }
+            info.events++; info.kinds.Add((int)q.k); float v = 6 + Minute * .8f; src = "Events"; fx.Snd("chime", .9f); fx.Ring(H.x, H.z, 1, 14, .8f, 0xffd27a, 2); switch (q.k)
+            {
+                case Ev.Shrine: bless++; Souls(v * .5f); Heal(20); Explode(q.x, q.z, 7, 60 + Minute * 12, kb: 12); break;
+                case Ev.Chest: free++; Souls(v * 1.4f); break;
+                case Ev.Thief: Souls(v * 2.4f); break;
+                case Ev.Lanterns: Heal(H.max); Souls(v); foreach (var s in q.spots) Explode(s.x, s.z, 5, 50 + Minute * 10, burn: 6); break;
+                case Ev.Ritual: free++; Souls(v * .5f); Explode(q.x, q.z, 6, 60 + Minute * 12, kb: 10); break;
+                case Ev.Soul: free++; Souls(v); q.soul.life = 0; fx.Burst(q.soul.x, 1.5f, q.soul.z, 60, 0x8af0ff, 0xffffff, 9, 1, .5f, 1.6f, 0, -4); break;
+            }
+            fx.Say(q.k == Ev.Thief ? "Got him" : "Well done", EvPrize[(int)q.k]);
+        }
+        void StepEvents(float dt)
+        {
+            if (boss != null || won > 0 || H.dead > 0) return; if (ev == null) { if (t > nextEv && t < BossAt - 40) StartEvent(); return; }
+            var q = ev; q.left -= dt; float d = Len(H.x - q.x, H.z - q.z); bool inn = d < q.r;
+            switch (q.k)
+            {
+                case Ev.Shrine: if (inn) { if (!q.on) { q.on = true; fx.Snd("chain_creak", .7f); Ambush(14 + Minute * 3, 8, 11, null, t > 120); } q.p += dt / 9; q.left = Math.Max(q.left, 12); if (R() < dt * 30) { float a = R(Tau); fx.Part(q.x + Sin(a) * 4.2f, .1f, q.z + Cos(a) * 4.2f, 0, R(1.5f, 4), 0, .9f, .5f, 0xffb45a, 1.5f); } } else q.p = Math.Max(0, q.p - dt / 16); if (q.p >= 1) { EndEvent(true); return; } break;
+                case Ev.Chest: if (!q.on) { if (d < 1.9f) { q.on = true; q.left = 45; q.waves = 16 + Minute * 3; fx.Say("It was a trap", "Defeat them all to open it"); fx.Snd("chain_creak", 1); fx.Shake(.4f); Ambush(q.waves, 7, 10, q, t > 60); } } else { int n = Tagged(); q.p = 1 - n / (float)q.waves; if (n == 0) { EndEvent(true); return; } } break;
+                case Ev.Thief: q.x = q.thief.x; q.z = q.thief.z; q.p = 1 - q.thief.hp / q.thief.max; if (q.thief.Dead) { EndEvent(true); return; } break;
+                case Ev.Lanterns: { int lit = 0; for (int i = 0; i < 4; i++) { var s = q.spots[i]; if (!s.lit && Len(H.x - s.x, H.z - s.z) < 1.8f) { s.lit = true; q.spots[i] = s; if (!q.on) { q.on = true; q.left = 26; } fx.Snd("fire", .6f); fx.Burst(s.x, 2, s.z, 24, 0xffb04a, 0xffe09a, 5, .7f, .5f, 1.5f); fx.Light(s.x, s.z, 0xffa03a, 1.4f); var o = (q.x, q.z); q.x = s.x; q.z = s.z; Ambush(5 + Minute, 7, 9, null, false); (q.x, q.z) = o; } if (s.lit) lit++; } q.p = lit / 4f; if (lit == 4) { EndEvent(true); return; } break; }
+                case Ev.Ritual: if (!q.on) { q.on = true; q.left = 42; q.L = 42; for (int i = 0; i < 3; i++) { float a = i / 3f * Tau; var e = Spawn(Ty.Caster, q.x + Sin(a) * 3.2f, q.z + Cos(a) * 3.2f); if (e == null) continue; e.tag = q; e.still = true; e.jx = a + Pi; e.hp = e.max = e.max * 4; } } else { int n = Tagged(); q.p = 1 - n / 3f; if (R() < dt * 30) fx.Part(q.x + R(-.6f, .6f), .2f, q.z + R(-.6f, .6f), 0, R(2, 6), 0, 1, .6f, 0xc86aff, 1.4f, -.8f); if (n == 0) { EndEvent(true); return; } } break;
+                case Ev.Soul: if (!q.on) { if (d < 3.5f) { q.on = true; q.left = 60; Summon(Al.Soul, q.x, q.z); q.soul = allies[allies.Count - 1]; q.soul.hp = q.soul.max *= level.dmg * map.dmg * (1 + Minute * .08f); fx.Snd("chain_creak", .8f); } } else { q.p += dt / 22; if ((q.spawn -= dt) <= 0) { q.spawn = 3; Ambush(5 + Minute, 9, 12, null, false); } if (q.soul.hp <= 0) { EndEvent(false); return; } if (q.p >= 1) { EndEvent(true); return; } } break;
+            }
+            if (q.left <= 0) EndEvent(false);
+        }
+
+        // ---------- bosses ----------
+        float BossDmg => 1.35f * level.dmg * map.dmg; int BossCol => load.map == 0 ? 0x3fe07a : load.map == 1 ? 0x4ab0ff : 0xff6a1a;
+        void AddWarn(float x, float z, float r, float delay, float dmg, bool slam = false, bool lava = false) => warns.Add(new Warn { x = x, z = z, r = r, l = delay, L = delay, dmg = dmg * BossDmg, slam = slam, lava = lava, col = BossCol });
+        void Bullets(float x, float z, float a0, int n, float spread, float speed, float dmg, bool orb) { for (int i = 0; i < n; i++) { float a = a0 + (n > 1 ? (i - (n - 1) / 2f) * spread : 0); foes.Add(new Foe { x = x + Sin(a) * 1.5f, z = z + Cos(a) * 1.5f, vx = Sin(a) * speed, vz = Cos(a) * speed, l = 24 / speed, dmg = dmg * BossDmg, orb = orb, col = BossCol }); } }
+        static readonly string[][] Pool = { new[] { "rain", "lines", "wave", "summon", "bullets" }, new[] { "charge", "bullets", "wave", "lines", "ring", "summon" }, new[] { "lava", "cross", "bullets", "charge", "wave", "summon" } };
+        static Cl Clip(string k) => k == "atk" || k == "charge" || k == "cross" ? Cl.Atk : k == "lines" ? Cl.Long : k == "summon" ? Cl.Summon : Cl.Cast;
+        void BossAI(Enemy e, float dt, float d, float aim)
+        {
+            e.wx = e.wz = 0; bool p2 = e.hp < e.max * .5f; float hurry = level == LevelDef.All[0] ? 1 : load.diff >= 2 ? 2 : 1.3f; if (p2 && !e.p2) { e.p2 = true; fx.Say(load.map == 0 ? "The graves answer" : load.map == 1 ? "The cold bites deeper" : "The forge roars"); fx.Snd("roar", .8f); e.job = null; e.cd = .4f; e.next = "summon"; fx.Shake(.8f); }
+            if (e.job == null)
+            {
+                e.Play(d > 4 ? Cl.Walk : Cl.Idle, .25f); if (d > 4) { float s = e.sp * (p2 ? 1.25f : 1); e.wx = Sin(aim) * s; e.wz = Cos(aim) * s; } e.rot += Clamp(Turn(e.rot, aim), -3 * dt, 3 * dt); e.cd -= dt * ((p2 ? 1.4f : 1) * hurry - 1);
+                if (e.cd <= 0) { var pool = Pool[load.map]; string k = e.next; if (k == null) { if (d < 5.5f && R() < .5f) k = "atk"; else do k = pool[rng.Next(pool.Length)]; while (k == e.last); } e.last = k; e.next = null; e.job = k; e.jt = 0; e.jn = 0; e.Play(Clip(k), .2f); if (R() < .3f) fx.Snd("growl", .5f); }
+                return;
+            }
+            e.jt += dt; var j = e.job; if (e.jt < .4f) e.rot += Clamp(Turn(e.rot, aim), -4 * dt, 4 * dt); float end = 1.6f;
+            switch (j)
+            {
+                case "atk": end = 1.35f; if (e.jn == 0) { e.jn = 1; AddWarn(e.x + Sin(e.rot) * 3.4f, e.z + Cos(e.rot) * 3.4f, 3.9f, .72f, 28, true); } break;
+                case "rain": end = 2.3f; if (e.jn < (p2 ? 14 : 9) && e.jt > .35f + e.jn * .12f) { e.jn++; bool f = e.jn % 3 == 1; AddWarn(H.x + (f ? H.vx * .4f : R(-6, 6)), H.z + (f ? H.vz * .4f : R(-6, 6)), 2.2f, .9f, 20); } break;
+                case "lines": end = 1.9f; if (e.jn == 0) { e.jn = 1; int w = p2 ? 2 : 1; for (int a = -w; a <= w; a++) for (int i = 1; i < 11; i++) { float b = aim + a * .42f; AddWarn(e.x + Sin(b) * i * 2.3f, e.z + Cos(b) * i * 2.3f, 1.35f, .62f + i * .06f, 18); } } break;
+                case "wave": end = p2 ? 2.8f : 2; if (e.jn < (p2 ? 3 : 2) && e.jt > .55f + e.jn * .75f) { e.jn++; waves.Add(new Wave { x = e.x, z = e.z, dmg = 18 * BossDmg, col = BossCol }); fx.Ring(e.x, e.z, 1, 19, 1.8f, BossCol, 2, true); fx.Shake(.4f); fx.Snd("boom", .5f); } break;
+                case "bullets": end = 2.4f; if (e.jn < (p2 ? 5 : 3) && e.jt > .5f + e.jn * .36f) { e.jn++; int n = p2 ? 20 : 14; Bullets(e.x, e.z, e.jn * .22f + e.rot, n, Tau / n, 6.4f, 15, true); fx.Snd("whoosh_heavy", .4f); } break;
+                case "ring": end = 2; if (e.jn < 2 && e.jt > .3f + e.jn * .8f) { e.jn++; float r0 = e.jn == 1 ? 5.5f : 2.2f; for (int i = 0; i < 14; i++) { float a = i / 14f * Tau; AddWarn(H.x + Sin(a) * r0, H.z + Cos(a) * r0, 1.4f, .95f, 20); } } break;
+                case "charge": end = 2.1f + (p2 ? 1.1f : 0); { float u = e.jt % 1.1f; int c = (int)(e.jt / 1.1f); if (e.jn == c * 2 && c < (p2 ? 2 : 1)) { e.jn++; e.rot = aim; e.jx = Sin(aim); e.jz = Cos(aim); for (int i = 0; i < 8; i++) AddWarn(e.x + e.jx * (2 + i * 2), e.z + e.jz * (2 + i * 2), 1.9f, .6f + i * .035f, 24); } if (u > .55f && u < .95f && c < (p2 ? 2 : 1)) { e.wx = e.jx * 42; e.wz = e.jz * 42; if (e.jn == c * 2 + 1) { e.jn++; fx.Snd("whoosh_heavy", .8f); fx.Shake(.4f); } } } break;
+                case "cross": end = 1.9f; if (e.jn == 0) { e.jn = 1; int arms = p2 ? 8 : 4; for (int a = 0; a < arms; a++) for (int i = 1; i < 10; i++) { float b = aim + a / (float)arms * Tau; AddWarn(e.x + Sin(b) * i * 2.4f, e.z + Cos(b) * i * 2.4f, 1.5f, .7f + i * .05f, 22, false, i % 3 == 0); } } break;
+                case "lava": end = 2.2f; if (e.jn < (p2 ? 9 : 6) && e.jt > .3f + e.jn * .16f) { e.jn++; bool f = e.jn % 3 == 1; AddWarn(H.x + (f ? H.vx * .4f : R(-7, 7)), H.z + (f ? H.vz * .4f : R(-7, 7)), 2.5f, .95f, 22, false, true); } break;
+                case "summon": if (e.jt > .5f && e.jn < (p2 ? 22 : 14)) { e.jn++; float a = e.jn * 2.4f, r = 4 + e.jn * .35f; Spawn(e.jn % 11 == 0 && load.map > 0 ? map.elite : e.jn % 7 == 0 ? Ty.Wraith : e.jn % 5 == 0 ? Ty.Archer : e.jn % 3 == 0 ? Ty.Rogue : Ty.Minion, Clamp(e.x + Sin(a) * r, -40, 40), Clamp(e.z + Cos(a) * r, -40, 40)); } break;
+            }
+            if (e.jt > .9f && e.c != Cl.Idle && e.ct > e.T.dur[(int)e.c] - .05f) e.Play(Cl.Idle, .25f); if (e.jt > end) { e.job = null; e.cd = R(.8f, 1.6f); }
+        }
+        void StepBossStuff(float dt)
+        {
+            foreach (var w in warns) { w.l -= dt; if (w.l > 0) continue; if (Len(H.x - w.x, H.z - w.z) < w.r + .1f) HeroHit(w.dmg); foreach (var a in allies) if (Len(a.x - w.x, a.z - w.z) < w.r) a.hp -= w.dmg * 1.5f; fx.Smoke(w.x, w.z, 3, w.r * .6f, 0x4a4038); if (w.lava) { AddZone(Zk.Lava, w.x, w.z, w.r, 4.5f, w.dmg * .4f, "Lava"); fx.Scorch(w.x, w.z, w.r * 1.2f, 6, 0x1a0502, .7f); } if (!w.slam) { for (int i = 0; i < 3; i++) fx.Spike(w.x + R(-.7f, .7f), w.z + R(-.7f, .7f), load.map == 0 ? 0xe6dcc0 : load.map == 1 ? 0xa8e4ff : 0x5a3228); fx.Burst(w.x, .3f, w.z, 6, w.col, 0xffffff, 5, .4f, .35f, 1.4f); fx.Snd("spikes", .2f); } else { fx.Ring(w.x, w.z, 1, w.r * 1.3f, .4f, w.col, 1.6f); fx.Scorch(w.x, w.z, w.r, 4, 0x0a0506, .5f); fx.Burst(w.x, .4f, w.z, 26, w.col, 0xd8c8a8, 9, .5f, .4f); fx.Shake(.6f); fx.Snd("boom", .6f); } }
+            warns.RemoveAll(w => w.l <= 0);
+            foreach (var w in waves) { w.r += dt * w.sp; if (!w.hit && Math.Abs(Len(H.x - w.x, H.z - w.z) - w.r) < .6f && H.dash <= 0) { w.hit = true; HeroHit(w.dmg); } for (int i = 0; i < 5; i++) { float a = R(Tau); fx.Part(w.x + Sin(a) * w.r, .2f, w.z + Cos(a) * w.r, 0, R(1, 3.5f), 0, .4f, .6f, w.col, 1.4f); } } waves.RemoveAll(w => w.r > 19);
+        }
+
+        // ---------- bot, for the balance test and the screenshot tour ----------
+        float bx, bz;
+        public void Bot()
+        {
+            float x = 0, z = 0; int n = 0; bool melee = H.cls == Cls.Knight || H.cls == Cls.Barbarian || H.cls == Cls.Paladin; float care = melee ? (H.hp < H.max * .5f ? 1.1f : .5f) : 1;
+            foreach (var e in en) { if (e.Dead || e.ty == Ty.Thief) continue; float dx = H.x - e.x, dz = H.z - e.z; if (dx > 8 || dx < -8 || dz > 8 || dz < -8) continue; float d = Math.Max(Len(dx, dz), .05f); if (d < 8) { float w = (e.Boss ? 6 : e.T.big ? 2 : 1) / (d * d + .3f) * 3 * care; x += dx / d * w; z += dz / d * w; if (d < 2.6f) n++; } }
+            if (melee && ev == null) { var e = Closest(H.x, H.z, 14); if (e != null) { float d = Math.Max(Len(e.x - H.x, e.z - H.z), .1f); if (d > 2.6f + e.T.r) { x += (e.x - H.x) / d * 1.2f; z += (e.z - H.z) / d * 1.2f; } } }
+            foreach (var w in warns) { float dx = H.x - w.x, dz = H.z - w.z, d = Math.Max(Len(dx, dz), .1f); if (d < w.r + 1.2f) { x += dx / d * 3.5f; z += dz / d * 3.5f; } }
+            foreach (var q in zones) if (q.k == Zk.Lava) { float dx = H.x - q.x, dz = H.z - q.z, d = Math.Max(Len(dx, dz), .1f); if (d < q.r + 1) { x += dx / d * 3; z += dz / d * 3; } }
+            foreach (var f in foes) { float dx = H.x - f.x, dz = H.z - f.z, d = Math.Max(Len(dx, dz), .1f); if (d < 4) { float v = Math.Max(Len(f.vx, f.vz), .1f), nx = -f.vz / v, nz = f.vx / v, s = nx * dx + nz * dz >= 0 ? 1 : -1; if (f.vx * dx + f.vz * dz > 0) { x += nx * s * 2.2f; z += nz * s * 2.2f; } } }
+            Gem g = null; float gd = 9; foreach (var q in gems) { float dx = q.x - H.x, dz = q.z - H.z; if (dx > gd || dx < -gd) continue; float d = Len(dx, dz) * (q.kind == 1 && H.hp < H.max * .6f ? .4f : 1); if (d < gd) { gd = d; g = q; } } if (g != null) { gd = Math.Max(Len(g.x - H.x, g.z - H.z), .1f); x += (g.x - H.x) / gd * .9f; z += (g.z - H.z) / gd * .9f; }
+            if (ev != null && (H.hp > H.max * .45f || ev.k == Ev.Lanterns)) { float gx = ev.x, gz = ev.z, near = ev.k == Ev.Shrine || ev.k == Ev.Soul || (ev.k == Ev.Chest && ev.on) ? 3.2f : ev.k == Ev.Thief || ev.k == Ev.Ritual ? 4 : .8f; if (ev.k == Ev.Lanterns) { float b = 1e9f; foreach (var s in ev.spots) if (!s.lit) { float d2 = Len(s.x - H.x, s.z - H.z); if (d2 < b) { b = d2; gx = s.x; gz = s.z; } } } float dx = gx - H.x, dz = gz - H.z, d = Len(dx, dz), k = d < near ? .3f : 1.5f; x += dx / (d + .1f) * k; z += dz / (d + .1f) * k; }
+            float r = Len(H.x, H.z); if (r > 36) { x -= H.x / r * 2; z -= H.z / r * 2; }
+            foreach (var w in waves) if (Math.Abs(Len(H.x - w.x, H.z - w.z) - w.r) < 1.3f && H.charges > 0) { float l = Math.Max(Len(w.x - H.x, w.z - H.z), .1f); H.dx = (w.x - H.x) / l; H.dz = (w.z - H.z) / l; Dash(); }
+            if (n > 4) Dash(); float m = Len(x, z); bx = bx * .85f + (m > .25f ? x / m : 0) * .15f; bz = bz * .85f + (m > .25f ? z / m : 0) * .15f; ix = bx; iz = bz;
+        }
+        /// <summary>For the self-test: jump ahead in the night with this many levels to spend.</summary>
+        public void Skip(float to, int levels) { t = Math.Max(t, to); surge = (int)(t / 150); eliteAt = t + 20; nextEv = t + 9999; queue += levels; H.lv += levels; H.need = Need(H.lv); }
+        public static Card BotPick(List<Card> c) { foreach (var k in c) if (k.tag.StartsWith("Fusion")) return k; Card best = null; foreach (var k in c) if (k.tag.StartsWith("Level")) { best = k; break; } if (best != null) return best; foreach (var k in c) if (k.tag.StartsWith("New")) return k; return c.Count > 0 ? c[0] : null; }
+    }
+}

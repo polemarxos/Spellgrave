@@ -27,23 +27,27 @@ namespace Spellgrave
         /// <summary>One named piece (a weapon) as a plain mesh, centred, longest side along +Z.</summary>
         public static Mesh Piece(MeshData d, string part, float length)
         {
-            int id = System.Array.IndexOf(d.parts, part); if (id < 0) { Debug.LogError("[Art] no part " + part); id = 0; } var map = new Dictionary<int, int>(); var p = new List<Vector3>(); var n = new List<Vector3>(); var u = new List<Vector2>(); var t = new List<int>();
-            for (int i = 0; i < d.tris.Length; i++) { int v = d.tris[i]; if ((int)d.part[v] != id) continue; if (!map.TryGetValue(v, out var k)) { map[v] = k = p.Count; p.Add(new Vector3(d.pos[v * 3], d.pos[v * 3 + 1], d.pos[v * 3 + 2])); n.Add(new Vector3(d.nor[v * 3], d.nor[v * 3 + 1], d.nor[v * 3 + 2])); u.Add(new Vector2(d.uv[v * 2], d.uv[v * 2 + 1])); } t.Add(k); }
+            if (System.Array.IndexOf(d.parts, part) < 0) { Debug.LogError("[Art] no part " + part); part = d.parts[0]; } var map = new Dictionary<int, int>(); var p = new List<Vector3>(); var n = new List<Vector3>(); var u = new List<Vector2>(); var t = new List<int>();
+            for (int i = 0; i < d.tris.Length; i++) { int v = d.tris[i]; if (d.parts[(int)d.part[v]] != part) continue; if (!map.TryGetValue(v, out var k)) { map[v] = k = p.Count; p.Add(new Vector3(d.pos[v * 3], d.pos[v * 3 + 1], d.pos[v * 3 + 2])); n.Add(new Vector3(d.nor[v * 3], d.nor[v * 3 + 1], d.nor[v * 3 + 2])); u.Add(new Vector2(d.uv[v * 2], d.uv[v * 2 + 1])); } t.Add(k); }
             var b = new Bounds(p[0], Vector3.zero); foreach (var v in p) b.Encapsulate(v); var s = b.size; float L = Mathf.Max(s.x, s.y, s.z); Quaternion q = s.y >= s.x && s.y >= s.z ? Quaternion.FromToRotation(Vector3.up, Vector3.forward) : s.x >= s.z ? Quaternion.FromToRotation(Vector3.right, Vector3.forward) : Quaternion.identity;
             for (int i = 0; i < p.Count; i++) { p[i] = q * (p[i] - b.center) * (length / L); n[i] = q * n[i]; } var m = new Mesh(); m.SetVertices(p); m.SetNormals(n); m.SetUVs(0, u); m.SetTriangles(t, 0); m.RecalculateBounds(); return m;
         }
-        public static Dictionary<string, Mesh> Props()
+        public static Dictionary<string, (Mesh m, int tex)> Props()
         {
-            var o = new Dictionary<string, Mesh>(); var r = new BinaryReader(new MemoryStream(Resources.Load<TextAsset>("Models/props").bytes));
+            var o = new Dictionary<string, (Mesh, int)>(); var r = new BinaryReader(new MemoryStream(Resources.Load<TextAsset>("Models/props").bytes));
             for (int k = r.ReadInt32(); k > 0; k--)
             {
-                string name = Encoding.UTF8.GetString(r.ReadBytes(r.ReadInt32())); int c = r.ReadInt32(); var p = new Vector3[c]; var n = new Vector3[c]; var u = new Vector2[c];
+                string name = Encoding.UTF8.GetString(r.ReadBytes(r.ReadInt32())); int tex = r.ReadInt32(), c = r.ReadInt32(); var p = new Vector3[c]; var n = new Vector3[c]; var u = new Vector2[c];
                 for (int i = 0; i < c; i++) p[i] = new Vector3(-r.ReadSingle(), r.ReadSingle(), r.ReadSingle()); for (int i = 0; i < c; i++) n[i] = new Vector3(-r.ReadSingle(), r.ReadSingle(), r.ReadSingle()); for (int i = 0; i < c; i++) u[i] = new Vector2(r.ReadSingle(), 1 - r.ReadSingle());
                 var t = new int[r.ReadInt32()]; for (int i = 0; i < t.Length; i++) t[i] = r.ReadInt32(); for (int i = 0; i < t.Length; i += 3) (t[i + 1], t[i + 2]) = (t[i + 2], t[i + 1]);
-                var m = new Mesh { name = name, indexFormat = c > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 }; m.vertices = p; m.normals = n; m.uv = u; m.triangles = t; m.RecalculateBounds(); o[name] = m;
+                var m = new Mesh { name = name, indexFormat = c > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 }; m.vertices = p; m.normals = n; m.uv = u; m.triangles = t; m.RecalculateBounds(); o[name] = (m, tex);
             }
             return o;
         }
+        /// <summary>A throwing star: four flat blades.</summary>
+        public static Mesh Star4() { var v = new List<Vector3> { Vector3.up * .06f, Vector3.down * .06f }; var f = new List<int>(); for (int i = 0; i < 8; i++) { float a = i * Mathf.PI / 4, r = i % 2 == 0 ? .5f : .13f; v.Add(new Vector3(Mathf.Sin(a) * r, 0, Mathf.Cos(a) * r)); f.AddRange(new[] { 0, 2 + i, 2 + (i + 1) % 8, 1, 2 + (i + 1) % 8, 2 + i }); } return Flat(v.ToArray(), f.ToArray()); }
+        /// <summary>One wing, root at the origin, pointing along +X. Seen from both sides.</summary>
+        public static Mesh Wing() { var v = new[] { new Vector3(0, 0, .16f), new Vector3(.55f, .04f, .22f), new Vector3(1.05f, 0, -.02f), new Vector3(.8f, 0, -.16f), new Vector3(.45f, 0, -.24f), new Vector3(0, 0, -.2f) }; var f = new List<int>(); for (int i = 1; i < 5; i++) f.AddRange(new[] { 0, i, i + 1, 0, i + 1, i }); return Flat(v, f.ToArray()); }
         public static Mesh Octa() { var v = new[] { Vector3.up, Vector3.down, Vector3.right, Vector3.left, Vector3.forward, Vector3.back }; int[] f = { 0, 4, 2, 0, 2, 5, 0, 5, 3, 0, 3, 4, 1, 2, 4, 1, 5, 2, 1, 3, 5, 1, 4, 3 }; return Flat(v, f); }
         public static Mesh Cone(int sides, float r, float h) { var v = new List<Vector3> { Vector3.up * h }; var f = new List<int>(); for (int i = 0; i < sides; i++) { float a = i * Mathf.PI * 2 / sides; v.Add(new Vector3(Mathf.Sin(a) * r, 0, Mathf.Cos(a) * r)); f.Add(0); f.Add(1 + i); f.Add(1 + (i + 1) % sides); } return Flat(v.ToArray(), f.ToArray()); }
         static Mesh Flat(Vector3[] v, int[] f) { var p = new Vector3[f.Length]; var t = new int[f.Length]; for (int i = 0; i < f.Length; i++) { p[i] = v[f[i]]; t[i] = i; } var m = new Mesh { vertices = p, triangles = t, uv = new Vector2[f.Length] }; m.RecalculateNormals(); m.RecalculateBounds(); return m; }
@@ -65,7 +69,7 @@ namespace Spellgrave
         public struct Span { public int st, n; public bool loop; public float foot; } public readonly Dictionary<string, Span> clips = new Dictionary<string, Span>(); public readonly Batch batch;
         public Crowd(string skel, string mesh, string tex, int glow, int rim, IEnumerable<string> names)
         {
-            var sk = Art.Skeleton(skel); var d = Art.Data(mesh, sk); var loops = new HashSet<string> { "Running_A", "Running_C", "Walking_A", "Idle_Combat", "Fast_Flying", "Flying_Idle", "Idle", "Run", "Walk" }; int rows = 0; var list = new List<Skel.Clip>();
+            var sk = Art.Skeleton(skel); var d = Art.Data(mesh, sk); var loops = new HashSet<string> { "Running_A", "Running_C", "Walking_A", "2H_Melee_Attack_Spin", "Idle_Combat", "Fast_Flying", "Flying_Idle", "Idle", "Run", "Walk" }; int rows = 0; var list = new List<Skel.Clip>();
             foreach (var n in names) { if (clips.ContainsKey(n)) continue; var c = sk.Get(n); int k = Mathf.Max(2, Mathf.RoundToInt(c.dur * 60)); clips[n] = new Span { st = rows, n = k, loop = loops.Contains(n), foot = c.foot }; rows += k; list.Add(c); }
             int w = d.slots * 3; var px = new float[w * 4 * rows]; var pose = new float[sk.bones * 10]; var world = new float[sk.bones * 12]; foreach (var c in list) { var s = clips[c.name]; for (int i = 0; i < s.n; i++) { sk.Sample(c, i / 60f, false, pose); sk.World(pose, world); d.Row(world, px, (s.st + i) * w * 4); } }
             var t = new Texture2D(w, rows, TextureFormat.RGBAFloat, false, true) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp }; t.SetPixelData(px, 0); t.Apply(false, true);
@@ -77,22 +81,27 @@ namespace Spellgrave
     /// <summary>One hero: posed on the CPU, so the legs can run while the arms attack.</summary>
     public class HeroRig
     {
-        readonly Skel sk; readonly List<(MeshData d, Mesh m, Material mat, Texture2D t, float[] px)> parts = new List<(MeshData, Mesh, Material, Texture2D, float[])>(); readonly float[] pose, tmp, world, upper; Skel.Clip cur, prev, cast; float ct, pt, mix = 1, castT, castSp; bool loop = true, prevLoop; public string clip; readonly string idle; readonly int hand; readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
+        readonly Skel sk; readonly List<(MeshData d, Mesh m, Material mat, Texture2D t, float[] px)> parts = new List<(MeshData, Mesh, Material, Texture2D, float[])>(); readonly float[] pose, tmp, world, upper; Skel.Clip cur, prev, cast; float ct, pt, mix = 1, castT, castSp; bool loop = true, prevLoop; public string clip; readonly string idle; readonly int hand, left; readonly bool reader; readonly float[] leftArm; readonly Skel.Clip hold; readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
         public HeroRig(ClassDef d)
         {
-            sk = Art.Skeleton("kay"); pose = new float[sk.bones * 10]; tmp = new float[sk.bones * 10]; world = new float[sk.bones * 12]; upper = sk.Mask("chest", .85f); hand = sk.Bone("handslotr"); idle = d.model == "mage" || d.model == "skelmage" ? "2H_Melee_Idle" : d.model == "ranger" ? "2H_Ranged_Aiming" : d.model == "barbarian" || d.model == "knight" ? "Idle_Combat" : "Idle";
+            sk = Art.Skeleton("kay"); pose = new float[sk.bones * 10]; tmp = new float[sk.bones * 10]; world = new float[sk.bones * 12]; upper = sk.Mask("chest", .85f); hand = sk.Bone("handslotr"); left = sk.Bone("handslotl"); reader = d.model == "warlock"; if (reader) { leftArm = sk.Mask("upperarml"); hold = sk.Get("2H_Ranged_Aiming"); } idle = d.model == "mage" || d.model == "skelmage" ? "2H_Melee_Idle" : d.model == "ranger" ? "2H_Ranged_Aiming" : d.model == "barbarian" || d.model == "knight" || d.model == "paladin" ? "Idle_Combat" : "Idle";
             Add(d.model, d.tex, d.model == "skelmage" ? 0x5fffe8 : 0); if (d.model == "warlock") Add("warlockbook", "mage", 0); Play("idle", 0);
         }
         void Add(string mesh, string tex, int glow) { var d = Art.Data(mesh, sk); var t = new Texture2D(d.slots * 3, 1, TextureFormat.RGBAFloat, false, true) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp }; var m = Art.Mat("Crowd"); m.enableInstancing = true; m.SetTexture("_MainTex", Art.Tex(tex)); m.SetTexture("_BoneTex", t); m.SetVector("_BoneSize", new Vector4(d.slots * 3, 1)); m.SetColor("_Glow", Art.Ui(glow)); m.SetColor("_Rim", new Color(.72f, .56f, .4f)); parts.Add((d, Art.Build(d), m, t, new float[d.slots * 12])); }
-        public void Play(string n, float fade = .14f) { if (clip == n) return; clip = n; prev = cur; pt = ct; prevLoop = loop; string real = n == "idle" ? idle : n == "run" ? "Running_A" : n == "dash" ? "Dodge_Forward" : n == "leap" ? "1H_Melee_Attack_Jump_Chop" : n == "die" ? "Death_A" : n == "cheer" ? "Cheer" : n; cur = sk.Get(real); loop = n == "idle" || n == "run" || n == "cheer"; ct = 0; mix = prev == null || fade <= 0 ? 1 : 0; fadeT = fade; }
+        public void Play(string n, float fade = .14f) { if (clip == n) return; clip = n; prev = cur; pt = ct; prevLoop = loop; string real = n == "idle" ? idle : n == "run" ? "Running_A" : n == "dash" ? "Dodge_Forward" : n == "leap" ? "1H_Melee_Attack_Jump_Chop" : n == "die" ? "Death_A" : n == "cheer" ? "Cheer" : n == "spin" ? "2H_Melee_Attack_Spin" : n; cur = sk.Get(real); loop = n == "idle" || n == "run" || n == "cheer" || n == "spin"; ct = 0; mix = prev == null || fade <= 0 ? 1 : 0; fadeT = fade; }
         float fadeT = .14f; public float Foot => cur.foot; public float Dur => cur.dur;
         public void Cast(string n, float speed) { cast = sk.Get(n); castT = 0; castSp = speed; }
         public void Tick(float dt, float rate)
         {
             ct += dt * rate; pt += dt; if (mix < 1) mix = Mathf.Min(1, mix + dt / fadeT); sk.Sample(cur, ct, loop, pose); if (mix < 1 && prev != null) { sk.Sample(prev, pt, prevLoop, tmp); sk.Blend(pose, tmp, 1 - mix * mix * (3 - 2 * mix)); }
             if (cast != null) { castT += dt * castSp; float u = castT / cast.dur; if (u >= 1) cast = null; else { sk.Sample(cast, castT, false, tmp); sk.Blend(pose, tmp, Mathf.Clamp01(Mathf.Min(u / .12f, (1 - u) / .28f)), upper); } }
-            sk.World(pose, world); foreach (var p in parts) { p.d.Row(world, p.px, 0); p.t.SetPixelData(p.px, 0); p.t.Apply(false); }
+            if (reader && clip != "die" && clip != "dash") { sk.Sample(hold, .3f, false, tmp); sk.Blend(pose, tmp, 1, leftArm); }
+            sk.World(pose, world); for (int i = 0; i < parts.Count; i++) { var p = parts[i]; if (reader && i == 1 && clip != "die") Open(p.px); else p.d.Row(world, p.px, 0); p.t.SetPixelData(p.px, 0); p.t.Apply(false); }
         }
+        /// <summary>The open book: page side up and towards the reader, spine away from him.</summary>
+        void Open(float[] o) { const float a = .72f, b = .69f; float x = world[left * 12 + 3] + .05f, y = world[left * 12 + 7] + .12f, z = world[left * 12 + 11] + .05f; float[] m = { -1, 0, 0, x, 0, b, a, y, 0, a, -b, z }; System.Array.Copy(m, o, 12); }
+        /// <summary>Hero colours: hue shift, saturation, brightness.</summary>
+        public void Skin(Vector4 v) { parts[0].mat.SetVector("_Skin", v); }
         public Vector3 Hand(Matrix4x4 m) => m.MultiplyPoint3x4(new Vector3(world[hand * 12 + 3], world[hand * 12 + 7], world[hand * 12 + 11]));
         readonly Matrix4x4[] one = new Matrix4x4[1]; readonly Vector4[] v1 = new Vector4[1], v2 = { new Vector4(0, 0, 1, 0) };
         public void Draw(Matrix4x4 m, Vector4 tint, float flash = 0) { if (Art.Mute) return; one[0] = m; v1[0] = tint; v2[0] = new Vector4(0, 0, 1, flash); block.SetVectorArray("_Tint", v1); block.SetVectorArray("_Anim", v2); foreach (var p in parts) Graphics.DrawMeshInstanced(p.m, 0, p.mat, one, 1, block, ShadowCastingMode.On, true); }
