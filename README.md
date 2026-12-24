@@ -1,6 +1,6 @@
 # Spellgrave
 
-A PC horde-survival game. Survive four minutes in a haunted graveyard, then face the Grave Caller. Seven heroes, spells that fire on their own, and spell fusions.
+A PC horde-survival game. Survive fifteen minutes of the night, then face the boss. Eight heroes, each with six skills, three fusions and five talents of his own, three maps, map events, permanent upgrades, five difficulties and 22 achievements. Icons by game-icons.net (CC BY 3.0); see Assets/Spellgrave/Resources/Audio/CREDITS.txt.
 
 **Heroes:** Mage, Knight, Rogue, Warlock, Barbarian, Ranger, and the Necromancer (unlocked by beating the Grave Caller).
 
