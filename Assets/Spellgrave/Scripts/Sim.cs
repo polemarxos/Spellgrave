@@ -237,9 +237,9 @@ namespace Spellgrave
         (float, float) RingPos() { for (int i = 0; i < 12; i++) { float a = R(Tau), r = R(15, 20), x = H.x + Sin(a) * r * 1.15f, z = H.z + Cos(a) * r; if (Len(x, z) > Arena - 1) continue; bool ok = true; foreach (var c in cols) if (Len(c.x - x, c.z - z) < c.r + .8f) { ok = false; break; } if (ok) return (x, z); } float b = Atan(-H.x, -H.z); return (H.x + Sin(b) * 15, H.z + Cos(b) * 15); }
         void StepFoes(float dt)
         {
-            foreach (var f in foes)
+            for (int i = 0; i < foes.Count; i++) // a hit can end the fight and clear the list
             {
-                f.l -= dt; if (f.home > 0) { float v = Len(f.vx, f.vz), a = Atan(f.vx, f.vz), w = Atan(H.x - f.x, H.z - f.z); a += Clamp(Turn(a, w), -f.home * dt, f.home * dt); f.vx = Sin(a) * v; f.vz = Cos(a) * v; } f.x += f.vx * dt; f.z += f.vz * dt; if (f.orb && R() < dt * 20) fx.Part(f.x, 1.1f, f.z, 0, .3f, 0, .4f, .7f, f.col, 1, -1);
+                var f = foes[i]; f.l -= dt; if (f.home > 0) { float v = Len(f.vx, f.vz), a = Atan(f.vx, f.vz), w = Atan(H.x - f.x, H.z - f.z); a += Clamp(Turn(a, w), -f.home * dt, f.home * dt); f.vx = Sin(a) * v; f.vz = Cos(a) * v; } f.x += f.vx * dt; f.z += f.vz * dt; if (f.orb && R() < dt * 20) fx.Part(f.x, 1.1f, f.z, 0, .3f, 0, .4f, .7f, f.col, 1, -1);
                 if (Len(H.x - f.x, H.z - f.z) < (f.orb ? .8f : .6f) && H.dash <= 0) { HeroHit(f.dmg); f.l = 0; fx.Burst(f.x, 1.1f, f.z, 6, f.col, 0xffffff, 4, .3f, .3f, 1.2f); } else foreach (var a in allies) if (a.gone <= 0 && Len(a.x - f.x, a.z - f.z) < .8f) { a.hp -= f.dmg; a.fl = 1; f.l = 0; break; }
             }
             foes.RemoveAll(f => f.l <= 0);
