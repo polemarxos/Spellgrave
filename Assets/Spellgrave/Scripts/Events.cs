@@ -20,7 +20,7 @@ namespace Spellgrave
             while (spawnAcc > 1) { spawnAcc--; var (x, z) = RingPos(); Spawn(Roll(m), x, z); }
             if (t > eliteAt) { eliteAt += Math.Max(24, 58 - m * 2.6f); for (int i = 0; i < 1 + (int)(m / 5); i++) { var (x, z) = RingPos(); Spawn(load.map > 0 ? map.elite : Ty.Warrior, x, z); } }
             // every two and a half minutes the dead come from all sides at once
-            if ((int)(t / SurgeT) > surge && t < BossAt - 20) { surge = (int)(t / SurgeT); string[] say = { "They come from all sides", "The ground opens", "No way out", "The night thickens", "They smell the dawn" }; fx.Say(say[(surge - 1) % 5], "Break through the ring"); fx.Snd("roar", .5f); fx.Shake(.5f); int n = 34 + surge * 9; for (int i = 0; i < n; i++) { float a = i / (float)n * Tau, r = 13.5f, x = H.x + Sin(a) * r, z = H.z + Cos(a) * r; if (Len(x, z) < Arena - 1) Spawn(i % 11 == 0 ? (load.map > 0 ? map.elite : Ty.Warrior) : i % 3 == 0 ? Ty.Rogue : Ty.Minion, x, z); } }
+            if ((int)((t + 60) / SurgeT) > surge && t < BossAt - 20) { surge = (int)((t + 60) / SurgeT); string[] say = { "They come from all sides", "The ground opens", "No way out", "The night thickens", "They smell the dawn" }; fx.Say(say[(surge - 1) % 5], "Break through the ring"); fx.Snd("roar", .5f); fx.Shake(.5f); int n = 34 + surge * 9; for (int i = 0; i < n; i++) { float a = i / (float)n * Tau, r = 13.5f, x = H.x + Sin(a) * r, z = H.z + Cos(a) * r; if (Len(x, z) < Arena - 1) Spawn(i % 11 == 0 ? (load.map > 0 ? map.elite : Ty.Warrior) : i % 3 == 0 ? Ty.Rogue : Ty.Minion, x, z); } }
             if (t < BossAt) return; foreach (var e in en.ToArray()) { if (e.T.mini && !e.Dead) { gems.Add(new Gem { x = e.x, z = e.z, v = 1, kind = 3 }); en.Remove(e); continue; } Kill(e); } if (ev != null) EndEvent(false); foes.Clear(); foreach (var g in gems) if (g.pull <= 0 && g.kind != 3) g.pull = 1; // the field is cleared for the fight
             float b = Math.Abs(H.x) + Math.Abs(H.z) > .1f ? Atan(-H.x, -H.z) : 0; boss = Spawn(map.boss, H.x + Sin(b) * 9, H.z + Cos(b) * 9); boss.cd = 1.2f; mini = mini2 = null; fx.Say(boss.T.name, "Watch the marks on the ground, and dash"); fx.Shake(1); fx.Snd("roar", .9f); fx.Snd("boom", .7f);
         }
@@ -127,7 +127,7 @@ namespace Spellgrave
             if (n > 4) Dash(); float m = Len(x, z); bx = bx * .85f + (m > .25f ? x / m : 0) * .15f; bz = bz * .85f + (m > .25f ? z / m : 0) * .15f; ix = bx; iz = bz;
         }
         /// <summary>For the self-test: jump ahead in the night with this many levels to spend.</summary>
-        public void Skip(float to, int levels) { t = Math.Max(t, to); surge = (int)(t / SurgeT); minis = t >= 600 ? 2 : t >= 300 ? 1 : 0; eliteAt = t + 20; nextEv = t + 9999; queue += levels; H.lv += levels; H.need = Need(H.lv); }
+        public void Skip(float to, int levels) { t = Math.Max(t, to); surge = (int)((t + 60) / SurgeT); minis = t >= 600 ? 2 : t >= 300 ? 1 : 0; eliteAt = t + 20; nextEv = t + 9999; queue += levels; H.lv += levels; H.need = Need(H.lv); }
         public static Card BotPick(List<Card> c) { foreach (var k in c) if (k.tag.StartsWith("Fusion")) return k; Card best = null; foreach (var k in c) if (k.tag.StartsWith("Level")) { best = k; break; } if (best != null) return best; foreach (var k in c) if (k.tag.StartsWith("New")) return k; return c.Count > 0 ? c[0] : null; }
     }
 }

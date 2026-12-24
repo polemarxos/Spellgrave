@@ -7,12 +7,12 @@ namespace Spellgrave
     {
         public int slot, kind = -1; int rollAt = -1; (int a, float r) rolled; Item rollItem; public static int PeekRoll = -1;
         static Color QC(Q q, float a = 1) => Art.Ui(Gear.QCol[(int)q], a);
-        static string Pic(int hero, int slot, int kind) => slot < 5 ? $"g_{hero}_{slot}" : slot == 5 ? "g_ring_" + kind % 3 : "g_amulet_" + kind % 3;
+        static string Pic(int hero, int slot, int kind) => slot == 0 && kind > 1 ? $"g_{hero}_0_d" : slot < 5 ? $"g_{hero}_{slot}" : slot == 5 ? "g_ring_" + kind % 3 : "g_amulet_" + kind % 3;
         static int SetCol(int hero, int kind) => kind < 2 ? kind == 0 ? 0x8a8494 : 0x4a86d0 : Gear.Sets[hero][kind - 2].color;
         /// <summary>An item's picture: its set's colour behind, its quality around it.</summary>
         void GearIcon(Rect r, int hero, int slot, int kind, bool owned = true, bool bright = false)
         {
-            var q = Item.Quality(kind); var c = Art.Ui(SetCol(hero, kind)); Fill(r, owned ? new Color(c.r * .34f + .04f, c.g * .34f + .03f, c.b * .34f + .05f, 1) : new Color(.08f, .05f, .11f, 1)); float p = r.width * .09f; var i = new Rect(r.x + p, r.y + p, r.width - p * 2, r.height - p * 2); if (icons.TryGetValue(Pic(hero, slot, kind), out var t)) { var w = Color.Lerp(Color.white, c, kind < 2 ? 0 : .22f); GUI.color = owned ? w : new Color(0, 0, 0, .55f); GUI.DrawTexture(i, t, ScaleMode.ScaleToFit, true); GUI.color = Color.white; }
+            var q = Item.Quality(kind); var c = Art.Ui(SetCol(hero, kind)); Fill(r, owned ? new Color(c.r * .34f + .04f, c.g * .34f + .03f, c.b * .34f + .05f, 1) : new Color(.08f, .05f, .11f, 1)); float p = r.width * .09f; var i = new Rect(r.x + p, r.y + p, r.width - p * 2, r.height - p * 2); if (icons.TryGetValue(Pic(hero, slot, kind), out var t)) { var w = Color.Lerp(Color.white, c, kind < 2 ? 0 : slot == 0 ? .8f : .28f); GUI.color = owned ? w : new Color(0, 0, 0, .55f); GUI.DrawTexture(i, t, ScaleMode.ScaleToFit, true); GUI.color = Color.white; }
             Edge(r, owned ? QC(q) : QC(q, .4f)); if (bright) { Edge(new Rect(r.x - 4 * S, r.y - 4 * S, r.width + 8 * S, r.height + 8 * S), Moon); }
         }
         /// <summary>"gear:hero:slot:kind" or the name of an icon.</summary>

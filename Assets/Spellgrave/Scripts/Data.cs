@@ -194,7 +194,7 @@ namespace Spellgrave
         public string name, text; public float hp, dmg, speed, count, souls; public int color;
         public static readonly LevelDef[] All =
         {
-            new LevelDef { name = "Grim", text = "Hard from the start", hp = 1, dmg = 1, speed = 1, count = 1, souls = 1, color = 0x9fd08a },
+            new LevelDef { name = "Grim", text = "Hard from the start", hp = 1.18f, dmg = 1, speed = 1, count = 1, souls = 1, color = 0x9fd08a },
             new LevelDef { name = "Cruel", text = "Tougher and faster", hp = 1.35f, dmg = 1.2f, speed = 1.04f, count = 1.1f, souls = 1.6f, color = 0xf0c85a },
             new LevelDef { name = "Nightmare", text = "Bosses barely rest between attacks", hp = 1.85f, dmg = 1.42f, speed = 1.08f, count = 1.15f, souls = 2.4f, color = 0xff8a4a },
             new LevelDef { name = "Torment", text = "Every mistake hurts", hp = 2.5f, dmg = 1.7f, speed = 1.12f, count = 1.2f, souls = 3.6f, color = 0xff4a4a },
@@ -206,7 +206,7 @@ namespace Spellgrave
     {
         public static readonly string[] Rules = { "Mini-bosses come in pairs", "Big enemies explode when they die", "The boss has a third phase", "You heal only half as much", "Twice as many archers and mages", "They surround you more often" };
         /// <summary>The five difficulties, then Abyss 1, 2, 3 and on without end.</summary>
-        public static LevelDef Level(int d) { if (d < 5) return LevelDef.All[d]; int n = d - 4; var o = LevelDef.All[4]; return new LevelDef { name = "Abyss " + n, text = Rule(n), hp = o.hp * (float)Math.Pow(1.15, n), dmg = o.dmg * (float)Math.Pow(1.08, n), speed = Math.Min(1.35f, o.speed + n * .01f), count = o.count, souls = o.souls * (float)Math.Pow(1.2, n), color = 0xff3a7a }; }
+        public static LevelDef Level(int d) { if (d < 5) return LevelDef.All[d]; int n = d - 4; var o = LevelDef.All[4]; return new LevelDef { name = "Abyss " + n, text = Rule(n), hp = o.hp * (float)Math.Pow(1.15, n), dmg = o.dmg * (float)Math.Pow(1.08, n), speed = Math.Min(1.35f, o.speed + n * .01f), count = o.count, souls = o.souls * (float)Math.Pow(1.1, n), color = 0xff3a7a }; }
         public static string Rule(int n) { int k = n / 5; return k == 0 ? "No end from here on" : k <= Rules.Length && n % 5 == 0 ? "New: " + Rules[k - 1] : k >= Rules.Length ? "All six dark rules" : k == 1 ? "1 dark rule: " + Rules[0] : k + " dark rules, latest: " + Rules[k - 1]; }
     }
 
