@@ -1,0 +1,19 @@
+using UnityEditor;
+using UnityEngine;
+
+namespace Spellgrave.EditorTools
+{
+    public class Import : AssetPostprocessor
+    {
+        void OnPreprocessTexture()
+        {
+            if (!assetPath.Contains("/Spellgrave/")) return; var t = (TextureImporter)assetImporter; t.textureCompression = TextureImporterCompression.Uncompressed; t.npotScale = TextureImporterNPOTScale.None; t.wrapMode = TextureWrapMode.Clamp;
+            bool icon = assetPath.Contains("/Icons/"); t.mipmapEnabled = icon; if (icon) { t.alphaIsTransparency = true; t.filterMode = FilterMode.Trilinear; }
+            if (assetPath.EndsWith("atlas.png") || assetPath.EndsWith("demon.png")) t.filterMode = FilterMode.Point; // tiny colour cells: no bleeding
+        }
+        void OnPreprocessAudio()
+        {
+            var a = (AudioImporter)assetImporter; var s = a.defaultSampleSettings; bool music = assetPath.Contains("music_"); s.loadType = music ? AudioClipLoadType.Streaming : AudioClipLoadType.DecompressOnLoad; s.compressionFormat = AudioCompressionFormat.Vorbis; s.quality = .7f; a.defaultSampleSettings = s; if (!music) a.forceToMono = true;
+        }
+    }
+}

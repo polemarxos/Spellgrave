@@ -47,12 +47,27 @@ namespace Spellgrave.EditorTools
             {
                 QualitySettings.SetQualityLevel(q, false);
                 QualitySettings.pixelLightCount = 5;
-                QualitySettings.shadowDistance = 75f;
+                QualitySettings.shadowDistance = 62f;
                 QualitySettings.vSyncCount = 1;
             }
             QualitySettings.SetQualityLevel(QualitySettings.names.Length - 1, true);
 
+            Materials();
             EnsureScene();
+        }
+
+        /// <summary>One material per shader, so the build keeps their instancing variants.</summary>
+        static void Materials()
+        {
+            var gs = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/GraphicsSettings.asset")[0]); var strip = gs.FindProperty("m_InstancingStripping"); if (strip != null) { strip.intValue = 2; gs.ApplyModifiedProperties(); }
+            const string dir = "Assets/Spellgrave/Resources/Mats"; Directory.CreateDirectory(dir);
+            foreach (var path in Directory.GetFiles("Assets/Spellgrave/Resources/Shaders", "*.shader"))
+            {
+                var p = path.Replace('\\', '/'); AssetDatabase.ImportAsset(p, ImportAssetOptions.ForceUpdate); var sh = AssetDatabase.LoadAssetAtPath<Shader>(p); string name = Path.GetFileNameWithoutExtension(p);
+                if (!sh || ShaderUtil.ShaderHasError(sh)) { Debug.LogError("[Build] shader error in " + name); foreach (var m in ShaderUtil.GetShaderMessages(sh)) Debug.LogError($"[Build] {name}:{m.line} {m.message} {m.messageDetails}"); }
+                AssetDatabase.CreateAsset(new Material(sh) { enableInstancing = name != "Post" && name != "Fx" && name != "Decal" }, $"{dir}/{name}.mat");
+            }
+            AssetDatabase.SaveAssets(); AssetDatabase.Refresh();
         }
 
         static void EnsureScene()
