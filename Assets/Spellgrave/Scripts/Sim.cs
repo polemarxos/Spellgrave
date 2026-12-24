@@ -134,7 +134,7 @@ namespace Spellgrave
         bool banner; float Power() { float p = S.power * H.D.might; if (H.cls == Cls.Warlock) p *= 1.3f; if (H.cls == Cls.Barbarian) p *= 1 + .7f * (1 - H.hp / H.max); if (H.cls == Cls.Ranger && Len(H.vx, H.vz) > 2) p *= 1.25f; if (banner) p *= Lv(Sk.Banner) > 3 ? 1.4f : 1.25f; if (H.cry > 0) p *= 1.3f; return p; }
         public float DashMax => 2.4f * S.dash; public float Speed => H.D.speed * S.speed;
         bool Ready(Sk s) => H.sk[(int)s] > 0 && H.cd[(int)s] <= 0; void Cool(Sk s, float v) => H.cd[(int)s] = v * S.haste;
-        void Pay(float v) { if (H.cls != Cls.Warlock || god) return; H.hp = Math.Max(Math.Min(H.hp, 12), H.hp - v); }
+        void Pay(float v) { if (H.cls != Cls.Warlock || god) return; H.hp = Math.Max(Math.Min(H.hp, 20), H.hp - v * .55f); }
         void Cast(string clip, float speed) { H.cast = clip; H.castSpeed = speed; H.castN++; }
         void Heal(float v) { H.hp = Math.Min(H.max, H.hp + v); }
         void Souls(float v) => souls += v * S.souls * level.souls * map.souls;
