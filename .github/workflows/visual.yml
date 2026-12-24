@@ -45,7 +45,17 @@ jobs:
           versioning: Custom
           version: 0.0.0
 
+      - name: Pack the Linux build
+        run: tar -C build/StandaloneLinux64 -czf spellgrave-linux.tgz .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: spellgrave-linux.tgz
+          compression-level: 0
+          retention-days: 5
+
       - name: Run autotest
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         env:
           SCEN: ${{ github.event.inputs.scenario || 'all' }}
         run: |
@@ -61,7 +71,7 @@ jobs:
           ls -laR screens | head -80
 
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ always() && github.event_name == 'workflow_dispatch' }}
         with:
           name: screens
           path: screens

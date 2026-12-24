@@ -24,7 +24,7 @@ namespace Spellgrave
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-autotest") >= 0) gameObject.AddComponent<AutoTest>();
         }
         public void Say(string a, string b) { msgA = a; msgB = b; msgT = 2.8f; }
-        public void ToMenu() { mode = Mode.Menu; modeT = 0; fx.Clear(); sim = new Sim(Cls.Knight, Environment.TickCount) { fx = fx }; sim.allies.Clear(); world.Build(sim); foreach (var r in world.rigs) r.Play("idle", 0); msgT = 0; sound.Music("ambient"); Cam(0, true); }
+        public void ToMenu() { mode = Mode.Menu; modeT = 0; fx.Clear(); sim = new Sim(Cls.Knight, Environment.TickCount) { fx = fx }; sim.allies.Clear(); sim.props.RemoveAll(p => p.z < 4 && p.z > -22 && Mathf.Abs(p.x) < 12); sim.lamps.RemoveAll(p => p.z < 4 && p.z > -22 && Mathf.Abs(p.x) < 12); world.Build(sim); foreach (var r in world.rigs) r.Play("idle", 0); msgT = 0; sound.Music("ambient"); Cam(0, true); }
         public void Play(Cls c, int seed = 0) { fx.Clear(); sim = new Sim(c, seed == 0 ? Environment.TickCount : seed) { fx = fx }; world.Build(sim); var r = world.rigs[(int)c]; r.Play("run", 0); r.Play("idle", 0); castSeen = 0; mode = Mode.Play; modeT = 0; hurt = 0; unlockedNow = false; settings = false; Pref.Class = (int)c; Cam(0, true); Say("Survive", "Shrines give double upgrades"); sound.Music("dungeon"); }
 
         void Update()
@@ -78,7 +78,7 @@ namespace Spellgrave
         }
         public void Cam(float dt, bool snap)
         {
-            Vector3 p, l; if (mode == Mode.Menu) { int k = System.Array.IndexOf(new[] { 6, 4, 2, 0, 1, 3, 5 }, sel); float x = (k - 3) * 2.25f; p = new Vector3(x * .62f + Mathf.Sin(clock * .25f) * .3f, 3.7f, -15.2f); l = new Vector3(x * .5f, 1.15f, 0); }
+            Vector3 p, l; if (mode == Mode.Menu) { int k = System.Array.IndexOf(new[] { 6, 4, 2, 0, 1, 3, 5 }, sel); float x = (k - 3) * 2.25f; p = new Vector3(x * .4f + Mathf.Sin(clock * .25f) * .3f, 3.7f, -15.2f); l = new Vector3(x * .34f, 1.15f, 0); }
             else { var H = sim.H; float b = sim.boss != null && sim.won <= 0 ? .34f : 0, z = sim.boss != null ? 1.12f : 1, ax = H.x + H.vx * .1f, az = H.z + H.vz * .1f; if (b > 0) { ax += Mathf.Clamp((sim.boss.x - H.x) * b, -6, 6); az += Mathf.Clamp((sim.boss.z - H.z) * b, -4.5f, 4.5f); } p = new Vector3(ax, 24.5f * z, az - 16.5f * z); l = new Vector3(ax, .8f, az + .6f); }
             float q = snap ? 1 : 1 - Mathf.Exp(-dt * (mode == Mode.Menu ? 3 : 7)); cp = Vector3.Lerp(cp, p, q); ct = Vector3.Lerp(ct, l, q); float s = fx.shake * fx.shake * .5f; cam.transform.position = cp + new Vector3(UnityEngine.Random.Range(-s, s), UnityEngine.Random.Range(-s, s), UnityEngine.Random.Range(-s, s)); cam.transform.LookAt(ct);
         }
