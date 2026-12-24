@@ -23,17 +23,17 @@ namespace Spellgrave
     }
     public class ClassDef
     {
-        public string name, role, strength, dash, model, tex, skel = "kay"; public float hp, speed, crit = .08f, taken = 1; public int color, dashes = 1; public Sk start => (Sk)(System.Array.IndexOf(All, this) * 6);
+        public string name, role, strength, dash, model, tex, skel = "kay"; public float hp, speed, crit = .08f, taken = 1, might = 1; public int color, dashes = 1; public Sk start => (Sk)(System.Array.IndexOf(All, this) * 6);
         public static readonly ClassDef[] All =
         {
-            new ClassDef { name = "Mage", role = "Blasts crowds from a distance", strength = "Fuses spells at level 2 instead of 3", dash = "Blink: jumps ahead and leaves fire behind", model = "mage", tex = "mage", hp = 108, speed = 6.3f, color = 0x9a7cff },
-            new ClassDef { name = "Knight", role = "Stands his ground up close", strength = "Takes 20% less damage and blocks a hit every 6 seconds", dash = "Shield charge: knocks everyone away", model = "knight", tex = "knight", hp = 125, speed = 5.9f, taken = .8f, color = 0x8fb8e8 },
-            new ClassDef { name = "Rogue", role = "Fast, with poison and tricks", strength = "25% critical hits and faster feet", dash = "Two dashes in a row", model = "rogue", tex = "rogue", hp = 108, speed = 7f, crit = .25f, dashes = 2, color = 0x6fdc8c },
-            new ClassDef { name = "Warlock", role = "Spreads curses and drains life", strength = "A demon fights for you. Spells hit 30% harder but cost health", dash = "Shadow Walk: curses everyone you pass through", model = "warlock", tex = "warlock", hp = 105, speed = 6.1f, color = 0xe0457a },
-            new ClassDef { name = "Barbarian", role = "Throws axes and never backs off", strength = "Up to 70% more damage the lower your health is", dash = "Leap: slams the ground where you land", model = "barbarian", tex = "barbarian", hp = 125, speed = 6.2f, crit = .1f, color = 0xff9a4a },
-            new ClassDef { name = "Ranger", role = "Longest range, always moving", strength = "25% more damage while you are moving", dash = "Roll: drops an exploding trap", model = "ranger", tex = "rogue", hp = 104, speed = 6.6f, crit = .12f, color = 0xa8d850 },
+            new ClassDef { name = "Mage", role = "Blasts crowds from a distance", strength = "Fuses spells at level 2 instead of 3", dash = "Blink: jumps ahead and leaves fire behind", model = "mage", tex = "mage", might = 1.2f, hp = 108, speed = 6.3f, color = 0x9a7cff },
+            new ClassDef { name = "Knight", role = "Stands his ground up close", strength = "Takes 20% less damage and blocks a hit every 6 seconds", dash = "Shield charge: knocks everyone away", model = "knight", tex = "knight", might = 1.06f, hp = 125, speed = 5.9f, taken = .8f, color = 0x8fb8e8 },
+            new ClassDef { name = "Rogue", role = "Fast, with poison and tricks", strength = "25% critical hits and faster feet", dash = "Two dashes in a row", model = "rogue", tex = "rogue", might = 1.22f, hp = 108, speed = 7f, crit = .25f, dashes = 2, color = 0x6fdc8c },
+            new ClassDef { name = "Warlock", role = "Spreads curses and drains life", strength = "A demon fights for you. Spells hit 30% harder but cost health", dash = "Shadow Walk: curses everyone you pass through", model = "warlock", tex = "warlock", might = .92f, hp = 105, speed = 6.1f, color = 0xe0457a },
+            new ClassDef { name = "Barbarian", role = "Throws axes and never backs off", strength = "Up to 70% more damage the lower your health is", dash = "Leap: slams the ground where you land", model = "barbarian", tex = "barbarian", might = 1.06f, hp = 125, speed = 6.2f, crit = .1f, color = 0xff9a4a },
+            new ClassDef { name = "Ranger", role = "Longest range, always moving", strength = "25% more damage while you are moving", dash = "Roll: drops an exploding trap", model = "ranger", tex = "rogue", might = 1.2f, hp = 104, speed = 6.6f, crit = .12f, color = 0xa8d850 },
             new ClassDef { name = "Necromancer", role = "Raises an army of the fallen", strength = "Some enemies you kill rise and fight for you", dash = "Grave Swap: trade places with a skeleton", model = "skelmage", tex = "necro", hp = 92, speed = 6f, color = 0x5fe0d8 },
-            new ClassDef { name = "Paladin", role = "Holy light, hammer and shield", strength = "Heals a little with every 12 enemies defeated", dash = "Radiant Step: burns enemies and heals you", model = "paladin", tex = "paladin", hp = 120, speed = 5.9f, taken = .88f, color = 0xffd45a },
+            new ClassDef { name = "Paladin", role = "Holy light, hammer and shield", strength = "Heals a little with every 12 enemies defeated", dash = "Radiant Step: burns enemies and heals you", model = "paladin", tex = "paladin", might = .93f, hp = 120, speed = 5.9f, taken = .88f, color = 0xffd45a },
         };
         public static ClassDef Of(Cls c) => All[(int)c];
     }
@@ -171,8 +171,8 @@ namespace Spellgrave
         public static readonly MapDef[] All =
         {
             new MapDef { name = "The Old Graveyard", text = "Where the dead first woke. Home of the Grave Caller.", boss = Ty.Caller, elite = Ty.Warrior, tex = "skeleton", glow = 0xffc23a },
-            new MapDef { name = "Frosthollow Village", text = "Snowed in and silent. Frost Raiders roam, and more archers.", boss = Ty.King, elite = Ty.Raider, tex = "skelice", hp = 1.22f, dmg = 1.1f, souls = 1.35f, glow = 0x7ae8ff },
-            new MapDef { name = "The Ember Forge", text = "The fires never went out. Cinder Knights, and more bone mages.", boss = Ty.Forge, elite = Ty.Cinder, tex = "skelember", hp = 1.45f, dmg = 1.2f, souls = 1.75f, glow = 0xff7a2a },
+            new MapDef { name = "Frosthollow Village", text = "Snowed in and silent. Frost Raiders roam, and more archers.", boss = Ty.King, elite = Ty.Raider, tex = "skeleton", hp = 1.22f, dmg = 1.1f, souls = 1.35f, glow = 0x7ae8ff },
+            new MapDef { name = "The Ember Forge", text = "The fires never went out. Cinder Knights, and more bone mages.", boss = Ty.Forge, elite = Ty.Cinder, tex = "skeleton", hp = 1.45f, dmg = 1.2f, souls = 1.75f, glow = 0xff7a2a },
         };
     }
 

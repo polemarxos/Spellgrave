@@ -28,8 +28,8 @@ namespace Spellgrave
         /// <summary>Light, sky and mist of a map.</summary>
         void Look(int map)
         {
-            int[] fog = { 0x3a2348, 0x6f8fc0, 0x32120f }, back = { 0x2b1b3d, 0x5a78a8, 0x1c0a0a }, light = { 0xffa862, 0xd8e2ff, 0xff9a5a }, sky = { 0x6f72b2, 0x7c92cc, 0x6a4a5c }, side = { 0x565280, 0x5a6ca0, 0x5a3230 }, low = { 0x392939, 0x4a5474, 0x5c2618 };
-            Shader.SetGlobalVector("_FogC", Art.Hex(fog[map])); Shader.SetGlobalVector("_FogR", new Vector4(map == 1 ? 30 : 34, map == 1 ? 74 : 78, 1)); cam.backgroundColor = Art.Ui(back[map]); sun.color = Art.Ui(light[map]); sun.intensity = map == 0 ? .97f : map == 1 ? .8f : .78f; RenderSettings.ambientSkyColor = Art.Ui(sky[map]); RenderSettings.ambientEquatorColor = Art.Ui(side[map]); RenderSettings.ambientGroundColor = Art.Ui(low[map]);
+            int[] fog = { 0x3a2348, 0x3a5284, 0x2c1a22 }, back = { 0x2b1b3d, 0x2c4270, 0x1c1016 }, light = { 0xffa862, 0xffd2a8, 0xffb27a }, sky = { 0x6f72b2, 0x6a80c0, 0x8a7084 }, side = { 0x565280, 0x50629a, 0x6c4c50 }, low = { 0x392939, 0x3c4668, 0x5a3428 };
+            Shader.SetGlobalVector("_FogC", Art.Hex(fog[map])); Shader.SetGlobalVector("_FogR", new Vector4(map == 1 ? 30 : 34, map == 1 ? 74 : 78, 1)); cam.backgroundColor = Art.Ui(back[map]); sun.color = Art.Ui(light[map]); sun.intensity = map == 0 ? .97f : map == 1 ? .95f : 1f; RenderSettings.ambientSkyColor = Art.Ui(sky[map]); RenderSettings.ambientEquatorColor = Art.Ui(side[map]); RenderSettings.ambientGroundColor = Art.Ui(low[map]);
         }
         static bool Stage(float x, float z) => z < 5 && z > -24 && Mathf.Abs(x) < 14;
         public void ToMenu()
@@ -82,7 +82,7 @@ namespace Spellgrave
                 foreach (var b in H.beams) if (live) fx.Beam(new Vector3(b.x, 1.2f * b.sc, b.z), hand, 0xff3a5a, clock);
                 world.Draw(sim, fx, clock);
             }
-            world.Marks(sim, fx, clock); world.DrawStill(); int mp = sim.load.map; for (float n = dt * (mp == 1 ? 46 : mp == 2 ? 22 : 5); live && n > 0; n--) { if (UnityEngine.Random.value > n) break; float R(float a, float b) => UnityEngine.Random.Range(a, b); if (mp == 1) fx.Part(at.x + R(-22, 22), R(6, 12), at.z + R(-12, 20), R(-1.8f, -.3f), -R(1.6f, 3), R(-.6f, .4f), 5, R(.1f, .24f), 0xeaf4ff, 1.1f, 0, 0, .9f, true); else if (mp == 2) fx.Part(at.x + R(-20, 20), R(.1f, 2), at.z + R(-12, 18), R(-.8f, .8f), R(1.4f, 3.4f), R(-.5f, .5f), R(1.5f, 3.5f), R(.12f, .28f), R(0, 1) < .6f ? 0xff6a1a : 0xffb04a, 1.8f, -.6f, -.5f, 1, false); else fx.Part(at.x + R(-18, 18), R(5, 9), at.z + R(-10, 16), R(-1.6f, -.4f), -R(.8f, 1.4f), R(-.5f, .5f), 6, .3f, R(0, 1) < .5f ? 0xd8722a : 0xc89a3a, 1, 0, 0, .9f, true); }
+            world.Marks(sim, fx, clock); world.DrawStill(); int mp = sim.load.map; for (float n = dt * (mp == 1 ? 40 : mp == 2 ? 14 : 5); live && n > 0; n--) { if (UnityEngine.Random.value > n) break; float R(float a, float b) => UnityEngine.Random.Range(a, b); if (mp == 1) fx.Part(at.x + R(-22, 22), R(6, 12), at.z + R(-12, 20), R(-1.8f, -.3f), -R(1.6f, 3), R(-.6f, .4f), 5, R(.1f, .24f), 0xdce8ff, .9f, 0, 0, .9f, true); else if (mp == 2) fx.Part(at.x + R(-20, 20), R(.1f, 2), at.z + R(-12, 18), R(-.8f, .8f), R(1.4f, 3.4f), R(-.5f, .5f), R(1.5f, 3.5f), R(.12f, .28f), R(0, 1) < .6f ? 0xff6a1a : 0xffb04a, 1.8f, -.6f, -.5f, 1, false); else fx.Part(at.x + R(-18, 18), R(5, 9), at.z + R(-10, 16), R(-1.6f, -.4f), -R(.8f, 1.4f), R(-.5f, .5f), 6, .3f, R(0, 1) < .5f ? 0xd8722a : 0xc89a3a, 1, 0, 0, .9f, true); }
             Cam(dt, false); fx.Tick(d, cam); fx.Draw(at); Shader.SetGlobalVector("_HeroPos", at); post.hurt = hurt + (H.dead > 0 ? .5f : mode != Mode.Menu && H.hp < H.max * .3f ? .22f + .12f * Mathf.Sin(clock * 5) : 0);
         }
         /// <summary>Menu: all eight stand together, the chosen one steps forward.</summary>
