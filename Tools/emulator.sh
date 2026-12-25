@@ -1,7 +1,7 @@
 #!/bin/bash
 # Installs the emulator build, taps through it like a player, then lets it play by itself.
 P=com.polemarxos.spellgrave; A=$P/com.unity3d.player.UnityPlayerGameActivity; F=/sdcard/Android/data/$P/files; mkdir -p emu; a() { timeout 60 adb "$@"; }
-a shell wm size 720x1600; a shell wm density 320; a shell settings put system accelerometer_rotation 0; a shell settings put system user_rotation 1; a logcat -G 8M; a shell cmd overlay enable com.android.internal.systemui.navbar.gestural; sleep 25; a logcat -c
+a shell wm size 720x1600; a shell wm density 320; a shell settings put system accelerometer_rotation 0; a shell settings put system user_rotation 1; a logcat -G 8M; a shell cmd overlay enable com.android.internal.systemui.navbar.gestural; sleep 75; a logcat -c
 a install -r "$(find build/Android -name '*.apk' | head -1)" || exit 1
 s() { a exec-out screencap -p > emu/$1.png; a logcat -d > emu/taps.txt; }
 a shell am start -W -n $A > emu/start.txt; sleep 50; s t1_menu
