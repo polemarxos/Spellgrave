@@ -80,21 +80,21 @@ duo:(g,c)=>{g.fillStyle='rgba(8,4,18,.72)';g.beginPath();g.moveTo(0,0);g.lineTo(
 wind:(g,c)=>{for(const[y,q]of[[90,.95],[180,1],[270,.95],[360,.82],[440,.6]])ring(g,256,y,225*q,46*q,c,8);glow(g,256,256,190,c,.3)},
 };
 const SETS=[
-[['sun',0xffa030],['zap',0x9fd8ff],['stars',0x7f9cff],['swirl',0xb07aff],['fire',0xff6a4a],['ice',0x8fe8ff],['pent',0xc850ff]],
-[['slash',0xc8d8ff],['rings',0xe0b080],['rays',0xff6a6a],['seal',0x7fb0ff],['streak',0x6a8aff],['wall',0xd8c890],['crack',0xe0884a]],
-[['leaf',0x7fe050],['duo',0xa890e0],['smoke',0xc08090],['streak',0x50e0a0],['slash',0xff5a6a],['moon',0x8a90a8],['wind',0x70d0e8]],
-[['swirl',0xe0457a],['smoke',0xff7a9a],['pent',0xff7a4a],['stars',0x9a5aff],['fire',0xff4040],['seal',0x60d090],['slash',0xd83060]],
-[['wind',0xffc080],['crack',0xc88a50],['rays',0xff7a5a],['slash',0xff3a3a],['ice',0xff5a3a],['claws',0xb08a60],['rays',0xffa040]],
-[['zap',0xc8f070],['fire',0xffb050],['plume',0xf0c870],['leaf',0x70d8a0],['slash',0xe0504a],['moon',0x60b070],['leaf',0x98c850]],
-[['bones',0xf0e8c8],['swirl',0x80e8d0],['pent',0x60d8e0],['moon',0xa0b8ff],['crack',0xff8a70],['smoke',0x70b0a0],['ice',0x90d8ff]],
-[['rays',0xffe890],['fire',0xffc040],['plume',0xfff4e0],['seal',0x80d8ff],['sun',0xffa040],['stars',0xfff0a0],['streak',0xffd880]]];
+[['sun',0xffa030],['zap',0x9fd8ff],['stars',0x7f9cff],['swirl',0xb07aff],['fire',0xff6a4a],['ice',0x8fe8ff],['pent',0xc850ff],['fire',0xff5a20],['moon',0xc8f4ff],['wind',0x5fb0e8],['rings',0xe07ad8],['streak',0xf0e860],['crack',0x9a7aff],['rays',0xffd050]],
+[['slash',0xc8d8ff],['rings',0xe0b080],['rays',0xff6a6a],['seal',0x7fb0ff],['streak',0x6a8aff],['wall',0xd8c890],['crack',0xe0884a],['seal',0x8fb4c8],['duo',0xd0a0ff],['wind',0x80f0e0],['moon',0xa8c8ff],['rays',0xb87050],['bones',0x9fe0d0],['leaf',0xffc0d0]],
+[['leaf',0x7fe050],['duo',0xa890e0],['smoke',0xc08090],['streak',0x50e0a0],['slash',0xff5a6a],['moon',0x8a90a8],['wind',0x70d0e8],['claws',0xb8e040],['stars',0xd8e0ff],['pent',0xe03050],['rings',0xf0a0c0],['swirl',0x9098a0],['seal',0x60c8b0],['plume',0xb060e0]],
+[['swirl',0xe0457a],['smoke',0xff7a9a],['pent',0xff7a4a],['stars',0x9a5aff],['fire',0xff4040],['seal',0x60d090],['slash',0xd83060],['bones',0x9a2040],['rings',0xc0a0b0],['claws',0x70a0ff],['sun',0xe060e0],['crack',0xffa030],['moon',0x7a50d0],['sun',0xff7030]],
+[['wind',0xffc080],['crack',0xc88a50],['rays',0xff7a5a],['slash',0xff3a3a],['ice',0xff5a3a],['claws',0xb08a60],['rays',0xffa040],['moon',0xd8c0a0],['stars',0xd8d060],['wall',0x90a0a8],['streak',0x70e0c0],['zap',0x4a90c0],['plume',0xb0e0f0],['swirl',0x8080f0]],
+[['zap',0xc8f070],['fire',0xffb050],['plume',0xf0c870],['leaf',0x70d8a0],['slash',0xe0504a],['moon',0x60b070],['leaf',0x98c850],['wall',0xd89060],['streak',0x80c0f0],['sun',0xff5030],['rings',0xc8b080],['wind',0xa0f0d0],['rays',0xf0e070],['crack',0xa8a8b8]],
+[['bones',0xf0e8c8],['swirl',0x80e8d0],['pent',0x60d8e0],['moon',0xa0b8ff],['crack',0xff8a70],['smoke',0x70b0a0],['ice',0x90d8ff],['wall',0xffe0a0],['leaf',0x90d060],['seal',0xb0b8d0],['plume',0xc090ff],['rings',0x50b0a0],['claws',0xe0a0a0],['moon',0x5090d0]],
+[['rays',0xffe890],['fire',0xffc040],['plume',0xfff4e0],['seal',0x80d8ff],['sun',0xffa040],['stars',0xfff0a0],['streak',0xffd880],['moon',0xc8a0ff],['streak',0xff9060],['wall',0xb0b8c8],['rings',0x90f0c0],['swirl',0xd0e8ff],['rays',0xffb0a0],['stars',0xa0c0ff]]];
 // ---- materials
 const col=(h,l=.5,s=1)=>{const c=new T.Color(h),o={};c.getHSL(o,T.SRGBColorSpace);c.setHSL(o.h,Math.min(1,o.s*s),l,T.SRGBColorSpace);return c.getHex(T.SRGBColorSpace)};
 const met=(c,ro=.38)=>flat(c,mul(c,.14),.3,ro);const cloth=c=>flat(c,mul(c,.05),0,.8);
 const gem=c=>flat(col(c,.62,1.2),col(c,.3,1.2),.05,.12);const GOLD=()=>flat(0xffc850,0x5a3400,.35,.3);
 const HERO=[0x5a4ac8,0x8a94a8,0x2f8a58,0x6a2a8a,0x9a5a30,0x5a8a34,0x2a7a78,0xe8dcc0];const LEATHER=0x7a4a2c;
 // what a tier is made of: main colour, second colour, trim, gem
-const look=(h,k)=>{const q=k===0?0:k===1?1:k===6||k===7?3:2,c=q<2?[0xa09aa8,0x5aa8ff][q]:SETS[h][k-2][1];const main=q===0?col(HERO[h],.4,.3):q===1?col(HERO[h],.4,.75):q===2?col(HERO[h],.36,.95):col(HERO[h],.24,.9),dark=q===0?0x6a5644:q===1?0x4a6aa0:col(c,.5,.95);return{q,c,main,dark,metal:met(q===0?0x8c8682:q===1?0xaebcd2:q===2?0x9aa2b4:0x6a6478),trim:q===0?met(0x6e6660,.6):q===1?met(0xc8d8ec):q===2?met(0xc2cad8):GOLD(),gem:gem(q===0?0x9a94a0:c),k,v:k}};
+const look=(h,k)=>{const q=k===0?0:k===1?1:LG(k)?3:2,c=q<2?[0xa09aa8,0x5aa8ff][q]:SETS[h][k-2][1];const main=q===0?col(HERO[h],.4,.3):q===1?col(HERO[h],.4,.75):q===2?col(HERO[h],.36,.95):col(HERO[h],.24,.9),dark=q===0?0x6a5644:q===1?0x4a6aa0:col(c,.5,.95);return{q,c,main,dark,metal:met(q===0?0x8c8682:q===1?0xaebcd2:q===2?0x9aa2b4:0x6a6478),trim:q===0?met(0x6e6660,.6):q===1?met(0xc8d8ec):q===2?met(0xc2cad8):GOLD(),gem:gem(q===0?0x9a94a0:c),k,v:k}};
 const PL=(h,L)=>L.q<1?(h===7?0xa09888:0x8a8482):h===7?(L.q>2?0xaab0c4:0xd6ccb8):L.q<2?0x9ab0d0:L.q<3?0x8c96ac:0x4a5068;const mesh=(ge,m,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=sx,sz=sx)=>{const o=new T.Mesh(ge,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.scale.set(sx,sy,sz);return o};
 const at=(o,x,y,z)=>{const g=new T.Group();g.add(o);g.position.set(x,y,z);return g};const box=(a,b,c)=>new T.BoxGeometry(a,b,c),cyl=(a,b,h,n=10,open=false)=>new T.CylinderGeometry(a,b,h,n,1,open),cone=(a,h,n=6)=>new T.ConeGeometry(a,h,n),ico=(r,d=1)=>new T.IcosahedronGeometry(r,d),oct=r=>new T.OctahedronGeometry(r),tor=(a,b,n=7,m=18,q=6.2832)=>new T.TorusGeometry(a,b,n,m,q);
 const lathe=(p,n=12)=>new T.LatheGeometry(p.map(q=>new T.Vector2(...q)),n);
@@ -164,9 +164,9 @@ const amuletO=(h,L,th)=>{const g=new T.Group(),ch=L.q===0?cloth(0x6a4a34):L.q===
  const p=new T.Group(),r=.72+L.q*.09,k=KIND[h];if(k==='plate')p.add(mesh(slab([[-.8,.85],[.8,.85],[.75,-.2],[0,-1.05],[-.75,-.2]],.14,.1),L.q?L.trim:met(0x8a7868,.6),0,0,-.18,0,0,0,r*1.25));else if(k==='robe')p.add(mesh(cyl(r*1.2,r*1.2,.2,12),L.q?L.trim:met(0x8a7868,.6),0,0,-.18,1.571),mesh(tor(r*1.12,.1,6,20),L.q>1?met(col(L.c,.4,.8)):L.trim,0,0,-.05));else if(k==='leather')p.add(mesh(slab([[0,1.2],[.95,0],[0,-1.3],[-.95,0]],.14,.1),L.q?L.trim:met(0x8a7868,.6),0,0,-.18,0,0,0,r*1.15));else p.add(mesh(ico(r*1.15,1),L.q?L.metal:met(0x8a7868,.6),0,0,-.2,0,0,0,1,1,.3));
  const s=stone(th,L,r*.68);s.position.z=.12;p.add(s);p.position.y=-.95;if(L.q===3){two(p,q=>{const w=wing(GOLD(),q*.85);w.position.set(q*.68,-.05,-.25);return w});p.add(mesh(oct(.2),L.gem,0,-1.35,0,0,0,0,1,1.6,.6))}g.add(p);return at(fit(g,3.55,.05,-.25,0),0,0,0)};
 
-const LG=k=>k===6||k===7;const small=c=>{const o=document.createElement('canvas');o.width=o.height=256;const g=o.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,256,256);return o};
+const LG=k=>k===6||k===7||k>13;const small=c=>{const o=document.createElement('canvas');o.width=o.height=256;const g=o.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,256,256);return o};
 const TH0=['stars','rings','slash','swirl','claws','leaf','bones','seal'];
-for(let h=0;h<8;h++)for(let s=0;s<7;s++)for(let k=0;k<9;k++){if(!want(h,s,k))continue;sd=101+h*977+s*131+k*37;const L=look(h,k),th=k<2?TH0[h]:SETS[h][k-2][0];
+for(let h=0;h<8;h++)for(let s=0;s<7;s++)for(let k=0;k<16;k++){if(!want(h,s,k))continue;sd=101+h*977+s*131+k*37;const L=look(h,k),th=k<2?TH0[h]:SETS[h][k-2][0];
  const o=s===0?await weapon(h,L):s===1?await helm(h,L):s===2?armour(h,L):s===3?glove(h,L):s===4?boot(h,L):s===5?ringO(h,L,k<1?'':th):amuletO(h,L,k<1?'':th);
  const rim=k<1?0xc8c0d0:k<2?0x7ab8ff:L.c,im=await shot(o,rim);const c=cv(),g=c.getContext('2d');open(g);ground(g,k<1?0x746c80:k<2?0x3a78c0:mul(L.c,.86));
  g.save();if(k>1){if(LG(k))rays(g,256,256,20,40,380,0xffd88a,.35,.1);g.globalAlpha=LG(k)?.95:.8;M2[th](g,L.c);g.globalAlpha=1;}else glow(g,256,240,220,k?0x5aa8ff:0x8a8494,k?.5:.3);g.restore();

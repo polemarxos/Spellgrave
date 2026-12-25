@@ -21,7 +21,7 @@ namespace Spellgrave
     {
         public float power = 1, haste = 1, speed = 1, hp, taken = 1, crit, critD = 2, area = 1, magnet, regen, dash = 1, leech, summon = 1, dur = 1, xp = 1, souls = 1, knock = 1, echo, big, hpK = 1, eventK, strength = 1; public int revive, rerolls, startLevel, dashes;
         // per skill: extra damage, cooldown factor, chance to come again at once
-        public float[] skD = new float[(int)Sk.Count], skC = new float[(int)Sk.Count], skE = new float[(int)Sk.Count]; public bool[] fl = new bool[(int)Fl.Count]; public List<Power> powers = new List<Power>(); public List<Fu> freeFu = new List<Fu>(); public List<(Sk, int)> known = new List<(Sk, int)>();
+        public float[] skD = new float[(int)Sk.Count], skC = new float[(int)Sk.Count], skE = new float[(int)Sk.Count]; public byte[] boost = new byte[(int)Sk.Count]; public bool[] fl = new bool[(int)Fl.Count]; public List<Power> powers = new List<Power>(); public List<Fu> freeFu = new List<Fu>(); public List<(Sk, int)> known = new List<(Sk, int)>();
         public Stats() { for (int i = 0; i < skC.Length; i++) skC[i] = 1; }
     }
     public class ClassDef
