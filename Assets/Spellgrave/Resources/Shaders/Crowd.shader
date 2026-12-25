@@ -8,7 +8,7 @@ Shader "Spellgrave/Crowd"
         #pragma surface surf Lambert vertex:vert finalcolor:fin addshadow noforwardadd nolightmap nodynlightmap nodirlightmap nometa nofog
         #pragma target 3.5
         #include "SgCommon.cginc"
-        sampler2D _MainTex; sampler2D _BoneTex; float4 _BoneSize; float4 _Glow, _Rim, _Skin, _Dye; float _DyeGlow;
+        sampler2D _MainTex; sampler2D_float _BoneTex; float4 _BoneSize; float4 _Glow, _Rim, _Skin, _Dye; float _DyeGlow;
         UNITY_INSTANCING_BUFFER_START(P)
             UNITY_DEFINE_INSTANCED_PROP(float4, _Anim)
             UNITY_DEFINE_INSTANCED_PROP(float4, _Tint)

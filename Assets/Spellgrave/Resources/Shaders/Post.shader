@@ -4,7 +4,7 @@ Shader "Hidden/Spellgrave/Post"
     CGINCLUDE
     #include "UnityCG.cginc"
     #pragma target 3.0
-    sampler2D _MainTex, _BloomTex; float4 _MainTex_TexelSize; float _Amount, _Hurt;
+    sampler2D_half _MainTex, _BloomTex; float4 _MainTex_TexelSize; float _Amount, _Hurt;
     struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
     v2f vert(appdata_img v) { v2f o; o.pos = UnityObjectToClipPos(v.vertex); o.uv = v.texcoord; return o; }
     float3 S(float2 uv) { return min(tex2D(_MainTex, uv).rgb, 40); }

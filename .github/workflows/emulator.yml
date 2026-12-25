@@ -1,0 +1,75 @@
+name: Android emulator test
+
+# Runs the game on a real Android system: the self-test first, then taps like a player.
+on:
+  push:
+    branches: [emu]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost /usr/share/swift || true
+      - uses: actions/checkout@v4
+      - name: Version
+        id: ver
+        run: echo "name=$(tr -d ' \r\n' < version.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-emu-${{ hashFiles('Assets/**/Resources/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-emu-
+            Library-android-
+      - name: Docker Hub login (avoids the anonymous pull limit; skipped until the secrets exist)
+        if: ${{ env.DOCKERHUB_USERNAME != '' }}
+        run: echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          unityVersion: 6000.0.84f1
+          buildName: Spellgrave
+          buildMethod: Spellgrave.EditorTools.BuildScript.BuildCI
+          androidExportType: androidPackage
+          androidVersionCode: ${{ github.run_number }}
+          # one permanent key, so every update installs over the last one
+          androidKeystoreName: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && 'spellgrave.keystore' || '' }}
+          androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          androidKeyaliasName: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && 'spellgrave' || '' }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          customParameters: -emulator 1
+          versioning: Custom
+          version: ${{ steps.ver.outputs.name }}.${{ github.run_number }}
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: android-actions/setup-android@v3
+      - name: Play it on Android
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          cores: 4
+          ram-size: 6144M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash Tools/emulator.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator
+          path: emu
