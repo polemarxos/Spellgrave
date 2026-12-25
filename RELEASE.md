@@ -1,26 +1,20 @@
-# Spellgrave 0.3
+# Spellgrave 0.4: now on Android
 
-**Gear**
-- 63 items for every hero, 504 in total, with weapons you can see in his hands
-- 5 Epic and 2 Legendary sets for every hero, and a strong mix of six Epic pieces with one Legendary
-- Raise items to level 50 with souls, and reroll their bonuses with Gravedust
-- See what gets better or worse before you change an item, and keep three outfits per hero
+**Android**
+- The whole game on your phone, with touch controls: your left thumb moves, a tap on the right side dashes
+- Every menu has its own phone layout
+- Sign in with the same account on your computer and your phone, and your progress follows you
+- Frame rate, vibration and the side of the dash button are in Settings
 
-**In the run**
-- Six mini-bosses at 5 and 10 minutes, with a choice of relics
-- New enemies in the snow and in the forge
-- The Abyss: endless levels below Oblivion
+**New**
+- A rare magnet: touch it and every orb on the map flies to you
+- The Reach upgrade also pulls orbs from further away, up to 50% at the top level. The hidden pull range in Wisdom is gone.
+- Outfits are now called Saved gear, and an empty one starts as a copy of what you wear
 
-**Every day**
-- A daily run that is the same for everyone, with one try and a reward that grows
+**Heroes**
+- Stronger: Mage, Rogue, Barbarian, Ranger and Knight
+- Weaker: the Warlock's Creeping Curse, Hellfire Plague and Dread Mark deal 35% less damage. Life Drain and Soul Harvest heal half as much.
 
-**Account**
-- An optional account (user name and password, no email) keeps your progress on our server, so you can continue on another computer. Write down the recovery key it shows you.
-
-**And more**
-- Every icon is new
-- A collection with all enemies, relics, sets and your records
-- All menus work with a gamepad, and the stick no longer moves you the wrong way up and down
-- Tips for new players and a calmer screen late in the night
-
-Your progress from 0.2 stays. Unzip and run Spellgrave.exe. Older versions update by themselves.
+Your progress stays.
+- **Windows:** download Spellgrave-Windows.zip, unzip it and run Spellgrave.exe. Older versions update by themselves.
+- **Android 8 or newer:** download Spellgrave.apk and open it on your phone. Later versions show an Update button in the menu.

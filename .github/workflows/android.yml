@@ -24,7 +24,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Version
         id: ver
-        run: echo "name=$(tr -d ' \r\n' < version.txt)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "name=$(tr -d ' \r\n' < version.txt)" >> "$GITHUB_OUTPUT"
+          echo "code=$(( ($(date +%s) - 1798000000) / 60 ))" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
         with:
           path: Library
@@ -44,7 +46,7 @@ jobs:
           buildName: Spellgrave
           buildMethod: Spellgrave.EditorTools.BuildScript.BuildCI
           androidExportType: androidPackage
-          androidVersionCode: ${{ github.run_number }}
+          androidVersionCode: ${{ steps.ver.outputs.code }}
           # one permanent key, so every update installs over the last one
           androidKeystoreName: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && 'spellgrave.keystore' || '' }}
           androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -52,7 +54,7 @@ jobs:
           androidKeyaliasName: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && 'spellgrave' || '' }}
           androidKeyaliasPass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
           versioning: Custom
-          version: ${{ steps.ver.outputs.name }}.${{ github.run_number }}
+          version: ${{ steps.ver.outputs.name }}.0
       - uses: actions/upload-artifact@v4
         with:
           name: Spellgrave-Android-test

@@ -13,9 +13,10 @@ namespace Spellgrave
         public static void Forget() => own.Clear();
         static void Keep(int c) { var l = new List<string>(); foreach (var i in Of(c)) if (i != null) l.Add(i.Save()); PlayerPrefs.SetString("gear" + c, string.Join(";", l)); PlayerPrefs.Save(); }
         public static int Dust(int c) => PlayerPrefs.GetInt("dust" + c, 0); static void Dust(int c, int v) => PlayerPrefs.SetInt("dust" + c, v);
-        /// <summary>Three outfits per hero. What you wear always belongs to the outfit that is on; a new one starts as a copy.</summary>
+        /// <summary>Three saved gear setups per hero. What you wear always belongs to the one that is on; an empty one starts as a copy.</summary>
         public const int Outfits = 3; public static int Outfit(int c) => Mathf.Clamp(PlayerPrefs.GetInt("fit" + c, 0), 0, Outfits - 1); static string Key(int c, int fit, int slot) => "worn" + c + "_" + slot + (fit > 0 ? "_" + fit : "");
-        public static void Change(int c, int fit) { bool empty = true; for (int s = 0; s < 7; s++) empty &= !PlayerPrefs.HasKey(Key(c, fit, s)); if (empty) for (int s = 0; s < 7; s++) PlayerPrefs.SetInt(Key(c, fit, s), WornKind(c, s)); PlayerPrefs.SetInt("fit" + c, fit); PlayerPrefs.Save(); }
+        public static void Change(int c, int fit) { bool empty = Empty(c, fit); if (empty) for (int s = 0; s < 7; s++) PlayerPrefs.SetInt(Key(c, fit, s), WornKind(c, s)); PlayerPrefs.SetInt("fit" + c, fit); PlayerPrefs.Save(); }
+        public static bool Empty(int c, int fit) { for (int s = 0; s < 7; s++) if (PlayerPrefs.GetInt(Key(c, fit, s), -1) >= 0) return false; return true; }
         public static int WornKind(int c, int slot) { int k = PlayerPrefs.GetInt(Key(c, Outfit(c), slot), -1); return k >= 0 && k < Gear.Kinds && Of(c)[slot * Gear.Wide + k] != null ? k : -1; }
         public static void Wear(int c, int slot, int kind) { PlayerPrefs.SetInt(Key(c, Outfit(c), slot), kind); PlayerPrefs.Save(); }
         public static Item[] Worn(int c) { var o = new Item[7]; for (int s = 0; s < 7; s++) { int k = WornKind(c, s); if (k >= 0) o[s] = Of(c)[s * Gear.Wide + k]; } return o; }
