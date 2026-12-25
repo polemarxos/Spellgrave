@@ -95,7 +95,7 @@ namespace Spellgrave
             if (q.seal) Near(q.x, q.z, q.r, e => { if (e.Boss) return; float dx = e.x - q.x, dz = e.z - q.z, d = Len(dx, dz), m = q.r - .5f; if (d > m && d > .01f) { e.x = q.x + dx / d * m; e.z = q.z + dz / d * m; } });
         }
         void Tornado(float x, float z, float r, float life, float d, float vx, float vz, float hunt) { var q = AddZone(Zk.Tornado, x, z, r, life, d, "Cyclone"); q.vx = vx; q.vz = vz; q.hunt = hunt; }
-        void TornadoStep(Zone q, bool tick) { for (int i = 0; i < 3; i++) { float u = R(), a = clock * 9 + R(Tau), w = q.r * (.2f + .7f * u); fx.Part(q.x + Sin(a) * w, u * 4, q.z + Cos(a) * w, Cos(a) * 7, 1.5f, -Sin(a) * 7, .35f, .3f + u * .7f, R() < .5f ? 0xe8c8a0 : 0xb08860, .8f, 0); } Near(q.x, q.z, q.r * 1.6f, e => { if (e.Boss) return; float dx = e.x - q.x, dz = e.z - q.z, d = Len(dx, dz); if (d < .5f) return; e.kx -= dx / d * 20 * PathDt * e.T.kb; e.kz -= dz / d * 20 * PathDt * e.T.kb; }); if (tick) { q.tick = .3f; Near(q.x, q.z, q.r, e => Hurt(e, q.d, quiet: true, by: "Cyclone")); } }
+        void TornadoStep(Zone q, bool tick) { for (int i = 0; i < 3; i++) { float u = R(), a = clock * 9 + R(Tau), w = q.r * (.2f + .7f * u); fx.Part(q.x + Sin(a) * w, u * 4, q.z + Cos(a) * w, Cos(a) * 7, 1.5f, -Sin(a) * 7, .35f, .3f + u * .7f, R() < .5f ? 0xa8845c : 0x7a5c40, .8f, 0, 0, .7f, true); } Near(q.x, q.z, q.r * 1.6f, e => { if (e.Boss) return; float dx = e.x - q.x, dz = e.z - q.z, d = Len(dx, dz); if (d < .5f) return; e.kx -= dx / d * 20 * PathDt * e.T.kb; e.kz -= dz / d * 20 * PathDt * e.T.kb; }); if (tick) { q.tick = .3f; Near(q.x, q.z, q.r, e => Hurt(e, q.d, quiet: true, by: "Cyclone")); } }
         float PathDt;
     }
 }
