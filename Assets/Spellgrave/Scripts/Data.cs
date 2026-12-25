@@ -239,7 +239,7 @@ namespace Spellgrave
     }
 
     /// <summary>What a run did, for achievements.</summary>
-    public class RunInfo { public int[] by = new int[(int)Ty.Count]; public HashSet<int> relics = new HashSet<int>(); public bool daily; public Cls cls; public int map, diff, kills, level, fusions, souls, events; public float time, hp; public bool win, untouched, opened, ended; public HashSet<int> kinds = new HashSet<int>(); public int allies; public string charm; }
+    public class RunInfo { public int[] by = new int[(int)Ty.Count]; public HashSet<int> relics = new HashSet<int>(); public bool daily; public Cls cls; public int map, diff, kills, level, fusions, souls, events; public float time, hp; public bool win, untouched, opened, ended; public int players = 1; public HashSet<int> kinds = new HashSet<int>(); public int allies; public string charm; }
     public class FeatDef
     {
         public string name, text, charm; public int souls; public Func<RunInfo, bool> test;

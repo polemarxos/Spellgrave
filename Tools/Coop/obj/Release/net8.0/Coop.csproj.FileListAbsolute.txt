@@ -1,0 +1,15 @@
+/home/claude/spellgrave/Tools/Coop/bin/Release/net8.0/Coop
+/home/claude/spellgrave/Tools/Coop/bin/Release/net8.0/Coop.deps.json
+/home/claude/spellgrave/Tools/Coop/bin/Release/net8.0/Coop.runtimeconfig.json
+/home/claude/spellgrave/Tools/Coop/bin/Release/net8.0/Coop.dll
+/home/claude/spellgrave/Tools/Coop/bin/Release/net8.0/Coop.pdb
+/home/claude/spellgrave/Tools/Coop/obj/Release/net8.0/Coop.GeneratedMSBuildEditorConfig.editorconfig
+/home/claude/spellgrave/Tools/Coop/obj/Release/net8.0/Coop.AssemblyInfoInputs.cache
+/home/claude/spellgrave/Tools/Coop/obj/Release/net8.0/Coop.AssemblyInfo.cs
+/home/claude/spellgrave/Tools/Coop/obj/Release/net8.0/Coop.csproj.CoreCompileInputs.cache
+/home/claude/spellgrave/Tools/Coop/obj/Release/net8.0/Coop.sourcelink.json
+/home/claude/spellgrave/Tools/Coop/obj/Release/net8.0/Coop.dll
+/home/claude/spellgrave/Tools/Coop/obj/Release/net8.0/refint/Coop.dll
+/home/claude/spellgrave/Tools/Coop/obj/Release/net8.0/Coop.pdb
+/home/claude/spellgrave/Tools/Coop/obj/Release/net8.0/Coop.genruntimeconfig.cache
+/home/claude/spellgrave/Tools/Coop/obj/Release/net8.0/ref/Coop.dll

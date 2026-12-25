@@ -1,0 +1,13 @@
+// Bot teams: dotnet run -c Release -- [runs] [players 1-4] [map] [difficulty] [share of upgrades 0-1] [gear level]
+using System; using System.IO; using System.Linq; using System.Collections.Generic; using System.Threading.Tasks; using Spellgrave;
+class P { static void Main(string[] a) {
+    float F(int i, float d) => a.Length > i ? float.Parse(a[i], System.Globalization.CultureInfo.InvariantCulture) : d; int runs = (int)F(0, 16), players = (int)F(1, 2), map = (int)F(2, 0), diff = (int)F(3, 0); float ups = F(4, 0); int gl = (int)F(5, 0);
+    string dir = Path.Combine(AppContext.BaseDirectory, "../../../../../Assets/Spellgrave/Resources/Models/"); var sk = new Dictionary<string, Skel>();
+    foreach (var T in EnemyDef.All) { if (!sk.ContainsKey(T.skel)) sk[T.skel] = new Skel(File.ReadAllBytes(dir + T.skel + "_skel.bytes")); new MeshData(File.ReadAllBytes(dir + T.mesh + "_mesh.bytes"), sk[T.skel]); for (int i = 0; i < T.clips.Length; i++) { var c = sk[T.skel].Get(T.clips[i]); T.dur[i] = c.dur; T.foot[i] = c.foot; } if (T.run > 0) T.foot[0] = T.run; }
+    foreach (var c in ClassDef.All) new MeshData(File.ReadAllBytes(dir + c.model + "_mesh.bytes"), sk["kay"]);
+    var res = new (bool win, float t, int lv, int kills, int up, float souls, int[] by)[runs]; int peak = 0;
+    Loadout Lo(Cls c, int seed) { var lo = new Loadout { map = map, diff = diff }; for (int u = 0; u < lo.ups.Length; u++) lo.ups[u] = (int)Math.Round(UpgradeDef.All[u].max * ups); if (gl > 0) { var gr = new Random(seed); for (int q = 0; q < 7; q++) { lo.gear[q] = Item.Make(c, (Slot)q, gr.Next(1, 6), gr); lo.gear[q].lv = gl; } } return lo; }
+    Parallel.For(0, runs, i => { var r = new Random(i * 7 + 1); Cls C() => (Cls)r.Next(8); var c0 = C(); var s = new Sim(c0, 100 + i, Lo(c0, i)); for (int k = 1; k < players; k++) { var c = C(); s.Join(c, Lo(c, i * 9 + k), "Bot " + k); } int n = 0, ups2 = 0; var was = new bool[4];
+        while (!s.over && n++ < 40 * 1300) { foreach (var q in s.seats) while (s.Wants(q)) { s.Deal(q); s.Take(q, q.cards.IndexOf(Sim.BotPick(q.cards))); } s.BotAll(); foreach (var q in s.seats) { q.H.hx = q.H.x; q.H.hz = q.H.z; if (was[q.id] && !q.Down) ups2++; was[q.id] = q.Down; } s.Step(1 / 40f); peak = Math.Max(peak, s.en.Count); }
+        res[i] = (s.info.win, s.t, s.H.lv, s.kills, ups2, s.seats.Average(q => q.souls), s.seats.Select(q => (int)q.dealt.Values.Sum()).ToArray()); });
+    Console.WriteLine($"{players} players: wins {res.Count(q => q.win)}/{runs}, time {res.Average(q => q.t) / 60:0.0}, reached the boss {res.Count(q => q.t >= Sim.BossAt - 1)}, level {res.Average(q => q.lv):0}, kills {res.Average(q => q.kills):0}, helped up {res.Average(q => q.up):0.0}, souls each {res.Average(q => q.souls):0}, most enemies {peak}"); } }

@@ -1,0 +1,15 @@
+/home/claude/spellgrave/Tools/NetTest/bin/Release/net8.0/NetTest
+/home/claude/spellgrave/Tools/NetTest/bin/Release/net8.0/NetTest.deps.json
+/home/claude/spellgrave/Tools/NetTest/bin/Release/net8.0/NetTest.runtimeconfig.json
+/home/claude/spellgrave/Tools/NetTest/bin/Release/net8.0/NetTest.dll
+/home/claude/spellgrave/Tools/NetTest/bin/Release/net8.0/NetTest.pdb
+/home/claude/spellgrave/Tools/NetTest/obj/Release/net8.0/NetTest.GeneratedMSBuildEditorConfig.editorconfig
+/home/claude/spellgrave/Tools/NetTest/obj/Release/net8.0/NetTest.AssemblyInfoInputs.cache
+/home/claude/spellgrave/Tools/NetTest/obj/Release/net8.0/NetTest.AssemblyInfo.cs
+/home/claude/spellgrave/Tools/NetTest/obj/Release/net8.0/NetTest.csproj.CoreCompileInputs.cache
+/home/claude/spellgrave/Tools/NetTest/obj/Release/net8.0/NetTest.sourcelink.json
+/home/claude/spellgrave/Tools/NetTest/obj/Release/net8.0/NetTest.dll
+/home/claude/spellgrave/Tools/NetTest/obj/Release/net8.0/refint/NetTest.dll
+/home/claude/spellgrave/Tools/NetTest/obj/Release/net8.0/NetTest.pdb
+/home/claude/spellgrave/Tools/NetTest/obj/Release/net8.0/NetTest.genruntimeconfig.cache
+/home/claude/spellgrave/Tools/NetTest/obj/Release/net8.0/ref/NetTest.dll

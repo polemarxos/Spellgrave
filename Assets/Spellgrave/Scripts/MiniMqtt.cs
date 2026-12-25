@@ -28,7 +28,12 @@ namespace Spellgrave
         public string Host = "boardgamesagk.duckdns.org";
         public int Port = 1884;
         public string ClientId;
-        public string WillTopic, WillPayload;
+        public string WillTopic, WillPayload; public bool WillRetain;
+        /// <summary>Messages of these topics are handed out as bytes, by Take().</summary>
+        public Func<string, bool> Raw; readonly ConcurrentQueue<(string topic, byte[] data)> rawIn = new ConcurrentQueue<(string, byte[])>(); public bool Take(out string topic, out byte[] data) { if (rawIn.TryDequeue(out var m)) { topic = m.topic; data = m.data; return true; } topic = null; data = null; return false; }
+        public bool Publish(string topic, byte[] data, bool retain) { if (!connected) return false; var body = new List<byte>(data.Length + topic.Length + 2); Str(body, topic); body.AddRange(data); return SafeSend((byte)(0x30 | (retain ? 1 : 0)), body); }
+        /// <summary>Tells the server that we are still here, if nothing else did.</summary>
+        public void Alive(int seconds = 20) { if (connected && (DateTime.UtcNow - lastSend).TotalSeconds > seconds) SafeSend(0xC0, new List<byte>()); }
 
         /// <summary>Connects (blocking, call off the main thread or accept a short hitch). Returns false on failure.</summary>
         public bool Connect(int timeoutMs = 6000)
@@ -46,7 +51,7 @@ namespace Spellgrave
                 Str(body, "MQTT");
                 body.Add(4);                                   // protocol level 3.1.1
                 byte flags = 0x02;                             // clean session
-                if (WillTopic != null) flags |= 0x04;          // will, QoS 0, not retained
+                if (WillTopic != null) flags |= (byte)(WillRetain ? 0x24 : 0x04);          // will, QoS 0, not retained
                 body.Add(flags);
                 body.Add(0); body.Add(60);                     // keep alive 60 s
                 Str(body, ClientId ?? ("sg" + Guid.NewGuid().ToString("N").Substring(0, 12)));
@@ -166,6 +171,7 @@ namespace Spellgrave
                         int tl = (data[0] << 8) | data[1];
                         string topic = Encoding.UTF8.GetString(data, 2, tl);
                         int off = 2 + tl + (((h >> 1) & 3) > 0 ? 2 : 0);
+                        if (Raw != null && Raw(topic)) { var b = new byte[data.Length - off]; Array.Copy(data, off, b, 0, b.Length); rawIn.Enqueue((topic, b)); continue; }
                         string payload = Encoding.UTF8.GetString(data, off, data.Length - off);
                         inbox.Enqueue((topic, payload));
                     }

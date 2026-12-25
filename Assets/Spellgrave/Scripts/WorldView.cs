@@ -93,8 +93,10 @@ namespace Spellgrave
                 }
             }
             foreach (var f in s.foes) if (f.orb) { glow.Add(At(f.x, 1.1f, f.z, 0, .34f + .04f * Mathf.Sin(time * 14)), Hot(f.col, 2)); fx.Mark(3, f.x, f.z, 1.1f, Art.Hex(f.col), .5f); } else { bolt.Add(Matrix4x4.TRS(new Vector3(f.x, 1.1f, f.z), Quaternion.Euler(0, Mathf.Atan2(f.vx, f.vz) * Mathf.Rad2Deg, 0), new Vector3(.08f, .08f, .65f)), Hot(0xff7a5a, 2)); fx.Mark(3, f.x, f.z, .7f, Art.Hex(0xff4a3a), .5f); }
+            foreach (var st in s.seats) { s.me = st; H = st.H;
             foreach (var o in H.orbs) { if (o.kind == 2) blade.Add(Lie(o.x, 1.1f, o.z, o.a, Mathf.PI / 2, o.s), Vector4.zero); else if (o.kind == 3) Dyn("bone_A").Add(Lie(o.x, 1.1f, o.z, o.a, time * 6, 2.2f * o.s), Vector4.zero); else glow.Add(At(o.x, 1.1f, o.z, 0, .3f * o.s), Hot(o.kind == 1 ? 0xffa03a : 0xd07aff, 2.4f)); }
             float hs = H.path[(int)Sk.Hawk] == 1 ? 2.3f : H.path[(int)Sk.Hawk] == 2 ? .85f : 1; foreach (var h in H.hawks) { var r = Quaternion.Euler(h.dive ? 35 : 0, h.rot * Mathf.Rad2Deg, 0); var c = new Vector3(h.x, h.y, h.z); float flap = h.dive ? 38 : Mathf.Sin(time * 11 + h.a) * 32; body.Add(Matrix4x4.TRS(c, r, new Vector3(.15f, .13f, .42f) * hs), Flat(0x7a4a24)); body.Add(Matrix4x4.TRS(c + r * new Vector3(0, .06f, .38f) * hs, r, new Vector3(.1f, .1f, .16f) * hs), Flat(0xf0e4c8)); wing.Add(Matrix4x4.TRS(c, r * Quaternion.Euler(0, 0, flap), Vector3.one * 1.05f * hs), Flat(0x9a6434)); wing.Add(Matrix4x4.TRS(c, r * Quaternion.Euler(0, 180, 0) * Quaternion.Euler(0, 0, flap), new Vector3(1.05f, 1.05f, -1.05f) * hs), Flat(0x9a6434)); fx.Mark(6, h.x, h.z, .6f, Color.black, .4f); }
+            } s.me = s.mine; H = s.H;
             foreach (var m in s.mets)
             {
                 float k = Mathf.Clamp01(m.l / m.L); if (m.k == Mk.Rock) { Dyn("rock_single_E").Add(Matrix4x4.TRS(new Vector3(Mathf.Lerp(m.x, m.fx, k), 1 + Mathf.Sin(k * Mathf.PI) * 5, Mathf.Lerp(m.z, m.fz, k)), Quaternion.Euler(k * 600, k * 300, 0), Vector3.one * (m.r > 3 ? 7 : 5.5f) * m.big), Vector4.zero); continue; }
@@ -120,12 +122,14 @@ namespace Spellgrave
                     case Zk.Lava: fx.Mark(3, z.x, z.z, z.r * 1.35f, Art.Hex(0xff3a08, 1.6f), .95f * f); fx.Mark(0, z.x, z.z, z.r, Art.Hex(0xff7a2a), .8f * f); break;
                 }
             }
+            foreach (var st in s.seats) { s.me = st; H = st.H;
             if (H.dead <= 0)
             {
                 if (s.Lv(Sk.Hallow) > 0) { float r = (3 + (s.Lv(Sk.Hallow) > 1 ? .75f : 0) + (s.Lv(Sk.Hallow) > 3 ? .75f : 0)) * s.S.area; fx.Mark(4, H.x, H.z, r, Art.Hex(0xffc84a), .55f, .001f); fx.Mark(3, H.x, H.z, r, Art.Hex(0xffb03a), .4f); }
                 if (s.Lv(Sk.Mist) > 0) fx.Mark(0, H.x, H.z, (3 + (s.Lv(Sk.Mist) > 1 ? .8f : 0) + (s.Lv(Sk.Mist) > 3 ? .8f : 0)) * s.S.area, Art.Hex(0x5ab88a), .5f);
                 for (int i = 0; i < H.shield; i++) for (int k = 0; k < 6; k++) { float a = time * 2.4f + k * Mathf.PI / 3 + i * .5f; gem.Add(Matrix4x4.TRS(new Vector3(H.x + Mathf.Sin(a) * (1.15f + i * .3f), 1.2f, H.z + Mathf.Cos(a) * (1.15f + i * .3f)), Quaternion.Euler(0, a * Mathf.Rad2Deg, 0), new Vector3(.2f, .3f, .05f)), Hot(0xffc84a, 1.8f)); } if (H.cry > 0) fx.Mark(0, H.x, H.z, 1.5f, Art.Hex(0xff5a2a, 1.5f), .8f);
             }
+            } s.me = s.mine; H = s.H;
             if (s.boss != null) Shader.SetGlobalVector("_BossPos", new Vector4(s.boss.x, 1, s.boss.z, s.won > 0 ? 0 : 1)); Event(s, fx, time); foreach (var c in crowd) c.batch.Flush(); foreach (var c in ally) c?.batch.Flush(); rider.batch.Flush(); foreach (var b in new[] { glow, gem, spike, knife, axe, bolt, shield, blade, hammer, star, wing, body, bow, magnet, tips, wind }) b.Flush(); foreach (var b in dyn.Values) b.Flush();
             foreach (var w in s.warns) { if (w.ball) { float k = w.P; glow.Add(Matrix4x4.TRS(new Vector3(Mathf.Lerp(w.sx, w.x, k), 1.6f + Mathf.Sin(k * Mathf.PI) * 4.5f - k * 1.2f, Mathf.Lerp(w.sz, w.z, k)), Quaternion.identity, Vector3.one * .55f), new Vector4(.62f, .75f, .95f, 1)); fx.Mark(1, w.x, w.z, w.r, Art.Hex(0xff5a50), .7f * Mathf.Min(1, k * 8 + .1f), k, .06f); } else fx.Mark(1, w.x, w.z, w.r, Art.Hex(0xff3a34), .85f * Mathf.Min(1, w.P * 8 + .1f), w.P, .06f); }
         }

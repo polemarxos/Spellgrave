@@ -61,12 +61,12 @@ namespace Spellgrave
     }
     public partial class Sim
     {
-        readonly Queue<Sk> paths = new Queue<Sk>(); readonly float[] every = new float[(int)Sk.Count]; int cuts;
+        
         /// <summary>The heavy path, or the clever one.</summary>
         bool PA(Sk s) => H.path[(int)s] == 1; bool PB(Sk s) => H.path[(int)s] == 2; float Pick2(Sk s, float a, float b, float none = 1) => PA(s) ? a : PB(s) ? b : none; int Count2(Sk s, int a, int b, int none) => PA(s) ? a : PB(s) ? b : none;
         bool Every(Sk s, float t, float dt) { if ((every[(int)s] -= dt) > 0) return false; every[(int)s] = t; return true; }
         void Learn(int k, int level) { H.sk[k] = level; if (level >= 5 && H.path[k] == 0 && !paths.Contains((Sk)k)) paths.Enqueue((Sk)k); }
-        List<Card> PathCards(Sk s) { var o = new List<Card>(); var d = SkillDef.Of(s); var q = PathDef.All[(int)s]; for (int i = 0; i < 2; i++) { int k = i + 1; o.Add(new Card { name = q.name[i], tag = "Path of " + d.name, text = q.text[i], color = d.color, icon = PathDef.Icon(s, k), go = () => { H.path[(int)s] = k; H.cd[(int)s] = Math.Min(H.cd[(int)s], .3f); if (s == Sk.Hawk) H.hawks.Clear(); if (s == Sk.Golem) allies.RemoveAll(a => a.k == Al.Golem); if (s == Sk.SunShield) H.shieldT = 0; } }); } return o; }
+        List<Card> PathCards(Sk s) { var o = new List<Card>(); var d = SkillDef.Of(s); var q = PathDef.All[(int)s]; for (int i = 0; i < 2; i++) { int k = i + 1; o.Add(new Card { name = q.name[i], tag = "Path of " + d.name, text = q.text[i], color = d.color, icon = PathDef.Icon(s, k), go = () => { H.path[(int)s] = k; H.cd[(int)s] = Math.Min(H.cd[(int)s], .3f); if (s == Sk.Hawk) H.hawks.Clear(); if (s == Sk.Golem) allies.RemoveAll(a => a.k == Al.Golem && a.o == me); if (s == Sk.SunShield) H.shieldT = 0; } }); } return o; }
         /// <summary>0: the bot mixes paths. 1 and 2: always the first or the second, for tests.</summary>
         public static int BotPath;
 

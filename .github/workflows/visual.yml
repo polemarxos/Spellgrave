@@ -19,6 +19,8 @@ jobs:
         with: { dotnet-version: 8.0.x }
       - name: Accounts and saves on the real server
         run: dotnet run --project Tools/CloudTest -c Release
+      - name: A night with three players on the real server
+        run: dotnet run --project Tools/NetTest -c Release -- 2 40 10 cut
   visual:
     runs-on: ubuntu-latest
     env:
