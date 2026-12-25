@@ -14,6 +14,7 @@
 **Heroes**
 - Stronger: Mage, Rogue, Barbarian, Ranger and Knight
 - Weaker: the Warlock's Creeping Curse, Hellfire Plague and Dread Mark deal 35% less damage. Life Drain and Soul Harvest heal half as much.
+- From Torment on, the Warlock and the Necromancer now grow stronger with the difficulty. Deep in the Abyss they were far behind the others.
 
 Your progress stays.
 - **Windows:** download Spellgrave-Windows.zip, unzip it and run Spellgrave.exe. Older versions update by themselves.

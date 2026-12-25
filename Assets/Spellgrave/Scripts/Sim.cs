@@ -131,7 +131,9 @@ namespace Spellgrave
 
         // ---------- numbers ----------
         public int Lv(Sk s) => H.sk[(int)s]; public bool Has(Fu f) => H.fu[(int)f];
-        bool banner; float Power() { float p = S.power * H.D.might; if (H.cls == Cls.Warlock) p *= 1.3f; if (H.cls == Cls.Barbarian) p *= 1 + .7f * S.strength * Math.Max(On(Fl.RageAlways) ? .5f : 0, 1 - H.hp / H.max); if (H.cls == Cls.Ranger && (Len(H.vx, H.vz) > 2 || On(Fl.AlwaysMoving))) p *= 1 + .25f * S.strength; if (banner) p *= Lv(Sk.Banner) > 3 ? 1.4f : 1.25f; if (H.cry > 0) p *= 1.3f; if (mightT > 0) p *= 1.2f; if (dashMight > 0) p *= 2; if (demonT > 0) p *= 1.5f; return p; }
+        /// <summary>The Warlock and the Necromancer live off dying enemies, so tough enemies starve them. From Torment on their damage grows with the difficulty.</summary>
+        float Deep => (float)Math.Pow(Math.Max(1, level.hp / 2), .4);
+        bool banner; float Power() { float p = S.power * H.D.might; if (H.cls == Cls.Warlock) p *= 1.3f; if (H.cls == Cls.Warlock || H.cls == Cls.Necromancer) p *= Deep; if (H.cls == Cls.Barbarian) p *= 1 + .7f * S.strength * Math.Max(On(Fl.RageAlways) ? .5f : 0, 1 - H.hp / H.max); if (H.cls == Cls.Ranger && (Len(H.vx, H.vz) > 2 || On(Fl.AlwaysMoving))) p *= 1 + .25f * S.strength; if (banner) p *= Lv(Sk.Banner) > 3 ? 1.4f : 1.25f; if (H.cry > 0) p *= 1.3f; if (mightT > 0) p *= 1.2f; if (dashMight > 0) p *= 2; if (demonT > 0) p *= 1.5f; return p; }
         public float DashMax => 2.4f * S.dash; public float Speed => H.D.speed * S.speed * (H.chill > 0 ? .62f : 1);
         bool Ready(Sk s) => H.sk[(int)s] > 0 && H.cd[(int)s] <= 0; void Cool(Sk s, float v) { int i = (int)s; H.cd[i] = v * S.haste * S.skC[i] * (hasteT > 0 ? .8f : 1); if (s == Sk.Drain) return; if (R() < Math.Min(.6f, S.echo + S.skE[i])) H.cd[i] = Math.Min(H.cd[i], .2f); Trigger(Tr.Cast, s); }
         void Pay(float v) { if (H.cls != Cls.Warlock || god || demonT > 0) return; if (On(Fl.CheapSpells)) v *= .5f; H.hp = Math.Max(Math.Min(H.hp, 20), H.hp - v * .55f); }
