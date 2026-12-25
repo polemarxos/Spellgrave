@@ -11,7 +11,7 @@ namespace Spellgrave
 /// <summary>An item's painted tile. The frame shows its quality; a picture still in the dark is not found yet.</summary>
         void GearIcon(Rect r, int hero, int slot, int kind, bool owned = true, bool bright = false)
         {
-            if (icons.TryGetValue($"gt_{hero}_{slot}_{kind}", out var t)) { GUI.color = owned ? Color.white : new Color(.2f, .17f, .25f, .95f); GUI.DrawTexture(r, t, ScaleMode.ScaleToFit, true); GUI.color = Color.white; } if (bright) Edge(new Rect(r.x - 4 * S, r.y - 4 * S, r.width + 8 * S, r.height + 8 * S), Moon);
+            if (icons.TryGetValue($"gt_{hero}_{slot}_{kind}", out var t)) { Ink = owned ? Color.white : new Color(.2f, .17f, .25f, .95f); GUI.DrawTexture(r, t, ScaleMode.ScaleToFit, true); Ink = Color.white; } if (bright) Edge(new Rect(r.x - 4 * S, r.y - 4 * S, r.width + 8 * S, r.height + 8 * S), Moon);
         }
         /// <summary>"gear:hero:slot:kind" or the name of an icon.</summary>
         void NewsIcon(Rect r, string n, Color c) { if (n.StartsWith("gear:")) { var p = n.Split(':'); GearIcon(r, int.Parse(p[1]), int.Parse(p[2]), int.Parse(p[3])); } else Icon(r, n, c); }
@@ -19,7 +19,7 @@ namespace Spellgrave
         void GearPage()
         {
             int c = g.sel; var d = ClassDef.All[c]; var own = Bag.Of(c); int worn = Bag.WornKind(c, slot); if (kind < 0) kind = worn >= 0 ? worn : 0; var col = Art.Ui(d.color); Bag.Seen(c);
-            GUI.color = new Color(.07f, .03f, .1f, .55f); GUI.DrawTexture(new Rect(X(700, 0, 0, 0).x, 0, Screen.width, Screen.height), Texture2D.whiteTexture); GUI.color = Color.white;
+            Ink = new Color(.07f, .03f, .1f, .55f); GUI.DrawTexture(new Rect(X(700, 0, 0, 0).x, 0, Screen.width, Screen.height), Texture2D.whiteTexture); Ink = Color.white;
             Txt(X(60, 30, 640, 100), d.name, 84, col, 2); Txt(X(64, 132, 600, 34), $"{Bag.Count(c)} of {Gear.Total} items found", 25, Moon); if (Btn(X(60, 940, 64, 64), "<", false, 34)) { Turn(-1); return; } if (Btn(X(134, 940, 64, 64), ">", false, 34)) { Turn(1); return; } Txt(X(214, 940, 300, 64), "Other heroes", 23, Dim, 0, TextAnchor.MiddleLeft);
             SoulsAt(740, 38, Pref.Souls, 40); Icon(X(1030, 40, 44, 44), "i_dust", Art.Ui(0x9fe0c0)); Txt(X(1084, 34, 90, 52), Bag.Dust(c).ToString(), 40, Moon, 1); Txt(X(1084 + 26 * Bag.Dust(c).ToString().Length, 48, 260, 40), "Gravedust", 24, Dim); if (Btn(X(1680, 34, 180, 60), "Back", true, 28)) { g.page = Page.None; return; }
             for (int s = 0; s < 7; s++) { float x = 740 + s * 161; var r = X(x, 112, 150, 158); bool on = s == slot, hv = Over(r); int k = Bag.WornKind(c, s); Fill(r, on ? Art.Ui(0x5a3468) : hv ? Art.Ui(0x44265a) : new Color(Plum.r, Plum.g, Plum.b, .95f)); if (on) Edge(r, Moon); if (k >= 0) { GearIcon(X(x + 25, 122, 100, 100), c, s, k); Txt(X(x + 25, 187, 89, 30), own[s * Gear.Wide + k].lv.ToString(), 21, Moon, 1, TextAnchor.LowerRight); } else { GearIcon(X(x + 25, 122, 100, 100), c, s, 0, false); } Txt(X(x, 228, 150, 36), Gear.SlotName[s], 22, on ? Moon : Dim, 1, TextAnchor.MiddleCenter); if (Hit(r)) { slot = s; int w = Bag.WornKind(c, s); if (w >= 0) kind = w; rollItem = null; g.sound.Play("click", .6f); } }

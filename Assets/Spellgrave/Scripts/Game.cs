@@ -21,7 +21,7 @@ namespace Spellgrave
             var c = new GameObject("Camera"); cam = c.AddComponent<Camera>(); c.AddComponent<AudioListener>(); cam.fieldOfView = 38; cam.nearClipPlane = 1; cam.farClipPlane = 170; cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Art.Ui(0x2b1b3d); cam.allowHDR = true; cam.renderingPath = RenderingPath.Forward; post = c.AddComponent<Post>();
             var l = new GameObject("Sun"); sun = l.AddComponent<Light>(); sun.type = LightType.Directional; sun.color = Art.Ui(0xffa862); sun.intensity = .97f; sun.shadows = LightShadows.Soft; sun.shadowStrength = .88f; sun.shadowBias = .04f; sun.shadowNormalBias = .3f; l.transform.rotation = Quaternion.LookRotation(new Vector3(19, -24, 9));
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight; RenderSettings.ambientSkyColor = Art.Ui(0x6f72b2); RenderSettings.ambientEquatorColor = Art.Ui(0x565280); RenderSettings.ambientGroundColor = Art.Ui(0x392939); RenderSettings.fog = false; RenderSettings.skybox = null;
-            sound = gameObject.AddComponent<Sound>(); fx = new FxView(); fx.onSay = Say; fx.onSnd = sound.Play; world = new WorldView(); hud = new Hud(this); sel = Mathf.Clamp(Pref.Class, 0, 7); if (!Unlocked((Cls)sel)) sel = 0; Pref.Apply(this); bool auto = Array.IndexOf(Environment.GetCommandLineArgs(), "-autotest") >= 0; Cloud.Off = auto; gameObject.AddComponent<Cloud>(); if (Phone.On) Phone.Setup(); if (PlayerPrefs.GetInt("lost", 0) > 0) { Pref.Souls += PlayerPrefs.GetInt("lost"); PlayerPrefs.DeleteKey("lost"); Pref.Save(); } ToMenu(); Updater.Begin(this);
+            sound = gameObject.AddComponent<Sound>(); fx = new FxView(); fx.onSay = Say; fx.onSnd = sound.Play; world = new WorldView(); hud = new Hud(this); sel = Mathf.Clamp(Pref.Class, 0, 7); if (!Unlocked((Cls)sel)) sel = 0; Pref.Apply(this); bool auto = Array.IndexOf(Environment.GetCommandLineArgs(), "-autotest") >= 0; Cloud.Off = auto; gameObject.AddComponent<Cloud>(); if (Phone.On) Phone.Setup(); StartCoroutine(LookAtDot()); if (PlayerPrefs.GetInt("lost", 0) > 0) { Pref.Souls += PlayerPrefs.GetInt("lost"); PlayerPrefs.DeleteKey("lost"); Pref.Save(); } ToMenu(); Updater.Begin(this);
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-autotest") >= 0) gameObject.AddComponent<AutoTest>();
         }
         /// <summary>Other progress has been loaded from the account.</summary>
@@ -120,7 +120,12 @@ namespace Spellgrave
             else { var H = sim.H; float b = sim.boss != null && sim.won <= 0 ? .34f : 0, z = sim.boss != null ? 1.12f : 1, ax = H.x + H.vx * .1f, az = H.z + H.vz * .1f; if (b > 0) { ax += Mathf.Clamp((sim.boss.x - H.x) * b, -6, 6); az += Mathf.Clamp((sim.boss.z - H.z) * b, -4.5f, 4.5f); } if (Phone.On) z *= .87f; p = new Vector3(ax, 24.5f * z, az - 16.5f * z); l = new Vector3(ax, .8f, az + .6f); }
             float q = snap ? 1 : 1 - Mathf.Exp(-dt * (mode == Mode.Menu ? 3 : 7)); cp = Vector3.Lerp(cp, p, q); ct = Vector3.Lerp(ct, l, q); float s = fx.shake * fx.shake * .5f; cam.transform.position = cp + new Vector3(UnityEngine.Random.Range(-s, s), UnityEngine.Random.Range(-s, s), UnityEngine.Random.Range(-s, s)); cam.transform.LookAt(ct);
         }
-        void OnGUI() { hud?.OnGUI(); }
+        void OnGUI() { hud?.OnGUI(); if (hud != null && hud.dot && Event.current.type == EventType.Repaint) { GUI.color = new Color(.5f, .5f, .5f, 1); GUI.DrawTexture(hud.Dot, Texture2D.whiteTexture); GUI.color = Color.white; } }
+        /// <summary>Looks at the grey dot: 128 is right, about 188 means that this device shows menu colours too pale.</summary>
+        System.Collections.IEnumerator LookAtDot()
+        {
+            for (int k = 0; k < 2; k++) { for (int i = 0; i < (k == 0 ? 2 : 40); i++) yield return null; hud.dot = true; yield return null; yield return new WaitForEndOfFrame(); var t = ScreenCapture.CaptureScreenshotAsTexture(); hud.dot = false; var c = t.GetPixel(3, 3); Destroy(t); bool grey = Mathf.Abs(c.r - c.g) < .05f && Mathf.Abs(c.g - c.b) < .05f; if (grey && c.r > .4f && c.r < .85f) Hud.Pale = c.r > .62f; Debug.Log($"[Menu] grey dot {c.r:0.00}, pale {Hud.Pale}"); }
+        }
     }
 
     [RequireComponent(typeof(Camera))]
