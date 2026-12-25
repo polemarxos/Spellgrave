@@ -80,7 +80,7 @@ namespace Spellgrave
         static Cl Clip(string k) => k == "atk" || k == "charge" || k == "cross" ? Cl.Atk : k == "lines" ? Cl.Long : k == "summon" ? Cl.Summon : Cl.Cast;
         bool p3; void BossAI(Enemy e, float dt, float d, float aim)
         {
-            if (e.ty == Ty.First) FirstAI(e);
+            if (e.ty == Ty.First) FirstAI(e, dt);
             e.wx = e.wz = 0; bool mb = e.T.mini, p2 = e.hp < e.max * .5f && !mb; if (!mb && e.ty != Ty.First && Abyss >= 15 && !p3 && e.hp < e.max * .22f) { p3 = true; fx.Say("It will not die quietly"); fx.Snd("roar", .9f); e.job = null; e.cd = .2f; e.next = "summon"; fx.Shake(1); } float hurry = p3 ? 3.2f : load.diff == 0 ? 1 : load.diff >= 2 ? 2 : 1.3f; if (p2 && !e.p2 && e.ty != Ty.First) { e.p2 = true; fx.Say(load.map == 0 ? "The graves answer" : load.map == 1 ? "The cold bites deeper" : "The forge roars"); fx.Snd("roar", .8f); e.job = null; e.cd = .4f; e.next = "summon"; fx.Shake(.8f); }
             if (e.job == null)
             {

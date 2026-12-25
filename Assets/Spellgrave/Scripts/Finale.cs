@@ -37,8 +37,9 @@ namespace Spellgrave
         }
         float gx, gz;
         /// <summary>He borrows the magic of his three pupils, one after the other, and then uses all of it.</summary>
-        void FirstAI(Enemy e)
+        void FirstAI(Enemy e, float dt)
         {
+            e.ct2 = Math.Max(0, e.ct2 - e.max * dt / 75); // hits that come too fast lose most of their force, so the fight lasts
             float k = e.hp / e.max; int want = k > .7f ? 0 : k > .42f ? 1 : k > .16f ? 2 : 3; if (want <= firstAt) return; firstAt = want; if (want > 0) e.p2 = true; string[] say = { "", "The Winter King's cold", "The Forge Lord's fire", "The unfinished spell" }, sub = { "", "He learned it from his pupil", "The ground burns", "He says the last words" }; fx.Say(say[want], sub[want]); fx.Snd("roar", .9f); fx.Shake(1); e.job = null; e.cd = .5f; e.next = want == 3 ? "sign" : "summon"; fx.Ring(e.x, e.z, 1, 16, .9f, FirstCol, 2); if (want == 3) p3 = true;
         }
     }
