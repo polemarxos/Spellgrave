@@ -32,11 +32,11 @@ namespace Spellgrave
             var o = new List<(string, string, string, int)>(); var r = s.info; if (r.time == 0) { r.time = s.t; r.kills = s.kills; r.level = s.H.lv; r.hp = s.H.hp; r.souls = (int)s.souls; } Souls += r.souls; int c = (int)r.cls; if (r.kills > Kills(r.cls)) S("k" + c, r.kills); if ((int)r.time > BestTime(r.cls)) S("t" + c, (int)r.time);
             if (r.win)
             {
-                bool[] had = { SkinOpen(c, 1), SkinOpen(c, 2), SkinOpen(c, 3) }; S("w2_" + c, Wins(c) + 1); if (r.diff > Best(c)) S("d2_" + c, r.diff); for (int k = 1; k < 4; k++) if (!had[k - 1] && SkinOpen(c, k)) o.Add(("p_area", "New colours: " + SkinName[k], "For the " + ClassDef.All[c].name + ", in the menu", SkinCol[k]));
-                if (!Necro) { Necro = true; o.Add(("s_bones", "New hero: the Necromancer", "Raises an army of the fallen", 0x5fe0d8)); } if (r.map < 2 && !MapOpen(r.map + 1)) { S("open" + (r.map + 1), 0); o.Add(("e_shrine", "New map: " + MapDef.All[r.map + 1].name, MapDef.All[r.map + 1].text, 0x8ac8ff)); }
+                bool[] had = { SkinOpen(c, 1), SkinOpen(c, 2), SkinOpen(c, 3) }; S("w2_" + c, Wins(c) + 1); if (r.diff > Best(c)) S("d2_" + c, r.diff); for (int k = 1; k < 4; k++) if (!had[k - 1] && SkinOpen(c, k)) o.Add(("x_paint", "New colours: " + SkinName[k], "For the " + ClassDef.All[c].name + ", in the menu", SkinCol[k]));
+                if (!Necro) { Necro = true; o.Add(("s_bones", "New hero: the Necromancer", "Raises an army of the fallen", 0x5fe0d8)); } if (r.map < 2 && !MapOpen(r.map + 1)) { S("open" + (r.map + 1), 0); o.Add(("m_" + (r.map + 1), "New map: " + MapDef.All[r.map + 1].name, MapDef.All[r.map + 1].text, 0x8ac8ff)); }
                 if (r.diff >= Open(r.map)) { S("open" + r.map, r.diff + 1); var d = Abyss.Level(r.diff + 1); o.Add(("s_dread", (r.diff >= 4 ? "Deeper: " : "New difficulty: ") + d.name, $"On {MapDef.All[r.map].name}. {d.souls:0.#} times the souls", d.color)); }
             }
-            for (int i = 0; i < FeatDef.All.Length; i++) { var f = FeatDef.All[i]; if (Feat(i) || !f.test(r)) continue; S("feat" + i, 1); Souls += f.souls; CharmDef ch = null; foreach (var q in CharmDef.All) if (f.charm == q.id) ch = q; o.Add((ch != null ? ch.icon : "feat", "Achievement: " + f.name, $"+{f.souls} souls" + (ch != null ? $" and the charm {ch.name}" : ""), 0xffc46a)); }
+            for (int i = 0; i < FeatDef.All.Length; i++) { var f = FeatDef.All[i]; if (Feat(i) || !f.test(r)) continue; S("feat" + i, 1); Souls += f.souls; CharmDef ch = null; foreach (var q in CharmDef.All) if (f.charm == q.id) ch = q; o.Add((ch != null ? ch.icon : (Resources.Load<Texture2D>("Icons/a_" + i) != null ? "a_" + i : "feat"), "Achievement: " + f.name, $"+{f.souls} souls" + (ch != null ? $" and the charm {ch.name}" : ""), 0xffc46a)); }
             Save(); return o;
         }
         public static void Apply(Game g)

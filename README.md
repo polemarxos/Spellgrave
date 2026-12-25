@@ -1,6 +1,6 @@
 # Spellgrave
 
-A PC horde-survival game. Survive fifteen minutes of the night, then face the boss. Eight heroes, each with six skills, three fusions, five talents and 56 pieces of gear of his own, three maps, mini-bosses with relics, map events, permanent upgrades, five difficulties, the endless Abyss below them, and 24 achievements. Talent, event and charm icons by game-icons.net (CC BY 3.0);
+A PC horde-survival game. Survive fifteen minutes of the night, then face the boss. Eight heroes, each with six skills, three fusions, five talents and 56 pieces of gear of his own, three maps, mini-bosses with relics, map events, permanent upgrades, five difficulties, the endless Abyss below them, and 24 achievements.
 
 **Heroes:** Mage, Knight, Rogue, Warlock, Barbarian, Ranger, and the Necromancer (unlocked by beating the Grave Caller).
 
