@@ -174,7 +174,7 @@ namespace Spellgrave
             new EnemyDef { name = "The Frost Thane", hp = 1650, sp = 3.2f, dmg = 24, r = 1.3f, sc = 2.1f, reach = 3.6f, wind = .6f, boss = true, mini = true, pool = new[] { "lines", "charge", "ring" }, mesh = "barbarian", tex = "raider", rim = 0x5ab0ff, clips = Boss("Walking_A", "Dualwield_Melee_Attack_Chop") },
             new EnemyDef { name = "Mother of Cinders", hp = 1700, sp = 3.4f, dmg = 25, r = 1.4f, sc = 1.55f, reach = 3.6f, wind = .6f, boss = true, mini = true, fly = true, pool = new[] { "bullets", "lava", "charge" }, skel = "drake", mesh = "drake", tex = "atlas", rim = 0xff7a20, clips = new[] { "Fast_Flying", "Flying_Idle", "Death", "HitReact", "Headbutt", "Flying_Idle", "Headbutt", "Headbutt", "Headbutt" } },
             new EnemyDef { name = "Ironmask", hp = 1750, sp = 3.1f, dmg = 26, r = 1.3f, sc = 2.1f, reach = 3.6f, wind = .6f, boss = true, mini = true, pool = new[] { "cross", "charge", "wave" }, mesh = "knight", tex = "cinder", rim = 0xff5a14, clips = Boss("Walking_A", Chop2) },
-            new EnemyDef { name = "The First Mage", hp = 1.7f, sp = 2.8f, dmg = 34, r = 1.7f, sc = 2.7f, reach = 4.6f, wind = .7f, boss = true, mesh = "mage", tex = "first", rim = 0xb48aff, clips = Boss("Walking_A", "2H_Melee_Attack_Slice") },
+            new EnemyDef { name = "The First Mage", hp = 1.7f, sp = 2.8f, dmg = 34, r = 1.5f, sc = 2, reach = 4.4f, wind = .7f, boss = true, mesh = "mage", tex = "first", rim = 0xb48aff, clips = Boss("Walking_A", "2H_Melee_Attack_Slice") },
         };
         public static EnemyDef Of(Ty t) => All[(int)t];
     }
