@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Spellgrave
 {
     public enum Mode { Menu, Play, Pick, Pause, End }
-    public enum Page { None, Upgrades, Feats, Gear }
+    public enum Page { None, Upgrades, Feats, Gear, Account, Daily, Collection }
 
     public class Game : MonoBehaviour
     {
@@ -21,9 +21,13 @@ namespace Spellgrave
             var c = new GameObject("Camera"); cam = c.AddComponent<Camera>(); c.AddComponent<AudioListener>(); cam.fieldOfView = 38; cam.nearClipPlane = 1; cam.farClipPlane = 170; cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Art.Ui(0x2b1b3d); cam.allowHDR = true; cam.renderingPath = RenderingPath.Forward; post = c.AddComponent<Post>();
             var l = new GameObject("Sun"); sun = l.AddComponent<Light>(); sun.type = LightType.Directional; sun.color = Art.Ui(0xffa862); sun.intensity = .97f; sun.shadows = LightShadows.Soft; sun.shadowStrength = .88f; sun.shadowBias = .04f; sun.shadowNormalBias = .3f; l.transform.rotation = Quaternion.LookRotation(new Vector3(19, -24, 9));
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight; RenderSettings.ambientSkyColor = Art.Ui(0x6f72b2); RenderSettings.ambientEquatorColor = Art.Ui(0x565280); RenderSettings.ambientGroundColor = Art.Ui(0x392939); RenderSettings.fog = false; RenderSettings.skybox = null;
-            sound = gameObject.AddComponent<Sound>(); fx = new FxView(); fx.onSay = Say; fx.onSnd = sound.Play; world = new WorldView(); hud = new Hud(this); sel = Mathf.Clamp(Pref.Class, 0, 7); if (!Unlocked((Cls)sel)) sel = 0; Pref.Apply(this); ToMenu(); Updater.Begin(this);
+            sound = gameObject.AddComponent<Sound>(); fx = new FxView(); fx.onSay = Say; fx.onSnd = sound.Play; world = new WorldView(); hud = new Hud(this); sel = Mathf.Clamp(Pref.Class, 0, 7); if (!Unlocked((Cls)sel)) sel = 0; Pref.Apply(this); bool auto = Array.IndexOf(Environment.GetCommandLineArgs(), "-autotest") >= 0; Cloud.Off = auto; gameObject.AddComponent<Cloud>(); ToMenu(); Updater.Begin(this);
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-autotest") >= 0) gameObject.AddComponent<AutoTest>();
         }
+        /// <summary>Other progress has been loaded from the account.</summary>
+        public void Reload() { sel = Mathf.Clamp(Pref.Class, 0, 7); if (!Unlocked((Cls)sel)) sel = 0; if (mode == Mode.Menu) Scene(); }
+        /// <summary>The try counts from the moment it starts.</summary>
+        public void PlayDaily(Daily d) { if (Pref.DailyDone) return; int own = Pref.Class; Pref.DailyStart(); Play(d.cls, d.day * 7919 + 13, d.load); Pref.Class = own; Say(d.rule.name, d.rule.text); }
         public void Say(string a, string b) { msgA = a; msgB = b; msgT = 2.8f; }
         /// <summary>Light, sky and mist of a map.</summary>
         void Look(int map)
@@ -53,18 +57,27 @@ namespace Spellgrave
         {
             if (held) return; float dt = Mathf.Min(Time.unscaledDeltaTime, .05f); Keys(); int n = Mathf.Max(1, Mathf.CeilToInt(dt / (1 / 60f) - .01f)); for (int i = 0; i < n; i++) Step(dt / n); Draw(dt);
         }
-        static bool Key(params KeyCode[] k) { foreach (var q in k) if (Input.GetKeyDown(q)) return true; return false; } float padX; int focus = -1; public int Focus => focus;
+        static bool Key(params KeyCode[] k) { foreach (var q in k) if (Input.GetKeyDown(q)) return true; return false; } float padX; int focus = -1; public int Focus => focus; public bool pad; Vector3 mouse; int held1, held2; float again;
+        int Dir(float v, float d) => Mathf.Abs(v) > .55f ? (int)Mathf.Sign(v) : Mathf.Abs(d) > .5f ? (int)Mathf.Sign(d) : 0;
         void Keys()
         {
             float lx = Input.GetAxisRaw("Pad LX") + Input.GetAxisRaw("Pad DX"); int nav = Mathf.Abs(lx) > .5f && Mathf.Abs(padX) <= .5f ? (int)Mathf.Sign(lx) : 0; padX = lx; bool ok = Key(KeyCode.JoystickButton0);
-            if (mode == Mode.Menu && page != Page.None) { if (Key(KeyCode.Escape, KeyCode.JoystickButton1)) { page = Page.None; return; } } else if (mode == Mode.Menu && !settings) { if (Key(KeyCode.RightArrow, KeyCode.D) || nav > 0) Select(sel + 1); if (Key(KeyCode.LeftArrow, KeyCode.A) || nav < 0) Select(sel - 1); if ((Key(KeyCode.Return, KeyCode.Space) || ok) && Unlocked((Cls)sel)) { Play((Cls)sel); return; } }
+            // the last thing touched decides: gamepad or mouse
+            int hx = Dir(Input.GetAxisRaw("Pad LX"), Input.GetAxisRaw("Pad DX")), hy = Dir(-Input.GetAxisRaw("Pad LY"), -Input.GetAxisRaw("Pad DY")); if (hx != 0 || hy != 0 || ok || Key(KeyCode.JoystickButton1, KeyCode.JoystickButton4, KeyCode.JoystickButton5)) { pad = true; mouse = Input.mousePosition; } else if ((Input.mousePosition - mouse).sqrMagnitude > 60 || Input.GetMouseButtonDown(0)) { pad = false; mouse = Input.mousePosition; }
+            if (pad && (mode == Mode.Menu || mode == Mode.Pause || settings || mode == Mode.End && modeT > .8f))
+            {
+                if (hx != 0) hy = 0; if (hx != held1 || hy != held2) { again = .42f; if (hx != 0 || hy != 0) hud.Move(hx, hy); } else if ((hx != 0 || hy != 0) && (again -= Time.unscaledDeltaTime) < 0) { again = .13f; hud.Move(hx, hy); } held1 = hx; held2 = hy; if (ok) hud.Press(); if (settings && Key(KeyCode.JoystickButton1)) { settings = false; return; }
+                int lr = Key(KeyCode.JoystickButton5) ? 1 : Key(KeyCode.JoystickButton4) ? -1 : 0; if (lr != 0 && mode == Mode.Menu && !settings) { if (page == Page.Gear) hud.Turn(lr); else if (page == Page.None) Select(sel + lr); }
+            } else { held1 = hx; held2 = hy; }
+            if (page == Page.Account && mode == Mode.Menu) { if (Key(KeyCode.Escape, KeyCode.JoystickButton1) && Cloud.I.step != Cloud.Step.Key && !Cloud.I.busy) page = Page.None; return; }
+            if (mode == Mode.Menu && page != Page.None) { if (Key(KeyCode.Escape, KeyCode.JoystickButton1)) { page = Page.None; return; } } else if (mode == Mode.Menu && !settings) { if (Key(KeyCode.RightArrow, KeyCode.D)) Select(sel + 1); if (Key(KeyCode.LeftArrow, KeyCode.A)) Select(sel - 1); if (Key(KeyCode.Return, KeyCode.Space) && Unlocked((Cls)sel)) { Play((Cls)sel); return; } }
             else if (mode == Mode.Pick) { if (modeT > .25f) { for (int i = 0; i < cards.Count; i++) if (Key(KeyCode.Alpha1 + i, KeyCode.Keypad1 + i)) { Pick(i); return; } if (nav != 0 || Key(KeyCode.RightArrow, KeyCode.LeftArrow, KeyCode.D, KeyCode.A)) { int d = nav != 0 ? nav : Key(KeyCode.RightArrow, KeyCode.D) ? 1 : -1; focus = focus < 0 ? (d > 0 ? 0 : cards.Count - 1) : (focus + d + cards.Count) % cards.Count; } if (Key(KeyCode.R, KeyCode.JoystickButton3)) Reroll(); if (focus >= 0 && (ok || Key(KeyCode.Return, KeyCode.Space))) { Pick(focus); return; } } }
-            else if (mode == Mode.End) { if (modeT > .8f && (ok || Key(KeyCode.Return))) { Play(sim.H.cls); return; } }
+            else if (mode == Mode.End) { if (modeT > .8f && Key(KeyCode.Return)) { if (sim.load.daily != null) { ToMenu(); page = Page.Daily; } else Play(sim.H.cls); return; } }
             if (Key(KeyCode.Escape, KeyCode.P, KeyCode.JoystickButton7)) { if (settings) settings = false; else if (mode == Mode.Play) mode = Mode.Pause; else if (mode == Mode.Pause) mode = Mode.Play; else if (mode == Mode.End) ToMenu(); }
             if (Key(KeyCode.F11)) Pref.Full = !Pref.Full;
             if (mode == Mode.Play && !settings)
             {
-                float x = Input.GetAxisRaw("Pad LX"), z = -Input.GetAxisRaw("Pad LY"); if (x * x + z * z < .06f) x = z = 0; if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) x += 1; if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) x -= 1; if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) z += 1; if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) z -= 1; sim.ix = x; sim.iz = z; if (Key(KeyCode.Space) || ok || Key(KeyCode.JoystickButton5)) sim.Dash();
+                float x = Input.GetAxisRaw("Pad LX"), z = Input.GetAxisRaw("Pad LY"); if (x * x + z * z < .06f) x = z = 0; if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) x += 1; if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) x -= 1; if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) z += 1; if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) z -= 1; sim.ix = x; sim.iz = z; if (Key(KeyCode.Space) || ok || Key(KeyCode.JoystickButton5)) sim.Dash();
             }
         }
         void OnApplicationFocus(bool f) { if (!f && mode == Mode.Play && !held) mode = Mode.Pause; }
@@ -85,7 +98,7 @@ namespace Spellgrave
             if (mode == Mode.Menu) at = Lineup(d); else
             {
                 at = new Vector3(H.x, 0, H.z); var r = world.rigs[(int)H.cls]; float v = Mathf.Sqrt(H.vx * H.vx + H.vz * H.vz), rate = 1, y = 0; if (H.dead > 0) r.Play("die"); else if (sim.won > 0) r.Play("cheer"); else if (H.dash > 0) { r.Play(H.leap ? "leap" : "dash", .05f); rate = r.Dur / (H.leap ? .42f : .3f); if (H.leap) y = Mathf.Sin(Mathf.Clamp01(1 - H.dash / .34f) * Mathf.PI) * 1.9f; } else if (H.spin > 0) { r.Play("spin", .1f); rate = 2.2f; } else r.Play(v > .8f ? "run" : "idle"); if (r.clip == "run") rate = Mathf.Clamp(v / (r.Foot * 1.12f), .7f, 1.7f);
-                r.Tick(d, rate); var m = WorldView.HeroAt(H.x, y, H.z, H.rot); var hand = r.Hand(m); H.hx = hand.x; H.hy = hand.y; H.hz = hand.z; if (sim.demonT > 0) m *= Matrix4x4.Scale(Vector3.one * 1.3f); r.Draw(m, sim.demonT > 0 ? new Vector4(1, .06f, .03f, .5f) : H.chill > 0 ? new Vector4(.3f, .6f, 1, .3f) : Vector4.zero, H.flash * .25f); if (sim.ward > 0) fx.Mark(0, H.x, H.z, 1.3f, Art.Hex(0x9fd8ff, 1.5f), .35f + .5f * sim.ward / sim.wardMax); if (armed[(int)H.cls] >= 6 && live && UnityEngine.Random.value < dt * 22) fx.Part(hand.x, hand.y, hand.z, UnityEngine.Random.Range(-.5f, .5f), 1.2f, UnityEngine.Random.Range(-.5f, .5f), .6f, .22f, SetCol(H.cls), 1.7f, -.3f, 0, 1, false); fx.Mark(0, H.x, H.z, 1.05f, Art.Hex(H.D.color), .75f); if (H.cls == Cls.Knight && H.block <= 0 && H.dead <= 0) fx.Mark(0, H.x, H.z, 1.45f, Art.Hex(0xbfd8ff, 1.4f), .5f);
+                r.Tick(d, rate); var m = WorldView.HeroAt(H.x, y, H.z, H.rot); var hand = r.Hand(m); H.hx = hand.x; H.hy = hand.y; H.hz = hand.z; if (sim.demonT > 0) m *= Matrix4x4.Scale(Vector3.one * 1.3f); r.Draw(m, sim.demonT > 0 ? new Vector4(1, .06f, .03f, .5f) : H.chill > 0 ? new Vector4(.3f, .6f, 1, .3f) : Vector4.zero, H.flash * .25f); if (sim.ward > 0) fx.Mark(0, H.x, H.z, 1.3f, Art.Hex(0x9fd8ff, 1.5f), .35f + .5f * sim.ward / sim.wardMax); if (Item.Quality(armed[(int)H.cls]) == Q.Legendary && live && UnityEngine.Random.value < dt * 22) fx.Part(hand.x, hand.y, hand.z, UnityEngine.Random.Range(-.5f, .5f), 1.2f, UnityEngine.Random.Range(-.5f, .5f), .6f, .22f, SetCol(H.cls), 1.7f, -.3f, 0, 1, false); fx.Mark(0, H.x, H.z, 1.05f, Art.Hex(H.D.color), .75f); if (H.cls == Cls.Knight && H.block <= 0 && H.dead <= 0) fx.Mark(0, H.x, H.z, 1.45f, Art.Hex(0xbfd8ff, 1.4f), .5f);
                 foreach (var b in H.beams) if (live) fx.Beam(new Vector3(b.x, 1.2f * b.sc, b.z), hand, 0xff3a5a, clock);
                 world.Draw(sim, fx, clock);
             }

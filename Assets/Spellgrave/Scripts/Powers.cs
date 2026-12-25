@@ -52,7 +52,7 @@ namespace Spellgrave
         }
         void Rise(float hp, string a, string b) { H.hp = H.max * hp; H.inv = 2.5f; src = "Second Life"; fx.Ring(H.x, H.z, 1, 16, .9f, 0xffd27a, 2); fx.Say(a, b); fx.Snd("chime", 1); Explode(H.x, H.z, 9, 120, kb: 16); }
 
-        public List<Card> RelicCards() { var r = new List<Card>(); var o = new List<int>(); for (int i = 0; i < RelicDef.All.Length; i++) if (!relics.Contains(i)) o.Add(i); while (r.Count < 3 && o.Count > 0) { int k = rng.Next(o.Count), i = o[k]; o.RemoveAt(k); var d = RelicDef.All[i]; r.Add(new Card { name = d.name, tag = "Relic, for this run", text = d.perk.text, color = d.color, icon = d.icon, go = () => { relics.Add(i); Calc(); if (H.charges < MaxDash && d.name == "Second Shadow") H.charges++; } }); } return r; }
+        public List<Card> RelicCards() { var r = new List<Card>(); var o = new List<int>(); for (int i = 0; i < RelicDef.All.Length; i++) if (!relics.Contains(i)) o.Add(i); while (r.Count < 3 && o.Count > 0) { int k = rng.Next(o.Count), i = o[k]; o.RemoveAt(k); var d = RelicDef.All[i]; r.Add(new Card { name = d.name, tag = "Relic, for this run", text = d.perk.text, color = d.color, icon = d.icon, go = () => { relics.Add(i); info.relics.Add(i); Calc(); if (H.charges < MaxDash && d.name == "Second Shadow") H.charges++; } }); } return r; }
 
         // ---------- mini-bosses ----------
         public Enemy mini, mini2; int minis;

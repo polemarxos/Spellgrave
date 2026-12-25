@@ -25,12 +25,26 @@ namespace Spellgrave
         public static bool SkinOpen(int c, int k) => k == 0 || (k == 1 && Wins(c) >= 1) || (k == 2 && Wins(c) >= 3) || (k == 3 && Best(c) >= 1); public static readonly string[] SkinName = { "First colours", "Dusk", "Verdant", "Royal" }, SkinHow = { "", "Win once with this hero", "Win three times with this hero", "Win on Cruel with this hero" }; public static readonly int[] SkinCol = { 0xf3e6d0, 0x8a6ad8, 0x6ac86a, 0xffd45a };
         static readonly Vector4[] Shift = { new Vector4(0, 1, 1, 0), new Vector4(.42f, .85f, .72f, 1), new Vector4(.2f, 1.05f, .95f, 1), new Vector4(.72f, 1.25f, 1.12f, 1) }; public static Vector4 SkinVec(int c) => Shift[Mathf.Clamp(Skin(c), 0, 3)];
 
+        // ---- records and the collection ----
+        public static int Runs(int c) => G("runs" + c, 0); public static int AllKills(int c) => G("sum" + c, 0); public static int TopLevel(int c) => G("lv" + c, 0); public static int TopSouls(int c) => G("ts" + c, 0); public static int Slain(int ty) => G("by" + ty, 0); public static bool RelicSeen(int i) => G("rel" + i, 0) == 1;
+        // ---- the daily run: one try a day, a longer streak pays more ----
+        public static bool DailyDone => G("day", -1) >= Daily.Today; public static bool DailyWon => G("dayWin", 0) == 1; public static int DailyPaid => G("dayPay", 0); public static int Streak => G("day", -1) >= Daily.Today - 1 ? G("dayN", 0) : 0; public static void DailyStart() { S("dayN", Streak + 1); S("day", Daily.Today); S("dayPay", 0); S("dayWin", 0); Save(); }
+        /// <summary>1,500 souls for a win, less for a shorter night, and 10% more for every day in a row, up to double.</summary>
+        public static int DailyPay(bool win, float time, int streak = -1) => Mathf.RoundToInt((win ? 1500 : 900 * Mathf.Clamp01(time / 900)) * (1 + .1f * Mathf.Min(10, Mathf.Max(0, (streak < 0 ? Streak : streak) - 1))) / 10) * 10;
+        /// <summary>Every key that is progress. Sound, graphics and window settings stay on each computer.</summary>
+        public static IEnumerable<string> Keys()
+        {
+            foreach (var k in new[] { "cls", "necro", "souls", "map", "diff", "charm", "tips", "day", "dayN", "dayWin", "dayPay" }) yield return k; for (int i = 0; i < UpgradeDef.All.Length; i++) yield return "up" + i; for (int i = 0; i < MapDef.All.Length; i++) yield return "open" + i; for (int i = 0; i < FeatDef.All.Length; i++) yield return "feat" + i; for (int i = 0; i < (int)Ty.Count; i++) yield return "by" + i; for (int i = 0; i < RelicDef.All.Length; i++) yield return "rel" + i;
+            for (int c = 0; c < 8; c++) { foreach (var k in new[] { "k", "t", "w2_", "d2_", "skin", "dust", "pity", "gnew", "fit", "runs", "sum", "lv", "ts", "gear" }) yield return k + c; for (int s = 0; s < 7; s++) for (int f = 0; f < Bag.Outfits; f++) yield return "worn" + c + "_" + s + (f > 0 ? "_" + f : ""); }
+        }
         public static Loadout Load() { var l = new Loadout { map = Map, diff = Mathf.Min(Diff, Mathf.Max(0, Open(Map))), charm = Charm, gear = Bag.Worn(Class) }; for (int i = 0; i < l.ups.Length; i++) l.ups[i] = Up(i); return l; }
         /// <summary>Banks a finished run and returns what it opened.</summary>
         public static List<(string icon, string a, string b, int col)> Finish(Sim s)
         {
             var o = new List<(string, string, string, int)>(); var r = s.info; if (r.time == 0) { r.time = s.t; r.kills = s.kills; r.level = s.H.lv; r.hp = s.H.hp; r.souls = (int)s.souls; } Souls += r.souls; int c = (int)r.cls; if (r.kills > Kills(r.cls)) S("k" + c, r.kills); if ((int)r.time > BestTime(r.cls)) S("t" + c, (int)r.time);
-            if (r.win)
+            S("runs" + c, Runs(c) + 1); S("sum" + c, AllKills(c) + r.kills); if (r.level > TopLevel(c)) S("lv" + c, r.level); if (r.souls > TopSouls(c)) S("ts" + c, r.souls); for (int i = 0; i < r.by.Length; i++) if (r.by[i] > 0) S("by" + i, Slain(i) + r.by[i]); foreach (int i in r.relics) S("rel" + i, 1);
+            if (r.daily) { int pay = DailyPay(r.win, r.time); Souls += pay; S("dayWin", r.win ? 1 : 0); S("dayPay", pay); o.Add(("u_9", r.win ? "Daily run won" : "Daily run done", $"+{pay:N0} souls. Come back tomorrow for the next one", 0xffd45a)); }
+            if (r.win && !r.daily)
             {
                 bool[] had = { SkinOpen(c, 1), SkinOpen(c, 2), SkinOpen(c, 3) }; S("w2_" + c, Wins(c) + 1); if (r.diff > Best(c)) S("d2_" + c, r.diff); for (int k = 1; k < 4; k++) if (!had[k - 1] && SkinOpen(c, k)) o.Add(("x_paint", "New colours: " + SkinName[k], "For the " + ClassDef.All[c].name + ", in the menu", SkinCol[k]));
                 if (!Necro) { Necro = true; o.Add(("s_bones", "New hero: the Necromancer", "Raises an army of the fallen", 0x5fe0d8)); } if (r.map < 2 && !MapOpen(r.map + 1)) { S("open" + (r.map + 1), 0); o.Add(("m_" + (r.map + 1), "New map: " + MapDef.All[r.map + 1].name, MapDef.All[r.map + 1].text, 0x8ac8ff)); }

@@ -236,7 +236,7 @@ namespace Spellgrave
     }
 
     /// <summary>What a run did, for achievements.</summary>
-    public class RunInfo { public Cls cls; public int map, diff, kills, level, fusions, souls, events; public float time, hp; public bool win, untouched; public HashSet<int> kinds = new HashSet<int>(); public int allies; public string charm; }
+    public class RunInfo { public int[] by = new int[(int)Ty.Count]; public HashSet<int> relics = new HashSet<int>(); public bool daily; public Cls cls; public int map, diff, kills, level, fusions, souls, events; public float time, hp; public bool win, untouched; public HashSet<int> kinds = new HashSet<int>(); public int allies; public string charm; }
     public class FeatDef
     {
         public string name, text, charm; public int souls; public Func<RunInfo, bool> test;
@@ -251,7 +251,31 @@ namespace Spellgrave
         };
     }
 
-    public class Loadout { public Item[] gear = new Item[7]; public int map, diff; public int[] ups = new int[UpgradeDef.All.Length]; public int charm; }
+    public class DailyRule { public string name, text; public Action<Stats> add; public Power power; }
+    /// <summary>One run a day, the same for everyone in the world: hero, map, gear, relics and rule all come from the date (UTC).</summary>
+    public class Daily
+    {
+        public int day, fit; public Cls cls; public DailyRule rule; public Loadout load;
+        static DailyRule R(string n, string t, Action<Stats> a) => new DailyRule { name = n, text = t, add = a };
+        public static readonly DailyRule[] Rules =
+        {
+            R("Glass Night", "+70% damage, but half the health", s => { s.power += .7f; s.hpK *= .5f; }), R("Swift Night", "+20% speed and your dash returns 40% faster, but -15% damage", s => { s.speed += .2f; s.dash *= .6f; s.power -= .15f; }), R("Lucky Night", "+30% critical chance, but no healing over time", s => { s.crit += .3f; s.regen -= 5; }),
+            R("Wide Night", "+40% area, but attacks come 12% slower", s => { s.area += .4f; s.haste *= 1.12f; }), R("Hungry Night", "Heal for 0.8% of damage dealt, but 25 less health", s => { s.leech += .008f; s.hp -= 25; }), R("Loud Night", "Every 8 enemies defeated call lightning, but you take 15% more damage", s => { s.powers.Add(new Power { t = Tr.Kill, n = 8, e = Ef.Chain, v = 1 }); s.taken *= 1.15f; }),
+            R("Scholar's Night", "+35% experience, but -10% damage", s => { s.xp += .35f; s.power -= .1f; }), R("Echoing Night", "Every skill has a 15% chance to come again, but you are 8% slower", s => { s.echo += .15f; s.speed -= .08f; }),
+        };
+        public static int Today => (int)(DateTime.UtcNow - new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalDays; public static TimeSpan Left => DateTime.UtcNow.Date.AddDays(1) - DateTime.UtcNow;
+        /// <summary>Our own small generator, so that every computer gets the same day.</summary>
+        static uint Next(ref uint x) { x ^= x << 13; x ^= x >> 17; x ^= x << 5; return x; }
+        public static Daily Of(int day)
+        {
+            uint x = (uint)(day * 2654435761 % 4294967291) | 1; for (int i = 0; i < 8; i++) Next(ref x); int N(int n, ref uint y) => (int)(Next(ref y) % (uint)n); int round = day / 8, at = day % 8; uint rs = (uint)(round * 40503 + 977) | 1; for (int i = 0; i < 8; i++) Next(ref rs);
+            var order = new int[8]; for (int i = 0; i < 8; i++) order[i] = i; for (int i = 7; i > 0; i--) { int k = N(i + 1, ref rs), t = order[i]; order[i] = order[k]; order[k] = t; } // every hero once in eight days
+            var d = new Daily { day = day, cls = (Cls)order[at], rule = Rules[N(Rules.Length, ref x)] }; int[] epic = Array.FindAll(Gear.Order, k => Item.Quality(k) == Q.Epic); d.fit = epic[N(epic.Length, ref x)]; var l = d.load = new Loadout { map = N(3, ref x), diff = 1 + N(2, ref x), daily = d }; var bonus = new int[] { 0, 1, 2, 3, 4, 5, 6, 7 };
+            for (int s = 0; s < 7; s++) { var it = new Item { hero = d.cls, slot = (Slot)s, kind = d.fit, lv = 25 }; for (int b = 0; b < 3; b++) it.bonus.Add((bonus[(s + b * 3 + day) % 8], .5f)); l.gear[s] = it; } for (int i = 0; i < l.ups.Length; i++) l.ups[i] = UpgradeDef.All[i].max / 2; int r1 = N(RelicDef.All.Length, ref x), r2 = N(RelicDef.All.Length - 1, ref x); l.relics.Add(r1); l.relics.Add(r2 >= r1 ? r2 + 1 : r2); return d;
+        }
+    }
+
+    public class Loadout { public List<int> relics = new List<int>(); public Daily daily; public Item[] gear = new Item[7]; public int map, diff; public int[] ups = new int[UpgradeDef.All.Length]; public int charm; }
 
     /// <summary>Everything the rules want shown or heard. The balance test uses NoFx.</summary>
     public interface IFx

@@ -83,14 +83,14 @@ namespace Spellgrave
         public Sim(Cls cls, int seed, Loadout lo = null)
         {
             load = lo ?? new Loadout(); map = MapDef.All[load.map]; level = Spellgrave.Abyss.Level(load.diff); rng = new Random(seed); for (int i = 0; i < grid.Length; i++) grid[i] = new List<Enemy>(); var d = ClassDef.Of(cls);
-            H = new Hero { cls = cls, D = d, charges = d.dashes }; H.sk[(int)d.start] = 1; Calc(); H.charges = MaxDash; foreach (var (k, l) in S.known) H.sk[(int)k] = Math.Max(H.sk[(int)k], l); foreach (var f in S.freeFu) H.fu[(int)f] = true; H.hp = H.max; H.rerolls = S.rerolls; H.revive = S.revive; for (int i = 0; i < H.cd.Length; i++) H.cd[i] = .8f; queue = S.startLevel; H.lv += S.startLevel; H.need = Need(H.lv);
+            H = new Hero { cls = cls, D = d, charges = d.dashes }; H.sk[(int)d.start] = 1; relics.AddRange(load.relics); info.daily = load.daily != null; Calc(); H.charges = MaxDash; foreach (var (k, l) in S.known) H.sk[(int)k] = Math.Max(H.sk[(int)k], l); foreach (var f in S.freeFu) H.fu[(int)f] = true; H.hp = H.max; H.rerolls = S.rerolls; H.revive = S.revive; for (int i = 0; i < H.cd.Length; i++) H.cd[i] = .8f; queue = S.startLevel; H.lv += S.startLevel; H.need = Need(H.lv);
             info.cls = cls; info.map = load.map; info.diff = load.diff; info.charm = CharmDef.All[load.charm].id; Build(); if (cls == Cls.Warlock) Summon(Al.Demon, 1.5f, -1);
         }
         /// <summary>Hero numbers from bought upgrades, the charm and the talents picked in this run.</summary>
         void Calc()
         {
             S = new Stats { crit = H.D.crit }; for (int i = 0; i < load.ups.Length; i++) for (int k = 0; k < load.ups[i]; k++) UpgradeDef.All[i].add(S); CharmDef.All[load.charm].add(S); var T = TalentDef.All[(int)H.cls]; for (int i = 0; i < 5; i++) for (int k = 0; k < H.tal[i]; k++) T[i].add(S);
-            Gear.Add(S, load.gear); foreach (int i in relics) RelicDef.All[i].perk.add(S); S.haste = Math.Max(S.haste, .3f); S.taken = Math.Max(S.taken, .25f); float m = Math.Max(30, (H.D.hp + S.hp) * S.hpK); if (H.max > 0 && m > H.max) H.hp += m - H.max; H.max = m; H.hp = Math.Min(H.hp, H.max);
+            Gear.Add(S, load.gear); foreach (int i in relics) RelicDef.All[i].perk.add(S); load.daily?.rule.add(S); S.haste = Math.Max(S.haste, .3f); S.taken = Math.Max(S.taken, .25f); float m = Math.Max(30, (H.D.hp + S.hp) * S.hpK); if (H.max > 0 && m > H.max) H.hp += m - H.max; H.max = m; H.hp = Math.Min(H.hp, H.max);
         }
 
         // ---------- maps ----------
@@ -161,7 +161,7 @@ namespace Spellgrave
         }
         float rattle; public void Kill(Enemy e)
         {
-            if (e.Dead) return; bool fz = e.freeze > 0, cursed = e.curse > 0; e.st = St.Die; e.tm = 0; e.burn = e.poison = e.curse = 0; kills++; e.Play(Cl.Die, .08f);
+            if (e.Dead) return; bool fz = e.freeze > 0, cursed = e.curse > 0; e.st = St.Die; e.tm = 0; e.burn = e.poison = e.curse = 0; kills++; info.by[(int)e.ty]++; e.Play(Cl.Die, .08f);
             // Only big ones have a voice. The rest fall apart with a quiet rattle now and then.
             if (e.T.big && clock - rattle > 1.2f) { rattle = clock; fx.Snd("growl", .3f); } else if (clock - rattle > .4f && R() < .35f) { rattle = clock; fx.Snd("rattle", .3f); }
             fx.Burst(e.x, 1, e.z, 6, 0xfff0d0, 0xd8c8a8, 5, .5f, .28f, .9f, 0, 12, true);
