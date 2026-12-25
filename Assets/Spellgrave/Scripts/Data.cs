@@ -13,7 +13,7 @@ namespace Spellgrave
     }
     /// <summary>Three fusions per hero: owner = index / 3.</summary>
     public enum Fu { Sunfire, Shatter, Comet, Tempest, Rebound, Cavalry, Venom, Cuts, Vanish, Hellfire, Harvest, Gate, StormAxes, Earth, Escape, Storm, Minefield, Hunt, Prison, Haunt, Legion, Dawnfall, SunHammer, Archangel, Count }
-    public enum Ty { Minion, Rogue, Warrior, Wraith, Caller, Archer, Caster, Raider, Cinder, King, Forge, Thief, Imp, Yeti, Cultist, Drake, Breaker, Shade, Fang, Thane, Mother, Mask, Count }
+    public enum Ty { Minion, Rogue, Warrior, Wraith, Caller, Archer, Caster, Raider, Cinder, King, Forge, Thief, Imp, Yeti, Cultist, Drake, Breaker, Shade, Fang, Thane, Mother, Mask, First, Count }
     public enum Cl { Walk, Rise, Die, Hit, Atk, Idle, Cast, Long, Summon, Count }
     public enum Look { Fire, Shard, Shield, Dagger, Star, Skull, Axe, Boulder, Hook, Bolt, Splinter, Hawk, Spirit, Hammer, Feather, Rider, Blade, Shard2 }
 
@@ -174,6 +174,7 @@ namespace Spellgrave
             new EnemyDef { name = "The Frost Thane", hp = 1650, sp = 3.2f, dmg = 24, r = 1.3f, sc = 2.1f, reach = 3.6f, wind = .6f, boss = true, mini = true, pool = new[] { "lines", "charge", "ring" }, mesh = "barbarian", tex = "raider", rim = 0x5ab0ff, clips = Boss("Walking_A", "Dualwield_Melee_Attack_Chop") },
             new EnemyDef { name = "Mother of Cinders", hp = 1700, sp = 3.4f, dmg = 25, r = 1.4f, sc = 1.55f, reach = 3.6f, wind = .6f, boss = true, mini = true, fly = true, pool = new[] { "bullets", "lava", "charge" }, skel = "drake", mesh = "drake", tex = "atlas", rim = 0xff7a20, clips = new[] { "Fast_Flying", "Flying_Idle", "Death", "HitReact", "Headbutt", "Flying_Idle", "Headbutt", "Headbutt", "Headbutt" } },
             new EnemyDef { name = "Ironmask", hp = 1750, sp = 3.1f, dmg = 26, r = 1.3f, sc = 2.1f, reach = 3.6f, wind = .6f, boss = true, mini = true, pool = new[] { "cross", "charge", "wave" }, mesh = "knight", tex = "cinder", rim = 0xff5a14, clips = Boss("Walking_A", Chop2) },
+            new EnemyDef { name = "The First Mage", hp = 1.7f, sp = 2.8f, dmg = 34, r = 1.7f, sc = 2.7f, reach = 4.6f, wind = .7f, boss = true, mesh = "mage", tex = "first", rim = 0xb48aff, clips = Boss("Walking_A", "2H_Melee_Attack_Slice") },
         };
         public static EnemyDef Of(Ty t) => All[(int)t];
     }
@@ -216,10 +217,12 @@ namespace Spellgrave
         static UpgradeDef U(string n, string t, string i, int m, int c, float g, Action<Stats> a) => new UpgradeDef { name = n, text = t, icon = i, max = m, cost = c, grow = g, add = a };
         public static readonly UpgradeDef[] All =
         {
-            U("Might", "+5% damage", "power", 10, 40, 1.32f, s => s.power += .05f), U("Vigour", "+8 health", "heart", 10, 30, 1.32f, s => s.hp += 8), U("Warding", "3% less damage taken", "armour", 8, 45, 1.36f, s => s.taken *= .97f), U("Haste", "Attacks come 3% faster", "haste", 8, 50, 1.38f, s => s.haste *= .97f),
-            U("Swiftness", "+2% speed", "speed", 5, 40, 1.5f, s => s.speed += .02f), U("Precision", "+2% critical chance", "crit", 6, 45, 1.42f, s => s.crit += .02f), U("Reach", "+3% area, and orbs fly to you from 8% further", "area", 6, 45, 1.42f, s => { s.area += .03f; s.magnet += Sim.Pull * .5f / 6; }), U("Mending", "Regain 0.12 health a second", "leech", 6, 45, 1.42f, s => s.regen += .12f),
-            U("Wisdom", "+4% experience", "magnet", 6, 45, 1.42f, s => s.xp += .04f), U("Greed", "+8% souls", "souls", 8, 40, 1.4f, s => s.souls += .08f), U("Second Thoughts", "+1 reroll of the cards in every run", "reroll", 5, 60, 1.7f, s => s.rerolls++), U("Second Life", "Rise again once, with half your health", "revive", 1, 900, 1, s => s.revive++),
+            U("Might", "+5% damage", "power", 10, 40, 2.0984f, s => s.power += .05f), U("Vigour", "+8 health", "heart", 10, 30, 2.0984f, s => s.hp += 8), U("Warding", "3% less damage taken", "armour", 8, 45, 2.4740f, s => s.taken *= .97f), U("Haste", "Attacks come 3% faster", "haste", 8, 50, 2.5026f, s => s.haste *= .97f),
+            U("Swiftness", "+2% speed", "speed", 5, 40, 4.2383f, s => s.speed += .02f), U("Precision", "+2% critical chance", "crit", 6, 45, 3.2836f, s => s.crit += .02f), U("Reach", "+3% area, and orbs fly to you from 8% further", "area", 6, 45, 3.2836f, s => { s.area += .03f; s.magnet += Sim.Pull * .5f / 6; }), U("Mending", "Regain 0.12 health a second", "leech", 6, 45, 3.2836f, s => s.regen += .12f),
+            U("Wisdom", "+4% experience", "magnet", 6, 45, 3.2836f, s => s.xp += .04f), U("Greed", "+8% souls", "souls", 8, 40, 2.5315f, s => s.souls += .08f), U("Second Thoughts", "+1 reroll of the cards in every run", "reroll", 5, 60, 4.6667f, s => s.rerolls++), U("Second Life", "Rise again once, with half your health", "revive", 1, 28800, 1, s => s.revive++),
         };
+        /// <summary>What a level cost before 0.5. Players who bought then get back what they paid.</summary>
+        static readonly (int c, float g)[] Before = { (40, 1.32f), (30, 1.32f), (45, 1.36f), (50, 1.38f), (40, 1.5f), (45, 1.42f), (45, 1.42f), (45, 1.42f), (45, 1.42f), (40, 1.4f), (60, 1.7f), (900, 1) }; public static int Old(int i, int level) => (int)Math.Round(Before[i].c * Math.Pow(Before[i].g, level) / 5) * 5;
         public int Price(int level) => (int)Math.Round(cost * Math.Pow(grow, level) / 5) * 5;
     }
 
@@ -236,7 +239,7 @@ namespace Spellgrave
     }
 
     /// <summary>What a run did, for achievements.</summary>
-    public class RunInfo { public int[] by = new int[(int)Ty.Count]; public HashSet<int> relics = new HashSet<int>(); public bool daily; public Cls cls; public int map, diff, kills, level, fusions, souls, events; public float time, hp; public bool win, untouched; public HashSet<int> kinds = new HashSet<int>(); public int allies; public string charm; }
+    public class RunInfo { public int[] by = new int[(int)Ty.Count]; public HashSet<int> relics = new HashSet<int>(); public bool daily; public Cls cls; public int map, diff, kills, level, fusions, souls, events; public float time, hp; public bool win, untouched, opened, ended; public HashSet<int> kinds = new HashSet<int>(); public int allies; public string charm; }
     public class FeatDef
     {
         public string name, text, charm; public int souls; public Func<RunInfo, bool> test;
@@ -275,7 +278,8 @@ namespace Spellgrave
         }
     }
 
-    public class Loadout { public List<int> relics = new List<int>(); public Daily daily; public Item[] gear = new Item[7]; public int map, diff; public int[] ups = new int[UpgradeDef.All.Length]; public int charm; }
+    public class Loadout { public List<int> relics = new List<int>(); public Daily daily; /// <summary>All three seals are broken: the grave opens after the Grave Caller.</summary>
+        public bool last; public Item[] gear = new Item[7]; public int map, diff; public int[] ups = new int[UpgradeDef.All.Length]; public int charm; }
 
     /// <summary>Everything the rules want shown or heard. The balance test uses NoFx.</summary>
     public interface IFx

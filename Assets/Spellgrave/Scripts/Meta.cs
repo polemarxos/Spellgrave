@@ -13,10 +13,13 @@ namespace Spellgrave
         public static int Kills(Cls c) => G("k" + (int)c, 0); public static int BestTime(Cls c) => G("t" + (int)c, 0);
 
         // ---- souls and upgrades ----
-        public static int Souls { get => G("souls", 0); set => S("souls", value); } public static int Up(int i) => G("up" + i, 0); public static bool Buy(int i) { var u = UpgradeDef.All[i]; int l = Up(i); if (l >= u.max || Souls < u.Price(l)) return false; Souls -= u.Price(l); S("up" + i, l + 1); Save(); return true; }
-        public static int Spent { get { int n = 0; for (int i = 0; i < UpgradeDef.All.Length; i++) for (int k = 0; k < Up(i); k++) n += UpgradeDef.All[i].Price(k); return n; } } public static void Refund() { Souls += Spent; for (int i = 0; i < UpgradeDef.All.Length; i++) S("up" + i, 0); Save(); }
+        public static int Souls { get => G("souls", 0); set => S("souls", value); } public static int Up(int i) => G("up" + i, 0); public static bool Buy(int i) { var u = UpgradeDef.All[i]; int l = Up(i); if (l >= u.max || Souls < u.Price(l)) return false; S("paid", Spent + u.Price(l)); Souls -= u.Price(l); S("up" + i, l + 1); Save(); return true; }
+        /// <summary>What the upgrades really cost this player. Levels from before 0.5 count at the old price.</summary>
+        public static int Spent { get { int n = G("paid", -1); if (n >= 0) return n; n = 0; for (int i = 0; i < UpgradeDef.All.Length; i++) for (int k = 0; k < Up(i); k++) n += UpgradeDef.Old(i, k); return n; } } public static void Refund() { Souls += Spent; S("paid", 0); for (int i = 0; i < UpgradeDef.All.Length; i++) S("up" + i, 0); Save(); }
         // ---- maps and difficulties: a win opens the next difficulty on that map, and the next map ----
         public static int Open(int map) => G("open" + map, map == 0 ? 0 : -1); public static bool MapOpen(int map) => Open(map) >= 0; public static int Map { get => Mathf.Clamp(G("map", 0), 0, 2); set => S("map", value); } public static int Diff { get => Mathf.Max(0, G("diff", 0)); set => S("diff", value); }
+        // ---- the three seals: a win on Abyss 10 breaks the one of that map ----
+        public const int Seal = 14, EndSouls = 10000; public static bool Broken(int map) => Open(map) > Seal; public static int Seals => (Broken(0) ? 1 : 0) + (Broken(1) ? 1 : 0) + (Broken(2) ? 1 : 0); public static int Ended { get => G("ended", 0); set => S("ended", value); }
         // ---- achievements, charms, hero colours ----
         public static bool Feat(int i) => G("feat" + i, 0) == 1; public static int Feats { get { int n = 0; for (int i = 0; i < FeatDef.All.Length; i++) if (Feat(i)) n++; return n; } }
         public static bool CharmOpen(int i) { if (i == 0) return true; for (int k = 0; k < FeatDef.All.Length; k++) if (FeatDef.All[k].charm == CharmDef.All[i].id) return Feat(k); return false; } public static int Charm { get { int c = Mathf.Clamp(G("charm", 0), 0, CharmDef.All.Length - 1); return CharmOpen(c) ? c : 0; } set => S("charm", value); }
@@ -34,10 +37,10 @@ namespace Spellgrave
         /// <summary>Every key that is progress. Sound, graphics and window settings stay on each computer.</summary>
         public static IEnumerable<string> Keys()
         {
-            foreach (var k in new[] { "cls", "necro", "souls", "map", "diff", "charm", "tips", "day", "dayN", "dayWin", "dayPay" }) yield return k; for (int i = 0; i < UpgradeDef.All.Length; i++) yield return "up" + i; for (int i = 0; i < MapDef.All.Length; i++) yield return "open" + i; for (int i = 0; i < FeatDef.All.Length; i++) yield return "feat" + i; for (int i = 0; i < (int)Ty.Count; i++) yield return "by" + i; for (int i = 0; i < RelicDef.All.Length; i++) yield return "rel" + i;
+            foreach (var k in new[] { "cls", "necro", "souls", "map", "diff", "charm", "tips", "day", "dayN", "dayWin", "dayPay", "paid", "story", "ended" }) yield return k; for (int i = 0; i < UpgradeDef.All.Length; i++) yield return "up" + i; for (int i = 0; i < MapDef.All.Length; i++) yield return "open" + i; for (int i = 0; i < FeatDef.All.Length; i++) yield return "feat" + i; for (int i = 0; i < (int)Ty.Count; i++) yield return "by" + i; for (int i = 0; i < RelicDef.All.Length; i++) yield return "rel" + i;
             for (int c = 0; c < 8; c++) { foreach (var k in new[] { "k", "t", "w2_", "d2_", "skin", "dust", "pity", "gnew", "fit", "runs", "sum", "lv", "ts", "gear" }) yield return k + c; for (int s = 0; s < 7; s++) for (int f = 0; f < Bag.Outfits; f++) yield return "worn" + c + "_" + s + (f > 0 ? "_" + f : ""); }
         }
-        public static Loadout Load() { var l = new Loadout { map = Map, diff = Mathf.Min(Diff, Mathf.Max(0, Open(Map))), charm = Charm, gear = Bag.Worn(Class) }; for (int i = 0; i < l.ups.Length; i++) l.ups[i] = Up(i); return l; }
+        public static Loadout Load() { var l = new Loadout { map = Map, diff = Mathf.Min(Diff, Mathf.Max(0, Open(Map))), charm = Charm, gear = Bag.Worn(Class) }; l.last = l.map == 0 && l.diff >= Seal && Seals == 3; for (int i = 0; i < l.ups.Length; i++) l.ups[i] = Up(i); return l; }
         /// <summary>Banks a finished run and returns what it opened.</summary>
         public static List<(string icon, string a, string b, int col)> Finish(Sim s)
         {

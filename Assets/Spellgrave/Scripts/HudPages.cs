@@ -43,12 +43,13 @@ namespace Spellgrave
         // ---------- collection ----------
         public int tab; void CollectionPage()
         {
-            Shade(.86f); Txt(X(100, 40, 900, 100), "Collection", 84, Moon, 2); if (Btn(X(1640, 62, 180, 64), "Back", false, 28)) { g.page = Page.None; return; } string[] tn = { "Enemies", "Relics", "Sets", "Records" }; for (int i = 0; i < 4; i++) if (Btn(X(620 + i * 230, 62, 214, 64), tn[i], tab == i, 26)) tab = i;
+            Shade(.86f); Txt(X(100, 40, 900, 100), "Collection", 84, Moon, 2); if (Btn(X(1640, 62, 180, 64), "Back", false, 28)) { g.page = Page.None; return; } string[] tn = { "Enemies", "Relics", "Sets", "Records", "Story" }; for (int i = 0; i < 5; i++) if (Btn(X(520 + i * 218, 62, 204, 64), tn[i], tab == i, 26)) tab = i;
             if (tab == 0)
             {
                 int seen = 0; long all = 0; for (int i = 0; i < (int)Ty.Count; i++) { if (Pref.Slain(i) > 0) seen++; all += Pref.Slain(i); } Txt(X(104, 146, 1400, 40), $"{seen} of {(int)Ty.Count} met, {all:N0} defeated", 25, Dim); var o = new List<int>(); for (int k = 0; k < 3; k++) for (int i = 0; i < (int)Ty.Count; i++) { var T = EnemyDef.All[i]; if ((T.mini ? 1 : T.boss ? 2 : 0) == k) o.Add(i); }
                 for (int n = 0; n < o.Count; n++) { int i = o[n], c = Pref.Slain(i); var T = EnemyDef.All[i]; float x = 100 + n % 8 * 216, y = 206 + n / 8 * 268; var r = X(x, y, 204, 254); Fill(r, Plum); Edge(r, c == 0 ? new Color(1, 1, 1, .1f) : T.mini ? Art.Ui(0xf07a3a) : T.boss ? Art.Ui(0xffc46a) : new Color(1, 1, 1, .2f)); Icon(X(x + 27, y + 12, 150, 150), "n_" + i, c > 0 ? Color.white : Dim); Txt(X(x + 6, y + 168, 192, 34), c > 0 ? T.name : "Not met yet", T.name.Length > 17 ? 18 : 21, c > 0 ? Moon : Dim, 1, TextAnchor.UpperCenter); Txt(X(x + 6, y + 198, 192, 30), c > 0 ? $"{c:N0} defeated" : T.mini ? "Mini-boss" : T.boss ? "Boss" : "", 18, Dim, 0, TextAnchor.UpperCenter); if (c > 0 && T.boss) Txt(X(x + 6, y + 222, 192, 26), T.mini ? "Mini-boss" : "Boss", 17, T.mini ? Art.Ui(0xf07a3a) : Art.Ui(0xffc46a), 1, TextAnchor.UpperCenter); }
             }
+            else if (tab == 4) { int n = 0; for (int i = 0; i < Story.Count; i++) if (Story.Open(i)) n++; Txt(X(104, 146, 1400, 40), $"{n} of {Story.Count} chapters. Click one to read it again.", 25, Dim); for (int i = 0; i < Story.Count; i++) Chapter(X(100 + i % 3 * 578, 204 + i / 3 * 280, 560, 266), i, 25); }
             else if (tab == 1)
             {
                 int seen = 0; for (int i = 0; i < RelicDef.All.Length; i++) if (Pref.RelicSeen(i)) seen++; Txt(X(104, 146, 1400, 40), $"{seen} of {RelicDef.All.Length} used. Mini-bosses bring them at 5 and 10 minutes.", 25, Dim);

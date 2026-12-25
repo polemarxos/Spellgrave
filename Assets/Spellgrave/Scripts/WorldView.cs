@@ -57,13 +57,14 @@ namespace Spellgrave
         static Vector4 Hot(int c, float b) { var q = Art.Hex(c, b); return new Vector4(q.r, q.g, q.b, 0); } static Vector4 Flat(int c, float b = 1) { var q = Art.Hex(c, b); return new Vector4(q.r, q.g, q.b, 1); }
         static Matrix4x4 Lie(float x, float y, float z, float yaw, float spin, float s) => Matrix4x4.TRS(new Vector3(x, y, z), Quaternion.Euler(0, yaw * Mathf.Rad2Deg, 0) * Quaternion.Euler(0, spin * Mathf.Rad2Deg, 0), Vector3.one * s);
 
+        static Vector4 Champ(int k) { var c = Art.Hex(Sim.ChampCol[k]); return new Vector4(c.r, c.g, c.b, .42f); }
         public void Draw(Sim s, FxView fx, float time)
         {
             var H = s.H; foreach (var e in s.en)
             {
                 var C = crowd[(int)e.ty]; float y = e.y; bool big = e.Boss; if (e.Dead && !big && e.tm > 1.5f) y -= (e.tm - 1.5f) * 1.1f; if (e.T.fly && e.st == St.Rise) y -= (1 - Mathf.Min(1, e.tm / .6f)) * 2.6f; string A = e.T.clips[(int)e.c], B = e.T.clips[(int)e.p];
-                Vector4 t = e.freeze > 0 ? Ice : e.stun > 0 ? Dazed : e.curse > 0 ? Hex : e.burn > 0 ? Fire : e.poison > 0 ? Venom : e.smoke > 0 ? Smoked : Vector4.zero; if (big && e.freeze <= 0) t.w *= .25f; C.batch.Add(At(e.x, y, e.z, e.rot, e.sc), t, new Vector4(C.Row(A, e.ct), C.Row(B, e.pt), Smooth(e.mix), e.fl * (big ? .03f : .09f)));
-                if (e.marked > 0) fx.Mark(1, e.x, e.z, 1.5f + e.T.r, Art.Hex(0xff2a5a), .9f, 1 - e.marked / 2, .06f); if (e.ty == Ty.Thief && !e.Dead) { fx.Mark(0, e.x, e.z, 1.5f, Art.Hex(0xffd23a, 1.6f), .9f); fx.Mark(3, e.x, e.z, 2.6f, Art.Hex(0xffc02a), .5f); }
+                Vector4 t = e.freeze > 0 ? Ice : e.stun > 0 ? Dazed : e.curse > 0 ? Hex : e.burn > 0 ? Fire : e.poison > 0 ? Venom : e.smoke > 0 ? Smoked : e.champ > 0 ? Champ(e.champ) : Vector4.zero; if (big && e.freeze <= 0) t.w *= .25f; C.batch.Add(At(e.x, y, e.z, e.rot, e.sc), t, new Vector4(C.Row(A, e.ct), C.Row(B, e.pt), Smooth(e.mix), e.fl * (big ? .03f : .09f)));
+                if (e.marked > 0) fx.Mark(1, e.x, e.z, 1.5f + e.T.r, Art.Hex(0xff2a5a), .9f, 1 - e.marked / 2, .06f); if (e.champ > 0 && !e.Dead) { int cc = Sim.ChampCol[e.champ]; fx.Mark(0, e.x, e.z, 1.3f, Art.Hex(cc, 1.7f), .95f); fx.Mark(3, e.x, e.z, 2.8f, Art.Hex(cc), .55f); if (Random.value < .3f) fx.Part(e.x + Random.Range(-.7f, .7f), Random.Range(.2f, 2.6f), e.z + Random.Range(-.5f, .5f), 0, 1.8f, 0, .7f, .4f, cc, 1.8f, -.6f, 0, 1, false); } if (e.ty == Ty.Thief && !e.Dead) { fx.Mark(0, e.x, e.z, 1.5f, Art.Hex(0xffd23a, 1.6f), .9f); fx.Mark(3, e.x, e.z, 2.6f, Art.Hex(0xffc02a), .5f); }
             }
             foreach (var a in s.allies)
             {
