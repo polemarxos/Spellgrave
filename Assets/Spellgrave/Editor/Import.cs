@@ -8,7 +8,7 @@ namespace Spellgrave.EditorTools
         void OnPreprocessTexture()
         {
             if (!assetPath.Contains("/Spellgrave/")) return; var t = (TextureImporter)assetImporter; t.textureCompression = TextureImporterCompression.Uncompressed; t.npotScale = TextureImporterNPOTScale.None; t.wrapMode = TextureWrapMode.Clamp;
-            bool icon = assetPath.Contains("/Icons/"); t.mipmapEnabled = icon; if (icon) { t.alphaIsTransparency = true; t.filterMode = FilterMode.Trilinear; }
+            bool icon = assetPath.Contains("/Icons/"); t.mipmapEnabled = icon; if (icon) { t.alphaIsTransparency = true; t.filterMode = FilterMode.Trilinear; if (assetPath.Contains("/gt_")) t.textureCompression = TextureImporterCompression.CompressedHQ; }
             if (assetPath.EndsWith("atlas.png") || assetPath.EndsWith("demon.png")) t.filterMode = FilterMode.Point; // tiny colour cells: no bleeding
         }
         void OnPreprocessAudio()
