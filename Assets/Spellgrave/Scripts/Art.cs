@@ -55,6 +55,21 @@ namespace Spellgrave
     }
 
     /// <summary>Many copies of one mesh in a few draw calls.</summary>
+    /// <summary>A whirlwind: seven tilted rings of wind, wide at the top and small at the ground. One unit high, about one wide.</summary>
+    public static class Funnel
+    {
+        public static Mesh Make()
+        {
+            var v = new System.Collections.Generic.List<Vector3>(); var t = new System.Collections.Generic.List<int>(); const int N = 26, K = 6;
+            for (int r = 0; r < 7; r++)
+            {
+                float u = r / 6f, R = .1f + .2f * u + .42f * u * u, w = .035f + .035f * u, h = .075f; var q = Quaternion.Euler(Mathf.Sin(r * 2.1f) * 7, 0, Mathf.Cos(r * 2.1f) * 7); var c = new Vector3(Mathf.Sin(r * 1.7f) * .05f, .06f + u * .94f, Mathf.Cos(r * 1.7f) * .05f);
+                Vector3 P(int a, int b) { float x = a / (float)N * Mathf.PI * 2, y = b / (float)K * Mathf.PI * 2, thin = .35f + .65f * Mathf.Abs(Mathf.Sin(x * .5f + r)); return c + q * new Vector3(Mathf.Cos(x) * (R + Mathf.Cos(y) * w * thin), Mathf.Sin(y) * h * thin, Mathf.Sin(x) * (R + Mathf.Cos(y) * w * thin)); }
+                for (int i = 0; i < N; i++) for (int k = 0; k < K; k++) { int o = v.Count; v.Add(P(i, k)); v.Add(P(i, k + 1)); v.Add(P(i + 1, k + 1)); v.Add(P(i + 1, k)); t.AddRange(new[] { o, o + 1, o + 2, o, o + 2, o + 3 }); }
+            }
+            var m = new Mesh { name = "Funnel" }; m.SetVertices(v); m.SetTriangles(t, 0); m.RecalculateNormals(); m.RecalculateBounds(); return m;
+        }
+    }
     /// <summary>The magnet: a horseshoe made of blocks. The red bow, or its two pale tips.</summary>
     public static class Horseshoe
     {
