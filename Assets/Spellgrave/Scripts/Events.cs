@@ -130,6 +130,6 @@ namespace Spellgrave
         }
         /// <summary>For the self-test: jump ahead in the night with this many levels to spend.</summary>
         public void Skip(float to, int levels) { t = Math.Max(t, to); surge = (int)((t + 60) / SurgeT); minis = t >= 600 ? 2 : t >= 300 ? 1 : 0; eliteAt = t + 20; nextEv = t + 9999; queue += levels; H.lv += levels; H.need = Need(H.lv); }
-        public static Card BotPick(List<Card> c) { foreach (var k in c) if (k.tag.StartsWith("Fusion")) return k; Card best = null; foreach (var k in c) if (k.tag.StartsWith("Level")) { best = k; break; } if (best != null) return best; foreach (var k in c) if (k.tag.StartsWith("New")) return k; return c.Count > 0 ? c[0] : null; }
+        public static Card BotPick(List<Card> c) { if (c.Count == 2 && c[0].tag.StartsWith("Path")) return c[BotPath > 0 ? BotPath - 1 : (c[0].name.Length + c[1].text.Length) % 2]; foreach (var k in c) if (k.tag.StartsWith("Fusion")) return k; Card best = null; foreach (var k in c) if (k.tag.StartsWith("Level")) { best = k; break; } if (best != null) return best; foreach (var k in c) if (k.tag.StartsWith("New")) return k; return c.Count > 0 ? c[0] : null; }
     }
 }

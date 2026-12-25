@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Spellgrave
 {
     public enum Mode { Menu, Play, Pick, Pause, End }
-    public enum Page { None, Upgrades, Feats, Gear, Account, Daily, Collection }
+    public enum Page { None, Upgrades, Feats, Gear, Account, Daily, Collection, Mastery }
 
     public class Game : MonoBehaviour
     {
@@ -46,7 +46,7 @@ namespace Spellgrave
         public void Scene() { fx.Clear(); var l = Pref.Load(); sim = new Sim(Cls.Knight, 77, new Loadout { map = l.map }) { fx = fx }; sim.allies.Clear(); sim.props.RemoveAll(p => Stage(p.x, p.z)); sim.lamps.RemoveAll(p => Stage(p.x, p.z)); world.Build(sim); Look(l.map); Skins(); foreach (var r in world.rigs) r.Play("idle", 0); }
         /// <summary>Shows the weapons the heroes wear.</summary>
         public void Dress() { for (int i = 0; i < world.rigs.Length; i++) Arm(i, Bag.Worn(i)[0]); }
-        readonly int[] armed = new int[8]; void Arm(int i, Item w) { armed[i] = w == null ? 0 : w.kind; world.rigs[i].Weapon(armed[i], w == null ? 0x8a8494 : w.kind < 2 ? 0x5a9aff : w.Set.color); }
+        readonly int[] armed = new int[8]; void Arm(int i, Item w) { armed[i] = w == null ? 0 : w.kind; int look = Mastery.Look(i); world.rigs[i].Weapon(armed[i], look > 0 ? Mastery.LookColor(look) : w == null ? 0x8a8494 : w.kind < 2 ? 0x5a9aff : w.Set.color, look > 0); }
         public void Skins() { Dress(); for (int i = 0; i < world.rigs.Length; i++) world.rigs[i].Skin(Pref.SkinVec(i)); }
         void Bank() { if (banked) return; banked = true; var had = new bool[Story.Count]; for (int i = 0; i < Story.Count; i++) had[i] = Story.Open(i); bool first = sim.info.ended && (Pref.Ended & 1 << (int)sim.H.cls) == 0; PlayerPrefs.DeleteKey("lost"); Take(); news = Pref.Finish(sim); if (first) { Pref.Ended |= 1 << (int)sim.H.cls; Pref.Souls += Pref.EndSouls; news.Insert(0, ("n_22", "The First Mage is at rest", $"+{Pref.EndSouls:N0} souls for the {sim.H.D.name}", 0xffd890)); Pref.Save(); } if (mode == Mode.End) { var tell = new List<Story.Page>(); for (int i = 1; i < 8; i++) if (!had[i] && Story.Open(i)) tell.AddRange(Story.Of(i, (int)sim.H.cls)); if (first) tell.AddRange(Story.Of(8, (int)sim.H.cls)); if (tell.Count > 0) Story.Show(tell); } int at = 0; foreach (var f in finds) if (f.dust == 0) news.Insert(at++, ($"gear:{(int)f.item.hero}:{(int)f.item.slot}:{f.item.kind}", f.item.Name, "New " + f.item.q + " item", Gear.QCol[(int)f.item.q])); int d = 0; foreach (var f in finds) d += f.dust; if (d > 0) news.Insert(at, ("i_dust", $"+{d} Gravedust", "From items you owned already", 0x9fe0c0)); }
         /// <summary>Hands out what bosses and chests have dropped. Saved at once.</summary>
@@ -67,7 +67,7 @@ namespace Spellgrave
             if (pad && (mode == Mode.Menu || mode == Mode.Pause || settings || mode == Mode.End && modeT > .8f))
             {
                 if (hx != 0) hy = 0; if (hx != held1 || hy != held2) { again = .42f; if (hx != 0 || hy != 0) hud.Move(hx, hy); } else if ((hx != 0 || hy != 0) && (again -= Time.unscaledDeltaTime) < 0) { again = .13f; hud.Move(hx, hy); } held1 = hx; held2 = hy; if (ok) hud.Press(); if (settings && Key(KeyCode.JoystickButton1)) { settings = false; return; }
-                int lr = Key(KeyCode.JoystickButton5) ? 1 : Key(KeyCode.JoystickButton4) ? -1 : 0; if (lr != 0 && mode == Mode.Menu && !settings) { if (page == Page.Gear) hud.Turn(lr); else if (page == Page.None) Select(sel + lr); }
+                int lr = Key(KeyCode.JoystickButton5) ? 1 : Key(KeyCode.JoystickButton4) ? -1 : 0; if (lr != 0 && mode == Mode.Menu && !settings) { if (page == Page.Gear) hud.Turn(lr); else if (page == Page.None || page == Page.Mastery) Select(sel + lr); }
             } else { held1 = hx; held2 = hy; }
             if (page == Page.Account && mode == Mode.Menu) { if (Key(KeyCode.Escape, KeyCode.JoystickButton1) && Cloud.I.step != Cloud.Step.Key && !Cloud.I.busy) page = Page.None; return; }
             if (mode == Mode.Menu && page != Page.None) { if (Key(KeyCode.Escape, KeyCode.JoystickButton1)) { page = Page.None; return; } } else if (mode == Mode.Menu && !settings) { if (Key(KeyCode.RightArrow, KeyCode.D)) Select(sel + 1); if (Key(KeyCode.LeftArrow, KeyCode.A)) Select(sel - 1); if (Key(KeyCode.Return, KeyCode.Space) && Unlocked((Cls)sel)) { Play((Cls)sel); return; } }
@@ -86,7 +86,7 @@ namespace Spellgrave
         static readonly string[] Show = { "Spellcast_Raise", "1H_Melee_Attack_Slice_Horizontal", "Dualwield_Melee_Attack_Slice", "Spellcast_Raise", "Dualwield_Melee_Attack_Chop", "2H_Ranged_Shoot", "Spellcast_Raise", "1H_Melee_Attack_Chop" };
         public void Select(int i) { sel = (i % 8 + 8) % 8; sound.Play("ui_hover", .5f); world.rigs[sel].Cast(Show[sel], 1.3f); }
         public void Pick(int i) { if (mode != Mode.Pick) return; sim.Chosen(i >= 0 && i < cards.Count ? cards[i] : null); mode = Mode.Play; sound.Play("click", .7f); }
-        public void Reroll() { if (mode != Mode.Pick || sim.H.rerolls <= 0) return; sim.H.rerolls--; cards = sim.picking == 2 ? sim.RelicCards() : sim.Options(blessed); focus = -1; modeT = 0; sound.Play("whoosh_light", .6f); }
+        public void Reroll() { if (mode != Mode.Pick || sim.H.rerolls <= 0 || sim.picking == 3) return; sim.H.rerolls--; cards = sim.picking == 2 ? sim.RelicCards() : sim.Options(blessed); focus = -1; modeT = 0; sound.Play("whoosh_light", .6f); }
 
         public void Step(float dt)
         {
@@ -100,7 +100,7 @@ namespace Spellgrave
             if (mode == Mode.Menu) at = Lineup(d); else
             {
                 at = new Vector3(H.x, 0, H.z); var r = world.rigs[(int)H.cls]; float v = Mathf.Sqrt(H.vx * H.vx + H.vz * H.vz), rate = 1, y = 0; if (H.dead > 0) r.Play("die"); else if (sim.won > 0) r.Play("cheer"); else if (H.dash > 0) { r.Play(H.leap ? "leap" : "dash", .05f); rate = r.Dur / (H.leap ? .42f : .3f); if (H.leap) y = Mathf.Sin(Mathf.Clamp01(1 - H.dash / .34f) * Mathf.PI) * 1.9f; } else if (H.spin > 0) { r.Play("spin", .1f); rate = 2.2f; } else r.Play(v > .8f ? "run" : "idle"); if (r.clip == "run") rate = Mathf.Clamp(v / (r.Foot * 1.12f), .7f, 1.7f);
-                r.Tick(d, rate); var m = WorldView.HeroAt(H.x, y, H.z, H.rot); var hand = r.Hand(m); H.hx = hand.x; H.hy = hand.y; H.hz = hand.z; if (sim.demonT > 0) m *= Matrix4x4.Scale(Vector3.one * 1.3f); r.Draw(m, sim.demonT > 0 ? new Vector4(1, .06f, .03f, .5f) : H.chill > 0 ? new Vector4(.3f, .6f, 1, .3f) : Vector4.zero, H.flash * .25f); if (sim.ward > 0) fx.Mark(0, H.x, H.z, 1.3f, Art.Hex(0x9fd8ff, 1.5f), .35f + .5f * sim.ward / sim.wardMax); if (Item.Quality(armed[(int)H.cls]) == Q.Legendary && live && UnityEngine.Random.value < dt * 22) fx.Part(hand.x, hand.y, hand.z, UnityEngine.Random.Range(-.5f, .5f), 1.2f, UnityEngine.Random.Range(-.5f, .5f), .6f, .22f, SetCol(H.cls), 1.7f, -.3f, 0, 1, false); fx.Mark(0, H.x, H.z, 1.05f, Art.Hex(H.D.color), .75f); if (H.cls == Cls.Knight && H.block <= 0 && H.dead <= 0) fx.Mark(0, H.x, H.z, 1.45f, Art.Hex(0xbfd8ff, 1.4f), .5f);
+                r.Tick(d, rate); var m = WorldView.HeroAt(H.x, y, H.z, H.rot); var hand = r.Hand(m); H.hx = hand.x; H.hy = hand.y; H.hz = hand.z; if (sim.demonT > 0) m *= Matrix4x4.Scale(Vector3.one * 1.3f); r.Draw(m, sim.demonT > 0 ? new Vector4(1, .06f, .03f, .5f) : H.chill > 0 ? new Vector4(.3f, .6f, 1, .3f) : Vector4.zero, H.flash * .25f); if (Mastery.Look((int)H.cls) > 0 && live && UnityEngine.Random.value < dt * 16) fx.Part(hand.x, hand.y, hand.z, UnityEngine.Random.Range(-.6f, .6f), 1, UnityEngine.Random.Range(-.6f, .6f), .6f, .2f, Mastery.LookColor(Mastery.Look((int)H.cls)), 1.8f, -.3f, 0, 1, false); if (sim.ward > 0) fx.Mark(0, H.x, H.z, 1.3f, Art.Hex(0x9fd8ff, 1.5f), .35f + .5f * sim.ward / sim.wardMax); if (Item.Quality(armed[(int)H.cls]) == Q.Legendary && live && UnityEngine.Random.value < dt * 22) fx.Part(hand.x, hand.y, hand.z, UnityEngine.Random.Range(-.5f, .5f), 1.2f, UnityEngine.Random.Range(-.5f, .5f), .6f, .22f, SetCol(H.cls), 1.7f, -.3f, 0, 1, false); fx.Mark(0, H.x, H.z, 1.05f, Art.Hex(H.D.color), .75f); if (H.cls == Cls.Knight && H.block <= 0 && H.dead <= 0) fx.Mark(0, H.x, H.z, 1.45f, Art.Hex(0xbfd8ff, 1.4f), .5f);
                 foreach (var b in H.beams) if (live) fx.Beam(new Vector3(b.x, 1.2f * b.sc, b.z), hand, 0xff3a5a, clock);
                 world.Draw(sim, fx, clock);
             }
@@ -109,14 +109,16 @@ namespace Spellgrave
         }
         /// <summary>Menu: all eight stand together, the chosen one steps forward.</summary>
         public static readonly int[] Order = { 6, 4, 2, 0, 7, 1, 3, 5 }; readonly float[] step = new float[8]; static float LineAt(int i) => (Array.IndexOf(Order, i) - 3.5f) * 2.15f;
+        /// <summary>Pages where one hero stands alone on the left.</summary>
+        bool Alone => page == Page.Gear || page == Page.Mastery;
         Vector3 Lineup(float dt)
         {
-            Vector3 c = Vector3.zero; for (int i = 0; i < 8; i++) { if (page == Page.Gear && i != sel) { step[i] = 0; continue; } float x = LineAt(i), z = Mathf.Abs(x) * .14f; step[i] = Mathf.Lerp(step[i], i == sel ? 1 : 0, 1 - Mathf.Exp(-dt * 7)); z -= step[i] * 2.1f; var r = world.rigs[i]; r.Tick(dt, 1); bool open = Unlocked((Cls)i); r.Draw(WorldView.HeroAt(x, 0, z, page == Page.Gear ? Mathf.PI - .25f + Mathf.Sin(clock * .5f) * .6f : Mathf.PI - x * .045f), open ? Vector4.zero : new Vector4(.01f, .008f, .02f, .93f)); fx.Mark(6, x, z, .85f, Color.black, .5f); if (step[i] > .02f) { fx.Mark(4, x, z, 1.7f, Art.Hex(ClassDef.All[i].color), step[i] * .9f, .001f); fx.Mark(3, x, z, 3.2f, Art.Hex(ClassDef.All[i].color), step[i] * .5f); } if (i == sel) c = new Vector3(x, 0, z); }
+            Vector3 c = Vector3.zero; for (int i = 0; i < 8; i++) { if (Alone && i != sel) { step[i] = 0; continue; } float x = LineAt(i), z = Mathf.Abs(x) * .14f; step[i] = Mathf.Lerp(step[i], i == sel ? 1 : 0, 1 - Mathf.Exp(-dt * 7)); z -= step[i] * 2.1f; var r = world.rigs[i]; r.Tick(dt, 1); bool open = Unlocked((Cls)i); r.Draw(WorldView.HeroAt(x, 0, z, Alone ? Mathf.PI - .25f + Mathf.Sin(clock * .5f) * .6f : Mathf.PI - x * .045f), open ? Vector4.zero : new Vector4(.01f, .008f, .02f, .93f)); fx.Mark(6, x, z, .85f, Color.black, .5f); if (step[i] > .02f) { fx.Mark(4, x, z, 1.7f, Art.Hex(ClassDef.All[i].color), step[i] * .9f, .001f); fx.Mark(3, x, z, 3.2f, Art.Hex(ClassDef.All[i].color), step[i] * .5f); } if (i == sel) c = new Vector3(x, 0, z); }
             return c;
         }
         public void Cam(float dt, bool snap)
         {
-            Vector3 p, l; if (mode == Mode.Menu) { float x = LineAt(sel); p = new Vector3(x * .4f + Mathf.Sin(clock * .25f) * .3f, 3.7f, -15.8f); l = new Vector3(x * .34f, 1.15f, 0); if (Phone.On && page == Page.None) { float far = Mathf.Clamp01((2.2f - cam.aspect) * 2.4f); p.x += 1.6f; l.x += 1.6f; p.y = 3.9f + far * .5f; l.y = .55f; p.z -= far * 3.4f; } if (page == Page.Gear) { float zz = Mathf.Abs(x) * .14f - 2.1f; float sx = Phone.On ? 2.95f * cam.aspect : 2.75f; p = new Vector3(x + sx, Phone.On ? 2.6f : 2.1f, zz - (Phone.On ? 10.6f : 8.6f)); l = new Vector3(x + sx, Phone.On ? 1.75f : 1.35f, zz); } }
+            Vector3 p, l; if (mode == Mode.Menu) { float x = LineAt(sel); p = new Vector3(x * .4f + Mathf.Sin(clock * .25f) * .3f, 3.7f, -15.8f); l = new Vector3(x * .34f, 1.15f, 0); if (Phone.On && page == Page.None) { float far = Mathf.Clamp01((2.2f - cam.aspect) * 2.4f); p.x += 1.6f; l.x += 1.6f; p.y = 3.9f + far * .5f; l.y = .55f; p.z -= far * 3.4f; } if (Alone) { float zz = Mathf.Abs(x) * .14f - 2.1f; float sx = Phone.On ? 2.95f * cam.aspect : 2.75f; p = new Vector3(x + sx, Phone.On ? 2.6f : 2.1f, zz - (Phone.On ? 10.6f : 8.6f)); l = new Vector3(x + sx, Phone.On ? 1.75f : 1.35f, zz); } }
             else { var H = sim.H; float b = sim.boss != null && sim.won <= 0 ? .34f : 0, z = sim.boss != null ? 1.12f : 1, ax = H.x + H.vx * .1f, az = H.z + H.vz * .1f; if (b > 0) { ax += Mathf.Clamp((sim.boss.x - H.x) * b, -6, 6); az += Mathf.Clamp((sim.boss.z - H.z) * b, -4.5f, 4.5f); } if (Phone.On) z *= .87f; p = new Vector3(ax, 24.5f * z, az - 16.5f * z); l = new Vector3(ax, .8f, az + .6f); }
             float q = snap ? 1 : 1 - Mathf.Exp(-dt * (mode == Mode.Menu ? 3 : 7)); cp = Vector3.Lerp(cp, p, q); ct = Vector3.Lerp(ct, l, q); float s = fx.shake * fx.shake * .5f; cam.transform.position = cp + new Vector3(UnityEngine.Random.Range(-s, s), UnityEngine.Random.Range(-s, s), UnityEngine.Random.Range(-s, s)); cam.transform.LookAt(ct);
         }

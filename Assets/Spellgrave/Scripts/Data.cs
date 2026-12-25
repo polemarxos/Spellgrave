@@ -278,7 +278,7 @@ namespace Spellgrave
         }
     }
 
-    public class Loadout { public List<int> relics = new List<int>(); public Daily daily; /// <summary>All three seals are broken: the grave opens after the Grave Caller.</summary>
+    public class Loadout { public List<int> relics = new List<int>(); public Daily daily; public int mastery; /// <summary>All three seals are broken: the grave opens after the Grave Caller.</summary>
         public bool last; public Item[] gear = new Item[7]; public int map, diff; public int[] ups = new int[UpgradeDef.All.Length]; public int charm; }
 
     /// <summary>Everything the rules want shown or heard. The balance test uses NoFx.</summary>
