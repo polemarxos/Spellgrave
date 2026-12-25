@@ -57,10 +57,14 @@ namespace Spellgrave
         /// <summary>What changes if you wear the item you are looking at, set bonuses included.</summary>
         void Compare(int c, Item it)
         {
-            if (it == null || Bag.WornKind(c, slot) == it.kind) return; var a = Bag.Worn(c); var b = (Item[])a.Clone(); b[slot] = it; Stats A = new Stats(), B = new Stats(); Gear.Add(A, a); Gear.Add(B, b); var l = new List<(string, bool)>(); var inv = System.Globalization.CultureInfo.InvariantCulture;
+            var l = Diff(c, it); if (l.Count == 0) return; int show = Mathf.Min(l.Count, 13); var r = X(40, 186, 316, 58 + show * 35); Fill(r, new Color(Deep.r, Deep.g, Deep.b, .9f)); Edge(r, new Color(1, 1, 1, .25f)); Txt(X(58, 194, 290, 34), "If you wear this", 24, Moon, 1); for (int i = 0; i < show; i++) Txt(X(58, 232 + i * 35, 294, 34), l[i].Item1, 21, l[i].Item2 ? Art.Ui(0x8ae08a) : Art.Ui(0xff8a7a), 1);
+        }
+        List<(string, bool)> Diff(int c, Item it)
+        {
+            var l = new List<(string, bool)>(); if (it == null || Bag.WornKind(c, slot) == it.kind) return l; var a = Bag.Worn(c); var b = (Item[])a.Clone(); b[slot] = it; Stats A = new Stats(), B = new Stats(); Gear.Add(A, a); Gear.Add(B, b); var inv = System.Globalization.CultureInfo.InvariantCulture;
             foreach (var q in Sheet) { float x = q.v(A), y = q.v(B), d = q.f == "%" ? (y / x - 1) * 100 : y - x; if (Mathf.Abs(d) < (q.f == "d" ? .008f : .08f)) continue; l.Add(($"{q.n} {(d > 0 ? "+" : "-")}{Mathf.Abs(d).ToString(q.f == "d" ? "0.##" : "0.#", inv)}{(q.f == "%" || q.f == "p" || q.n == "Life drain" ? "%" : "")}", d > 0 != q.less)); }
             void Sets(Item[] w, Item[] other, bool good) { foreach (var i in w) { if (i == null || i.Set == null) continue; int n = 0, m = 0, first = -1; for (int s = 0; s < 7; s++) { if (w[s] != null && w[s].kind == i.kind) { n++; if (first < 0) first = s; } if (other[s] != null && other[s].kind == i.kind) m++; } if (first != (int)i.slot) continue; for (int p = 0; p < i.Set.perks.Length; p++) if (n >= Gear.Needs(i.Set, p) && m < Gear.Needs(i.Set, p)) l.Add(($"{(good ? "Gains" : "Loses")} {i.Set.name} ({Gear.Needs(i.Set, p)})", good)); } } Sets(b, a, true); Sets(a, b, false);
-            if (l.Count == 0) return; int show = Mathf.Min(l.Count, 13); var r = X(40, 186, 316, 58 + show * 35); Fill(r, new Color(Deep.r, Deep.g, Deep.b, .9f)); Edge(r, new Color(1, 1, 1, .25f)); Txt(X(58, 194, 290, 34), "If you wear this", 24, Moon, 1); for (int i = 0; i < show; i++) Txt(X(58, 232 + i * 35, 294, 34), l[i].Item1, 21, l[i].Item2 ? Art.Ui(0x8ae08a) : Art.Ui(0xff8a7a), 1);
+            return l;
         }
         public void Turn(int s) { int i = g.sel; do i = (i + s + 8) % 8; while (!Game.Unlocked((Cls)i)); g.Select(i); kind = -1; rollItem = null; }
 

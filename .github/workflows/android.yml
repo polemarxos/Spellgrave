@@ -1,0 +1,60 @@
+name: Build Android
+
+# A test APK for the phone. Nothing is released from here.
+on:
+  push:
+    branches: [dev]
+    paths-ignore: ['**.md', 'Tools/**', 'docs/**']
+  workflow_dispatch:
+
+concurrency:
+  group: android-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost /usr/share/swift || true
+      - uses: actions/checkout@v4
+      - name: Version
+        id: ver
+        run: echo "name=$(tr -d ' \r\n' < version.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-android-${{ hashFiles('Assets/**/Resources/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-android-
+      - name: Docker Hub login (avoids the anonymous pull limit; skipped until the secrets exist)
+        if: ${{ env.DOCKERHUB_USERNAME != '' }}
+        run: echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          unityVersion: 6000.0.84f1
+          buildName: Spellgrave
+          buildMethod: Spellgrave.EditorTools.BuildScript.BuildCI
+          androidExportType: androidPackage
+          androidVersionCode: ${{ github.run_number }}
+          # one permanent key, so every update installs over the last one
+          androidKeystoreName: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && 'spellgrave.keystore' || '' }}
+          androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          androidKeyaliasName: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && 'spellgrave' || '' }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          versioning: Custom
+          version: ${{ steps.ver.outputs.name }}.${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Spellgrave-Android-test
+          path: build/Android/*.apk
+          if-no-files-found: error

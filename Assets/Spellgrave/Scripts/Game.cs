@@ -21,7 +21,7 @@ namespace Spellgrave
             var c = new GameObject("Camera"); cam = c.AddComponent<Camera>(); c.AddComponent<AudioListener>(); cam.fieldOfView = 38; cam.nearClipPlane = 1; cam.farClipPlane = 170; cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Art.Ui(0x2b1b3d); cam.allowHDR = true; cam.renderingPath = RenderingPath.Forward; post = c.AddComponent<Post>();
             var l = new GameObject("Sun"); sun = l.AddComponent<Light>(); sun.type = LightType.Directional; sun.color = Art.Ui(0xffa862); sun.intensity = .97f; sun.shadows = LightShadows.Soft; sun.shadowStrength = .88f; sun.shadowBias = .04f; sun.shadowNormalBias = .3f; l.transform.rotation = Quaternion.LookRotation(new Vector3(19, -24, 9));
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight; RenderSettings.ambientSkyColor = Art.Ui(0x6f72b2); RenderSettings.ambientEquatorColor = Art.Ui(0x565280); RenderSettings.ambientGroundColor = Art.Ui(0x392939); RenderSettings.fog = false; RenderSettings.skybox = null;
-            sound = gameObject.AddComponent<Sound>(); fx = new FxView(); fx.onSay = Say; fx.onSnd = sound.Play; world = new WorldView(); hud = new Hud(this); sel = Mathf.Clamp(Pref.Class, 0, 7); if (!Unlocked((Cls)sel)) sel = 0; Pref.Apply(this); bool auto = Array.IndexOf(Environment.GetCommandLineArgs(), "-autotest") >= 0; Cloud.Off = auto; gameObject.AddComponent<Cloud>(); ToMenu(); Updater.Begin(this);
+            sound = gameObject.AddComponent<Sound>(); fx = new FxView(); fx.onSay = Say; fx.onSnd = sound.Play; world = new WorldView(); hud = new Hud(this); sel = Mathf.Clamp(Pref.Class, 0, 7); if (!Unlocked((Cls)sel)) sel = 0; Pref.Apply(this); bool auto = Array.IndexOf(Environment.GetCommandLineArgs(), "-autotest") >= 0; Cloud.Off = auto; gameObject.AddComponent<Cloud>(); if (Phone.On) Phone.Setup(); if (PlayerPrefs.GetInt("lost", 0) > 0) { Pref.Souls += PlayerPrefs.GetInt("lost"); PlayerPrefs.DeleteKey("lost"); Pref.Save(); } ToMenu(); Updater.Begin(this);
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-autotest") >= 0) gameObject.AddComponent<AutoTest>();
         }
         /// <summary>Other progress has been loaded from the account.</summary>
@@ -48,14 +48,14 @@ namespace Spellgrave
         public void Dress() { for (int i = 0; i < world.rigs.Length; i++) Arm(i, Bag.Worn(i)[0]); }
         readonly int[] armed = new int[8]; void Arm(int i, Item w) { armed[i] = w == null ? 0 : w.kind; world.rigs[i].Weapon(armed[i], w == null ? 0x8a8494 : w.kind < 2 ? 0x5a9aff : w.Set.color); }
         public void Skins() { Dress(); for (int i = 0; i < world.rigs.Length; i++) world.rigs[i].Skin(Pref.SkinVec(i)); }
-        void Bank() { if (banked) return; banked = true; Take(); news = Pref.Finish(sim); int at = 0; foreach (var f in finds) if (f.dust == 0) news.Insert(at++, ($"gear:{(int)f.item.hero}:{(int)f.item.slot}:{f.item.kind}", f.item.Name, "New " + f.item.q + " item", Gear.QCol[(int)f.item.q])); int d = 0; foreach (var f in finds) d += f.dust; if (d > 0) news.Insert(at, ("i_dust", $"+{d} Gravedust", "From items you owned already", 0x9fe0c0)); }
+        void Bank() { if (banked) return; banked = true; PlayerPrefs.DeleteKey("lost"); Take(); news = Pref.Finish(sim); int at = 0; foreach (var f in finds) if (f.dust == 0) news.Insert(at++, ($"gear:{(int)f.item.hero}:{(int)f.item.slot}:{f.item.kind}", f.item.Name, "New " + f.item.q + " item", Gear.QCol[(int)f.item.q])); int d = 0; foreach (var f in finds) d += f.dust; if (d > 0) news.Insert(at, ("i_dust", $"+{d} Gravedust", "From items you owned already", 0x9fe0c0)); }
         /// <summary>Hands out what bosses and chests have dropped. Saved at once.</summary>
         void Take() { bool boss = false; foreach (int s in sim.loot) { var (i, d) = Bag.Drop(sim.H.cls, s == 0 && boss ? 3 : s, sim.load.map, sim.load.diff); boss |= s == 0; finds.Add(new Find { item = i, dust = d, t = 7 }); sim.found = true; sound.Play("chime", .8f); } sim.loot.Clear(); }
         public void Play(Cls c, int seed = 0, Loadout lo = null) { fx.Clear(); banked = false; news.Clear(); finds.Clear(); tips.Clear(); Pref.Class = (int)c; lo = lo ?? Pref.Load(); sim = new Sim(c, seed == 0 ? Environment.TickCount : seed, lo) { fx = fx }; world.Build(sim); Look(lo.map); Skins(); Arm((int)c, lo.gear[0]); var r = world.rigs[(int)c]; r.Play("run", 0); r.Play("idle", 0); castSeen = 0; mode = Mode.Play; modeT = 0; hurt = 0; settings = false; page = Page.None; Pref.Class = (int)c; Pref.Save(); Cam(0, true); Say(sim.map.name, sim.Abyss > 0 ? sim.level.name + ": survive fifteen minutes" : "Survive fifteen minutes"); sound.Music("dungeon"); }
 
         void Update()
         {
-            if (held) return; float dt = Mathf.Min(Time.unscaledDeltaTime, .05f); Keys(); int n = Mathf.Max(1, Mathf.CeilToInt(dt / (1 / 60f) - .01f)); for (int i = 0; i < n; i++) Step(dt / n); Draw(dt);
+            if (Phone.On) { Phone.Lists(); Phone.Read(sim, mode == Mode.Play && !settings && !held || Phone.Fake != null && mode == Mode.Play); if (Phone.Stop) { Phone.Stop = false; if (mode == Mode.Play) mode = Mode.Pause; } } if (held) return; float dt = Mathf.Min(Time.unscaledDeltaTime, .05f); Keys(); int n = Mathf.Max(1, Mathf.CeilToInt(dt / (1 / 60f) - .01f)); for (int i = 0; i < n; i++) Step(dt / n); Draw(dt);
         }
         static bool Key(params KeyCode[] k) { foreach (var q in k) if (Input.GetKeyDown(q)) return true; return false; } float padX; int focus = -1; public int Focus => focus; public bool pad; Vector3 mouse; int held1, held2; float again;
         int Dir(float v, float d) => Mathf.Abs(v) > .55f ? (int)Mathf.Sign(v) : Mathf.Abs(d) > .5f ? (int)Mathf.Sign(d) : 0;
@@ -73,13 +73,15 @@ namespace Spellgrave
             if (mode == Mode.Menu && page != Page.None) { if (Key(KeyCode.Escape, KeyCode.JoystickButton1)) { page = Page.None; return; } } else if (mode == Mode.Menu && !settings) { if (Key(KeyCode.RightArrow, KeyCode.D)) Select(sel + 1); if (Key(KeyCode.LeftArrow, KeyCode.A)) Select(sel - 1); if (Key(KeyCode.Return, KeyCode.Space) && Unlocked((Cls)sel)) { Play((Cls)sel); return; } }
             else if (mode == Mode.Pick) { if (modeT > .25f) { for (int i = 0; i < cards.Count; i++) if (Key(KeyCode.Alpha1 + i, KeyCode.Keypad1 + i)) { Pick(i); return; } if (nav != 0 || Key(KeyCode.RightArrow, KeyCode.LeftArrow, KeyCode.D, KeyCode.A)) { int d = nav != 0 ? nav : Key(KeyCode.RightArrow, KeyCode.D) ? 1 : -1; focus = focus < 0 ? (d > 0 ? 0 : cards.Count - 1) : (focus + d + cards.Count) % cards.Count; } if (Key(KeyCode.R, KeyCode.JoystickButton3)) Reroll(); if (focus >= 0 && (ok || Key(KeyCode.Return, KeyCode.Space))) { Pick(focus); return; } } }
             else if (mode == Mode.End) { if (modeT > .8f && Key(KeyCode.Return)) { if (sim.load.daily != null) { ToMenu(); page = Page.Daily; } else Play(sim.H.cls); return; } }
-            if (Key(KeyCode.Escape, KeyCode.P, KeyCode.JoystickButton7)) { if (settings) settings = false; else if (mode == Mode.Play) mode = Mode.Pause; else if (mode == Mode.Pause) mode = Mode.Play; else if (mode == Mode.End) ToMenu(); }
+            if (Key(KeyCode.Escape, KeyCode.P, KeyCode.JoystickButton7)) { if (settings) settings = false; else if (mode == Mode.Play) mode = Mode.Pause; else if (mode == Mode.Pause) mode = Mode.Play; else if (mode == Mode.End) ToMenu(); else if (Phone.On && mode == Mode.Menu && page == Page.None) Phone.Home(); }
             if (Key(KeyCode.F11)) Pref.Full = !Pref.Full;
             if (mode == Mode.Play && !settings)
             {
-                float x = Input.GetAxisRaw("Pad LX"), z = Input.GetAxisRaw("Pad LY"); if (x * x + z * z < .06f) x = z = 0; if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) x += 1; if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) x -= 1; if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) z += 1; if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) z -= 1; sim.ix = x; sim.iz = z; if (Key(KeyCode.Space) || ok || Key(KeyCode.JoystickButton5)) sim.Dash();
+                float x = Input.GetAxisRaw("Pad LX"), z = Input.GetAxisRaw("Pad LY"); if (x * x + z * z < .06f) x = z = 0; if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) x += 1; if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) x -= 1; if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) z += 1; if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) z -= 1; if (Phone.Held) { x = Phone.Move.x; z = Phone.Move.y; } sim.ix = x; sim.iz = z; if (Key(KeyCode.Space) || ok || Key(KeyCode.JoystickButton5)) sim.Dash();
             }
         }
+        /// <summary>A phone may close the game while it is in the background: the souls of the run and the cloud save go out first.</summary>
+        void OnApplicationPause(bool p) { if (!p || held) return; if ((mode == Mode.Play || mode == Mode.Pick || mode == Mode.Pause) && !banked) PlayerPrefs.SetInt("lost", (int)sim.souls); if (mode == Mode.Play) mode = Mode.Pause; Pref.Save(); if (Cloud.I) Cloud.I.Away(); }
         void OnApplicationFocus(bool f) { if (!f && mode == Mode.Play && !held) mode = Mode.Pause; }
         static readonly string[] Show = { "Spellcast_Raise", "1H_Melee_Attack_Slice_Horizontal", "Dualwield_Melee_Attack_Slice", "Spellcast_Raise", "Dualwield_Melee_Attack_Chop", "2H_Ranged_Shoot", "Spellcast_Raise", "1H_Melee_Attack_Chop" };
         public void Select(int i) { sel = (i % 8 + 8) % 8; sound.Play("ui_hover", .5f); world.rigs[sel].Cast(Show[sel], 1.3f); }
@@ -88,7 +90,7 @@ namespace Spellgrave
 
         public void Step(float dt)
         {
-            modeT += dt; msgT -= dt; hurt = Mathf.Max(0, hurt - dt * 1.6f); if (mode != Mode.Play) return; var H = sim.H; sim.Step(dt); if (sim.loot.Count > 0) Take(); foreach (var f in finds) f.t -= dt; tips.Step(sim, dt); if (H.flash > .9f) hurt = .8f; var r = world.rigs[(int)H.cls]; if (H.castN != castSeen) { castSeen = H.castN; if (H.dash <= 0) r.Cast(H.cast, H.castSpeed); }
+            modeT += dt; msgT -= dt; hurt = Mathf.Max(0, hurt - dt * 1.6f); if (mode != Mode.Play) return; var H = sim.H; sim.Step(dt); if (sim.loot.Count > 0) Take(); foreach (var f in finds) f.t -= dt; tips.Step(sim, dt); if (H.flash > .9f) { if (hurt < .5f) Phone.Tick(24, 90); hurt = .8f; } var r = world.rigs[(int)H.cls]; if (H.castN != castSeen) { castSeen = H.castN; if (H.dash <= 0) r.Cast(H.cast, H.castSpeed); }
             if (sim.boss != null && sim.won <= 0) sound.Music("boss"); if (sim.over) { mode = Mode.End; modeT = 0; Bank(); sound.Music("ambient"); }
             else if (sim.Waiting) { cards = sim.Next(out blessed); mode = Mode.Pick; modeT = 0; focus = -1; sound.Play("chime", .7f); }
         }
@@ -114,8 +116,8 @@ namespace Spellgrave
         }
         public void Cam(float dt, bool snap)
         {
-            Vector3 p, l; if (mode == Mode.Menu) { float x = LineAt(sel); p = new Vector3(x * .4f + Mathf.Sin(clock * .25f) * .3f, 3.7f, -15.8f); l = new Vector3(x * .34f, 1.15f, 0); if (page == Page.Gear) { float zz = Mathf.Abs(x) * .14f - 2.1f; p = new Vector3(x + 2.75f, 2.1f, zz - 8.6f); l = new Vector3(x + 2.75f, 1.35f, zz); } }
-            else { var H = sim.H; float b = sim.boss != null && sim.won <= 0 ? .34f : 0, z = sim.boss != null ? 1.12f : 1, ax = H.x + H.vx * .1f, az = H.z + H.vz * .1f; if (b > 0) { ax += Mathf.Clamp((sim.boss.x - H.x) * b, -6, 6); az += Mathf.Clamp((sim.boss.z - H.z) * b, -4.5f, 4.5f); } p = new Vector3(ax, 24.5f * z, az - 16.5f * z); l = new Vector3(ax, .8f, az + .6f); }
+            Vector3 p, l; if (mode == Mode.Menu) { float x = LineAt(sel); p = new Vector3(x * .4f + Mathf.Sin(clock * .25f) * .3f, 3.7f, -15.8f); l = new Vector3(x * .34f, 1.15f, 0); if (Phone.On && page == Page.None) { p.x += 1.6f; l.x += 1.6f; p.y = 3.9f; l.y = .55f; } if (page == Page.Gear) { float zz = Mathf.Abs(x) * .14f - 2.1f; float sx = Phone.On ? 2.05f * cam.aspect : 2.75f; p = new Vector3(x + sx, Phone.On ? 1.9f : 2.1f, zz - 8.6f); l = new Vector3(x + sx, Phone.On ? 1.15f : 1.35f, zz); } }
+            else { var H = sim.H; float b = sim.boss != null && sim.won <= 0 ? .34f : 0, z = sim.boss != null ? 1.12f : 1, ax = H.x + H.vx * .1f, az = H.z + H.vz * .1f; if (b > 0) { ax += Mathf.Clamp((sim.boss.x - H.x) * b, -6, 6); az += Mathf.Clamp((sim.boss.z - H.z) * b, -4.5f, 4.5f); } if (Phone.On) z *= .87f; p = new Vector3(ax, 24.5f * z, az - 16.5f * z); l = new Vector3(ax, .8f, az + .6f); }
             float q = snap ? 1 : 1 - Mathf.Exp(-dt * (mode == Mode.Menu ? 3 : 7)); cp = Vector3.Lerp(cp, p, q); ct = Vector3.Lerp(ct, l, q); float s = fx.shake * fx.shake * .5f; cam.transform.position = cp + new Vector3(UnityEngine.Random.Range(-s, s), UnityEngine.Random.Range(-s, s), UnityEngine.Random.Range(-s, s)); cam.transform.LookAt(ct);
         }
         void OnGUI() { hud?.OnGUI(); }
@@ -127,7 +129,7 @@ namespace Spellgrave
         Material m; public float hurt; public bool bloom = true; void Awake() => m = Art.Mat("Post");
         void OnRenderImage(RenderTexture src, RenderTexture dst)
         {
-            const int N = 5; var t = new RenderTexture[N]; int w = src.width / 2, h = src.height / 2; m.SetFloat("_Hurt", hurt); m.SetFloat("_Amount", bloom ? .42f : 0);
+            const int N = 5; var t = new RenderTexture[N]; int w = src.width / (Phone.On ? 4 : 2), h = src.height / (Phone.On ? 4 : 2); m.SetFloat("_Hurt", hurt); m.SetFloat("_Amount", bloom ? .42f : 0);
             for (int i = 0; i < N; i++) { t[i] = RenderTexture.GetTemporary(Mathf.Max(1, w), Mathf.Max(1, h), 0, RenderTextureFormat.DefaultHDR); t[i].filterMode = FilterMode.Bilinear; if (i == 0) Graphics.Blit(src, t[0], m, 0); else Graphics.Blit(t[i - 1], t[i], m, 1); w /= 2; h /= 2; }
             for (int i = N - 1; i > 0; i--) Graphics.Blit(t[i], t[i - 1], m, 2); m.SetTexture("_BloomTex", t[0]); Graphics.Blit(src, dst, m, 3); foreach (var r in t) RenderTexture.ReleaseTemporary(r);
         }

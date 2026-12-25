@@ -21,7 +21,7 @@ namespace Spellgrave
         public static bool Off; public static string User => PlayerPrefs.GetString("acct_user", ""); static byte[] Key { get { try { var s = PlayerPrefs.GetString("acct_key", ""); return s.Length > 0 ? Convert.FromBase64String(s) : null; } catch (FormatException) { return null; } } } public static bool In => User.Length > 0 && Key != null; public static long At => long.TryParse(PlayerPrefs.GetString("cloud_t", "0"), out var t) ? t : 0; static string Sig { get => PlayerPrefs.GetString("cloud_sig", ""); set => PlayerPrefs.SetString("cloud_sig", value); }
         static long Now => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
-        void Awake() { I = this; step = In ? Step.In : Step.Out; if (!Off) Application.wantsToQuit += Quit; } void OnDestroy() => Application.wantsToQuit -= Quit;
+        void Awake() { I = this; step = In ? Step.In : Step.Out; if (!Off && !Application.isMobilePlatform) Application.wantsToQuit += Quit; } void OnDestroy() => Application.wantsToQuit -= Quit;
 
         // ---- the progress as text ----
         public static string Pack() { var b = new StringBuilder(); foreach (var k in Pref.Keys()) { if (!PlayerPrefs.HasKey(k)) continue; if (k.StartsWith("gear")) b.Append(k).Append("\ts\t").Append(PlayerPrefs.GetString(k)).Append('\n'); else b.Append(k).Append("\ti\t").Append(PlayerPrefs.GetInt(k)).Append('\n'); } return b.ToString(); }
@@ -74,7 +74,10 @@ namespace Spellgrave
         /// <summary>Signed in: an empty computer takes the account's progress, otherwise the player chooses.</summary>
         Action After(CloudNet net, string u, byte[] k) { var c = Open(k, net.Get(CloudNet.Save(u))); return () => { Enter(u, k); var here = Look(Pack(), 0); status = null; step = Step.In; if (c == null) { next = 0; return; } if (Sign(c.text) == Sign(here.text)) { Done(c.t, Sign(c.text)); return; } if (Empty(here)) { Take(c); status = "Your progress is here"; return; } found = c; started = true; step = Step.Choose; }; }
         public void UseCloud() { if (busy || found == null) return; step = Step.In; Take(found); status = "Loaded the progress of your account"; } public void KeepHere() { if (busy || found == null) return; PlayerPrefs.SetString("cloud_t", found.t.ToString()); Sig = ""; found = null; step = Step.In; Sync(true); }
-        public void Delete() { string u = User; Run("Deleting your account", () => { using (var net = new CloudNet()) { net.Drop(CloudNet.Save(u)); net.Drop(CloudNet.Acct(u)); } return () => { SignOut(); status = "Your account and its cloud save are deleted. The progress on this computer stays."; }; }); }
+        public void Delete() { string u = User; Run("Deleting your account", () => { using (var net = new CloudNet()) { net.Drop(CloudNet.Save(u)); net.Drop(CloudNet.Acct(u)); } return () => { SignOut(); status = "Your account and its cloud save are deleted. The progress on this " + Phone.Device + " stays."; }; }); }
+
+        /// <summary>The phone puts the game away: save now, without waiting for the next turn.</summary>
+        public void Away() { if (Off || !In || busy || step == Step.Choose || step == Step.Key || !started || Sign(Pack()) == Sig) return; Sync(); }
 
         // ---- closing the game: wait a few seconds for the last save ----
         public static bool Leaving => I && I.quitting; bool Quit() { if (quitDone || !In || step == Step.Choose || busy && !quitting) return true; if (quitting) return false; string text = Pack(), sig = Sign(text); if (sig == Sig || !started) return true; quitting = true; string u = User; var k = Key; long at = At, t = Now; Run("Saving", () => { using (var net = new CloudNet()) { var c = Open(k, net.Get(CloudNet.Save(u))); if (c != null && c.t != at) return () => { }; net.Put(CloudNet.Save(u), Close(k, text, t)); } return () => Done(t, sig); }, true); StartCoroutine(Leave()); return false; }

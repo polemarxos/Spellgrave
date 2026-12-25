@@ -55,6 +55,7 @@ namespace Spellgrave
         }
         public static void Apply(Game g)
         {
+            if (Phone.On) { QualitySettings.vSyncCount = 0; QualitySettings.antiAliasing = Quality == 2 ? 2 : 0; QualitySettings.shadows = Quality == 0 ? ShadowQuality.HardOnly : ShadowQuality.All; QualitySettings.shadowResolution = Quality == 2 ? ShadowResolution.High : ShadowResolution.Medium; QualitySettings.shadowDistance = Quality == 0 ? 44 : 54; QualitySettings.shadowCascades = 1; QualitySettings.shadowProjection = ShadowProjection.StableFit; if (g != null) { g.fx.showNums = Nums; g.post.bloom = Quality > 0; } Phone.Size(); return; }
             QualitySettings.vSyncCount = 1; QualitySettings.antiAliasing = Quality == 2 ? 4 : Quality == 1 ? 2 : 0; QualitySettings.shadows = Quality == 0 ? ShadowQuality.HardOnly : ShadowQuality.All; QualitySettings.shadowResolution = Quality == 2 ? ShadowResolution.VeryHigh : Quality == 1 ? ShadowResolution.High : ShadowResolution.Medium; QualitySettings.shadowDistance = 62; QualitySettings.shadowCascades = Quality == 0 ? 1 : 2; QualitySettings.shadowProjection = ShadowProjection.StableFit; if (g != null) { g.fx.showNums = Nums; g.post.bloom = Quality > 0; }
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-autotest") >= 0) return; if (Full && Screen.fullScreenMode != FullScreenMode.FullScreenWindow) { var r = Screen.currentResolution; Screen.SetResolution(r.width, r.height, FullScreenMode.FullScreenWindow); } else if (!Full && Screen.fullScreen) Screen.SetResolution(1600, 900, FullScreenMode.Windowed);
         }

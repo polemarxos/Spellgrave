@@ -18,10 +18,42 @@ namespace Spellgrave
         const string AssetName = "Spellgrave-Windows.zip";
         public static string Status;
         public static bool Busy;
+        /// <summary>Android: a newer version is out and can be fetched.</summary>
+        public static bool Ready; static string apk; static long job = -1; const string ApkName = "Spellgrave.apk";
+        /// <summary>A short line at the top of the phone's menu.</summary>
+        public static void Note(string s) { if (Ready || Busy) return; Status = s; noteT = Time.unscaledTime + 2.6f; } static float noteT;
+        void Update() { if (noteT > 0 && Time.unscaledTime > noteT) { noteT = 0; if (!Ready && !Busy) Status = null; } }
+        /// <summary>Android's own download manager fetches the file, and its installer asks the player.</summary>
+        public static void Fetch()
+        {
+            Ready = false; Busy = true; Status = "Downloading the update"; Phone.Java(a =>
+            {
+                using (var dm = a.Call<AndroidJavaObject>("getSystemService", "download")) using (var uri = new AndroidJavaClass("android.net.Uri")) using (var env = new AndroidJavaClass("android.os.Environment")) using (var u = uri.CallStatic<AndroidJavaObject>("parse", apk)) using (var r = new AndroidJavaObject("android.app.DownloadManager$Request", u))
+                { r.Call<AndroidJavaObject>("setTitle", "Spellgrave"); r.Call<AndroidJavaObject>("setMimeType", "application/vnd.android.package-archive"); r.Call<AndroidJavaObject>("setDestinationInExternalFilesDir", a, env.GetStatic<string>("DIRECTORY_DOWNLOADS"), "Spellgrave-" + DateTime.UtcNow.Ticks + ".apk"); r.Call<AndroidJavaObject>("setNotificationVisibility", 1); job = dm.Call<long>("enqueue", r); }
+            }); if (job < 0) { Busy = false; Status = null; Application.OpenURL(apk); } else FindAnyObjectByType<Updater>().StartCoroutine(Watch());
+        }
+        static IEnumerator Watch()
+        {
+            while (job >= 0)
+            {
+                yield return new WaitForSecondsRealtime(.5f); bool seen = false; Phone.Java(a =>
+                {
+                    using (var dm = a.Call<AndroidJavaObject>("getSystemService", "download")) using (var q = new AndroidJavaObject("android.app.DownloadManager$Query"))
+                    {
+                        q.Call<AndroidJavaObject>("setFilterById", new long[] { job }); using (var c = dm.Call<AndroidJavaObject>("query", q))
+                        {
+                            if (c == null || !c.Call<bool>("moveToFirst")) return; seen = true; int st = c.Call<int>("getInt", c.Call<int>("getColumnIndex", "status")); long done = c.Call<long>("getLong", c.Call<int>("getColumnIndex", "bytes_so_far")), all = c.Call<long>("getLong", c.Call<int>("getColumnIndex", "total_size")); c.Call("close"); if (all > 0) Status = $"Downloading the update: {done * 100 / all}%"; if (st == 16) seen = false; if (st != 8) return;
+                            using (var f = dm.Call<AndroidJavaObject>("getUriForDownloadedFile", job)) using (var i = new AndroidJavaObject("android.content.Intent", "android.intent.action.VIEW")) { i.Call<AndroidJavaObject>("setDataAndType", f, "application/vnd.android.package-archive"); i.Call<AndroidJavaObject>("addFlags", 0x10000001); a.Call("startActivity", i); } job = -1; Status = "Tap Install in the window that Android opened";
+                        }
+                    }
+                }); if (!seen && job >= 0) { job = -1; Busy = false; Status = "The download failed. Try again later."; noteT = Time.unscaledTime + 5; }
+            }
+            yield return new WaitForSecondsRealtime(20); Busy = false; Status = null;
+        }
 
         public static void Begin(MonoBehaviour host)
         {
-            if (Application.platform != RuntimePlatform.WindowsPlayer) return;
+            if (Application.platform != RuntimePlatform.WindowsPlayer && Application.platform != RuntimePlatform.Android) return;
             foreach (var a in Environment.GetCommandLineArgs()) if (a == "-noupdate" || a == "-autotest") return;
             host.gameObject.AddComponent<Updater>();
         }
@@ -58,6 +90,7 @@ namespace Spellgrave
                 try { rel = JsonUtility.FromJson<Release>(req.downloadHandler.text); } catch { }
                 if (rel == null || string.IsNullOrEmpty(rel.tag_name)) yield break;
                 if (!Newer(rel.tag_name, Application.version)) { UnityEngine.Debug.Log($"[Updater] up to date ({Application.version})"); yield break; }
+                if (Application.platform == RuntimePlatform.Android) { if (rel.assets != null) foreach (var x in rel.assets) if (x.name == ApkName) apk = x.browser_download_url; if (apk != null) { Status = "A new version is out"; Ready = true; } yield break; }
                 string url = null;
                 if (rel.assets != null) foreach (var a in rel.assets) if (a.name == AssetName) url = a.browser_download_url;
                 if (url == null) yield break;

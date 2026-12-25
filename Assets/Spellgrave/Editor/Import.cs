@@ -9,6 +9,7 @@ namespace Spellgrave.EditorTools
         {
             if (!assetPath.Contains("/Spellgrave/")) return; var t = (TextureImporter)assetImporter; t.textureCompression = TextureImporterCompression.Uncompressed; t.npotScale = TextureImporterNPOTScale.None; t.wrapMode = TextureWrapMode.Clamp;
             bool icon = assetPath.Contains("/Icons/"); t.mipmapEnabled = icon; if (icon) { t.alphaIsTransparency = true; t.filterMode = FilterMode.Trilinear; if (assetPath.Contains("/gt_")) t.textureCompression = TextureImporterCompression.CompressedHQ; }
+            if (icon && !assetPath.EndsWith("app.png")) { var an = t.GetPlatformTextureSettings("Android"); an.overridden = true; an.maxTextureSize = 256; an.format = TextureImporterFormat.ASTC_5x5; t.SetPlatformTextureSettings(an); } // phones: a quarter of the memory
             if (assetPath.EndsWith("atlas.png") || assetPath.EndsWith("demon.png")) t.filterMode = FilterMode.Point; // tiny colour cells: no bleeding
         }
         void OnPreprocessAudio()

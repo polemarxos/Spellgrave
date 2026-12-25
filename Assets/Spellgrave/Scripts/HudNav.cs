@@ -7,15 +7,15 @@ namespace Spellgrave
     public partial class Hud
     {
         readonly List<Rect> spots = new List<Rect>(), mains = new List<Rect>(); List<Rect> seen = new List<Rect>(), seenMain = new List<Rect>(); Rect at; bool fire, fresh; string where = "";
-        static Vector2 Mouse => Event.current.mousePosition; bool Over(Rect r) => g.pad ? Same(r, at) : r.Contains(Mouse); static bool Same(Rect a, Rect b) => Mathf.Abs(a.x - b.x) < 2 && Mathf.Abs(a.y - b.y) < 2 && Mathf.Abs(a.width - b.width) < 2;
+        static Vector2 Mouse => Event.current.mousePosition; bool Over(Rect r) => g.pad ? Same(Real(r), at) : !Phone.On && r.Contains(Mouse); Rect Real(Rect r) => new Rect(r.position + grp, r.size); static bool Same(Rect a, Rect b) => Mathf.Abs(a.x - b.x) < 2 && Mathf.Abs(a.y - b.y) < 2 && Mathf.Abs(a.width - b.width) < 2;
         /// <summary>A place to click, with the mouse or with A on the gamepad.</summary>
-        bool Hit(Rect r) { if (Event.current.type == EventType.Repaint) { spots.Add(r); if (fire && g.pad && Same(r, at)) { fire = false; return true; } } return GUI.Button(r, GUIContent.none, GUIStyle.none) && !g.pad; }
+        bool Hit(Rect r) { if (Event.current.type == EventType.Repaint) { var a = Real(r); spots.Add(a); if (fire && g.pad && Same(a, at)) { fire = false; return true; } } return GUI.Button(r, GUIContent.none, GUIStyle.none) && !g.pad && !(Phone.On && Phone.Dragged); }
         void NavFrame()
         {
             if (Event.current.type != EventType.Repaint) return; seen = new List<Rect>(spots); seenMain = new List<Rect>(mains); spots.Clear(); mains.Clear(); if (!g.pad || seen.Count == 0) return;
             string w = $"{g.mode}{g.page}{g.settings}{(Cloud.I ? Cloud.I.step : 0)}"; if (w != where) { where = w; fresh = true; fire = false; return; } if (fresh) { fresh = false; at = Start(); return; } if (seen.Exists(r => Same(r, at))) return; at = Near(at.center); // the button under the ring has gone: go to its neighbour
         }
-        Rect Start() { if (g.page == Page.Gear && !g.settings) return Near(X(740, 112, 150, 158).center); Rect b = default; float most = -1; foreach (var r in seenMain) { float a = r.width * r.height; if (a > most) { most = a; b = r; } } return most > 0 ? b : seen[0]; } Rect Near(Vector2 p) { Rect b = seen[0]; float d = 1e9f; foreach (var r in seen) { float q = (r.center - p).sqrMagnitude; if (q < d) { d = q; b = r; } } return b; }
+        Rect Start() { if (g.page == Page.Gear && !g.settings) return Near(Phone.On ? X(286, 66, 80, 80).center : X(740, 112, 150, 158).center); Rect b = default; float most = -1; foreach (var r in seenMain) { float a = r.width * r.height; if (a > most) { most = a; b = r; } } return most > 0 ? b : seen[0]; } Rect Near(Vector2 p) { Rect b = seen[0]; float d = 1e9f; foreach (var r in seen) { float q = (r.center - p).sqrMagnitude; if (q < d) { d = q; b = r; } } return b; }
         void NavRing() { if (Event.current.type != EventType.Repaint) return; fire = false; if (!g.pad || at.width < 1 || g.mode == Mode.Pick) return; float o = 5 * S; Edge(new Rect(at.x - o, at.y - o, at.width + o * 2, at.height + o * 2), Color.white); Edge(new Rect(at.x - o - 2 * S, at.y - o - 2 * S, at.width + o * 2 + 4 * S, at.height + o * 2 + 4 * S), Art.Ui(0xffc46a)); }
         public void Press() => fire = true;
         public void Move(int dx, int dy)

@@ -43,6 +43,7 @@ namespace Spellgrave.EditorTools
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneLinux64, false);
             PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneLinux64, new[] { GraphicsDeviceType.OpenGLCore, GraphicsDeviceType.Vulkan });
 
+            Android();
             for (int q = 0; q < QualitySettings.names.Length; q++)
             {
                 QualitySettings.SetQualityLevel(q, false);
@@ -54,6 +55,24 @@ namespace Spellgrave.EditorTools
 
             Materials();
             EnsureScene();
+        }
+
+        static void Android()
+        {
+            var T = UnityEditor.Build.NamedBuildTarget.Android; PlayerSettings.SetApplicationIdentifier(T, "com.polemarxos.spellgrave"); PlayerSettings.SetScriptingBackend(T, ScriptingImplementation.IL2CPP); PlayerSettings.SetApiCompatibilityLevel(T, ApiCompatibilityLevel.NET_Standard); PlayerSettings.SetManagedStrippingLevel(T, ManagedStrippingLevel.Low);
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64; PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26; PlayerSettings.Android.forceInternetPermission = true; PlayerSettings.Android.renderOutsideSafeArea = true; PlayerSettings.Android.optimizedFramePacing = true;
+            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false); PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[] { GraphicsDeviceType.Vulkan, GraphicsDeviceType.OpenGLES3 }); PlayerSettings.SetMobileMTRendering(T, true);
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation; PlayerSettings.allowedAutorotateToPortrait = false; PlayerSettings.allowedAutorotateToPortraitUpsideDown = false; PlayerSettings.allowedAutorotateToLandscapeLeft = true; PlayerSettings.allowedAutorotateToLandscapeRight = true; PlayerSettings.SplashScreen.backgroundColor = new Color(.07f, .04f, .1f);
+#if UNITY_ANDROID
+            Texture2D Tex(string n) { string f = "Assets/Spellgrave/Icon/" + n + ".png"; AssetDatabase.ImportAsset(f, ImportAssetOptions.ForceUpdate); return AssetDatabase.LoadAssetAtPath<Texture2D>(f); } var icon = Tex("AppIcon"); var back = Tex("AndroidBack"); var front = Tex("AndroidFront");
+            void Kind(PlatformIconKind k, params Texture2D[] t) { var l = PlayerSettings.GetPlatformIcons(T, k); foreach (var i in l) i.SetTextures(t); PlayerSettings.SetPlatformIcons(T, k, l); } Kind(UnityEditor.Android.AndroidPlatformIconKind.Legacy, icon); Kind(UnityEditor.Android.AndroidPlatformIconKind.Round, icon); Kind(UnityEditor.Android.AndroidPlatformIconKind.Adaptive, back, front);
+#endif
+        }
+        /// <summary>The permanent key from the repo's secrets. Without it Unity signs with a throwaway key: fine for a test, but the next build does not install over it.</summary>
+        static void Sign()
+        {
+            if (int.TryParse(Arg("-androidVersionCode"), out int code) && code > 0) PlayerSettings.Android.bundleVersionCode = code; string ks = Arg("-androidKeystoreName"), pw = Arg("-androidKeystorePass"); bool own = !string.IsNullOrEmpty(ks) && File.Exists(ks) && !string.IsNullOrEmpty(pw); PlayerSettings.Android.useCustomKeystore = own;
+            if (own) { PlayerSettings.Android.keystoreName = Path.GetFullPath(ks); PlayerSettings.Android.keystorePass = pw; PlayerSettings.Android.keyaliasName = Arg("-androidKeyaliasName"); PlayerSettings.Android.keyaliasPass = Arg("-androidKeyaliasPass"); } Debug.Log("[Build] signed with " + (own ? "the permanent key" : "a throwaway test key"));
         }
 
         /// <summary>One material per shader, so the build keeps their instancing variants.</summary>
@@ -90,7 +109,7 @@ namespace Spellgrave.EditorTools
             var target = (BuildTarget)Enum.Parse(typeof(BuildTarget), targetName);
             if (target == BuildTarget.StandaloneLinux64 && path.EndsWith(".exe")) path = path.Substring(0, path.Length - 4) + ".x86_64";
 
-            Prepare(version);
+            Prepare(version); if (target == BuildTarget.Android) { Sign(); if (!path.EndsWith(".apk")) path = Path.Combine(path, "Spellgrave.apk"); }
 
             var opts = new BuildPlayerOptions
             {
