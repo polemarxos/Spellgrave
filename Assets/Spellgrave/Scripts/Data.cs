@@ -217,8 +217,8 @@ namespace Spellgrave
         public static readonly UpgradeDef[] All =
         {
             U("Might", "+5% damage", "power", 10, 40, 1.32f, s => s.power += .05f), U("Vigour", "+8 health", "heart", 10, 30, 1.32f, s => s.hp += 8), U("Warding", "3% less damage taken", "armour", 8, 45, 1.36f, s => s.taken *= .97f), U("Haste", "Attacks come 3% faster", "haste", 8, 50, 1.38f, s => s.haste *= .97f),
-            U("Swiftness", "+2% speed", "speed", 5, 40, 1.5f, s => s.speed += .02f), U("Precision", "+2% critical chance", "crit", 6, 45, 1.42f, s => s.crit += .02f), U("Reach", "+3% area", "area", 6, 45, 1.42f, s => s.area += .03f), U("Mending", "Regain 0.12 health a second", "leech", 6, 45, 1.42f, s => s.regen += .12f),
-            U("Wisdom", "+4% experience", "magnet", 6, 45, 1.42f, s => { s.xp += .04f; s.magnet += .25f; }), U("Greed", "+8% souls", "souls", 8, 40, 1.4f, s => s.souls += .08f), U("Second Thoughts", "+1 reroll of the cards in every run", "reroll", 5, 60, 1.7f, s => s.rerolls++), U("Second Life", "Rise again once, with half your health", "revive", 1, 900, 1, s => s.revive++),
+            U("Swiftness", "+2% speed", "speed", 5, 40, 1.5f, s => s.speed += .02f), U("Precision", "+2% critical chance", "crit", 6, 45, 1.42f, s => s.crit += .02f), U("Reach", "+3% area, and orbs fly to you from 8% further", "area", 6, 45, 1.42f, s => { s.area += .03f; s.magnet += Sim.Pull * .5f / 6; }), U("Mending", "Regain 0.12 health a second", "leech", 6, 45, 1.42f, s => s.regen += .12f),
+            U("Wisdom", "+4% experience", "magnet", 6, 45, 1.42f, s => s.xp += .04f), U("Greed", "+8% souls", "souls", 8, 40, 1.4f, s => s.souls += .08f), U("Second Thoughts", "+1 reroll of the cards in every run", "reroll", 5, 60, 1.7f, s => s.rerolls++), U("Second Life", "Rise again once, with half your health", "revive", 1, 900, 1, s => s.revive++),
         };
         public int Price(int level) => (int)Math.Round(cost * Math.Pow(grow, level) / 5) * 5;
     }

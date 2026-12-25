@@ -169,7 +169,7 @@ namespace Spellgrave
             if (e.T.mini) { MiniDown(e); return; }
             if (e.Boss) { won = .01f; loot.Add(0); loot.Add(0); stop = .25f; Souls(120); info.untouched = untouched; fx.Shake(1.4f); foes.Clear(); warns.Clear(); foreach (var q in en.ToArray()) if (q != e) Kill(q); int c = e.T.glow != 0 ? e.T.glow : 0xff7a2a; fx.Burst(e.x, 3, e.z, 160, c, 0xfff0d0, 17, 1.6f, .7f, 2); fx.Ring(e.x, e.z, 1, 22, 1.2f, c, 1.4f); fx.Snd("boom", 1); fx.Snd("roar", .8f); return; }
             if (won > 0) return; Trigger(Tr.Kill); if (e.T.boom) { float bx = e.x, bz = e.z, bd = 22 * Grow; In(.05f, () => { src = "Exploding cultists"; Explode(bx, bz, 2.4f, bd, kb: 6); fx.Snd("boom", .2f); }); } if (e.T.big && Abyss >= 10) AddWarn(e.x, e.z, 2.6f, 1, 16, true); if (cursed) CurseSpread(e); if (e.T.xp > 0) { if (gems.Count < 690) gems.Add(new Gem { x = e.x, z = e.z, v = e.T.xp, a = R(Tau) }); else { var g = gems[rng.Next(gems.Count)]; if (g.kind == 0) g.v += e.T.xp; } }
-            if (R() < .0045f) gems.Add(new Gem { x = e.x + .5f, z = e.z, v = 20, kind = 1, vy = 4 }); if (R() < (e.T.big ? .16f : .0035f)) gems.Add(new Gem { x = e.x - .5f, z = e.z, v = e.T.big ? 2 : 1, kind = 2, vy = 4 }); OnKill(e);
+            if (R() < .0045f) gems.Add(new Gem { x = e.x + .5f, z = e.z, v = 20, kind = 1, vy = 4 }); if (R() < (e.T.big ? .16f : .0035f)) gems.Add(new Gem { x = e.x - .5f, z = e.z, v = e.T.big ? 2 : 1, kind = 2, vy = 4 }); if (magT <= 0 && t < BossAt - 15 && R() < .006f) { magT = 200; gems.Add(new Gem { x = e.x, z = e.z, v = 1, kind = 4, vy = 6 }); fx.Snd("chime", .4f); } OnKill(e);
         }
         int Cell(float x, float z) { int i = (int)Clamp((x + 52) / 2, 0, G - 1), j = (int)Clamp((z + 52) / 2, 0, G - 1); return i * G + j; }
         public void Near(float x, float z, float r, Action<Enemy> f)
@@ -279,15 +279,19 @@ namespace Spellgrave
                 default: H.dash = .22f; break;
             }
         }
+        /// <summary>How near an orb must be before it flies to the hero. The Reach upgrade adds up to half of this.</summary>
+        public const float Pull = 2.6f; float magT = 150;
+        /// <summary>The magnet: every orb on the map flies to the hero. Hearts only come if he can use them.</summary>
+        void Magnet() { foreach (var g in gems) if (g.kind != 3 && g.kind != 4 && !g.gone && (g.kind != 1 || H.hp < H.max * .8f)) g.pull = Math.Max(g.pull, 12); fx.Ring(H.x, H.z, 1, 22, .8f, 0xff5a5a, 2); fx.Ring(H.x, H.z, 1, 14, .6f, 0x9fd8ff, 2); fx.Snd("chime", .7f); fx.Say("Magnet", "Every orb flies to you"); }
         void StepGems(float dt)
         {
-            float mr = 2.6f + S.magnet; foreach (var g in gems)
+            float mr = Pull + S.magnet; magT -= dt; bool mag = false; foreach (var g in gems)
             {
                 g.a += dt * 3; g.vy -= 14 * dt; g.y += g.vy * dt; if (g.y < .45f) { g.y = .45f; g.vy = 0; } float dx = H.x - g.x, dz = H.z - g.z, d = Len(dx, dz); if (g.kind == 3) { if (d < 1.6f) { g.gone = true; OpenChest(); } continue; } if (!(d < mr || g.pull > 0 || won > 0)) continue;
                 g.pull = (g.pull > 0 ? g.pull : 5) + dt * 34; float s = Math.Min(g.pull * dt, d); if (d > 0) { g.x += dx / d * s; g.z += dz / d * s; } if (d >= .8f) continue; g.gone = true;
-                if (g.kind == 1) { Heal(g.v); fx.Burst(H.x, 1.5f, H.z, 14, 0x8affa0, 0xd0ffd8, 4, .5f, .3f, 1.5f); fx.Snd("heal", .6f); } else if (g.kind == 2) { Souls(g.v); fx.Snd("gem", .3f); fx.Burst(H.x, 1.5f, H.z, 5, 0xf0e8ff, 0xb8a0ff, 3, .4f, .3f, 1.5f); } else { Gain(g.v); fx.Snd("gem", .22f); }
+                if (g.kind == 1) { Heal(g.v); fx.Burst(H.x, 1.5f, H.z, 14, 0x8affa0, 0xd0ffd8, 4, .5f, .3f, 1.5f); fx.Snd("heal", .6f); } else if (g.kind == 4) mag = true; else if (g.kind == 2) { Souls(g.v); fx.Snd("gem", .3f); fx.Burst(H.x, 1.5f, H.z, 5, 0xf0e8ff, 0xb8a0ff, 3, .4f, .3f, 1.5f); } else { Gain(g.v); fx.Snd("gem", .22f); }
             }
-            MeltGems(); gems.RemoveAll(g => g.gone);
+            if (mag) Magnet(); MeltGems(); gems.RemoveAll(g => g.gone);
         }
         static int Need(int lv) => (int)Math.Round(4 + lv * 5 + lv * lv * 1.05 + (lv > 20 ? (lv - 20) * (lv - 20) * 2.2 : 0));
         void Gain(int v) { H.xp += v * S.xp; while (H.xp >= H.need) { H.xp -= H.need; H.lv++; H.need = Need(H.lv); queue++; Trigger(Tr.Level); } }

@@ -55,6 +55,19 @@ namespace Spellgrave
     }
 
     /// <summary>Many copies of one mesh in a few draw calls.</summary>
+    /// <summary>The magnet: a horseshoe made of blocks. The red bow, or its two pale tips.</summary>
+    public static class Horseshoe
+    {
+        public static Mesh Make(bool tips)
+        {
+            var v = new List<Vector3>(); var n = new List<Vector3>(); var t = new List<int>(); void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector3 mid) { var q = Vector3.Cross(b - a, c - a).normalized; if (Vector3.Dot(q, (a + b + c + d) / 4 - mid) < 0) { q = -q; (b, d) = (d, b); } int i = v.Count; v.AddRange(new[] { a, b, c, d }); for (int k = 0; k < 4; k++) n.Add(q); t.AddRange(new[] { i, i + 1, i + 2, i, i + 2, i + 3 }); }
+            void Block(Vector3 a0, Vector3 a1, Vector3 b0, Vector3 b1) { var z = new Vector3(0, 0, .17f); var mid = (a0 + a1 + b0 + b1) / 4; Quad(a0 - z, a1 - z, b1 - z, b0 - z, mid); Quad(a0 + z, a1 + z, b1 + z, b0 + z, mid); Quad(a0 - z, a0 + z, b0 + z, b0 - z, mid); Quad(a1 - z, a1 + z, b1 + z, b1 - z, mid); Quad(a0 - z, a0 + z, a1 + z, a1 - z, mid); Quad(b0 - z, b0 + z, b1 + z, b1 - z, mid); }
+            const float I = .3f, O = .68f, T = .55f; if (tips) foreach (float s in new[] { -1f, 1f }) Block(new Vector3(s * I, T), new Vector3(s * O, T), new Vector3(s * I, T + .3f), new Vector3(s * O, T + .3f));
+            else { foreach (float s in new[] { -1f, 1f }) Block(new Vector3(s * I, 0), new Vector3(s * O, 0), new Vector3(s * I, T), new Vector3(s * O, T)); const int K = 10; for (int i = 0; i < K; i++) { float a = Mathf.PI + Mathf.PI * i / K, b = Mathf.PI + Mathf.PI * (i + 1) / K; var A = new Vector3(Mathf.Cos(a), Mathf.Sin(a)); var B = new Vector3(Mathf.Cos(b), Mathf.Sin(b)); Block(A * I, A * O, B * I, B * O); } }
+            var m = new Mesh { name = "Horseshoe" }; m.SetVertices(v); m.SetNormals(n); m.SetTriangles(t, 0); m.RecalculateBounds(); return m;
+        }
+    }
+
     public class Batch
     {
         const int N = 500; public readonly Mesh mesh; public readonly Material mat; readonly Matrix4x4[] m = new Matrix4x4[N]; readonly Vector4[] tint = new Vector4[N], anim; readonly MaterialPropertyBlock b = new MaterialPropertyBlock(); int n; readonly bool shadow;

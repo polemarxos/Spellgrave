@@ -14,6 +14,7 @@ namespace Spellgrave
         {
             g = Game.I; dir = Arg("-shots", "."); if (dir == "app") dir = Application.persistentDataPath; string sc = Arg("-autotest", "all"); Application.logMessageReceived += (m, s, t) => { if (t == LogType.Error || t == LogType.Exception || t == LogType.Assert) errors++; }; g.held = true; bool nec = Pref.Necro; UnityEngine.Random.InitState(7); QualitySettings.vSyncCount = 0; QualitySettings.antiAliasing = 2;
             Debug.Log($"[Test] {SystemInfo.graphicsDeviceName} {SystemInfo.graphicsDeviceType} {Screen.width}x{Screen.height} scenario {sc}"); yield return null; yield return null;
+            if (sc == "magnet") { yield return MagnetShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "phone") { yield return PhoneShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "all" || sc == "menu")
             {
@@ -37,6 +38,13 @@ namespace Spellgrave
         }
         /// <summary>Fills the bags of every hero, for pictures of the gear page and for strong runs.</summary>
         static void FillBags(int lv) { var r = new System.Random(5); PlayerPrefs.DeleteAll(); Bag.Forget(); for (int c = 0; c < 8; c++) { var l = new System.Collections.Generic.List<string>(); for (int s = 0; s < 7; s++) for (int k = 0; k < Gear.Kinds; k++) { if (r.Next(10) < 3 && k != 2 + c % 4 && k != 6 + c % 2) continue; var i = Item.Make((Cls)c, (Slot)s, k, r); i.lv = k == 6 + c % 2 ? 50 : 1 + r.Next(lv); l.Add(i.Save()); } PlayerPrefs.SetString("gear" + c, string.Join(";", l)); PlayerPrefs.SetInt("dust" + c, 12 + c); for (int s = 0; s < 7; s++) PlayerPrefs.SetInt("worn" + c + "_" + s, c % 3 == 0 ? 6 + c % 2 : 2 + c % 4); } PlayerPrefs.SetInt("souls", 18400); PlayerPrefs.SetInt("tips", 255); PlayerPrefs.SetInt("open0", 9); PlayerPrefs.SetInt("open1", 5); PlayerPrefs.SetInt("open2", 2); PlayerPrefs.SetInt("necro", 1); }
+        /// <summary>The magnet: seen near, seen from afar with its arrow, and the moment it is picked up.</summary>
+        IEnumerator MagnetShots()
+        {
+            PlayerPrefs.DeleteAll(); Bag.Forget(); PlayerPrefs.SetInt("tips", 255); g.Select(0); g.page = Page.Upgrades; for (int i = 0; i < 4; i++) { Tick(.01f); yield return null; } yield return Shot("m_upgrades"); g.page = Page.None;
+            g.Play(Cls.Mage, 500, new Loadout { map = 0 }); g.sim.god = true; g.sim.Skip(170, 13); yield return Run(174); var r = new System.Random(4); var s = g.sim; for (int i = 0; i < 240; i++) s.gems.Add(new Gem { x = s.H.x + (float)r.NextDouble() * 30 - 15, z = s.H.z + (float)r.NextDouble() * 20 - 10, v = 1 + i % 6 / 5 * 5, vy = 0, a = i }); s.gems.RemoveAll(q => q.kind == 4); s.gems.Add(new Gem { x = s.H.x + 4.5f, z = s.H.z + 1, v = 1, kind = 4 });
+            Tick(.02f); yield return Shot("m_near"); var m = s.gems.Find(q => q.kind == 4); float mx = m.x; m.x += 26; Tick(.02f); yield return Shot("m_far"); m.x = s.H.x; m.z = s.H.z; int before = s.gems.FindAll(q => q.kind == 0).Count; s.H.xp = 0; for (int k = 0; k < 11; k++) Tick(.03f); yield return Shot("m_pull"); int lim = 0; while (lim++ < 400 && s.gems.FindAll(q => q.kind == 0 && q.pull > 0).Count > 0) Play1(false); int left = s.gems.FindAll(q => q.kind == 0).Count; Debug.Log($"[Test] magnet: orbs before {before}, after {left}"); if (left > before / 4) errors++; PlayerPrefs.DeleteAll();
+        }
         /// <summary>Every page and a run as they look on a phone, with fingers that are not there: -autotest phone -phone.</summary>
         IEnumerator PhoneShots()
         {
