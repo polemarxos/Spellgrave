@@ -76,7 +76,7 @@ jobs:
         with:
           tag_name: v${{ steps.ver.outputs.v }}
           name: Spellgrave ${{ steps.ver.outputs.v }}
-          body: Windows build ${{ steps.ver.outputs.v }} from ${{ github.sha }}. Unzip and run Spellgrave.exe.
+          body_path: RELEASE.md
           files: Spellgrave-Windows.zip
           make_latest: true
 
