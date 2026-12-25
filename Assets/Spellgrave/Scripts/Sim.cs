@@ -90,7 +90,7 @@ namespace Spellgrave
         void Calc()
         {
             S = new Stats { crit = H.D.crit }; for (int i = 0; i < load.ups.Length; i++) for (int k = 0; k < load.ups[i]; k++) UpgradeDef.All[i].add(S); CharmDef.All[load.charm].add(S); var T = TalentDef.All[(int)H.cls]; for (int i = 0; i < 5; i++) for (int k = 0; k < H.tal[i]; k++) T[i].add(S);
-            Gear.Add(S, load.gear); foreach (int i in relics) RelicDef.All[i].perk.add(S); load.daily?.rule.add(S); S.haste = Math.Max(S.haste, .3f); S.taken = Math.Max(S.taken, .25f); float m = Math.Max(30, (H.D.hp + S.hp) * S.hpK); if (H.max > 0 && m > H.max) H.hp += m - H.max; H.max = m; H.hp = Math.Min(H.hp, H.max);
+            Gear.Add(S, load.gear); foreach (int i in relics) RelicDef.All[i].perk.add(S); load.daily?.rule.add(S); S.haste = Math.Max(S.haste, .3f); S.regen = Math.Max(0, S.regen); S.taken = Math.Max(S.taken, .25f); float m = Math.Max(30, (H.D.hp + S.hp) * S.hpK); if (H.max > 0 && m > H.max) H.hp += m - H.max; H.max = m; H.hp = Math.Min(H.hp, H.max);
         }
 
         // ---------- maps ----------
