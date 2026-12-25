@@ -2,6 +2,7 @@
 using System; using System.IO; using System.Linq; using System.Collections.Generic; using System.Threading.Tasks; using Spellgrave;
 class P { static void Main(string[] a) {
     float F(int i, float d) => a.Length > i ? float.Parse(a[i], System.Globalization.CultureInfo.InvariantCulture) : d; int runs = (int)F(0, 16), players = (int)F(1, 2), map = (int)F(2, 0), diff = (int)F(3, 0); float ups = F(4, 0); int gl = (int)F(5, 0);
+    float En(string n, float d) => float.TryParse(Environment.GetEnvironmentVariable(n), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : d; Sim.KHp = En("KHP", Sim.KHp); Sim.KBoss = En("KBOSS", Sim.KBoss); Sim.KDmg = En("KDMG", Sim.KDmg);
     string dir = Path.Combine(AppContext.BaseDirectory, "../../../../../Assets/Spellgrave/Resources/Models/"); var sk = new Dictionary<string, Skel>();
     foreach (var T in EnemyDef.All) { if (!sk.ContainsKey(T.skel)) sk[T.skel] = new Skel(File.ReadAllBytes(dir + T.skel + "_skel.bytes")); new MeshData(File.ReadAllBytes(dir + T.mesh + "_mesh.bytes"), sk[T.skel]); for (int i = 0; i < T.clips.Length; i++) { var c = sk[T.skel].Get(T.clips[i]); T.dur[i] = c.dur; T.foot[i] = c.foot; } if (T.run > 0) T.foot[0] = T.run; }
     foreach (var c in ClassDef.All) new MeshData(File.ReadAllBytes(dir + c.model + "_mesh.bytes"), sk["kay"]);

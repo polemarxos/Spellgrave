@@ -29,7 +29,7 @@ namespace Spellgrave
         /// <summary>A second, third or fourth player sits down before the night begins.</summary>
         public Seat Join(Cls cls, Loadout lo, string name) { lo.map = load.map; lo.diff = load.diff; lo.last = load.last; lo.daily = null; var s = new Seat { id = seats.Count, load = lo, name = name }; seats.Add(s); var was = me; me = s; Sit(cls); H.x = s.id == 2 ? 0 : s.id == 1 ? 1.8f : -1.8f; H.z = s.id == 2 ? -1.8f : 0; if (cls == Cls.Warlock) Summon(Al.Demon, H.x + 1, H.z - 1); me = was; return s; }
         /// <summary>More players: more and tougher enemies, and a little less from each orb.</summary>
-        float CoCount => 1 + .4f * (seats.Count - 1); float CoHp => 1 + .55f * (seats.Count - 1); float CoBoss => 1 + .85f * (seats.Count - 1); float CoXp => 1 / (1 + .3f * (seats.Count - 1));
+        float CoCount => 1 + .4f * (seats.Count - 1); public static float KHp = .85f, KBoss = 1.1f, KDmg = .12f; float CoHp => 1 + KHp * (seats.Count - 1); float CoBoss => 1 + KBoss * (seats.Count - 1); float CoDmg => 1 + KDmg * (seats.Count - 1); float CoXp => 1 / (1 + .3f * (seats.Count - 1));
         public const float HelpTime = 4;
         /// <summary>A fallen friend stands up when somebody stays next to him.</summary>
         void StepDown(float dt)

@@ -20,3 +20,5 @@ Tools/CloudTest/bin/
 Tools/CloudTest/obj/
 Tools/Balance/bin/
 Tools/Balance/obj/
+Tools/*/bin/
+Tools/*/obj/
