@@ -21,7 +21,7 @@ Leap: slams the ground where you land	Άλμα: χτυπάει το έδαφος
 Ranger	Κυνηγός
 Longest range, always moving	Η μεγαλύτερη απόσταση, πάντα σε κίνηση
 #% more damage while you are moving	#% περισσότερη ζημιά όσο κινείσαι
-Roll: drops an exploding trap	Κωλοτούμπα: αφήνει μια εκρηκτική παγίδα
+Roll: drops an exploding trap	Τούμπα: αφήνει μια εκρηκτική παγίδα
 Necromancer	Νεκρομάντης
 Raises an army of the fallen	Σηκώνει στρατό από τους πεσμένους
 Some enemies you kill rise and fight for you	Μερικοί εχθροί που σκοτώνεις σηκώνονται και πολεμούν για σένα
@@ -385,7 +385,7 @@ Bone Mage	Σκελετός Μάγος
 Frost Raider	Επιδρομέας του Πάγου
 Cinder Knight	Ιππότης της Στάχτης
 The Winter King	Ο Βασιλιάς του Χειμώνα
-The Forge Lord	Ο Άρχοντας του Σιδηρουργείου
+The Forge Lord	Ο Άρχοντας της Φωτιάς
 Grave Robber	Τυμβωρύχος
 Ice Imp	Διαβολάκι του Πάγου
 Yeti	Γέτι
@@ -491,7 +491,7 @@ Defeat the Grave Caller	Νίκησε την Κράχτρα των Τάφων
 Thaw	Λιώσιμο
 Defeat the Winter King	Νίκησε τον Βασιλιά του Χειμώνα
 Cold Iron	Κρύο Σίδερο
-Defeat the Forge Lord	Νίκησε τον Άρχοντα του Σιδηρουργείου
+Defeat the Forge Lord	Νίκησε τον Άρχοντα της Φωτιάς
 Cruel Victory	Σκληρή Νίκη
 Win on Cruel	Νίκησε στη δυσκολία Σκληρή
 Wide Awake	Άγρυπνος
@@ -874,7 +874,7 @@ Starfall	Αστροπτώση
 Blinkweaver	Υφάντρα του Κενού
 The Falling Sky	Ο Ουρανός που Πέφτει
 The Still Winter	Ο Ακίνητος Χειμώνας
-Riftwalker	Περιπατητής του Ρήγματος
+Riftwalker	Ρηγματοβάτης
 Emberheart	Καρδιά της Χόβολης
 Frostcrown	Στέμμα της Παγωνιάς
 Whiteout	Λευκή Τύφλα
@@ -907,7 +907,7 @@ Viperfang	Δόντι της Οχιάς
 Moonlit	Φεγγαρόλουστος
 Red Thread	Κόκκινο Νήμα
 Dancing Steel	Ατσάλι που Χορεύει
-Smokewalker	Περιπατητής του Καπνού
+Smokewalker	Καπνοβάτης
 The Silent Steps	Τα Σιωπηλά Βήματα
 The Second Face	Το Δεύτερο Πρόσωπο
 Plague Weaver	Υφαντής της Πανούκλας
@@ -920,7 +920,7 @@ Dreadcaller	Κήρυκας του Τρόμου
 Dirgebound	Δεμένος με Θρήνο
 Chainbound	Αλυσοδεμένος
 Skullsong	Τραγούδι του Κρανίου
-Circlewalker	Περιπατητής του Κύκλου
+Circlewalker	Κυκλοβάτης
 Broodkeeper	Τροφός του Σμήνους
 The Closed Circle	Ο Κλειστός Κύκλος
 The Hungry Pit	Ο Πεινασμένος Λάκκος
@@ -932,7 +932,7 @@ The Red Winter	Ο Κόκκινος Χειμώνας
 The Old Bear	Η Γριά Αρκούδα
 Warhowl	Ουρλιαχτό Πολέμου
 Treefeller	Ξυλοκόπος
-Webwalker	Περιπατητής του Ιστού
+Webwalker	Ιστοβάτης
 Rockslider	Κυλιόβραχος
 Windborn	Γέννημα του Ανέμου
 Anchorhand	Χέρι της Άγκυρας
@@ -963,11 +963,11 @@ Bonetower	Κοκαλόπυργος
 Gardener of Bones	Κηπουρός των Οστών
 Skullwarden	Φύλακας των Κρανίων
 Wailing	Θρήνος
-Giantraiser	Αυτός που Σηκώνει Γίγαντες
+Giantraiser	Γιγαντάρχης
 The Crowded Grave	Ο Γεμάτος Τάφος
 The Drowned Choir	Η Πνιγμένη Χορωδία
-Dawnbringer	Αυτός που Φέρνει την Αυγή
-Sunforged	Σφυρηλατημένος στον Ήλιο
+Dawnbringer	Αυγερινός
+Sunforged	Ηλιόπλαστος
 Seraphic	Σεραφείμ
 Merciful	Ελεήμων
 The Judgement	Η Κρίση
@@ -1064,7 +1064,7 @@ The last seal breaks	Σπάει η τελευταία σφραγίδα
 The grave opens	Ο τάφος ανοίγει
 He will not let the night end	Δεν θα αφήσει τη νύχτα να τελειώσει
 The Winter King's cold	Το κρύο του Βασιλιά του Χειμώνα
-The Forge Lord's fire	Η φωτιά του Άρχοντα του Σιδηρουργείου
+The Forge Lord's fire	Η φλόγα του Άρχοντα της Φωτιάς
 The unfinished spell	Το ατέλειωτο ξόρκι
 He learned it from his pupil	Την έμαθε από τον μαθητή του
 The ground burns	Το έδαφος καίγεται
@@ -1100,8 +1100,8 @@ Colours	Χρώματα
 Strength	Δύναμη
 Dash	Ελιγμός
 Own skills	Δικές του ικανότητες
-More {a} gear here	Εδώ πέφτουν πιο συχνά: {a}
-More {a} gear here. Win to open a new map	Εδώ: {a}. Νίκησε για νέο χάρτη
+More {a} gear here	Εδώ πέφτει πιο συχνά: {a}
+More {a} gear here. Win to open a new map	Πέφτει συχνά: {a}. Νίκη: νέος χάρτης
 Difficulty: win to open {a}	Δυσκολία. Επόμενη με νίκη: {a}
 Difficulty	Δυσκολία
 {a}, souls x#	{a}, ψυχές x#
@@ -1179,8 +1179,6 @@ Off	Όχι
 Damage numbers	Αριθμοί ζημιάς
 Screen shake	Τράνταγμα οθόνης
 Tips for new players	Συμβουλές για νέους παίκτες
-Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, all CC0.	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, όλα CC0.
-Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, all CC0.   Version {a}	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, όλα CC0.   Έκδοση {a}
 Two to four players share one night, on computers and phones together.	Δύο έως τέσσερις παίκτες στην ίδια νύχτα, από υπολογιστές και κινητά μαζί.
 Your name	Το όνομά σου
 Open a game	Άνοιξε παιχνίδι
@@ -1250,8 +1248,8 @@ With one Legendary piece	Με ένα Θρυλικό κομμάτι
 Every map, better chances on higher difficulties	Σε κάθε χάρτη, πιο συχνά στις μεγάλες δυσκολίες
 Drops more often in {a}	Πέφτει πιο συχνά εδώ: {a}
 Drops on every map	Πέφτει σε κάθε χάρτη
-Saved gear	Σετ που φύλαξες
-Three setups. Switch with one click.	Τρεις συνδυασμοί. Αλλάζεις με ένα κλικ.
+Saved gear	Έτοιμοι συνδυασμοί
+Three setups. Switch with one click.	Τρεις θέσεις. Αλλάζεις με ένα κλικ.
 Three setups to switch	Τρεις συνδυασμοί για αλλαγή
 Damage	Ζημιά
 Attack speed	Ταχύτητα επίθεσης
@@ -1355,11 +1353,11 @@ Wins	Νίκες
 Hardest win	Πιο δύσκολη νίκη
 Longest night	Μεγαλύτερη νύχτα
 Longest	Μεγαλύτερη
-Most defeated	Περισσότεροι νικημένοι
+Most defeated	Ρεκόρ νικημένων
 Most killed	Περισσότεροι
 All defeated	Όλοι οι νικημένοι
 Top level	Ανώτερο επίπεδο
-Most souls	Περισσότερες ψυχές
+Most souls	Ρεκόρ ψυχών
 Update	Ενημέρωση
 Win here to open a new map	Νίκησε εδώ για να ανοίξει νέος χάρτης
 Win to open {a}	Με νίκη ανοίγει: {a}
@@ -1581,6 +1579,36 @@ Loses {a} (#)	Χάνεις: {a} (#)
 Every cursed enemy that dies explodes, even without Hellfire Plague	Κάθε καταραμένος εχθρός που πεθαίνει σκάει, ακόμα και χωρίς την Πανούκλα της Κόλασης
 Every minute you turn into a demon for # seconds: you hit #% harder and spells cost no health	Κάθε λεπτό γίνεσαι δαίμονας για # δευτερόλεπτα: χτυπάς #% πιο δυνατά και τα ξόρκια δεν κοστίζουν ζωή
 Every skill has a #% chance to come again at once	Κάθε ικανότητα έχει #% πιθανότητα να ξανάρθει αμέσως
+Common weapon	Κοινό όπλο
+Common helmet	Κοινό κράνος
+Common armour	Κοινή πανοπλία
+Common gloves	Κοινά γάντια
+Common boots	Κοινές μπότες
+Common ring	Κοινό δαχτυλίδι
+Common amulet	Κοινό φυλαχτό
+Rare weapon	Σπάνιο όπλο
+Rare helmet	Σπάνιο κράνος
+Rare armour	Σπάνια πανοπλία
+Rare gloves	Σπάνια γάντια
+Rare boots	Σπάνιες μπότες
+Rare ring	Σπάνιο δαχτυλίδι
+Rare amulet	Σπάνιο φυλαχτό
+Epic weapon	Επικό όπλο
+Epic helmet	Επικό κράνος
+Epic armour	Επική πανοπλία
+Epic gloves	Επικά γάντια
+Epic boots	Επικές μπότες
+Epic ring	Επικό δαχτυλίδι
+Epic amulet	Επικό φυλαχτό
+Legendary weapon	Θρυλικό όπλο
+Legendary helmet	Θρυλικό κράνος
+Legendary armour	Θρυλική πανοπλία
+Legendary gloves	Θρυλικά γάντια
+Legendary boots	Θρυλικές μπότες
+Legendary ring	Θρυλικό δαχτυλίδι
+Legendary amulet	Θρυλικό φυλαχτό
+Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, all CC#.	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, όλα CC#.
+Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, all CC#.   Version {a}	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, όλα CC#.   Έκδοση {a}
 Every # seconds, your gear calls a meteor	Κάθε # δευτερόλεπτα: μετεωρίτης
 Every # critical hits call lightning	Κάθε # κρίσιμα χτυπήματα: κεραυνός
 Getting hit calls a meteor	Όταν σε χτυπούν: μετεωρίτης
@@ -1756,13 +1784,13 @@ Gloves of the Still Winter	Γάντια «Ο Ακίνητος Χειμώνας»
 Boots of the Still Winter	Μπότες «Ο Ακίνητος Χειμώνας»
 Ring of the Still Winter	Δαχτυλίδι «Ο Ακίνητος Χειμώνας»
 Amulet of the Still Winter	Φυλαχτό «Ο Ακίνητος Χειμώνας»
-Riftwalker Staff	Ραβδί «Περιπατητής του Ρήγματος»
-Riftwalker Hat	Καπέλο «Περιπατητής του Ρήγματος»
-Riftwalker Robe	Ρόμπα «Περιπατητής του Ρήγματος»
-Riftwalker Gloves	Γάντια «Περιπατητής του Ρήγματος»
-Riftwalker Boots	Μπότες «Περιπατητής του Ρήγματος»
-Riftwalker Ring	Δαχτυλίδι «Περιπατητής του Ρήγματος»
-Riftwalker Amulet	Φυλαχτό «Περιπατητής του Ρήγματος»
+Riftwalker Staff	Ραβδί «Ρηγματοβάτης»
+Riftwalker Hat	Καπέλο «Ρηγματοβάτης»
+Riftwalker Robe	Ρόμπα «Ρηγματοβάτης»
+Riftwalker Gloves	Γάντια «Ρηγματοβάτης»
+Riftwalker Boots	Μπότες «Ρηγματοβάτης»
+Riftwalker Ring	Δαχτυλίδι «Ρηγματοβάτης»
+Riftwalker Amulet	Φυλαχτό «Ρηγματοβάτης»
 Emberheart Staff	Ραβδί «Καρδιά της Χόβολης»
 Emberheart Hat	Καπέλο «Καρδιά της Χόβολης»
 Emberheart Robe	Ρόμπα «Καρδιά της Χόβολης»
@@ -2015,13 +2043,13 @@ Dancing Steel Gloves	Γάντια «Ατσάλι που Χορεύει»
 Dancing Steel Boots	Μπότες «Ατσάλι που Χορεύει»
 Dancing Steel Ring	Δαχτυλίδι «Ατσάλι που Χορεύει»
 Dancing Steel Amulet	Φυλαχτό «Ατσάλι που Χορεύει»
-Smokewalker Knives	Μαχαίρια «Περιπατητής του Καπνού»
-Smokewalker Hood	Κουκούλα «Περιπατητής του Καπνού»
-Smokewalker Jerkin	Γιλέκο «Περιπατητής του Καπνού»
-Smokewalker Gloves	Γάντια «Περιπατητής του Καπνού»
-Smokewalker Boots	Μπότες «Περιπατητής του Καπνού»
-Smokewalker Ring	Δαχτυλίδι «Περιπατητής του Καπνού»
-Smokewalker Amulet	Φυλαχτό «Περιπατητής του Καπνού»
+Smokewalker Knives	Μαχαίρια «Καπνοβάτης»
+Smokewalker Hood	Κουκούλα «Καπνοβάτης»
+Smokewalker Jerkin	Γιλέκο «Καπνοβάτης»
+Smokewalker Gloves	Γάντια «Καπνοβάτης»
+Smokewalker Boots	Μπότες «Καπνοβάτης»
+Smokewalker Ring	Δαχτυλίδι «Καπνοβάτης»
+Smokewalker Amulet	Φυλαχτό «Καπνοβάτης»
 Knives of the Silent Steps	Μαχαίρια «Τα Σιωπηλά Βήματα»
 Hood of the Silent Steps	Κουκούλα «Τα Σιωπηλά Βήματα»
 Jerkin of the Silent Steps	Γιλέκο «Τα Σιωπηλά Βήματα»
@@ -2120,13 +2148,13 @@ Skullsong Gloves	Γάντια «Τραγούδι του Κρανίου»
 Skullsong Boots	Μπότες «Τραγούδι του Κρανίου»
 Skullsong Ring	Δαχτυλίδι «Τραγούδι του Κρανίου»
 Skullsong Amulet	Φυλαχτό «Τραγούδι του Κρανίου»
-Circlewalker Tome	Τόμος «Περιπατητής του Κύκλου»
-Circlewalker Hood	Κουκούλα «Περιπατητής του Κύκλου»
-Circlewalker Robe	Ρόμπα «Περιπατητής του Κύκλου»
-Circlewalker Gloves	Γάντια «Περιπατητής του Κύκλου»
-Circlewalker Boots	Μπότες «Περιπατητής του Κύκλου»
-Circlewalker Ring	Δαχτυλίδι «Περιπατητής του Κύκλου»
-Circlewalker Amulet	Φυλαχτό «Περιπατητής του Κύκλου»
+Circlewalker Tome	Τόμος «Κυκλοβάτης»
+Circlewalker Hood	Κουκούλα «Κυκλοβάτης»
+Circlewalker Robe	Ρόμπα «Κυκλοβάτης»
+Circlewalker Gloves	Γάντια «Κυκλοβάτης»
+Circlewalker Boots	Μπότες «Κυκλοβάτης»
+Circlewalker Ring	Δαχτυλίδι «Κυκλοβάτης»
+Circlewalker Amulet	Φυλαχτό «Κυκλοβάτης»
 Broodkeeper Tome	Τόμος «Τροφός του Σμήνους»
 Broodkeeper Hood	Κουκούλα «Τροφός του Σμήνους»
 Broodkeeper Robe	Ρόμπα «Τροφός του Σμήνους»
@@ -2218,13 +2246,13 @@ Treefeller Bracers	Περικάρπια «Ξυλοκόπος»
 Treefeller Boots	Μπότες «Ξυλοκόπος»
 Treefeller Ring	Δαχτυλίδι «Ξυλοκόπος»
 Treefeller Amulet	Φυλαχτό «Ξυλοκόπος»
-Webwalker Axes	Τσεκούρια «Περιπατητής του Ιστού»
-Webwalker Bear Hood	Αρκουδοκουκούλα «Περιπατητής του Ιστού»
-Webwalker Harness	Ζώνη Μάχης «Περιπατητής του Ιστού»
-Webwalker Bracers	Περικάρπια «Περιπατητής του Ιστού»
-Webwalker Boots	Μπότες «Περιπατητής του Ιστού»
-Webwalker Ring	Δαχτυλίδι «Περιπατητής του Ιστού»
-Webwalker Amulet	Φυλαχτό «Περιπατητής του Ιστού»
+Webwalker Axes	Τσεκούρια «Ιστοβάτης»
+Webwalker Bear Hood	Αρκουδοκουκούλα «Ιστοβάτης»
+Webwalker Harness	Ζώνη Μάχης «Ιστοβάτης»
+Webwalker Bracers	Περικάρπια «Ιστοβάτης»
+Webwalker Boots	Μπότες «Ιστοβάτης»
+Webwalker Ring	Δαχτυλίδι «Ιστοβάτης»
+Webwalker Amulet	Φυλαχτό «Ιστοβάτης»
 Rockslider Axes	Τσεκούρια «Κυλιόβραχος»
 Rockslider Bear Hood	Αρκουδοκουκούλα «Κυλιόβραχος»
 Rockslider Harness	Ζώνη Μάχης «Κυλιόβραχος»
@@ -2462,13 +2490,13 @@ Wailing Wraps	Επίδεσμοι «Θρήνος»
 Wailing Boots	Μπότες «Θρήνος»
 Wailing Ring	Δαχτυλίδι «Θρήνος»
 Wailing Amulet	Φυλαχτό «Θρήνος»
-Giantraiser Staff	Ραβδί «Αυτός που Σηκώνει Γίγαντες»
-Giantraiser Hat	Καπέλο «Αυτός που Σηκώνει Γίγαντες»
-Giantraiser Shroud	Σάβανο «Αυτός που Σηκώνει Γίγαντες»
-Giantraiser Wraps	Επίδεσμοι «Αυτός που Σηκώνει Γίγαντες»
-Giantraiser Boots	Μπότες «Αυτός που Σηκώνει Γίγαντες»
-Giantraiser Ring	Δαχτυλίδι «Αυτός που Σηκώνει Γίγαντες»
-Giantraiser Amulet	Φυλαχτό «Αυτός που Σηκώνει Γίγαντες»
+Giantraiser Staff	Ραβδί «Γιγαντάρχης»
+Giantraiser Hat	Καπέλο «Γιγαντάρχης»
+Giantraiser Shroud	Σάβανο «Γιγαντάρχης»
+Giantraiser Wraps	Επίδεσμοι «Γιγαντάρχης»
+Giantraiser Boots	Μπότες «Γιγαντάρχης»
+Giantraiser Ring	Δαχτυλίδι «Γιγαντάρχης»
+Giantraiser Amulet	Φυλαχτό «Γιγαντάρχης»
 Staff of the Crowded Grave	Ραβδί «Ο Γεμάτος Τάφος»
 Hat of the Crowded Grave	Καπέλο «Ο Γεμάτος Τάφος»
 Shroud of the Crowded Grave	Σάβανο «Ο Γεμάτος Τάφος»
@@ -2497,20 +2525,20 @@ Blessed Gauntlets	Σιδερένια Γάντια της Ευλογίας
 Blessed Greaves	Περικνημίδες της Ευλογίας
 Blessed Ring	Δαχτυλίδι της Ευλογίας
 Blessed Amulet	Φυλαχτό της Ευλογίας
-Dawnbringer Hammer	Σφυρί «Αυτός που Φέρνει την Αυγή»
-Dawnbringer Helm	Κράνος «Αυτός που Φέρνει την Αυγή»
-Dawnbringer Plate	Θώρακας «Αυτός που Φέρνει την Αυγή»
-Dawnbringer Gauntlets	Σιδερένια Γάντια «Αυτός που Φέρνει την Αυγή»
-Dawnbringer Greaves	Περικνημίδες «Αυτός που Φέρνει την Αυγή»
-Dawnbringer Ring	Δαχτυλίδι «Αυτός που Φέρνει την Αυγή»
-Dawnbringer Amulet	Φυλαχτό «Αυτός που Φέρνει την Αυγή»
-Sunforged Hammer	Σφυρί «Σφυρηλατημένος στον Ήλιο»
-Sunforged Helm	Κράνος «Σφυρηλατημένος στον Ήλιο»
-Sunforged Plate	Θώρακας «Σφυρηλατημένος στον Ήλιο»
-Sunforged Gauntlets	Σιδερένια Γάντια «Σφυρηλατημένος στον Ήλιο»
-Sunforged Greaves	Περικνημίδες «Σφυρηλατημένος στον Ήλιο»
-Sunforged Ring	Δαχτυλίδι «Σφυρηλατημένος στον Ήλιο»
-Sunforged Amulet	Φυλαχτό «Σφυρηλατημένος στον Ήλιο»
+Dawnbringer Hammer	Σφυρί «Αυγερινός»
+Dawnbringer Helm	Κράνος «Αυγερινός»
+Dawnbringer Plate	Θώρακας «Αυγερινός»
+Dawnbringer Gauntlets	Σιδερένια Γάντια «Αυγερινός»
+Dawnbringer Greaves	Περικνημίδες «Αυγερινός»
+Dawnbringer Ring	Δαχτυλίδι «Αυγερινός»
+Dawnbringer Amulet	Φυλαχτό «Αυγερινός»
+Sunforged Hammer	Σφυρί «Ηλιόπλαστος»
+Sunforged Helm	Κράνος «Ηλιόπλαστος»
+Sunforged Plate	Θώρακας «Ηλιόπλαστος»
+Sunforged Gauntlets	Σιδερένια Γάντια «Ηλιόπλαστος»
+Sunforged Greaves	Περικνημίδες «Ηλιόπλαστος»
+Sunforged Ring	Δαχτυλίδι «Ηλιόπλαστος»
+Sunforged Amulet	Φυλαχτό «Ηλιόπλαστος»
 Seraphic Hammer	Σφυρί «Σεραφείμ»
 Seraphic Helm	Κράνος «Σεραφείμ»
 Seraphic Plate	Θώρακας «Σεραφείμ»

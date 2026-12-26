@@ -11,7 +11,7 @@ namespace Spellgrave
     {
         public static bool Greek; /// <summary>For the self-tests: texts without a translation.</summary>
         public static readonly HashSet<string> Missing = new HashSet<string>();
-        const string Num = @"\d[\d,.:]*\d|\d"; static readonly Regex num = new Regex(Num), hole = new Regex(@"\{([a-d])\}|#(\d)?");
+        const string Num = @"\d[\d,.:]*\d|\d"; static readonly Regex num = new Regex(Num), hole = new Regex(@"\{([a-d])\}|#(\d)?"), change = new Regex(@"^([A-Z][A-Za-z ]+) ([+-]\d[\d,.]*%?)$");
         class Form { public Regex r; public string to, head; public List<string> names = new List<string>(); public int weight; }
         static readonly Dictionary<string, string> list = new Dictionary<string, string>(), done = new Dictionary<string, string>(); static readonly List<Form> forms = new List<Form>();
 
@@ -32,7 +32,7 @@ namespace Spellgrave
         {
             if (!Greek || string.IsNullOrEmpty(s)) return s; if (done.TryGetValue(s, out var o)) return o;
             if (s.IndexOf('\n') >= 0) { var p = s.Split('\n'); for (int i = 0; i < p.Length; i++) p[i] = T(p[i]); o = string.Join("\n", p); }
-            else { o = Try(s, 0); if (o == null) { if (Regex.IsMatch(s, "[A-Za-z]{2}")) Missing.Add(s); o = Numbers(s); } }
+            else { o = Try(s, 0); if (o == null) { if (s != "Spellgrave" && Regex.IsMatch(s, "[a-z]{2}")) Missing.Add(s); o = Numbers(s); } }
             if (done.Count > 6000) done.Clear(); done[s] = o; return o;
         }
 
@@ -40,13 +40,14 @@ namespace Spellgrave
         {
             if (deep > 5) return null; if (!Regex.IsMatch(s, "[A-Za-z]")) return Numbers(s); string q = s.Trim(); if (q.Length != s.Length) { if (q.Length == 0) return s; string i = Try(q, deep); return i == null ? null : s.Replace(q, i); }
             var n = new List<string>(); string key = num.Replace(s, m => { n.Add(m.Value); return "#"; }); if (list.TryGetValue(key, out var el)) { int k = 0; return hole.Replace(el, m => { int at = m.Groups[2].Success ? m.Groups[2].Value[0] - '1' : k++; return at < n.Count ? One(n[at]) : "?"; }); }
+            if (char.IsLower(s[0])) { string u = char.ToUpperInvariant(s[0]) + s.Substring(1), t = u != s && list.ContainsKey(num.Replace(u, "#")) ? Try(u, deep + 1) : null; if (t != null) return char.ToLowerInvariant(t[0]) + t.Substring(1); }
+            var c = change.Match(s); if (c.Success) { string t = Try(c.Groups[1].Value, deep + 1); if (t != null) return t + " " + Numbers(c.Groups[2].Value); }
             foreach (var f in forms)
             {
                 if (f.head.Length > 0 && !s.StartsWith(f.head, StringComparison.Ordinal)) continue; var m = f.r.Match(s); if (!m.Success) continue; var v = new Dictionary<string, string>(); var ns = new List<string>(); bool sure = f.weight > 4;
                 for (int i = 0; i < f.names.Count; i++) { string g = m.Groups[i + 1].Value; if (f.names[i] == "#") { ns.Add(One(g)); continue; } string t = Try(g, deep + 1); if (t == null) { if (f.weight < 5) sure = false; else if (Regex.IsMatch(g, "[A-Za-z]{2}")) Missing.Add("part of: " + s + " | " + g); } else sure = true; v[f.names[i]] = t ?? g; }
                 if (!sure) continue; int k = 0; return hole.Replace(f.to, x => x.Value[0] == '{' ? v[x.Value] : ns[x.Groups[2].Success ? x.Groups[2].Value[0] - '1' : k++]);
             }
-            if (char.IsLower(s[0])) { string u = char.ToUpperInvariant(s[0]) + s.Substring(1), t = u != s && list.ContainsKey(num.Replace(u, "#")) ? Try(u, deep + 1) : null; if (t != null) return char.ToLowerInvariant(t[0]) + t.Substring(1); }
             return Parts(s, ". ", deep) ?? Parts(s, " + ", deep) ?? Parts(s, ": ", deep) ?? Parts(s, ", ", deep) ?? (s.EndsWith("...") || s.EndsWith("..") || s.EndsWith(".") ? Dots(s, deep) : null);
         }
         static string Dots(string s, int deep) { string b = s.TrimEnd('.'), t = b.Length > 0 && list.ContainsKey(num.Replace(b, "#")) ? Try(b, deep + 1) : null; return t == null ? null : t + s.Substring(b.Length); }

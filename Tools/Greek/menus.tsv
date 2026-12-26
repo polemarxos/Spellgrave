@@ -82,7 +82,7 @@ The last seal breaks	Σπάει η τελευταία σφραγίδα
 The grave opens	Ο τάφος ανοίγει
 He will not let the night end	Δεν θα αφήσει τη νύχτα να τελειώσει
 The Winter King's cold	Το κρύο του Βασιλιά του Χειμώνα
-The Forge Lord's fire	Η φωτιά του Άρχοντα του Σιδηρουργείου
+The Forge Lord's fire	Η φλόγα του Άρχοντα της Φωτιάς
 The unfinished spell	Το ατέλειωτο ξόρκι
 He learned it from his pupil	Την έμαθε από τον μαθητή του
 The ground burns	Το έδαφος καίγεται
@@ -118,8 +118,8 @@ Colours	Χρώματα
 Strength	Δύναμη
 Dash	Ελιγμός
 Own skills	Δικές του ικανότητες
-More {a} gear here	Εδώ πέφτουν πιο συχνά: {a}
-More {a} gear here. Win to open a new map	Εδώ: {a}. Νίκησε για νέο χάρτη
+More {a} gear here	Εδώ πέφτει πιο συχνά: {a}
+More {a} gear here. Win to open a new map	Πέφτει συχνά: {a}. Νίκη: νέος χάρτης
 Difficulty: win to open {a}	Δυσκολία. Επόμενη με νίκη: {a}
 Difficulty	Δυσκολία
 {a}, souls x#	{a}, ψυχές x#
@@ -268,8 +268,8 @@ With one Legendary piece	Με ένα Θρυλικό κομμάτι
 Every map, better chances on higher difficulties	Σε κάθε χάρτη, πιο συχνά στις μεγάλες δυσκολίες
 Drops more often in {a}	Πέφτει πιο συχνά εδώ: {a}
 Drops on every map	Πέφτει σε κάθε χάρτη
-Saved gear	Σετ που φύλαξες
-Three setups. Switch with one click.	Τρεις συνδυασμοί. Αλλάζεις με ένα κλικ.
+Saved gear	Έτοιμοι συνδυασμοί
+Three setups. Switch with one click.	Τρεις θέσεις. Αλλάζεις με ένα κλικ.
 Three setups to switch	Τρεις συνδυασμοί για αλλαγή
 Damage	Ζημιά
 Attack speed	Ταχύτητα επίθεσης
@@ -373,11 +373,11 @@ Wins	Νίκες
 Hardest win	Πιο δύσκολη νίκη
 Longest night	Μεγαλύτερη νύχτα
 Longest	Μεγαλύτερη
-Most defeated	Περισσότεροι νικημένοι
+Most defeated	Ρεκόρ νικημένων
 Most killed	Περισσότεροι
 All defeated	Όλοι οι νικημένοι
 Top level	Ανώτερο επίπεδο
-Most souls	Περισσότερες ψυχές
+Most souls	Ρεκόρ ψυχών
 Update	Ενημέρωση
 Win here to open a new map	Νίκησε εδώ για να ανοίξει νέος χάρτης
 Win to open {a}	Με νίκη ανοίγει: {a}

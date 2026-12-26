@@ -38,6 +38,9 @@ def item(t):
     for n, g in noun.items():
         for s, sg in sets.items():
             if t == s + ' ' + n or t == n + ' of ' + re.sub(r'^The ', 'the ', s): return g + ' «' + sg + '»'
+for q, (n, f, pl, fp) in {'Common': ('Κοινό', 'Κοινή', 'Κοινά', 'Κοινές'), 'Rare': ('Σπάνιο', 'Σπάνια', 'Σπάνια', 'Σπάνιες'), 'Epic': ('Επικό', 'Επική', 'Επικά', 'Επικές'), 'Legendary': ('Θρυλικό', 'Θρυλική', 'Θρυλικά', 'Θρυλικές')}.items():
+    for a, g, w in (('weapon', 'όπλο', n), ('helmet', 'κράνος', n), ('armour', 'πανοπλία', f), ('gloves', 'γάντια', pl), ('boots', 'μπότες', fp), ('ring', 'δαχτυλίδι', n), ('amulet', 'φυλαχτό', n)): el[q + ' ' + a] = w + ' ' + g
+for a in [a for a in el if re.search(r'\d', a)]: el[re.sub(r'\d[\d,.]*\d|\d', '#', a)] = re.sub(r'\d[\d,.]*\d|\d', '#', el.pop(a))
 form = [(re.compile('^' + re.escape(a).replace(r'\{a\}', '(.+)').replace(r'\#', '#') + '$'), a) for a in el if a.count('{a}') == 1 and '{b}' not in a and len(a) > 9]
 for k, t in dump:
     if t in el: continue
