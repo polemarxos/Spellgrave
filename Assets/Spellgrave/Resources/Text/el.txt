@@ -1961,7 +1961,7 @@ Ringdancer	Χορευτής του Κύκλου
 Heartbeat	Χτύπος της Καρδιάς
 Masquerade	Χορός Μεταμφιεσμένων
 Homecoming	Γυρισμός στο Σπίτι
-The Great Storm Song	Το Μεγάλο Τραγούδι της Καταιγίδας
+The Great Storm Song	Το Τραγούδι της Θύελλας
 The Long Way Home	Ο Μακρύς Δρόμος για το Σπίτι
 Your animals hit #% harder	Τα ζώα σου χτυπούν #% πιο δυνατά
 Your animals stay #% longer	Τα ζώα σου μένουν #% περισσότερο
@@ -3506,13 +3506,13 @@ Homecoming Gloves	Γάντια «Γυρισμός στο Σπίτι»
 Homecoming Boots	Μπότες «Γυρισμός στο Σπίτι»
 Homecoming Ring	Δαχτυλίδι «Γυρισμός στο Σπίτι»
 Homecoming Amulet	Φυλαχτό «Γυρισμός στο Σπίτι»
-Lute of the Great Storm Song	Λαούτο «Το Μεγάλο Τραγούδι της Καταιγίδας»
-Hat of the Great Storm Song	Καπέλο «Το Μεγάλο Τραγούδι της Καταιγίδας»
-Coat of the Great Storm Song	Πανωφόρι «Το Μεγάλο Τραγούδι της Καταιγίδας»
-Gloves of the Great Storm Song	Γάντια «Το Μεγάλο Τραγούδι της Καταιγίδας»
-Boots of the Great Storm Song	Μπότες «Το Μεγάλο Τραγούδι της Καταιγίδας»
-Ring of the Great Storm Song	Δαχτυλίδι «Το Μεγάλο Τραγούδι της Καταιγίδας»
-Amulet of the Great Storm Song	Φυλαχτό «Το Μεγάλο Τραγούδι της Καταιγίδας»
+Lute of the Great Storm Song	Λαούτο «Το Τραγούδι της Θύελλας»
+Hat of the Great Storm Song	Καπέλο «Το Τραγούδι της Θύελλας»
+Coat of the Great Storm Song	Πανωφόρι «Το Τραγούδι της Θύελλας»
+Gloves of the Great Storm Song	Γάντια «Το Τραγούδι της Θύελλας»
+Boots of the Great Storm Song	Μπότες «Το Τραγούδι της Θύελλας»
+Ring of the Great Storm Song	Δαχτυλίδι «Το Τραγούδι της Θύελλας»
+Amulet of the Great Storm Song	Φυλαχτό «Το Τραγούδι της Θύελλας»
 Lute of the Long Way Home	Λαούτο «Ο Μακρύς Δρόμος για το Σπίτι»
 Hat of the Long Way Home	Καπέλο «Ο Μακρύς Δρόμος για το Σπίτι»
 Coat of the Long Way Home	Πανωφόρι «Ο Μακρύς Δρόμος για το Σπίτι»

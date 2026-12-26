@@ -119,7 +119,7 @@ namespace Spellgrave
         bool Alone => page == Page.Gear || page == Page.Mastery;
         Vector3 Lineup(float dt)
         {
-            Vector3 c = Vector3.zero; for (int i = 0; i < step.Length; i++) { if (Alone && i != sel) { step[i] = 0; continue; } float x = LineAt(i), z = RowAt(i); step[i] = Mathf.Lerp(step[i], i == sel ? 1 : 0, 1 - Mathf.Exp(-dt * 7)); z = Mathf.Lerp(z, Front(i), step[i]); var r = world.rigs[i]; r.Tick(dt, 1); bool open = Unlocked((Cls)i); r.Draw(WorldView.HeroAt(x, 0, z, Alone ? Mathf.PI - .25f + Mathf.Sin(clock * .5f) * .6f : Mathf.PI - x * .045f), open ? Vector4.zero : new Vector4(.01f, .008f, .02f, .93f)); fx.Mark(6, x, z, .85f, Color.black, .5f); if (step[i] > .02f) { fx.Mark(4, x, z, 1.7f, Art.Hex(ClassDef.All[i].color), step[i] * .9f, .001f); fx.Mark(3, x, z, 3.2f, Art.Hex(ClassDef.All[i].color), step[i] * .5f); } if (i == sel) c = new Vector3(x, 0, z); }
+            Vector3 c = Vector3.zero; for (int i = 0; i < step.Length; i++) { if (Alone && i != sel) { step[i] = 0; continue; } float x = LineAt(i), z = RowAt(i); step[i] = Mathf.Lerp(step[i], i == sel ? 1 : 0, 1 - Mathf.Exp(-dt * 7)); z = Mathf.Lerp(z, Front(i), step[i]); var r = world.rigs[i]; r.Tick(dt, 1); bool open = i == sel || Unlocked((Cls)i); r.Draw(WorldView.HeroAt(x, 0, z, Alone ? Mathf.PI - .25f + Mathf.Sin(clock * .5f) * .6f : Mathf.PI - x * .045f), open ? Vector4.zero : new Vector4(.01f, .008f, .02f, .93f)); fx.Mark(6, x, z, .85f, Color.black, .5f); if (step[i] > .02f) { fx.Mark(4, x, z, 1.7f, Art.Hex(ClassDef.All[i].color), step[i] * .9f, .001f); fx.Mark(3, x, z, 3.2f, Art.Hex(ClassDef.All[i].color), step[i] * .5f); } if (i == sel) c = new Vector3(x, 0, z); }
             return c;
         }
         public void Cam(float dt, bool snap)
