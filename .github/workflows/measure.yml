@@ -1,0 +1,21 @@
+# Bot games for all heroes, one machine per hero. Runs on a push to the branch "measure"; the commands are in Tools/measure.sh.
+name: Measure
+on:
+  push:
+    branches: [measure]
+permissions: { contents: read }
+jobs:
+  hero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { hero: [Mage, Knight, Rogue, Warlock, Barbarian, Ranger, Necromancer, Paladin, Druid, Monk, Engineer, Bard] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 8.0.x }
+      - run: bash Tools/measure.sh ${{ matrix.hero }} | tee out.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "m-${{ matrix.hero }}", path: out.txt, retention-days: 5 }
