@@ -1,12 +1,13 @@
-# Spellgrave 0.10: Greek
+# Spellgrave 0.11: the story moves
 
-**The whole game in Greek**
-- Everything is translated: menus, heroes, skills, enemies, maps, gear, relics, events and the story
-- The game follows the language of your computer or phone. You can also choose English or Greek yourself in Settings, under Language
-- In a game with friends, everyone sees his own language
+**Every chapter is animated now**
+- The Grave Caller, the Winter King and the Forge Lord tell their part in moving scenes, played by the characters of the game
+- See the three seals break and the grave open
+- The ending moves too: the last word, the first dawn, and a last scene of its own for each of the eight heroes
+- Watch every chapter that you have reached again in the Collection, under Story
 
 **Also new**
-- The pause list has room for long skill descriptions
+- New pictures for the chapters in the Collection
 
 To play together, all players need the same version of the game. Your progress stays.
 - **Windows:** download Spellgrave-Windows.zip, unzip it and run Spellgrave.exe. Older versions update by themselves.
