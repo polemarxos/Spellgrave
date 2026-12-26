@@ -1,16 +1,21 @@
-# Spellgrave 0.14: everything is open in the beta
+# Spellgrave 0.15: The Last Ferry
 
-**While the beta lasts, you can try the whole game at once**
-- All twelve heroes are unlocked
-- All 1,344 items are in your inventory
-- Your souls and your Gravedust never run out: raise items to level 50 and buy every upgrade
-- All four maps, every difficulty down to Abyss 10 and all charms are open
-- The story still waits for real wins: break the three seals to reach the First Mage
+**A fifth map**
+- The Last Ferry: an old harbour at night, where the dead wait for a boat that does not come. It is the hardest map in the game
+- Lantern Crabs that come in groups, Drowned Sailors and Fog Ghosts
+- Two mini-bosses: The Harbour Master and Old Lanternback
+- A new boss, The Ferrywoman, with six attacks and her own entrance
+- Two new animated story chapters, and new music for the map and its boss
+- Three new achievements
 
-**This update starts everyone from zero,** as every update does until the beta ends. Your account and your settings stay.
+**Fairer heroes**
+- The Mage, the Rogue, the Monk and the Engineer are stronger
+- 17 weak skill paths do more
 
-**Smaller things**
-- The Windows download is about half as big as in 0.13
+**Story**
+- While the beta lasts, you can read every chapter in the Collection
+
+**This update starts everyone from zero,** as every update does until the beta ends. Your account and your settings stay. Everything is still open: all heroes, items, maps and charms, with endless souls.
 
 To play together, all players need the same version of the game.
 - **Windows:** download Spellgrave-Windows.zip, unzip it and run Spellgrave.exe. Older versions update by themselves.
