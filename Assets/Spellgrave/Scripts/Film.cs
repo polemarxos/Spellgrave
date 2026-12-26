@@ -4,12 +4,13 @@ using UnityEngine;
 namespace Spellgrave
 {
     /// <summary>The moving pictures of the story. Every scene is played inside the game with its own places, people and light. A scene depends only on its clock, so it can start anywhere.</summary>
-    public class Film
+    public partial class Film
     {
         /// <summary>Somebody on the stage: any mesh on any skeleton, posed on the processor.</summary>
         class Puppet
         {
-            readonly Skel sk; readonly List<(MeshData d, Mesh m, Material mat, Texture2D t, float[] px)> parts = new List<(MeshData, Mesh, Material, Texture2D, float[])>(); readonly float[] pose, tmp, world; readonly Matrix4x4[] one = new Matrix4x4[1]; readonly Vector4[] v1 = new Vector4[1], v2 = { new Vector4(0, 0, 1, 0) }; readonly MaterialPropertyBlock b = new MaterialPropertyBlock(); Matrix4x4 at;
+            readonly Skel sk; readonly List<(MeshData d, Mesh m, Material mat, Texture2D t, float[] px)> parts = new List<(MeshData, Mesh, Material, Texture2D, float[])>(); readonly float[] pose, tmp, world; readonly Matrix4x4[] one = new Matrix4x4[1]; readonly Vector4[] v1 = new Vector4[1], v2 = { new Vector4(0, 0, 1, 0) }; readonly MaterialPropertyBlock b = new MaterialPropertyBlock(); Matrix4x4 at; /// <summary>A colour laid over everything (alpha = how much): ice, a ghost, light.</summary>
+            public Vector4 tint;
             public Puppet(string skel, string tex, int glow, int rim, params string[] meshes)
             {
                 sk = Art.Skeleton(skel); pose = new float[sk.bones * 10]; tmp = new float[sk.bones * 10]; world = new float[sk.bones * 12];
@@ -19,7 +20,7 @@ namespace Spellgrave
             public void Act(float t, Vector3 p, float yaw, float s, params (float at, string clip, bool loop)[] keys)
             {
                 int k = 0; while (k < keys.Length - 1 && t >= keys[k + 1].at) k++; var q = keys[k]; sk.Sample(sk.Get(q.clip), Mathf.Max(0, t - q.at), q.loop, pose); if (k > 0 && t - q.at < .35f) { var o = keys[k - 1]; float w = (t - q.at) / .35f; sk.Sample(sk.Get(o.clip), Mathf.Max(0, t - o.at), o.loop, tmp); sk.Blend(pose, tmp, 1 - w * w * (3 - 2 * w)); }
-                sk.World(pose, world); at = Matrix4x4.TRS(p, Quaternion.Euler(0, yaw * Mathf.Rad2Deg, 0), Vector3.one * s); if (Art.Mute) return; one[0] = at; b.SetVectorArray("_Tint", v1); b.SetVectorArray("_Anim", v2); foreach (var x in parts) { x.d.Row(world, x.px, 0); x.t.SetPixelData(x.px, 0); x.t.Apply(false); Graphics.DrawMeshInstanced(x.m, 0, x.mat, one, 1, b, UnityEngine.Rendering.ShadowCastingMode.On, true); }
+                sk.World(pose, world); at = Matrix4x4.TRS(p, Quaternion.Euler(0, yaw * Mathf.Rad2Deg, 0), Vector3.one * s); if (Art.Mute) return; one[0] = at; v1[0] = tint; b.SetVectorArray("_Tint", v1); b.SetVectorArray("_Anim", v2); foreach (var x in parts) { x.d.Row(world, x.px, 0); x.t.SetPixelData(x.px, 0); x.t.Apply(false); Graphics.DrawMeshInstanced(x.m, 0, x.mat, one, 1, b, UnityEngine.Rendering.ShadowCastingMode.On, true); }
             }
             public Vector3 Bone(string n, float up = 0) { int i = sk.Bone(n) * 12; return at.MultiplyPoint3x4(new Vector3(world[i + 3], world[i + 7] + up, world[i + 11])); }
             public void Free() { foreach (var p in parts) { Object.Destroy(p.m); Object.Destroy(p.mat); Object.Destroy(p.t); } }
@@ -27,19 +28,22 @@ namespace Spellgrave
 
         // ---------- which pages move, and how their cuts lie ----------
         /// <summary>The start of every shot, in seconds.</summary>
-        static readonly Dictionary<string, float[]> Cuts = new Dictionary<string, float[]> { ["spell"] = new[] { 0f, 7 }, ["grave"] = new[] { 0f, 6.5f }, ["pupils"] = new[] { 0f, 9 }, ["away"] = new[] { 0f }, ["reads"] = new[] { 0f }, ["escape"] = new[] { 0f }, ["still"] = new[] { 0f }, ["told"] = new[] { 0f }, ["sleep"] = new[] { 0f } };
+        static readonly Dictionary<string, float[]> Cuts = new Dictionary<string, float[]> { ["spell"] = new[] { 0f, 7 }, ["grave"] = new[] { 0f, 6.5f }, ["pupils"] = new[] { 0f, 9 }, ["away"] = new[] { 0f }, ["reads"] = new[] { 0f }, ["escape"] = new[] { 0f }, ["still"] = new[] { 0f }, ["told"] = new[] { 0f }, ["sleep"] = new[] { 0f },
+            ["boss0"] = new[] { 0f, 7 }, ["boss1"] = new[] { 0f, 7.5f }, ["boss2"] = new[] { 0f, 7 }, ["seal0"] = new[] { 0f }, ["seal1"] = new[] { 0f, 5.5f }, ["seal2"] = new[] { 0f }, ["open"] = new[] { 0f }, ["free"] = new[] { 0f }, ["dawn"] = new[] { 0f, 6.5f }, ["rest"] = new[] { 0f } };
         public static bool Has(string pic) => Cuts.ContainsKey(pic); public static Film Now; public static bool On => Now != null;
+        /// <summary>Seconds this picture has already run on the pages before (the names of the makers roll over the last one).</summary>
+        public static float Ahead; static float Clock => Story.T + Ahead;
         /// <summary>How black the screen is: at the start and around a cut.</summary>
-        public static float Dark { get { if (Now == null) return 1; float d = 1 - Mathf.Clamp01(Story.T / .8f); foreach (float c in Cuts[Now.pic]) if (c > 0) d = Mathf.Max(d, 1 - Mathf.Clamp01(Mathf.Abs(Story.T - c) / .4f)); return d; } }
+        public static float Dark { get { if (Now == null) return 1; float d = 1 - Mathf.Clamp01(Clock / .8f); foreach (float c in Cuts[Now.pic]) if (c > 0) d = Mathf.Max(d, 1 - Mathf.Clamp01(Mathf.Abs(Clock - c) / .4f)); return d; } }
 
         readonly Game g; readonly string pic; readonly FxView fx; WorldView W => g.world; Sim set; int shot = -1; float t, was; readonly Dictionary<string, Puppet> cast = new Dictionary<string, Puppet>(); static Batch hat; readonly System.Random dice = new System.Random(5);
         Film(Game g, string pic) { this.g = g; this.pic = pic; fx = g.fx; }
         /// <summary>Called for every page. The stage stays open as long as the next page moves too.</summary>
-        public static void Open(Game g, string pic) { if (!Has(pic)) { Close(); return; } if (Now != null) { Now.Clean(); } Now = new Film(g, pic); }
+        public static void Open(Game g, string pic) { Ahead = 0; if (!Has(pic)) { Close(); return; } if (Now != null) { Now.Clean(); } Now = new Film(g, pic); }
         void Clean() { foreach (var p in cast.Values) p.Free(); cast.Clear(); fx.Clear(); }
         public static void Close() { if (Now == null) return; var n = Now; Now = null; n.Clean(); n.g.Restage(); }
 
-        Puppet P(string n) { if (cast.TryGetValue(n, out var p)) return p; switch (n) { case "mage": p = new Puppet("kay", "first", 0, 0xb48aff, "mage"); break; case "caller": p = new Puppet("kay", "skeleton", 0x7dff9a, 0x3f9a70, "skelmage"); break; case "king": p = new Puppet("kay", "skelice", 0x7ae8ff, 0x4a9ae0, "warrior"); break; case "forge": p = new Puppet("kay", "cinder", 0, 0xff5a14, "forgelord"); break; default: p = new Puppet("kay", "runaway", 0xffd070, 0x6a8aff, "runaway"); break; } cast[n] = p; return p; }
+        Puppet P(string n) { if (cast.TryGetValue(n, out var p)) return p; switch (n) { case "mage": p = new Puppet("kay", "first", 0, 0xb48aff, "mage"); break; case "caller": p = new Puppet("kay", "skeleton", 0x7dff9a, 0x3f9a70, "skelmage"); break; case "king": p = new Puppet("kay", "skelice", 0x7ae8ff, 0x4a9ae0, "warrior"); break; case "forge": p = new Puppet("kay", "cinder", 0, 0xff5a14, "forgelord"); break; case "demon": p = new Puppet("demon", "demon", 0, 0xff5a8a, "demon"); break; case "folk0": case "folk1": case "folk2": case "folk3": string f = new[] { "rogue", "barbarian", "ranger", "knight" }[n[4] - '0']; p = new Puppet("kay", f == "ranger" ? "rogue" : f, 0, 0xbfeaff, "b_" + f); break; default: p = new Puppet("kay", "runaway", 0xffd070, 0x6a8aff, "runaway"); break; } cast[n] = p; return p; }
         /// <summary>True in the one frame in which the clock passes this second.</summary>
         bool Hit(float s) => was < s && t >= s && t - was < .5f; float R(float a, float b) => a + (float)dice.NextDouble() * (b - a); static float S(float a, float b, float x) { x = Mathf.Clamp01((x - a) / (b - a)); return x * x * (3 - 2 * x); }
 
@@ -63,8 +67,8 @@ namespace Spellgrave
 
         public void Draw(float step)
         {
-            dt = step; was = t; t = Story.T; var cuts = Cuts[pic]; int now = 0; while (now < cuts.Length - 1 && t >= cuts[now + 1]) now++; bool cut = now != shot; if (cut) { shot = now; was = t - .001f; }
-            float s = t - cuts[now]; switch (pic) { case "spell": if (now == 0) Mourning(cut, s); else Casting(cut, s); break; case "grave": if (now == 0) Falling(cut, s); else Rising(cut, s); break; case "pupils": if (now == 0) Sealing(cut, false); else Heroes(cut, s); break; case "away": Sealing(cut, true); break; case "reads": Reading(cut); break; case "escape": Escape(cut); break; case "still": Dawn(cut); break; case "told": Told(cut); break; default: Asleep(cut); break; }
+            dt = step; was = t; t = Clock; var cuts = Cuts[pic]; int now = 0; while (now < cuts.Length - 1 && t >= cuts[now + 1]) now++; bool cut = now != shot; if (cut) { shot = now; was = t - .001f; }
+            float s = t - cuts[now]; switch (pic) { case "spell": if (now == 0) Mourning(cut, s); else Casting(cut, s); break; case "grave": if (now == 0) Falling(cut, s); else Rising(cut, s); break; case "pupils": if (now == 0) Sealing(cut, false); else Heroes(cut, s); break; case "away": Sealing(cut, true); break; case "reads": Reading(cut); break; case "escape": Escape(cut); break; case "still": Dawn(cut); break; case "told": Told(cut); break; case "sleep": Asleep(cut); break; default: Old(now, cut, s); break; }
             W.Marks(set, fx, g.clock); W.DrawStill(); W.Flush(); hat?.Flush(); Shader.SetGlobalVector("_HeroPos", g.cam.transform.position + g.cam.transform.forward * .5f); Shader.SetGlobalVector("_BossPos", Vector4.zero); fx.Tick(step, g.cam); fx.Draw(lampAt); g.post.hurt = 0;
         }
         Vector3 lampAt;

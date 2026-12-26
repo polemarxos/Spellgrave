@@ -39,9 +39,11 @@ namespace Spellgrave
             "\"I prayed for this light for so many years. When it came, I forgot every word, and just laughed.\"",
         };
         static readonly string[] End = { "The First Mage looks at his hands, as if he had just woken up. \"I was so afraid of the end,\" he says. Then he speaks the last word, and lets go.", "All over the land the dead lie down and sleep. And then, for the first time in a hundred years, the sun comes up over the Spellgrave." };
+        /// <summary>Who stands in the moving pictures.</summary>
+        public static int Hero;
         public static List<Page> Of(int chapter, int hero)
         {
-            var l = new List<Page>(); if (chapter != 8) { l.AddRange(All[chapter]); if (chapter == 9 && Pref.Ended != 0) l.RemoveAt(2); /* he stays when the First Mage is free */ return l; } l.Add(P("free", "The last word", End[0])); l.Add(P("dawn", "The first dawn", End[1])); l.Add(P("rest", "The " + ClassDef.All[hero].name, Last[hero])); l.Add(new Page { pic = "rest", credits = true }); return l;
+            Hero = hero;             var l = new List<Page>(); if (chapter != 8) { l.AddRange(All[chapter]); if (chapter == 9 && Pref.Ended != 0) l.RemoveAt(2); /* he stays when the First Mage is free */ return l; } l.Add(P("free", "The last word", End[0])); l.Add(P("dawn", "The first dawn", End[1])); l.Add(P("rest", "The " + ClassDef.All[hero].name, Last[hero])); l.Add(new Page { pic = "rest", credits = true }); return l;
         }
         public static bool Open(int chapter) => chapter == 0 || (chapter < 4 ? Pref.Open(chapter - 1) > 0 : chapter < 7 ? Pref.Broken(chapter - 4) : chapter == 7 ? Pref.Seals == 3 : chapter == 8 ? Pref.Ended != 0 : chapter == 9 ? Pref.Open(3) > 0 : Pref.Page);
         /// <summary>The heroes who have seen the end, for reading it again.</summary>
@@ -50,7 +52,7 @@ namespace Spellgrave
         // ---------- the book on the screen ----------
         public static List<Page> Book; public static int At; public static float T; static string shown; static Texture2D pic, was; public static Texture2D Pic => pic; public static Texture2D Was => was;
         public static bool On => Book != null; public static void Show(List<Page> l) { if (l.Count == 0) return; Book = l; At = 0; T = 0; Load(); }
-        public static void Next() { if (T < .35f) return; if (++At >= Book.Count) { Close(); return; } T = 0; Load(); }
+        public static void Next() { if (T < .35f) return; if (++At >= Book.Count) { Close(); return; } if (Film.On && Book[At].pic == shown) Film.Ahead += T; T = 0; Load(); }
         public static void Close() { Book = null; Film.Close(); if (pic) UnityEngine.Object.Destroy(pic); if (was) UnityEngine.Object.Destroy(was); pic = was = null; shown = null; }
         static void Load() { string n = Book[At].pic; if (n == shown) return; Film.Open(Game.I, n); if (Film.On) { if (was) UnityEngine.Object.Destroy(was); if (pic) UnityEngine.Object.Destroy(pic); was = pic = null; shown = n; return; } if (was) UnityEngine.Object.Destroy(was); was = pic; pic = Picture(n); shown = n; }
         public static Texture2D Picture(string n) { var b = Resources.Load<TextAsset>("Story/" + n); var t = new Texture2D(2, 2, TextureFormat.RGB24, false) { wrapMode = TextureWrapMode.Clamp }; if (b == null) Debug.LogError("[Story] no picture " + n); else t.LoadImage(b.bytes, true); return t; }
@@ -64,7 +66,7 @@ namespace Spellgrave
         void StoryPage()
         {
             var full = new Rect(0, 0, Screen.width, Screen.height); var p = Story.Book[Story.At]; float t = Story.T, a = Mathf.Clamp01(t / .7f); bool film = Film.On; Ink = new Color(.03f, .01f, .06f, film ? Film.Dark : 1); GUI.DrawTexture(full, Texture2D.whiteTexture); Ink = Color.white; if (!film && a < 1 && Story.Was) Cover(full, Story.Was, 1); if (!film) Cover(full, Story.Pic, a, 1.02f + .035f * Mathf.Clamp01(t / 14));
-            bool ph = Phone.On; float w = ph ? W : 1920, h = ph ? 640 : 1080, bottom = Screen.height, band = Screen.height * .5f; if (p.credits) { Ink = new Color(.03f, .01f, .06f, .72f); GUI.DrawTexture(full, Texture2D.whiteTexture); } else { Ink = Color.white; GUI.DrawTexture(new Rect(0, bottom - band, Screen.width, band), Fade()); } Ink = Color.white;
+            bool ph = Phone.On; float w = ph ? W : 1920, h = ph ? 640 : 1080, bottom = Screen.height, band = Screen.height * .5f; if (p.credits) { Ink = new Color(.03f, .01f, .06f, .66f * Mathf.Clamp01(t / 1.5f)); GUI.DrawTexture(full, Texture2D.whiteTexture); } else { Ink = Color.white; GUI.DrawTexture(new Rect(0, bottom - band, Screen.width, band), Fade()); } Ink = Color.white;
             if (p.credits)
             {
                 string[] l = { "Spellgrave", "", "A game by polemarxos", "", "Heroes, skeletons and scenery: KayKit by Kay Lousberg", "Monsters: Quaternius", "Sounds and music: the artists of Freesound", "Lettering: Grenze Gotisch and Alegreya Sans", "", "Thank you for playing", "The Abyss stays open for those who want to go deeper." };
