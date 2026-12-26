@@ -36,11 +36,11 @@ namespace Spellgrave
         }
         void North(bool cut, float s)
         {   // she points at the white mountains
-            if (cut) Stage(0, p => p.x * p.x + p.z * p.z < 60 || p.z < 4 && p.z > -28 && Mathf.Abs(p.x) < 14 || p.z > 0 && Mathf.Abs(p.x + p.z * .6f) < 7 + p.z * .5f); Air(0x4a5a90, 0x26305e, 0xb8d8ff, .85f, 0x6a80b8, 0x566898, 0x303c48); lampAt = new Vector3(0, -9, 0);
-            Shader.SetGlobalVector("_FogR", new Vector4(40, 210, 1)); for (int i = 0; i < 15; i++) { float a = -1.35f + i * .11f, r = i % 2 == 0 ? 92 : 72, h = (i % 2 == 0 ? 34 : 20) + i * 7 % 5 * 3.4f; var p = new Vector3(Mathf.Sin(a) * r, -2, Mathf.Cos(a) * r); var q = Quaternion.Euler(0, i * 47, 0); W.Crystal(p, q, h * .62f, h, i % 2 == 0 ? 0x34487e : 0x45609c); W.Crystal(p + Vector3.up * h * .5f, q, h * .32f, h * .515f, 0xcfe4ff); }
-            var o = new Vector3(-.5f, 0, 0); P("caller").Act(s, o, -1.25f, 1.45f, (0, "Idle", true), (.8f, "1H_Ranged_Aiming", true)); fx.Mark(6, o.x, 0, 1.1f, Color.black, .5f); fx.Mark(3, o.x, 0, 3, Art.Hex(0x5aff9a), .4f); Lamp(.9f, -1.2f, 0x9affc8, .5f);
-            int c = Story.Hero; var rig = W.rigs[c]; if (cut) rig.Play("idle", 0); rig.Tick(dt, 1); rig.Draw(WorldView.HeroAt(2.3f, 0, .9f, -1.0f), Vector4.zero); fx.Mark(6, 2.3f, .9f, .9f, Color.black, .5f);
-            float k2 = S(1, 5, s); Snow(26 * k2, new Vector3(0, 0, 8)); Dust(6, new Vector3(0, .1f, 1), 5, .5f, 0x9adfff, .5f, .12f); Cam(new Vector3(4.4f, 1.6f, -7.2f), new Vector3(4, 1.9f, -8.6f), new Vector3(-.2f, 1.5f, 1), new Vector3(-1.2f, 2.3f, 2), 0, 8, 42); Night(new Vector3(-.1f, .3f, 1), 6, 0xe8f4ff);
+            if (cut) Stage(0, p => p.x * p.x + p.z * p.z < 60 || p.z < 4 && p.z > -28 && Mathf.Abs(p.x) < 14 || p.z > 0 && Mathf.Abs(p.x - p.z * .6f) < 7 + p.z * .5f); Air(0x4a5a90, 0x26305e, 0xb8d8ff, .85f, 0x6a80b8, 0x566898, 0x303c48); lampAt = new Vector3(0, -9, 0);
+            Shader.SetGlobalVector("_FogR", new Vector4(40, 210, 1)); for (int i = 0; i < 15; i++) { float a = 1.35f - i * .11f, r = i % 2 == 0 ? 92 : 72, h = (i % 2 == 0 ? 34 : 20) + i * 7 % 5 * 3.4f; var p = new Vector3(Mathf.Sin(a) * r, -2, Mathf.Cos(a) * r); var q = Quaternion.Euler(0, i * 47, 0); W.Crystal(p, q, h * .62f, h, i % 2 == 0 ? 0x34487e : 0x45609c); W.Crystal(p + Vector3.up * h * .5f, q, h * .32f, h * .515f, 0xcfe4ff); }
+            var o = new Vector3(.5f, 0, 0); P("caller").Act(s, o, 1.2f, 1.45f, (0, "Idle", true), (.8f, "1H_Ranged_Aiming", true)); fx.Mark(6, o.x, 0, 1.1f, Color.black, .5f); fx.Mark(3, o.x, 0, 3, Art.Hex(0x5aff9a), .4f); Lamp(-.9f, -1.2f, 0x9affc8, .5f);
+            int c = Story.Hero; var rig = W.rigs[c]; if (cut) rig.Play("idle", 0); rig.Tick(dt, 1); rig.Draw(WorldView.HeroAt(-2.3f, 0, .9f, 1.0f), Vector4.zero); fx.Mark(6, -2.3f, .9f, .9f, Color.black, .5f);
+            float k2 = S(1, 5, s); Snow(26 * k2, new Vector3(0, 0, 8)); Dust(6, new Vector3(0, .1f, 1), 5, .5f, 0x9adfff, .5f, .12f); Cam(new Vector3(-4.4f, 1.6f, -7.2f), new Vector3(-4, 1.9f, -8.6f), new Vector3(.2f, 1.5f, 1), new Vector3(1.2f, 2.3f, 2), 0, 8, 42); Night(new Vector3(-.1f, .3f, 1), 6, 0xe8f4ff);
         }
         void Village(bool cut) { if (cut) Stage(1, p => p.x * p.x + p.z * p.z < 90 || p.z < 4 && p.z > -28 && Mathf.Abs(p.x) < 13); Air(0x5a78b0, 0x2e4478, 0xd0e8ff, .85f, 0x7a94d0, 0x6076a8, 0x485878); }
         void Frozen(bool cut, float s)
