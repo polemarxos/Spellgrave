@@ -9,7 +9,8 @@ namespace Spellgrave
     public class AutoTest : MonoBehaviour
     {
         string dir = "."; int errors; Game g;
-        static string Arg(string n, string d) { var a = Environment.GetCommandLineArgs(); for (int i = 0; i < a.Length - 1; i++) if (a[i] == n) return a[i + 1]; return d; }
+        public static string Arg(string n, string d) { var a = Environment.GetCommandLineArgs(); for (int i = 0; i < a.Length - 1; i++) if (a[i] == n) return a[i + 1]; return d; }
+        void OnApplicationQuit() { if (!Lang.Greek) return; var l = new System.Collections.Generic.List<string>(); foreach (var m in Lang.Missing) l.Add("missing\t" + m); foreach (var t in Hud.Tight) l.Add("tight\t" + t); File.WriteAllLines(Path.Combine(dir ?? ".", "greek.txt"), l); }
         IEnumerator Start()
         {
             g = Game.I; dir = Arg("-shots", "."); if (dir == "app") dir = Application.persistentDataPath; string sc = Arg("-autotest", "all"); Application.logMessageReceived += (m, s, t) => { if (t == LogType.Error || t == LogType.Exception || t == LogType.Assert) errors++; }; g.held = true; bool nec = Pref.Necro; UnityEngine.Random.InitState(7); QualitySettings.vSyncCount = 0; QualitySettings.antiAliasing = 2;

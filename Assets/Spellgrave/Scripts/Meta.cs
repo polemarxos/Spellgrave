@@ -8,6 +8,8 @@ namespace Spellgrave
     public static class Pref
     {
         static int G(string k, int d) => PlayerPrefs.GetInt(k, d); static void S(string k, int v) => PlayerPrefs.SetInt(k, v); public static void Save() => PlayerPrefs.Save();
+        /// <summary>0 as the device, 1 English, 2 Greek. It belongs to this device and is not in the cloud save.</summary>
+        public static int Language { get => G("lang", 0); set { S("lang", (value + 3) % 3); Lang.Greek = Language == 2 || Language == 0 && Application.systemLanguage == SystemLanguage.Greek; } } public static string LangName => Language == 0 ? "As the device" : Language == 1 ? "English" : "Ελληνικά";
         public static int Class { get => G("cls", 0); set => S("cls", value); } public static bool Necro { get => G("necro", 0) == 1; set => S("necro", value ? 1 : 0); }
         public static int Music { get => G("music", 6); set { S("music", Mathf.Clamp(value, 0, 10)); } } public static int Sfx { get => G("sfx", 8); set { S("sfx", Mathf.Clamp(value, 0, 10)); } } public static bool Full { get => G("full", 1) == 1; set { S("full", value ? 1 : 0); Apply(Game.I); } } public static int Quality { get => G("quality", 2); set { S("quality", Mathf.Clamp(value, 0, 2)); Apply(Game.I); } } public static bool Nums { get => G("nums", 1) == 1; set { S("nums", value ? 1 : 0); Apply(Game.I); } } public static bool Shake { get => G("shake", 1) == 1; set => S("shake", value ? 1 : 0); }
         public static int Kills(Cls c) => G("k" + (int)c, 0); public static int BestTime(Cls c) => G("t" + (int)c, 0);

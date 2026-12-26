@@ -17,7 +17,7 @@ namespace Spellgrave
 
         void Awake()
         {
-            I = this; Application.targetFrameRate = -1; Shader.SetGlobalVector("_FogC", Art.Hex(0x3a2348)); Shader.SetGlobalVector("_FogR", new Vector4(34, 78, 1));
+            I = this; Lang.Load(Resources.Load<TextAsset>("Text/el")?.text ?? ""); string say = AutoTest.Arg("-lang", ""); if (say == "") Pref.Language = Pref.Language; else Lang.Greek = say == "el"; Application.targetFrameRate = -1; Shader.SetGlobalVector("_FogC", Art.Hex(0x3a2348)); Shader.SetGlobalVector("_FogR", new Vector4(34, 78, 1));
             var c = new GameObject("Camera"); cam = c.AddComponent<Camera>(); c.AddComponent<AudioListener>(); cam.fieldOfView = 38; cam.nearClipPlane = 1; cam.farClipPlane = 170; cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Art.Ui(0x2b1b3d); cam.allowHDR = true; cam.renderingPath = RenderingPath.Forward; post = c.AddComponent<Post>();
             var l = new GameObject("Sun"); sun = l.AddComponent<Light>(); sun.type = LightType.Directional; sun.color = Art.Ui(0xffa862); sun.intensity = .97f; sun.shadows = LightShadows.Soft; sun.shadowStrength = .88f; sun.shadowBias = .04f; sun.shadowNormalBias = .3f; l.transform.rotation = Quaternion.LookRotation(new Vector3(19, -24, 9));
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight; RenderSettings.ambientSkyColor = Art.Ui(0x6f72b2); RenderSettings.ambientEquatorColor = Art.Ui(0x565280); RenderSettings.ambientGroundColor = Art.Ui(0x392939); RenderSettings.fog = false; RenderSettings.skybox = null;

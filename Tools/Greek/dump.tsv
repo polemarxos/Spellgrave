@@ -1,0 +1,2170 @@
+hero	Mage
+hero	Blasts crowds from a distance
+hero	Fuses spells at level # instead of #
+hero	Blink: jumps ahead and leaves fire behind
+hero	Knight
+hero	Stands his ground up close
+hero	Takes #% less damage and blocks a hit every # seconds
+hero	Shield charge: knocks everyone away
+hero	Rogue
+hero	Fast, with poison and tricks
+hero	#% critical hits and faster feet
+hero	Two dashes in a row
+hero	Warlock
+hero	Spreads curses and drains life
+hero	A demon fights for you. Spells hit #% harder but cost health
+hero	Shadow Walk: curses everyone you pass through
+hero	Barbarian
+hero	Throws axes and never backs off
+hero	Up to #% more damage the lower your health is
+hero	Leap: slams the ground where you land
+hero	Ranger
+hero	Longest range, always moving
+hero	#% more damage while you are moving
+hero	Roll: drops an exploding trap
+hero	Necromancer
+hero	Raises an army of the fallen
+hero	Some enemies you kill rise and fight for you
+hero	Grave Swap: trade places with a skeleton
+hero	Paladin
+hero	Holy light, hammer and shield
+hero	Heals a little with every # enemies defeated
+hero	Radiant Step: burns enemies and heals you
+skill	Firebolt
+skilltext	A bolt that bursts and sets enemies alight
+skilltext	+# bolt
+skilltext	Bigger bursts
+skilltext	Bigger bursts, faster casting
+skill	Frost Nova
+skilltext	A ring of ice that freezes everything near you
+skilltext	Wider ring
+skilltext	Freezes for longer
+skilltext	Casts much faster
+skill	Chain Lightning
+skilltext	Lightning jumps between # enemies
+skilltext	+# jumps
+skilltext	Longer jumps
+skilltext	Strikes twice
+skill	Arcane Orbs
+skilltext	# orbs circle you and batter enemies
+skilltext	+# orb
+skilltext	Wider circle, faster
+skilltext	+# orbs
+skill	Meteor
+skilltext	A burning rock lands on the thickest crowd
+skilltext	Bigger impact
+skilltext	+# meteor
+skilltext	Falls more often
+skill	Arcane Rift
+skilltext	A rift drags enemies in, then bursts
+skilltext	Pulls from further away
+skilltext	Lasts longer
+skilltext	Bigger burst
+skilltext	Opens a second rift
+skill	Sword Sweep
+skilltext	A wide cut at the nearest enemies
+skilltext	Longer reach
+skilltext	Swings faster
+skilltext	A second cut behind you
+skilltext	Cuts all around you
+skill	Shield Toss
+skilltext	Your shield bounces between # enemies
+skilltext	+# bounces
+skilltext	Stuns for a moment
+skilltext	Throws two shields
+skill	Ring of Blades
+skilltext	# swords circle you
+skilltext	+# sword
+skilltext	Wider circle
+skilltext	+# swords
+skill	Ground Slam
+skilltext	Slams the ground: stuns and throws enemies back
+skilltext	Wider slam
+skilltext	Longer stun
+skilltext	A second shockwave
+skilltext	Slams more often
+skill	War Banner
+skilltext	Plants a banner: you hit #% harder near it and enemies slow down
+skilltext	Wider area
+skilltext	Burns enemies near it
+skilltext	You hit #% harder
+skilltext	Heals you while you stand near it
+skill	Ghost Charge
+skilltext	# ghostly knights charge across the field
+skilltext	+# knight
+skilltext	They hit wider
+skilltext	Two charges, one after the other
+skill	Poison Daggers
+skilltext	A fan of # daggers that poison
+skilltext	+# dagger
+skilltext	Daggers pass through an enemy
+skilltext	+# daggers
+skilltext	Double poison
+skill	Smoke Bomb
+skilltext	Enemies in the smoke slow down and miss half their blows
+skilltext	Bigger cloud
+skilltext	You always hit critically from inside it
+skilltext	Throws two
+skill	Shadow Twin
+skilltext	A shadow of you fights along for a while
+skilltext	Stays longer
+skilltext	Attacks faster
+skilltext	Two shadows
+skilltext	They leave poison where they vanish
+skill	Caltrops
+skilltext	Drops spikes behind you as you run
+skilltext	More spikes
+skilltext	They poison
+skilltext	They stay twice as long
+skill	Bouncing Star
+skilltext	A throwing star jumps between # enemies
+skilltext	+# star
+skill	Backstab
+skilltext	You strike the strongest enemy from the shadows: always critical
+skilltext	Strikes # enemies
+skilltext	Strikes more often
+skilltext	A kill resets one dash
+skill	Creeping Curse
+skilltext	Curses # enemies. When one dies, the curse jumps on
+skilltext	+# enemies
+skilltext	Jumps to one more enemy
+skilltext	Cursed enemies are slowed
+skill	Life Drain
+skilltext	A beam that turns damage into health
+skilltext	A second beam
+skilltext	Drains faster
+skilltext	Heals twice as much
+skill	Black Flame
+skilltext	A burning skull hunts an enemy and explodes
+skilltext	+# skull
+skilltext	Bigger explosion
+skilltext	Leaves fire behind
+skill	Hex Circle
+skilltext	A circle on the ground that slows and hurts
+skilltext	Bigger circle
+skilltext	Curses everyone inside
+skilltext	Draws two circles
+skill	Little Demons
+skilltext	Calls # small demons that explode when they fall
+skilltext	+# demon
+skilltext	Bigger explosions
+skilltext	Calls them more often
+skill	Dread Mark
+skilltext	Marks the strongest enemy. After # seconds it erupts
+skilltext	Bigger eruption
+skilltext	Marks # enemies
+skilltext	Erupts sooner
+skill	Spinning Axes
+skilltext	An axe flies out and comes back
+skilltext	+# axe
+skilltext	Bigger axes
+skill	Earthsplitter
+skilltext	Splits the ground in a long line
+skilltext	Longer line
+skilltext	Stuns
+skilltext	A second line
+skilltext	Splits in three
+skill	Thrown Boulder
+skilltext	Throws a rock that crushes a crowd
+skilltext	Bigger rock
+skilltext	It rolls on after landing
+skilltext	+# boulder
+skilltext	Throws more often
+skill	Cyclone
+skilltext	You spin with both axes and hit everyone close
+skilltext	Spins longer
+skilltext	Wider
+skilltext	Pulls enemies in
+skill	War Cry
+skilltext	Throws enemies back. You hit #% harder for # seconds
+skilltext	Heals #% of your health
+skilltext	Louder: reaches further
+skilltext	Enemies who hear it take #% more damage
+skill	Iron Hooks
+skilltext	Hooks drag # far enemies to you
+skilltext	+# hooks
+skilltext	Stuns them
+skilltext	Hooks explode on arrival
+skill	Crossbow Bolts
+skilltext	A long shot that goes through # enemies
+skilltext	Goes through # more
+skilltext	Shoots faster
+skill	Arrow Rain
+skilltext	Arrows rain on a crowd
+skilltext	Bigger area
+skilltext	Rains longer
+skilltext	Slows enemies
+skilltext	Rains in two places
+skill	Explosive Traps
+skilltext	Lays a trap that explodes
+skilltext	+# trap
+skilltext	They freeze
+skill	Ballista
+skilltext	Builds a ballista that shoots for you
+skilltext	Bolts explode
+skilltext	Builds two
+skill	Splitting Arrow
+skilltext	An arrow that splits in # when it hits
+skilltext	Splits in #
+skilltext	+# arrow
+skilltext	Splinters go through an enemy
+skill	Hawk
+skilltext	A hawk dives at enemies near you
+skilltext	Dives faster
+skilltext	Hits everyone around its target
+skilltext	A second hawk
+skilltext	Marked enemies take #% more damage
+skill	Bone Spikes
+skilltext	A line of spikes bursts from the ground
+skilltext	Bursts more often
+skilltext	+# line
+skill	Bone Shield
+skilltext	# bones circle you. Each can stop one hit, then regrows
+skilltext	+# bone
+skilltext	Regrow faster
+skilltext	+# bones
+skill	Bursting Corpses
+skilltext	Some enemies explode when they die
+skilltext	More often
+skilltext	Every explosion heals you a little
+skill	Wailing Spirits
+skilltext	# spirits fly out and hunt enemies
+skilltext	+# spirit
+skilltext	They pass through more enemies
+skilltext	+# spirits
+skill	Grave Mist
+skilltext	Poison mist surrounds you
+skilltext	Wider mist
+skilltext	Poison bites twice as fast
+skill	Bone Golem
+skilltext	A golem of bones fights for you
+skilltext	Tougher golem
+skilltext	Its blows shake the ground
+skilltext	Two golems
+skill	Circling Hammers
+skilltext	A holy hammer spirals out from you
+skilltext	+# hammer
+skilltext	Spirals further
+skill	Hallowed Ground
+skilltext	The ground around you burns with light
+skilltext	Heals you slowly
+skilltext	Burns twice as fast
+skill	Falling Hammer
+skilltext	A great hammer falls from the sky and stuns
+skill	Sun Shield
+skilltext	Light stops one hit, then bursts
+skilltext	Returns faster
+skilltext	Burst heals you
+skilltext	Holds two hits
+skill	Sun Lance
+skilltext	A beam of light cuts through a whole line
+skilltext	Wider beam
+skilltext	Sets enemies alight
+skilltext	Shines more often
+skill	Seraph Feathers
+skilltext	# golden feathers seek out enemies
+skilltext	+# feathers
+skilltext	Each hit heals you a little
+fusion	Sunfire Orbs
+fusion	Your orbs burn. Every hit explodes in flame
+fusion	Shatterstorm
+fusion	Frozen enemies burst into flying ice when they die
+fusion	Comet
+fusion	Meteors become ice comets that freeze everything they hit
+fusion	Steel Tempest
+fusion	Every cut throws your circling swords outward
+fusion	Rebound Quake
+fusion	The shield shakes the ground at every bounce
+fusion	Last Stand
+fusion	Ghostly knights also charge out from your banner, in every direction
+fusion	Venom Garden
+fusion	Caltrops burst into poison clouds
+fusion	Thousand Cuts
+fusion	Your shadows throw bouncing stars too
+fusion	Vanishing Act
+fusion	You backstab everyone standing in your smoke
+fusion	Hellfire Plague
+fusion	Cursed enemies explode in fire when they die
+fusion	Soul Harvest
+fusion	Marks heal you, and jump to a new enemy after erupting
+fusion	Open Gate
+fusion	Little demons keep climbing out of your hex circles
+fusion	Storm of Axes
+fusion	While you spin, axes fly in every direction
+fusion	Earthbreaker
+fusion	Boulders split the ground four ways where they land
+fusion	No Escape
+fusion	Your cry pulls everyone in and stuns them
+fusion	Storm Volley
+fusion	Crossbow bolts split too
+fusion	Minefield
+fusion	Arrow Rain leaves traps behind
+fusion	Hunting Party
+fusion	The ballista always shoots what your hawk hit, twice as hard
+fusion	Bone Prison
+fusion	Spikes also burst in a ring around you
+fusion	Haunting
+fusion	Spirits keep rising out of your mist
+fusion	Legion of Graves
+fusion	Your army is twice as large, and skeletons explode when they fall
+fusion	Dawnfall
+fusion	Falling hammers leave burning holy ground
+fusion	Hammer of the Sun
+fusion	Hammers fire a ray of light at what they hit
+fusion	Archangel
+fusion	When your shield bursts, # feathers fly out
+talent	Deep Study
+talent	+#% damage
+talent	Quick Tongue
+talent	Spells come #% faster
+talent	Wide Magic
+talent	+#% area
+talent	Robe of Wards
+talent	+# health and #% less damage taken
+talent	Curious Mind
+talent	+#% experience, and gems come from further away
+talent	Heavy Blows
+talent	+#% damage and stronger pushes
+talent	Plate Armour
+talent	#% less damage taken
+talent	Oath of Steel
+talent	+# health
+talent	Drill
+talent	Attacks come #% faster
+talent	Forced March
+talent	+#% speed, and dash returns #% faster
+talent	Sharp Edges
+talent	+#% critical chance
+talent	Cruel Aim
+talent	Critical hits deal #% more
+talent	Light Feet
+talent	+#% speed
+talent	Nimble Hands
+talent	Slippery
+talent	Dash returns #% faster, +# health
+talent	Dark Bargain
+talent	+#% damage, but -# health
+talent	Blood Tithe
+talent	Heal for #% of damage dealt
+talent	Lasting Torment
+talent	Effects and zones last #% longer
+talent	Master of Demons
+talent	Demons hit #% harder
+talent	Thick Skin
+talent	Raw Strength
+talent	Big Bones
+talent	Blood Thirst
+talent	Restless
+talent	Long Arms
+talent	Steady Eye
+talent	Hunter's Instinct
+talent	Trail Boots
+talent	Quick Reload
+talent	Forager
+talent	+# health, regain # health a second
+talent	Grave Lore
+talent	Army of One
+talent	Raised dead hit #% harder
+talent	Cold Hands
+talent	Undying
+talent	Lingering Dead
+talent	Effects and raised dead last #% longer
+talent	Righteous Fury
+talent	Blessed Armour
+talent	Inner Light
+talent	Regain # health a second
+talent	Wide Halo
+talent	Vow of Haste
+enemy	Skeleton
+enemy	Bone Runner
+enemy	Bone Brute
+enemy	Wraith
+enemy	The Grave Caller
+enemy	Bone Archer
+enemy	Bone Mage
+enemy	Frost Raider
+enemy	Cinder Knight
+enemy	The Winter King
+enemy	The Forge Lord
+enemy	Grave Robber
+enemy	Ice Imp
+enemy	Yeti
+enemy	Fire Cultist
+enemy	Ember Drake
+enemy	Old Bonebreaker
+enemy	The Howling Shade
+enemy	Hoarfang
+enemy	The Frost Thane
+enemy	Mother of Cinders
+enemy	Ironmask
+enemy	The First Mage
+enemy	Ghost Apprentice
+enemy	Empty Armour
+enemy	The Dark Teacher
+enemy	The Hollow Captain
+enemy	The Runaway
+map	The Old Graveyard
+map	Where the dead first woke. Home of the Grave Caller.
+map	Frosthollow Village
+map	Snowed in and silent. Frost Raiders, yetis and ice imps roam here.
+map	The Ember Forge
+map	The fires never went out. Cinder Knights, fire cultists and drakes live here.
+map	The First Mage's Tower
+map	Here the lessons never ended. Ghost apprentices and empty armour fill the halls.
+level	Grim
+level	Hard from the start
+level	Cruel
+level	Tougher and faster
+level	Nightmare
+level	Bosses barely rest between attacks
+level	Torment
+level	Every mistake hurts
+level	Oblivion
+level	Nobody is meant to win this
+level	Abyss #
+level	No end from here on
+level	New: Mini-bosses come in pairs
+level	# dark rule: Mini-bosses come in pairs
+level	New: Big enemies explode when they die
+level	# dark rules, latest: Big enemies explode when they die
+level	New: The boss has a third phase
+level	# dark rules, latest: The boss has a third phase
+level	New: You heal only half as much
+level	# dark rules, latest: You heal only half as much
+level	New: Twice as many archers and mages
+level	# dark rules, latest: Twice as many archers and mages
+level	New: They surround you more often
+level	All six dark rules
+upgrade	Might
+upgrade	Vigour
+upgrade	Warding
+upgrade	Haste
+upgrade	Swiftness
+upgrade	Precision
+upgrade	Reach
+upgrade	+#% area, and orbs fly to you from #% further
+upgrade	Mending
+upgrade	Wisdom
+upgrade	+#% experience
+upgrade	Greed
+upgrade	+#% souls
+upgrade	Second Thoughts
+upgrade	+# reroll of the cards in every run
+upgrade	Second Life
+upgrade	Rise again once, with half your health
+charm	No charm
+charm	Achievements unlock charms
+charm	Lucky Tooth
+charm	+#% critical chance, +# reroll
+charm	Grave Candle
+charm	Start at level #
+charm	Iron Ring
+charm	Swift Feather
+charm	+#% speed, dash returns #% faster
+charm	Blood Vial
+charm	Old Coin
+charm	Hourglass
+charm	Cracked Crown
+charm	+#% damage, but you take #% more
+charm	Phoenix Ash
+charm	Rise again once more
+feat	First Blood
+feat	Defeat # enemies in one run
+feat	Night Shift
+feat	Survive # minutes
+feat	Almost Dawn
+feat	Two Become One
+feat	Make a fusion
+feat	Grand Design
+feat	Have all # fusions in one run
+feat	Helping Hand
+feat	Finish # events in one run
+feat	Busy Night
+feat	Seen It All
+feat	Finish # different kinds of events in one run
+feat	Bone Collector
+feat	One Against All
+feat	Old Hand
+feat	Reach level #
+feat	Silence the Caller
+feat	Defeat the Grave Caller
+feat	Thaw
+feat	Defeat the Winter King
+feat	Cold Iron
+feat	Defeat the Forge Lord
+feat	Cruel Victory
+feat	Win on Cruel
+feat	Wide Awake
+feat	Win on Nightmare
+feat	Beyond Pain
+feat	Win on Torment
+feat	Nobody Told You
+feat	Win on Oblivion
+feat	Into the Abyss
+feat	Win on Abyss #
+feat	Rock Bottom
+feat	Close Call
+feat	Win with # health or less
+feat	No Lucky Charms
+feat	Win without a charm
+feat	Full House
+feat	Have # allies at the same time
+feat	Greedy
+feat	Bring home # souls from one run
+feat	Class Dismissed
+feat	Defeat the Runaway
+feat	Quiet Please
+feat	Defeat # Ghost Apprentices in one run
+feat	Nobody Home
+feat	Defeat # Empty Armours in one run
+daily	Glass Night
+daily	+#% damage, but half the health
+daily	Swift Night
+daily	+#% speed and your dash returns #% faster, but -#% damage
+daily	Lucky Night
+daily	+#% critical chance, but no healing over time
+daily	Wide Night
+daily	+#% area, but attacks come #% slower
+daily	Hungry Night
+daily	Heal for #% of damage dealt, but # less health
+daily	Loud Night
+daily	Every # enemies defeated call lightning, but you take #% more damage
+daily	Scholar's Night
+daily	+#% experience, but -#% damage
+daily	Echoing Night
+daily	Every skill has a #% chance to come again, but you are #% slower
+relic	Storm Bell
+relic	Falling Star
+relic	Frozen Tear
+relic	Restless Skull
+relic	Ghost Horn
+relic	Rot Lantern
+relic	Blade Crown
+relic	Turtle Shell
+relic	Blood Chalice
+relic	Giant's Thumb
+relic	Echo Stone
+relic	Second Shadow
+relic	Executioner's Hood
+relic	Glass Heart
+relic	Hourglass of Sand
+relic	Lucky Finger
+relic	Grave Moss
+relic	Cartographer's Eye
+relic	War Drum
+relic	Miser's Purse
+affix	Dash returns #% faster
+affix	Effects last #% longer
+slot	Weapon
+slot	Helmet
+slot	Armour
+slot	Gloves
+slot	Boots
+slot	Ring
+slot	Amulet
+gear	+#% damage and #% less damage taken
+gear	The Legendary's own power counts twice, +#% damage and #% less damage taken
+quality	Common
+quality	Rare
+quality	Epic
+quality	Legendary
+gear	+#% critical chance, +#% experience
+gear	+# health, #% less damage taken
+gear	+#% damage, critical hits deal #% more
+gear	+#% area, #% less damage taken, regain # health a second
+path	Great Fireball
+path	Ember Swarm
+pathtext	One huge ball that sets the ground on fire
+pathtext	Seven sparks that find their own targets
+path	Winter's Heart
+path	Absolute Zero
+pathtext	Between novas the cold around you hurts and slows without a pause
+pathtext	Rarer, but it freezes everything you can see
+path	Thundercloud
+path	Overload
+pathtext	A storm cloud follows you and strikes on its own
+pathtext	Every jump hits harder, and the last one explodes
+path	Giant Orb
+path	Star Ring
+pathtext	One giant orb that crushes everything it touches
+pathtext	A second ring of orbs turns the other way, further out
+path	Worldbreaker
+path	Meteor Shower
+pathtext	One giant rock that shakes half the screen
+pathtext	Nine small rocks, one after the other
+path	Black Hole
+path	Twin Gates
+pathtext	It hunts the crowd, and its centre tears enemies apart
+pathtext	Whoever falls into the first gate is thrown out of the second
+path	Executioner's Cut
+path	Cutting Wind
+pathtext	Every third cut is a giant one, all around you
+pathtext	Every cut also sends three blades of wind forward
+path	Tower Shield
+path	Shield Flock
+pathtext	One huge shield that hits much harder and stuns longer
+pathtext	Five smaller shields, in every direction
+path	Colossal Blades
+path	Wall of Knives
+pathtext	Three giant swords that hit far harder
+pathtext	Thirteen quick blades. Hardly anything gets through
+path	Earthquake
+path	Aftershocks
+pathtext	A much wider, heavier slam with a long stun
+pathtext	Three more shockwaves follow, each one wider
+path	Royal Standard
+path	Marching Banners
+pathtext	Near it you hit #% harder and take #% less damage
+pathtext	Three banners walk with you
+path	Ghost King
+path	Endless Cavalry
+pathtext	One giant ghost king rides down everything in his way
+pathtext	Two more waves of knights follow
+path	Serpent's Fang
+path	Knife Storm
+pathtext	One great dagger with five times the poison. It passes through enemies
+pathtext	Sixteen daggers, all around you
+path	Choking Cloud
+path	Smoke Trail
+pathtext	The smoke itself deals four times the damage
+pathtext	Every dash leaves a trail of smoke
+path	Dark Double
+path	Four Shadows
+pathtext	One big shadow that stays longer and hits a whole group
+pathtext	Four shadows at once, each a little weaker
+path	Bear Trap
+path	Carpet of Thorns
+pathtext	Traps that snap shut again and again: heavy damage and a long stun
+pathtext	Twice as many spikes, covering more ground
+path	Moon Blade
+path	Star Shower
+pathtext	One giant star that hits much harder
+pathtext	Nine small stars, in every direction
+path	Assassination
+path	Dance of Knives
+pathtext	One terrible blow. Enemies below #% health die at once
+pathtext	You strike up to nine enemies at once
+path	Plague
+path	Doom
+pathtext	The curse also spreads by touch
+pathtext	Cursed enemies die at once below #% health
+path	Soul Chains
+path	Blood Pact
+pathtext	Everyone near the target feels almost half of the pain
+pathtext	One thick beam. Healing you do not need becomes a shield
+path	Great Skull
+path	Skull Swarm
+pathtext	One giant skull that flies through everyone and explodes at each
+pathtext	Seven small skulls that hunt on their own
+path	Walking Hex
+path	Sealed Hex
+pathtext	The circle moves with you
+pathtext	Nobody can leave the circle, and it erupts at the end
+path	Demon Brute
+path	Hellish Crowd
+pathtext	One big demon who hits everyone around him
+pathtext	Eight tiny demons every time
+path	Grand Execution
+path	Spreading Dread
+pathtext	One mark with a far bigger eruption
+pathtext	When it erupts, three enemies nearby are marked too
+path	Headsman's Axe
+path	Flying Arsenal
+pathtext	One giant axe that hits much harder
+pathtext	Nine axes, in every direction
+path	Canyon
+path	Spiderweb
+pathtext	One wide crack that keeps burning
+pathtext	The ground cracks in eight directions
+path	Falling Mountain
+path	Rockslide
+pathtext	One enormous rock with a long stun
+pathtext	Seven rocks roll over the field
+path	Tornado
+path	Little Whirlwinds
+pathtext	A tornado leaves you, hunts the crowd and pulls it in
+pathtext	While you spin, small whirlwinds fly off
+path	Roar of Fury
+path	Battle Song
+pathtext	You hit #% harder instead of #%
+pathtext	Lasts twice as long and heals you all the while
+path	The Anchor
+path	Net of Chains
+pathtext	One anchor for the strongest enemy. The impact hits everyone near you
+pathtext	Sixteen hooks, reaching further
+path	Siege Bolt
+path	Bolt Fan
+pathtext	One huge bolt that goes through everything
+pathtext	Nine lighter bolts in a wide fan
+path	Falling Spears
+path	Endless Rain
+pathtext	Heavy spears that stun where they land
+pathtext	The rain follows you
+path	Powder Keg
+path	Trap Nest
+pathtext	One barrel of powder with a gigantic explosion
+pathtext	Seven smaller traps around you
+path	Great Ballista
+path	Crossbow Nest
+pathtext	One huge ballista. Its bolts go through everything
+pathtext	Four small ones at once
+path	Bursting Arrow
+path	Living Branches
+pathtext	It also explodes where it hits
+pathtext	Every splinter splits once more
+path	Great Eagle
+path	The Flock
+pathtext	One giant eagle that hits a whole crowd
+pathtext	Six hawks hunt for you
+path	Bone Tower
+path	Bone Garden
+pathtext	A tower of bone breaks out under the crowd and stuns it
+pathtext	Spikes burst out all around you, in three rings
+path	Skull Ward
+path	Bone Whirl
+pathtext	Every blow it stops strikes back with an explosion
+pathtext	The bones fly much faster and wider, and hit harder
+path	Grand Burst
+path	Chain of Corpses
+pathtext	Fewer enemies explode, but the explosions are huge
+pathtext	Those killed by an explosion mostly explode as well
+path	The Wailing Lady
+path	Wandering Souls
+pathtext	One great spirit that flies through everyone and stuns
+pathtext	Thirteen small spirits
+path	Rotting Fog
+path	Creeping Fog
+pathtext	Closer around you, but it hurts almost three times as much
+pathtext	You leave poison pools behind
+path	Bone Colossus
+path	Golem Guard
+pathtext	One giant golem, far stronger and tougher
+pathtext	Five smaller golems
+path	The Great Hammer
+path	Ring of Hammers
+pathtext	One giant hammer that hits much harder
+pathtext	Nine lighter hammers at once
+path	The Sanctuary
+path	Burning Steps
+pathtext	Every eight seconds holy ground opens under you that burns and heals
+pathtext	Your steps leave burning light behind
+path	Heaven's Anvil
+path	Hammer Rain
+pathtext	One enormous hammer with a very long stun
+pathtext	Eight smaller hammers
+path	Fortress of Light
+path	Mirror of the Sun
+pathtext	Holds up to four hits and returns much faster
+pathtext	When it breaks, it sends out eight beams and wipes away shots
+path	High Noon
+path	Rays of Dawn
+pathtext	One enormous beam
+pathtext	Eight beams, in every direction
+path	Wings of Light
+path	Feather Storm
+pathtext	Bigger feathers, and each time you get a small shield
+pathtext	Twice as many feathers, each a little lighter
+boost	The crater is wider and burns longer
+boost	Three more sparks
+boost	The cold reaches #% further and freezes some of them solid
+boost	It comes much sooner, and the frozen take #% more damage
+boost	The cloud strikes faster, and every bolt stuns
+boost	Five more jumps and a much bigger explosion at the end
+boost	A second giant orb
+boost	A third ring of orbs, further out
+boost	A second giant rock follows
+boost	Four more rocks, and each one leaves fire behind
+boost	It lasts longer and bursts twice as hard
+boost	Bigger gates that swallow more and stun whoever comes out
+boost	Every second cut is a giant one
+boost	Seven blades of wind that fly further
+boost	The ground quakes wherever the shield hits
+boost	Eight shields
+boost	Five giant swords
+boost	Nineteen blades that turn even faster
+boost	Six cracks run through the ground
+boost	Three more shockwaves
+boost	Near it you hit twice as hard and heal all the while
+boost	The banners reach further and burn hotter
+boost	A second ghost king follows
+boost	Two more waves of knights
+boost	Poison clouds wherever it hits
+boost	A second round of daggers follows
+boost	A bigger, thicker cloud
+boost	The trail is wider, lasts longer and hurts far more
+boost	Two dark doubles
+boost	Seven shadows
+boost	Bigger jaws that snap twice as often
+boost	The thorns are longer and cover far more ground
+boost	Four small stars burst out of every hit
+boost	Fifteen stars
+boost	Two blows, and enemies below #% health die at once
+boost	You strike up to sixteen enemies
+boost	It jumps twice as far and to many more at once
+boost	More enemies feel it, and they feel most of the pain
+boost	The beam burns everyone it passes through
+boost	Two giant skulls
+boost	Eleven skulls
+boost	A far bigger circle
+boost	A wider circle that erupts three times
+boost	Two demon brutes
+boost	Thirteen tiny demons, and more of them at the same time
+boost	Two marks
+boost	Seven enemies nearby are marked too
+boost	Two giant axes
+boost	Fifteen axes
+boost	The crack runs both ways
+boost	Fourteen cracks
+boost	Six boulders roll away from where it lands
+boost	A second wave of rocks follows
+boost	Two tornadoes
+boost	Almost twice as many whirlwinds
+boost	You hit twice as hard, and the roar itself wounds
+boost	It heals more, and you attack #% faster while it lasts
+boost	Two anchors
+boost	Twenty-six hooks, and every one ends in an explosion
+boost	It explodes at everyone it hits
+boost	Fifteen bolts
+boost	The spears fall almost twice as fast
+boost	The rain falls much wider
+boost	It leaves a sea of fire
+boost	A second ring of six traps
+boost	It shoots much faster
+boost	Seven ballistas
+boost	A far bigger explosion
+boost	Every splinter splits into six
+boost	Two giant eagles
+boost	Ten hawks
+boost	A second tower
+boost	A fourth ring of spikes
+boost	Two more bones that return sooner, and a blast twice as strong
+boost	Five more bones
+boost	Many more enemies explode
+boost	Bigger explosions, and the chain hardly ever ends
+boost	Two wailing ladies
+boost	Twenty-one spirits
+boost	The fog reaches further and hurts more
+boost	The pools are wider and stronger
+boost	Bigger, tougher and stronger
+boost	Eight golems
+boost	Two giant hammers
+boost	Fifteen hammers
+boost	Every five seconds, and wider
+boost	The light is wider and burns hotter
+boost	Six beams of light burst from it
+boost	Fourteen hammers
+boost	Holds six hits, and each one strikes back hard
+boost	Sixteen beams, and it returns sooner
+boost	A second beam behind you
+boost	Fourteen beams
+boost	Half as many feathers again, and a stronger shield
+boost	Three times as many feathers
+set	Sunkeeper
+set	Stormglass
+set	Starfall
+set	Blinkweaver
+set	The Falling Sky
+set	The Still Winter
+set	Riftwalker
+set	Emberheart
+set	Frostcrown
+set	Whiteout
+set	Ringmaker
+set	Overcharged
+set	The Torn Sky
+set	The Endless Noon
+set	Bladewarden
+set	Bulwark
+set	Last Standard
+set	Oathbound
+set	The Black Charge
+set	The Unbroken Wall
+set	Ironquake
+set	Shieldbreaker
+set	Giantsword
+set	Windcutter
+set	Ghostmarch
+set	Aftermath
+set	The Fallen King
+set	The Steel Garden
+set	Nightshade
+set	Two-Faced
+set	Vanisher
+set	Quickstep
+set	The Thousandth Cut
+set	The Empty Room
+set	Razorwind
+set	Viperfang
+set	Moonlit
+set	Red Thread
+set	Dancing Steel
+set	Smokewalker
+set	The Silent Steps
+set	The Second Face
+set	Plague Weaver
+set	Soul Reaper
+set	Gatekeeper
+set	Shadow Pact
+set	The Last Bargain
+set	The Undying Contract
+set	Dreadcaller
+set	Dirgebound
+set	Chainbound
+set	Skullsong
+set	Circlewalker
+set	Broodkeeper
+set	The Closed Circle
+set	The Hungry Pit
+set	Whirlstorm
+set	Mountainheart
+set	Pit Fighter
+set	Bloodrage
+set	The Red Winter
+set	The Old Bear
+set	Warhowl
+set	Treefeller
+set	Webwalker
+set	Rockslider
+set	Windborn
+set	Anchorhand
+set	The Avalanche
+set	The Long Storm
+set	Stormstring
+set	Minelayer
+set	Falconer
+set	Wayfarer
+set	The Black Arrow
+set	The Quiet Forest
+set	Bramblebolt
+set	Gatecrasher
+set	Longfall
+set	Powdermaker
+set	Nestbuilder
+set	Wildwing
+set	The Last Volley
+set	The Iron Nest
+set	Bonecage
+set	Mourner
+set	Gravelord
+set	Pale Shepherd
+set	The Open Grave
+set	The Long Sleep
+set	Bonechill
+set	Bonetower
+set	Gardener of Bones
+set	Skullwarden
+set	Wailing
+set	Giantraiser
+set	The Crowded Grave
+set	The Drowned Choir
+set	Dawnbringer
+set	Sunforged
+set	Seraphic
+set	Merciful
+set	The Judgement
+set	The Eternal Light
+set	Sunspear
+set	Heavenfall
+set	Hammerstorm
+set	Giantforge
+set	Lightwall
+set	Whitewing
+set	The First Dawn
+set	The Open Wings
+perk	Arcane Orbs deals #% more damage
+perk	Firebolt has a #% chance to come again at once
+perk	Sunfire Orbs works from the start of every run, and both its skills deal #% more damage
+perk	Frost Nova comes #% faster
+perk	Chain Lightning deals #% more damage
+perk	Shatterstorm works from the start of every run, and both its skills deal #% more damage
+perk	Meteor deals #% more damage
+perk	Meteor has a #% chance to come again at once
+perk	Comet works from the start of every run, and both its skills deal #% more damage
+perk	Your spells fuse at level #
+perk	After your dash you deal double damage for # seconds
+perk	Every # seconds, your gear calls a meteor
+perk	Every # critical hits call lightning
+perk	Getting hit calls a meteor
+perk	Meteor comes #% faster
+perk	Your dash leaves burning ground
+perk	Every # enemies defeated make you hit #% harder for # seconds
+perk	Arcane Rift deals #% more damage
+perk	Every # seconds, your gear freezes everyone near you
+perk	Every #th Firebolt freezes everyone near you
+perk	Start every run with Frost Nova at level #
+perk	Getting hit freezes everyone near you
+perk	Your dash slows everyone near you by half
+perk	Every # enemies defeated give you a shield of #
+perk	Every second Frost Nova gives you a shield of #
+perk	Your dash makes Arcane Rift ready at once
+perk	Every Arcane Rift calls a meteor
+perk	Firebolt deals #% more damage
+perk	Every #th Firebolt leaves burning ground
+perk	Every # enemies defeated call a meteor
+perk	Frost Nova deals #% more damage
+perk	Every Frost Nova gives you a shield of #
+perk	Every # critical hits freeze everyone near you
+perk	Every # seconds, your gear bursts around you
+perk	Chain Lightning comes #% faster
+perk	Chain Lightning has a #% chance to come again at once
+perk	Every # seconds, your gear calls lightning
+perk	Getting hit calls lightning
+perk	Arcane Rift comes #% faster
+perk	Your dash calls lightning
+perk	Every # enemies defeated make your attacks #% faster for # seconds
+perk	Start every run with Arcane Orbs at level #
+perk	Your dash bursts around you
+perk	Every #th Firebolt heals # health
+perk	Ring of Blades deals #% more damage
+perk	Sword Sweep comes #% faster
+perk	Steel Tempest works from the start of every run, and both its skills deal #% more damage
+perk	Shield Toss deals #% more damage
+perk	Shield Toss has a #% chance to come again at once
+perk	Rebound Quake works from the start of every run, and both its skills deal #% more damage
+perk	Start every run with War Banner
+perk	Ghost Charge deals #% more damage
+perk	Last Stand works from the start of every run, and both its skills deal #% more damage
+perk	You block a hit every # seconds instead of #
+perk	Every blocked hit bursts around you
+perk	Every # seconds, your gear calls # ghostly knights
+perk	Sword Sweep has a #% chance to come again at once
+perk	Every # critical hits throw # blades outward
+perk	Getting hit calls # ghostly knights
+perk	Your dash splits the ground around you
+perk	Ground Slam deals #% more damage
+perk	Every # seconds, your gear gives you a shield of #
+perk	Every #th Sword Sweep gives you a shield of #
+perk	Start every run with Shield Toss
+perk	Every second Ground Slam heals # health
+perk	Your dash gives you a shield of #
+perk	Every # enemies defeated heal # health
+perk	Getting hit slows everyone near you by half
+perk	Ground Slam comes #% faster
+perk	Every Ground Slam splits the ground around you
+perk	Shield Toss comes #% faster
+perk	Every second Shield Toss splits the ground around you
+perk	Every # seconds, your gear throws # blades outward
+perk	Sword Sweep deals #% more damage
+perk	Every #th Sword Sweep throws # blades outward
+perk	Ghost Charge comes #% faster
+perk	Every # enemies defeated call # ghostly knights
+perk	Every Ground Slam gives you a shield of #
+perk	Start every run with Ghost Charge
+perk	Ground Slam has a #% chance to come again at once
+perk	Your dash calls # ghostly knights
+perk	Getting hit splits the ground around you
+perk	Start every run with Ring of Blades at level #
+perk	Getting hit throws # blades outward
+perk	Your dash throws # blades outward
+perk	Every # critical hits make your attacks #% faster for # seconds
+perk	Poison Daggers deals #% more damage
+perk	Caltrops deals #% more damage
+perk	Venom Garden works from the start of every run, and both its skills deal #% more damage
+perk	Bouncing Star deals #% more damage
+perk	Shadow Twin comes #% faster
+perk	Thousand Cuts works from the start of every run, and both its skills deal #% more damage
+perk	Smoke Bomb comes #% faster
+perk	Backstab has a #% chance to come again at once
+perk	Vanishing Act works from the start of every run, and both its skills deal #% more damage
+perk	Critical hits poison
+perk	Poison Daggers has a #% chance to come again at once
+perk	Bouncing Star has a #% chance to come again at once
+perk	Your dash makes Backstab ready at once
+perk	Backstab deals #% more damage
+perk	When a hit would hurt you, a ready dash is used up instead
+perk	Every #th Poison Daggers leaves a poison cloud
+perk	Start every run with Smoke Bomb
+perk	Getting hit leaves a poison cloud
+perk	Every Smoke Bomb makes your attacks #% faster for # seconds
+perk	Every Smoke Bomb heals # health
+perk	Shadow Twin deals #% more damage
+perk	Caltrops has a #% chance to come again at once
+perk	Bouncing Star comes #% faster
+perk	Every # enemies defeated throw # blades outward
+perk	Backstab comes #% faster
+perk	Smoke Bomb deals #% more damage
+perk	Your dash leaves a poison cloud
+perk	+# dash
+perk	Every # critical hits make you hit #% harder for # seconds
+perk	Start every run with Shadow Twin
+perk	Every Shadow Twin gives you a shield of #
+perk	Curses last #% longer
+perk	Curses jump to # more enemy
+perk	Every cursed enemy that dies explodes, even without Hellfire Plague
+perk	Life Drain reaches #% further
+perk	Dread Mark erupts twice
+perk	Healing at full health becomes a shield
+perk	Little Demons deals #% more damage
+perk	Hex Circles last #% longer
+perk	A second big demon fights for you
+perk	Spells cost half the health
+perk	After Shadow Walk you deal double damage for # seconds
+perk	Every minute you turn into a demon for # seconds: you hit #% harder and spells cost no health
+perk	Creeping Curse has a #% chance to come again at once
+perk	Every # critical hits curse # enemies
+perk	Getting hit curses # enemies
+perk	Black Flame has a #% chance to come again at once
+perk	Your dash makes Black Flame ready at once
+perk	Dread Mark deals #% more damage
+perk	When you would die, your demon dies instead and you heal to half health. Works again after # minutes
+perk	Every fourth Creeping Curse heals # health
+perk	Start every run with Life Drain
+perk	Life Drain deals #% more damage
+perk	Your dash heals # health
+perk	Black Flame deals #% more damage
+perk	Every # enemies defeated curse # enemies
+perk	Creeping Curse deals #% more damage
+perk	Creeping Curse comes #% faster
+perk	Getting hit gives you a shield of #
+perk	Every fourth Black Flame bursts around you
+perk	Hex Circle deals #% more damage
+perk	Every Hex Circle slows everyone near you by half
+perk	Little Demons comes #% faster
+perk	Every Little Demons makes you hit #% harder for # seconds
+perk	Every # seconds, your gear curses # enemies
+perk	Start every run with Hex Circle
+perk	Dread Mark has a #% chance to come again at once
+perk	Your dash curses # enemies
+perk	Start every run with Little Demons at level #
+perk	Every # critical hits leave burning ground
+perk	Every #th Black Flame heals # health
+perk	Spinning Axes deals #% more damage
+perk	Cyclone comes #% faster
+perk	Storm of Axes works from the start of every run, and both its skills deal #% more damage
+perk	Earthsplitter deals #% more damage
+perk	Thrown Boulder has a #% chance to come again at once
+perk	Earthbreaker works from the start of every run, and both its skills deal #% more damage
+perk	Iron Hooks deals #% more damage
+perk	War Cry comes #% faster
+perk	No Escape works from the start of every run, and both its skills deal #% more damage
+perk	Low health makes you even stronger: up to #% more damage
+perk	Your rage never falls below half, even at full health
+perk	Spinning Axes has a #% chance to come again at once
+perk	Every # critical hits split the ground around you
+perk	Earthsplitter has a #% chance to come again at once
+perk	Cyclone deals #% more damage
+perk	Once every # minutes a deadly hit leaves you at a third of your health instead
+perk	Every #th Spinning Axes heals # health
+perk	Start every run with War Cry
+perk	Every Iron Hooks gives you a shield of #
+perk	Thrown Boulder deals #% more damage
+perk	Every War Cry makes you hit #% harder for # seconds
+perk	Earthsplitter comes #% faster
+perk	Every second Earthsplitter splits the ground around you
+perk	Thrown Boulder comes #% faster
+perk	Every second Thrown Boulder gives you a shield of #
+perk	Every Cyclone throws # blades outward
+perk	Iron Hooks comes #% faster
+perk	Every Iron Hooks splits the ground around you
+perk	Every # seconds, your gear splits the ground around you
+perk	Start every run with Thrown Boulder
+perk	Start every run with Cyclone at level #
+perk	Your dash makes your attacks #% faster for # seconds
+perk	Every War Cry heals # health
+perk	Crossbow Bolts deals #% more damage
+perk	Splitting Arrow deals #% more damage
+perk	Storm Volley works from the start of every run, and both its skills deal #% more damage
+perk	Explosive Traps deals #% more damage
+perk	Arrow Rain comes #% faster
+perk	Minefield works from the start of every run, and both its skills deal #% more damage
+perk	Hawk deals #% more damage
+perk	Ballista comes #% faster
+perk	Hunting Party works from the start of every run, and both its skills deal #% more damage
+perk	You deal #% more damage while moving instead of #%
+perk	You always count as moving
+perk	Every #th Crossbow Bolts makes you hit #% harder for # seconds
+perk	Crossbow Bolts has a #% chance to come again at once
+perk	Every # critical hits call a meteor
+perk	Getting hit drops # exploding traps
+perk	Splitting Arrow has a #% chance to come again at once
+perk	Ballista deals #% more damage
+perk	Every # seconds, your gear drops # exploding traps
+perk	Every #th Crossbow Bolts slows everyone near you by half
+perk	Start every run with Hawk
+perk	Explosive Traps comes #% faster
+perk	Every Ballista gives you a shield of #
+perk	Arrow Rain has a #% chance to come again at once
+perk	Every Arrow Rain drops # exploding traps
+perk	Arrow Rain deals #% more damage
+perk	Every second Arrow Rain calls a meteor
+perk	Every # enemies defeated leave burning ground
+perk	Every Ballista drops # exploding traps
+perk	Every # enemies defeated send out # golden feathers
+perk	Start every run with Arrow Rain at level #
+perk	Your dash drops # exploding traps
+perk	Start every run with Ballista
+perk	Every #th Crossbow Bolts heals # health
+perk	Bone Spikes deals #% more damage
+perk	Bone Shield deals #% more damage
+perk	Bone Prison works from the start of every run, and both its skills deal #% more damage
+perk	Wailing Spirits deals #% more damage
+perk	Grave Mist deals #% more damage
+perk	Haunting works from the start of every run, and both its skills deal #% more damage
+perk	Bone Golem deals #% more damage
+perk	Legion of Graves works from the start of every run, and both its skills deal #% more damage
+perk	Twice as many enemies rise for you
+perk	Your dash raises a skeleton that fights for you
+perk	Every # enemies defeated raise a skeleton that fights for you
+perk	Bone Spikes has a #% chance to come again at once
+perk	Every # critical hits burst around you
+perk	Getting hit raises a skeleton that fights for you
+perk	Wailing Spirits has a #% chance to come again at once
+perk	Bursting Corpses deals #% more damage
+perk	Every # seconds, your gear slows everyone near you by half
+perk	Every #th Bone Spikes heals # health
+perk	Start every run with Bone Shield
+perk	Start every run with Bone Golem
+perk	Raised dead last #% longer
+perk	Bone Spikes comes #% faster
+perk	Every fourth Bone Spikes splits the ground around you
+perk	Every # enemies defeated burst around you
+perk	Wailing Spirits comes #% faster
+perk	Every fourth Wailing Spirits slows everyone near you by half
+perk	Start every run with Bursting Corpses at level #
+perk	Getting hit bursts around you
+perk	Every # seconds, your gear sends out # golden feathers
+perk	Start every run with Wailing Spirits at level #
+perk	Every #th Wailing Spirits heals # health
+perk	Hallowed Ground deals #% more damage
+perk	Falling Hammer deals #% more damage
+perk	Dawnfall works from the start of every run, and both its skills deal #% more damage
+perk	Circling Hammers deals #% more damage
+perk	Sun Lance comes #% faster
+perk	Hammer of the Sun works from the start of every run, and both its skills deal #% more damage
+perk	Seraph Feathers deals #% more damage
+perk	Start every run with Sun Shield
+perk	Archangel works from the start of every run, and both its skills deal #% more damage
+perk	You heal with every # enemies defeated instead of #
+perk	Radiant Step heals three times as much and gives a shield
+perk	Circling Hammers has a #% chance to come again at once
+perk	Every # critical hits send out # golden feathers
+perk	Falling Hammer has a #% chance to come again at once
+perk	Your dash sends out # golden feathers
+perk	Sun Lance deals #% more damage
+perk	Every # seconds, your gear heals # health
+perk	Every #th Circling Hammers heals # health
+perk	Start every run with Hallowed Ground
+perk	Every Seraph Feathers gives you a shield of #
+perk	A new level heals # health
+perk	Falling Hammer comes #% faster
+perk	Every second Sun Lance sends out # golden feathers
+perk	Every second Falling Hammer splits the ground around you
+perk	Every #th Circling Hammers makes you hit #% harder for # seconds
+perk	Sun Shield deals #% more damage
+perk	Seraph Feathers comes #% faster
+perk	Every third Seraph Feathers gives you a shield of #
+perk	Start every run with Sun Lance at level #
+perk	Sun Lance has a #% chance to come again at once
+perk	Getting hit sends out # golden feathers
+perk	Start every run with Seraph Feathers at level #
+perk	A new level gives you a shield of #
+perk	Every # enemies defeated call lightning
+perk	Every # seconds, your gear raises a skeleton that fights for you
+perk	Every skill has a #% chance to come again at once
+perk	+#% damage to big enemies and bosses
+perk	+#% damage, but #% less health
+perk	Events pay double souls and heal you # health
+champ	Swift
+champ	Armoured
+champ	Splitting
+champ	Burning
+prize	Double upgrade
+prize	Free upgrade and souls
+prize	Souls
+prize	Full heal and souls
+prize	Free upgrade
+item	Apprentice's Staff
+item	Apprentice's Hat
+item	Apprentice's Robe
+item	Apprentice's Gloves
+item	Apprentice's Boots
+item	Apprentice's Ring
+item	Apprentice's Amulet
+item	Starlit Staff
+item	Starlit Hat
+item	Starlit Robe
+item	Starlit Gloves
+item	Starlit Boots
+item	Starlit Ring
+item	Starlit Amulet
+item	Sunkeeper Staff
+item	Sunkeeper Hat
+item	Sunkeeper Robe
+item	Sunkeeper Gloves
+item	Sunkeeper Boots
+item	Sunkeeper Ring
+item	Sunkeeper Amulet
+item	Stormglass Staff
+item	Stormglass Hat
+item	Stormglass Robe
+item	Stormglass Gloves
+item	Stormglass Boots
+item	Stormglass Ring
+item	Stormglass Amulet
+item	Starfall Staff
+item	Starfall Hat
+item	Starfall Robe
+item	Starfall Gloves
+item	Starfall Boots
+item	Starfall Ring
+item	Starfall Amulet
+item	Blinkweaver Staff
+item	Blinkweaver Hat
+item	Blinkweaver Robe
+item	Blinkweaver Gloves
+item	Blinkweaver Boots
+item	Blinkweaver Ring
+item	Blinkweaver Amulet
+item	Staff of the Falling Sky
+item	Hat of the Falling Sky
+item	Robe of the Falling Sky
+item	Gloves of the Falling Sky
+item	Boots of the Falling Sky
+item	Ring of the Falling Sky
+item	Amulet of the Falling Sky
+item	Staff of the Still Winter
+item	Hat of the Still Winter
+item	Robe of the Still Winter
+item	Gloves of the Still Winter
+item	Boots of the Still Winter
+item	Ring of the Still Winter
+item	Amulet of the Still Winter
+item	Riftwalker Staff
+item	Riftwalker Hat
+item	Riftwalker Robe
+item	Riftwalker Gloves
+item	Riftwalker Boots
+item	Riftwalker Ring
+item	Riftwalker Amulet
+item	Emberheart Staff
+item	Emberheart Hat
+item	Emberheart Robe
+item	Emberheart Gloves
+item	Emberheart Boots
+item	Emberheart Ring
+item	Emberheart Amulet
+item	Frostcrown Staff
+item	Frostcrown Hat
+item	Frostcrown Robe
+item	Frostcrown Gloves
+item	Frostcrown Boots
+item	Frostcrown Ring
+item	Frostcrown Amulet
+item	Whiteout Staff
+item	Whiteout Hat
+item	Whiteout Robe
+item	Whiteout Gloves
+item	Whiteout Boots
+item	Whiteout Ring
+item	Whiteout Amulet
+item	Ringmaker Staff
+item	Ringmaker Hat
+item	Ringmaker Robe
+item	Ringmaker Gloves
+item	Ringmaker Boots
+item	Ringmaker Ring
+item	Ringmaker Amulet
+item	Overcharged Staff
+item	Overcharged Hat
+item	Overcharged Robe
+item	Overcharged Gloves
+item	Overcharged Boots
+item	Overcharged Ring
+item	Overcharged Amulet
+item	Staff of the Torn Sky
+item	Hat of the Torn Sky
+item	Robe of the Torn Sky
+item	Gloves of the Torn Sky
+item	Boots of the Torn Sky
+item	Ring of the Torn Sky
+item	Amulet of the Torn Sky
+item	Staff of the Endless Noon
+item	Hat of the Endless Noon
+item	Robe of the Endless Noon
+item	Gloves of the Endless Noon
+item	Boots of the Endless Noon
+item	Ring of the Endless Noon
+item	Amulet of the Endless Noon
+item	Militia Sword
+item	Militia Helm
+item	Militia Plate
+item	Militia Gauntlets
+item	Militia Greaves
+item	Militia Ring
+item	Militia Amulet
+item	Tempered Sword
+item	Tempered Helm
+item	Tempered Plate
+item	Tempered Gauntlets
+item	Tempered Greaves
+item	Tempered Ring
+item	Tempered Amulet
+item	Bladewarden Sword
+item	Bladewarden Helm
+item	Bladewarden Plate
+item	Bladewarden Gauntlets
+item	Bladewarden Greaves
+item	Bladewarden Ring
+item	Bladewarden Amulet
+item	Bulwark Sword
+item	Bulwark Helm
+item	Bulwark Plate
+item	Bulwark Gauntlets
+item	Bulwark Greaves
+item	Bulwark Ring
+item	Bulwark Amulet
+item	Last Standard Sword
+item	Last Standard Helm
+item	Last Standard Plate
+item	Last Standard Gauntlets
+item	Last Standard Greaves
+item	Last Standard Ring
+item	Last Standard Amulet
+item	Oathbound Sword
+item	Oathbound Helm
+item	Oathbound Plate
+item	Oathbound Gauntlets
+item	Oathbound Greaves
+item	Oathbound Ring
+item	Oathbound Amulet
+item	Sword of the Black Charge
+item	Helm of the Black Charge
+item	Plate of the Black Charge
+item	Gauntlets of the Black Charge
+item	Greaves of the Black Charge
+item	Ring of the Black Charge
+item	Amulet of the Black Charge
+item	Sword of the Unbroken Wall
+item	Helm of the Unbroken Wall
+item	Plate of the Unbroken Wall
+item	Gauntlets of the Unbroken Wall
+item	Greaves of the Unbroken Wall
+item	Ring of the Unbroken Wall
+item	Amulet of the Unbroken Wall
+item	Ironquake Sword
+item	Ironquake Helm
+item	Ironquake Plate
+item	Ironquake Gauntlets
+item	Ironquake Greaves
+item	Ironquake Ring
+item	Ironquake Amulet
+item	Shieldbreaker Sword
+item	Shieldbreaker Helm
+item	Shieldbreaker Plate
+item	Shieldbreaker Gauntlets
+item	Shieldbreaker Greaves
+item	Shieldbreaker Ring
+item	Shieldbreaker Amulet
+item	Giantsword Sword
+item	Giantsword Helm
+item	Giantsword Plate
+item	Giantsword Gauntlets
+item	Giantsword Greaves
+item	Giantsword Ring
+item	Giantsword Amulet
+item	Windcutter Sword
+item	Windcutter Helm
+item	Windcutter Plate
+item	Windcutter Gauntlets
+item	Windcutter Greaves
+item	Windcutter Ring
+item	Windcutter Amulet
+item	Ghostmarch Sword
+item	Ghostmarch Helm
+item	Ghostmarch Plate
+item	Ghostmarch Gauntlets
+item	Ghostmarch Greaves
+item	Ghostmarch Ring
+item	Ghostmarch Amulet
+item	Aftermath Sword
+item	Aftermath Helm
+item	Aftermath Plate
+item	Aftermath Gauntlets
+item	Aftermath Greaves
+item	Aftermath Ring
+item	Aftermath Amulet
+item	Sword of the Fallen King
+item	Helm of the Fallen King
+item	Plate of the Fallen King
+item	Gauntlets of the Fallen King
+item	Greaves of the Fallen King
+item	Ring of the Fallen King
+item	Amulet of the Fallen King
+item	Sword of the Steel Garden
+item	Helm of the Steel Garden
+item	Plate of the Steel Garden
+item	Gauntlets of the Steel Garden
+item	Greaves of the Steel Garden
+item	Ring of the Steel Garden
+item	Amulet of the Steel Garden
+item	Alley Knives
+item	Alley Hood
+item	Alley Jerkin
+item	Alley Gloves
+item	Alley Boots
+item	Alley Ring
+item	Alley Amulet
+item	Silent Knives
+item	Silent Hood
+item	Silent Jerkin
+item	Silent Gloves
+item	Silent Boots
+item	Silent Ring
+item	Silent Amulet
+item	Nightshade Knives
+item	Nightshade Hood
+item	Nightshade Jerkin
+item	Nightshade Gloves
+item	Nightshade Boots
+item	Nightshade Ring
+item	Nightshade Amulet
+item	Two-Faced Knives
+item	Two-Faced Hood
+item	Two-Faced Jerkin
+item	Two-Faced Gloves
+item	Two-Faced Boots
+item	Two-Faced Ring
+item	Two-Faced Amulet
+item	Vanisher Knives
+item	Vanisher Hood
+item	Vanisher Jerkin
+item	Vanisher Gloves
+item	Vanisher Boots
+item	Vanisher Ring
+item	Vanisher Amulet
+item	Quickstep Knives
+item	Quickstep Hood
+item	Quickstep Jerkin
+item	Quickstep Gloves
+item	Quickstep Boots
+item	Quickstep Ring
+item	Quickstep Amulet
+item	Knives of the Thousandth Cut
+item	Hood of the Thousandth Cut
+item	Jerkin of the Thousandth Cut
+item	Gloves of the Thousandth Cut
+item	Boots of the Thousandth Cut
+item	Ring of the Thousandth Cut
+item	Amulet of the Thousandth Cut
+item	Knives of the Empty Room
+item	Hood of the Empty Room
+item	Jerkin of the Empty Room
+item	Gloves of the Empty Room
+item	Boots of the Empty Room
+item	Ring of the Empty Room
+item	Amulet of the Empty Room
+item	Razorwind Knives
+item	Razorwind Hood
+item	Razorwind Jerkin
+item	Razorwind Gloves
+item	Razorwind Boots
+item	Razorwind Ring
+item	Razorwind Amulet
+item	Viperfang Knives
+item	Viperfang Hood
+item	Viperfang Jerkin
+item	Viperfang Gloves
+item	Viperfang Boots
+item	Viperfang Ring
+item	Viperfang Amulet
+item	Moonlit Knives
+item	Moonlit Hood
+item	Moonlit Jerkin
+item	Moonlit Gloves
+item	Moonlit Boots
+item	Moonlit Ring
+item	Moonlit Amulet
+item	Red Thread Knives
+item	Red Thread Hood
+item	Red Thread Jerkin
+item	Red Thread Gloves
+item	Red Thread Boots
+item	Red Thread Ring
+item	Red Thread Amulet
+item	Dancing Steel Knives
+item	Dancing Steel Hood
+item	Dancing Steel Jerkin
+item	Dancing Steel Gloves
+item	Dancing Steel Boots
+item	Dancing Steel Ring
+item	Dancing Steel Amulet
+item	Smokewalker Knives
+item	Smokewalker Hood
+item	Smokewalker Jerkin
+item	Smokewalker Gloves
+item	Smokewalker Boots
+item	Smokewalker Ring
+item	Smokewalker Amulet
+item	Knives of the Silent Steps
+item	Hood of the Silent Steps
+item	Jerkin of the Silent Steps
+item	Gloves of the Silent Steps
+item	Boots of the Silent Steps
+item	Ring of the Silent Steps
+item	Amulet of the Silent Steps
+item	Knives of the Second Face
+item	Hood of the Second Face
+item	Jerkin of the Second Face
+item	Gloves of the Second Face
+item	Boots of the Second Face
+item	Ring of the Second Face
+item	Amulet of the Second Face
+item	Faded Tome
+item	Faded Hood
+item	Faded Robe
+item	Faded Gloves
+item	Faded Boots
+item	Faded Ring
+item	Faded Amulet
+item	Ashen Tome
+item	Ashen Hood
+item	Ashen Robe
+item	Ashen Gloves
+item	Ashen Boots
+item	Ashen Ring
+item	Ashen Amulet
+item	Plague Weaver Tome
+item	Plague Weaver Hood
+item	Plague Weaver Robe
+item	Plague Weaver Gloves
+item	Plague Weaver Boots
+item	Plague Weaver Ring
+item	Plague Weaver Amulet
+item	Soul Reaper Tome
+item	Soul Reaper Hood
+item	Soul Reaper Robe
+item	Soul Reaper Gloves
+item	Soul Reaper Boots
+item	Soul Reaper Ring
+item	Soul Reaper Amulet
+item	Gatekeeper Tome
+item	Gatekeeper Hood
+item	Gatekeeper Robe
+item	Gatekeeper Gloves
+item	Gatekeeper Boots
+item	Gatekeeper Ring
+item	Gatekeeper Amulet
+item	Shadow Pact Tome
+item	Shadow Pact Hood
+item	Shadow Pact Robe
+item	Shadow Pact Gloves
+item	Shadow Pact Boots
+item	Shadow Pact Ring
+item	Shadow Pact Amulet
+item	Tome of the Last Bargain
+item	Hood of the Last Bargain
+item	Robe of the Last Bargain
+item	Gloves of the Last Bargain
+item	Boots of the Last Bargain
+item	Ring of the Last Bargain
+item	Amulet of the Last Bargain
+item	Tome of the Undying Contract
+item	Hood of the Undying Contract
+item	Robe of the Undying Contract
+item	Gloves of the Undying Contract
+item	Boots of the Undying Contract
+item	Ring of the Undying Contract
+item	Amulet of the Undying Contract
+item	Dreadcaller Tome
+item	Dreadcaller Hood
+item	Dreadcaller Robe
+item	Dreadcaller Gloves
+item	Dreadcaller Boots
+item	Dreadcaller Ring
+item	Dreadcaller Amulet
+item	Dirgebound Tome
+item	Dirgebound Hood
+item	Dirgebound Robe
+item	Dirgebound Gloves
+item	Dirgebound Boots
+item	Dirgebound Ring
+item	Dirgebound Amulet
+item	Chainbound Tome
+item	Chainbound Hood
+item	Chainbound Robe
+item	Chainbound Gloves
+item	Chainbound Boots
+item	Chainbound Ring
+item	Chainbound Amulet
+item	Skullsong Tome
+item	Skullsong Hood
+item	Skullsong Robe
+item	Skullsong Gloves
+item	Skullsong Boots
+item	Skullsong Ring
+item	Skullsong Amulet
+item	Circlewalker Tome
+item	Circlewalker Hood
+item	Circlewalker Robe
+item	Circlewalker Gloves
+item	Circlewalker Boots
+item	Circlewalker Ring
+item	Circlewalker Amulet
+item	Broodkeeper Tome
+item	Broodkeeper Hood
+item	Broodkeeper Robe
+item	Broodkeeper Gloves
+item	Broodkeeper Boots
+item	Broodkeeper Ring
+item	Broodkeeper Amulet
+item	Tome of the Closed Circle
+item	Hood of the Closed Circle
+item	Robe of the Closed Circle
+item	Gloves of the Closed Circle
+item	Boots of the Closed Circle
+item	Ring of the Closed Circle
+item	Amulet of the Closed Circle
+item	Tome of the Hungry Pit
+item	Hood of the Hungry Pit
+item	Robe of the Hungry Pit
+item	Gloves of the Hungry Pit
+item	Boots of the Hungry Pit
+item	Ring of the Hungry Pit
+item	Amulet of the Hungry Pit
+item	Rough Axes
+item	Rough Bear Hood
+item	Rough Harness
+item	Rough Bracers
+item	Rough Boots
+item	Rough Ring
+item	Rough Amulet
+item	Warband Axes
+item	Warband Bear Hood
+item	Warband Harness
+item	Warband Bracers
+item	Warband Boots
+item	Warband Ring
+item	Warband Amulet
+item	Whirlstorm Axes
+item	Whirlstorm Bear Hood
+item	Whirlstorm Harness
+item	Whirlstorm Bracers
+item	Whirlstorm Boots
+item	Whirlstorm Ring
+item	Whirlstorm Amulet
+item	Mountainheart Axes
+item	Mountainheart Bear Hood
+item	Mountainheart Harness
+item	Mountainheart Bracers
+item	Mountainheart Boots
+item	Mountainheart Ring
+item	Mountainheart Amulet
+item	Pit Fighter Axes
+item	Pit Fighter Bear Hood
+item	Pit Fighter Harness
+item	Pit Fighter Bracers
+item	Pit Fighter Boots
+item	Pit Fighter Ring
+item	Pit Fighter Amulet
+item	Bloodrage Axes
+item	Bloodrage Bear Hood
+item	Bloodrage Harness
+item	Bloodrage Bracers
+item	Bloodrage Boots
+item	Bloodrage Ring
+item	Bloodrage Amulet
+item	Axes of the Red Winter
+item	Bear Hood of the Red Winter
+item	Harness of the Red Winter
+item	Bracers of the Red Winter
+item	Boots of the Red Winter
+item	Ring of the Red Winter
+item	Amulet of the Red Winter
+item	Axes of the Old Bear
+item	Bear Hood of the Old Bear
+item	Harness of the Old Bear
+item	Bracers of the Old Bear
+item	Boots of the Old Bear
+item	Ring of the Old Bear
+item	Amulet of the Old Bear
+item	Warhowl Axes
+item	Warhowl Bear Hood
+item	Warhowl Harness
+item	Warhowl Bracers
+item	Warhowl Boots
+item	Warhowl Ring
+item	Warhowl Amulet
+item	Treefeller Axes
+item	Treefeller Bear Hood
+item	Treefeller Harness
+item	Treefeller Bracers
+item	Treefeller Boots
+item	Treefeller Ring
+item	Treefeller Amulet
+item	Webwalker Axes
+item	Webwalker Bear Hood
+item	Webwalker Harness
+item	Webwalker Bracers
+item	Webwalker Boots
+item	Webwalker Ring
+item	Webwalker Amulet
+item	Rockslider Axes
+item	Rockslider Bear Hood
+item	Rockslider Harness
+item	Rockslider Bracers
+item	Rockslider Boots
+item	Rockslider Ring
+item	Rockslider Amulet
+item	Windborn Axes
+item	Windborn Bear Hood
+item	Windborn Harness
+item	Windborn Bracers
+item	Windborn Boots
+item	Windborn Ring
+item	Windborn Amulet
+item	Anchorhand Axes
+item	Anchorhand Bear Hood
+item	Anchorhand Harness
+item	Anchorhand Bracers
+item	Anchorhand Boots
+item	Anchorhand Ring
+item	Anchorhand Amulet
+item	Axes of the Avalanche
+item	Bear Hood of the Avalanche
+item	Harness of the Avalanche
+item	Bracers of the Avalanche
+item	Boots of the Avalanche
+item	Ring of the Avalanche
+item	Amulet of the Avalanche
+item	Axes of the Long Storm
+item	Bear Hood of the Long Storm
+item	Harness of the Long Storm
+item	Bracers of the Long Storm
+item	Boots of the Long Storm
+item	Ring of the Long Storm
+item	Amulet of the Long Storm
+item	Trail Crossbow
+item	Trail Hood
+item	Trail Coat
+item	Trail Gloves
+item	Trail Ring
+item	Trail Amulet
+item	Keen Crossbow
+item	Keen Hood
+item	Keen Coat
+item	Keen Gloves
+item	Keen Boots
+item	Keen Ring
+item	Keen Amulet
+item	Stormstring Crossbow
+item	Stormstring Hood
+item	Stormstring Coat
+item	Stormstring Gloves
+item	Stormstring Boots
+item	Stormstring Ring
+item	Stormstring Amulet
+item	Minelayer Crossbow
+item	Minelayer Hood
+item	Minelayer Coat
+item	Minelayer Gloves
+item	Minelayer Boots
+item	Minelayer Ring
+item	Minelayer Amulet
+item	Falconer Crossbow
+item	Falconer Hood
+item	Falconer Coat
+item	Falconer Gloves
+item	Falconer Boots
+item	Falconer Ring
+item	Falconer Amulet
+item	Wayfarer Crossbow
+item	Wayfarer Hood
+item	Wayfarer Coat
+item	Wayfarer Gloves
+item	Wayfarer Boots
+item	Wayfarer Ring
+item	Wayfarer Amulet
+item	Crossbow of the Black Arrow
+item	Hood of the Black Arrow
+item	Coat of the Black Arrow
+item	Gloves of the Black Arrow
+item	Boots of the Black Arrow
+item	Ring of the Black Arrow
+item	Amulet of the Black Arrow
+item	Crossbow of the Quiet Forest
+item	Hood of the Quiet Forest
+item	Coat of the Quiet Forest
+item	Gloves of the Quiet Forest
+item	Boots of the Quiet Forest
+item	Ring of the Quiet Forest
+item	Amulet of the Quiet Forest
+item	Bramblebolt Crossbow
+item	Bramblebolt Hood
+item	Bramblebolt Coat
+item	Bramblebolt Gloves
+item	Bramblebolt Boots
+item	Bramblebolt Ring
+item	Bramblebolt Amulet
+item	Gatecrasher Crossbow
+item	Gatecrasher Hood
+item	Gatecrasher Coat
+item	Gatecrasher Gloves
+item	Gatecrasher Boots
+item	Gatecrasher Ring
+item	Gatecrasher Amulet
+item	Longfall Crossbow
+item	Longfall Hood
+item	Longfall Coat
+item	Longfall Gloves
+item	Longfall Boots
+item	Longfall Ring
+item	Longfall Amulet
+item	Powdermaker Crossbow
+item	Powdermaker Hood
+item	Powdermaker Coat
+item	Powdermaker Gloves
+item	Powdermaker Boots
+item	Powdermaker Ring
+item	Powdermaker Amulet
+item	Nestbuilder Crossbow
+item	Nestbuilder Hood
+item	Nestbuilder Coat
+item	Nestbuilder Gloves
+item	Nestbuilder Boots
+item	Nestbuilder Ring
+item	Nestbuilder Amulet
+item	Wildwing Crossbow
+item	Wildwing Hood
+item	Wildwing Coat
+item	Wildwing Gloves
+item	Wildwing Boots
+item	Wildwing Ring
+item	Wildwing Amulet
+item	Crossbow of the Last Volley
+item	Hood of the Last Volley
+item	Coat of the Last Volley
+item	Gloves of the Last Volley
+item	Boots of the Last Volley
+item	Ring of the Last Volley
+item	Amulet of the Last Volley
+item	Crossbow of the Iron Nest
+item	Hood of the Iron Nest
+item	Coat of the Iron Nest
+item	Gloves of the Iron Nest
+item	Boots of the Iron Nest
+item	Ring of the Iron Nest
+item	Amulet of the Iron Nest
+item	Dusty Staff
+item	Dusty Hat
+item	Dusty Shroud
+item	Dusty Wraps
+item	Dusty Boots
+item	Dusty Ring
+item	Dusty Amulet
+item	Gravebound Staff
+item	Gravebound Hat
+item	Gravebound Shroud
+item	Gravebound Wraps
+item	Gravebound Boots
+item	Gravebound Ring
+item	Gravebound Amulet
+item	Bonecage Staff
+item	Bonecage Hat
+item	Bonecage Shroud
+item	Bonecage Wraps
+item	Bonecage Boots
+item	Bonecage Ring
+item	Bonecage Amulet
+item	Mourner Staff
+item	Mourner Hat
+item	Mourner Shroud
+item	Mourner Wraps
+item	Mourner Boots
+item	Mourner Ring
+item	Mourner Amulet
+item	Gravelord Staff
+item	Gravelord Hat
+item	Gravelord Shroud
+item	Gravelord Wraps
+item	Gravelord Boots
+item	Gravelord Ring
+item	Gravelord Amulet
+item	Pale Shepherd Staff
+item	Pale Shepherd Hat
+item	Pale Shepherd Shroud
+item	Pale Shepherd Wraps
+item	Pale Shepherd Boots
+item	Pale Shepherd Ring
+item	Pale Shepherd Amulet
+item	Staff of the Open Grave
+item	Hat of the Open Grave
+item	Shroud of the Open Grave
+item	Wraps of the Open Grave
+item	Boots of the Open Grave
+item	Ring of the Open Grave
+item	Amulet of the Open Grave
+item	Staff of the Long Sleep
+item	Hat of the Long Sleep
+item	Shroud of the Long Sleep
+item	Wraps of the Long Sleep
+item	Boots of the Long Sleep
+item	Ring of the Long Sleep
+item	Amulet of the Long Sleep
+item	Bonechill Staff
+item	Bonechill Hat
+item	Bonechill Shroud
+item	Bonechill Wraps
+item	Bonechill Boots
+item	Bonechill Ring
+item	Bonechill Amulet
+item	Bonetower Staff
+item	Bonetower Hat
+item	Bonetower Shroud
+item	Bonetower Wraps
+item	Bonetower Boots
+item	Bonetower Ring
+item	Bonetower Amulet
+item	Gardener of Bones Staff
+item	Gardener of Bones Hat
+item	Gardener of Bones Shroud
+item	Gardener of Bones Wraps
+item	Gardener of Bones Boots
+item	Gardener of Bones Ring
+item	Gardener of Bones Amulet
+item	Skullwarden Staff
+item	Skullwarden Hat
+item	Skullwarden Shroud
+item	Skullwarden Wraps
+item	Skullwarden Boots
+item	Skullwarden Ring
+item	Skullwarden Amulet
+item	Wailing Staff
+item	Wailing Hat
+item	Wailing Shroud
+item	Wailing Wraps
+item	Wailing Boots
+item	Wailing Ring
+item	Wailing Amulet
+item	Giantraiser Staff
+item	Giantraiser Hat
+item	Giantraiser Shroud
+item	Giantraiser Wraps
+item	Giantraiser Boots
+item	Giantraiser Ring
+item	Giantraiser Amulet
+item	Staff of the Crowded Grave
+item	Hat of the Crowded Grave
+item	Shroud of the Crowded Grave
+item	Wraps of the Crowded Grave
+item	Boots of the Crowded Grave
+item	Ring of the Crowded Grave
+item	Amulet of the Crowded Grave
+item	Staff of the Drowned Choir
+item	Hat of the Drowned Choir
+item	Shroud of the Drowned Choir
+item	Wraps of the Drowned Choir
+item	Boots of the Drowned Choir
+item	Ring of the Drowned Choir
+item	Amulet of the Drowned Choir
+item	Pilgrim's Hammer
+item	Pilgrim's Helm
+item	Pilgrim's Plate
+item	Pilgrim's Gauntlets
+item	Pilgrim's Greaves
+item	Pilgrim's Ring
+item	Pilgrim's Amulet
+item	Blessed Hammer
+item	Blessed Helm
+item	Blessed Plate
+item	Blessed Gauntlets
+item	Blessed Greaves
+item	Blessed Ring
+item	Blessed Amulet
+item	Dawnbringer Hammer
+item	Dawnbringer Helm
+item	Dawnbringer Plate
+item	Dawnbringer Gauntlets
+item	Dawnbringer Greaves
+item	Dawnbringer Ring
+item	Dawnbringer Amulet
+item	Sunforged Hammer
+item	Sunforged Helm
+item	Sunforged Plate
+item	Sunforged Gauntlets
+item	Sunforged Greaves
+item	Sunforged Ring
+item	Sunforged Amulet
+item	Seraphic Hammer
+item	Seraphic Helm
+item	Seraphic Plate
+item	Seraphic Gauntlets
+item	Seraphic Greaves
+item	Seraphic Ring
+item	Seraphic Amulet
+item	Merciful Hammer
+item	Merciful Helm
+item	Merciful Plate
+item	Merciful Gauntlets
+item	Merciful Greaves
+item	Merciful Ring
+item	Merciful Amulet
+item	Hammer of the Judgement
+item	Helm of the Judgement
+item	Plate of the Judgement
+item	Gauntlets of the Judgement
+item	Greaves of the Judgement
+item	Ring of the Judgement
+item	Amulet of the Judgement
+item	Hammer of the Eternal Light
+item	Helm of the Eternal Light
+item	Plate of the Eternal Light
+item	Gauntlets of the Eternal Light
+item	Greaves of the Eternal Light
+item	Ring of the Eternal Light
+item	Amulet of the Eternal Light
+item	Sunspear Hammer
+item	Sunspear Helm
+item	Sunspear Plate
+item	Sunspear Gauntlets
+item	Sunspear Greaves
+item	Sunspear Ring
+item	Sunspear Amulet
+item	Heavenfall Hammer
+item	Heavenfall Helm
+item	Heavenfall Plate
+item	Heavenfall Gauntlets
+item	Heavenfall Greaves
+item	Heavenfall Ring
+item	Heavenfall Amulet
+item	Hammerstorm Hammer
+item	Hammerstorm Helm
+item	Hammerstorm Plate
+item	Hammerstorm Gauntlets
+item	Hammerstorm Greaves
+item	Hammerstorm Ring
+item	Hammerstorm Amulet
+item	Giantforge Hammer
+item	Giantforge Helm
+item	Giantforge Plate
+item	Giantforge Gauntlets
+item	Giantforge Greaves
+item	Giantforge Ring
+item	Giantforge Amulet
+item	Lightwall Hammer
+item	Lightwall Helm
+item	Lightwall Plate
+item	Lightwall Gauntlets
+item	Lightwall Greaves
+item	Lightwall Ring
+item	Lightwall Amulet
+item	Whitewing Hammer
+item	Whitewing Helm
+item	Whitewing Plate
+item	Whitewing Gauntlets
+item	Whitewing Greaves
+item	Whitewing Ring
+item	Whitewing Amulet
+item	Hammer of the First Dawn
+item	Helm of the First Dawn
+item	Plate of the First Dawn
+item	Gauntlets of the First Dawn
+item	Greaves of the First Dawn
+item	Ring of the First Dawn
+item	Amulet of the First Dawn
+item	Hammer of the Open Wings
+item	Helm of the Open Wings
+item	Plate of the Open Wings
+item	Gauntlets of the Open Wings
+item	Greaves of the Open Wings
+item	Ring of the Open Wings
+item	Amulet of the Open Wings

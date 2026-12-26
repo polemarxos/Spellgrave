@@ -1,0 +1,2609 @@
+Mage	Μάγος
+Blasts crowds from a distance	Διαλύει πλήθη από μακριά
+Fuses spells at level # instead of #	Ενώνει ξόρκια στο επίπεδο # αντί στο #
+Blink: jumps ahead and leaves fire behind	Άλμα Μαγείας: πηδάει μπροστά και αφήνει φωτιά πίσω του
+Knight	Ιππότης
+Stands his ground up close	Κρατάει τη θέση του από κοντά
+Takes #% less damage and blocks a hit every # seconds	Δέχεται #% λιγότερη ζημιά και αποκρούει ένα χτύπημα κάθε # δευτερόλεπτα
+Shield charge: knocks everyone away	Έφοδος με ασπίδα: πετάει πέρα τους πάντες
+Rogue	Κλέφτης
+Fast, with poison and tricks	Γρήγορος, με δηλητήριο και κόλπα
+#% critical hits and faster feet	#% κρίσιμα χτυπήματα και πιο γρήγορα πόδια
+Two dashes in a row	Δύο ελιγμοί στη σειρά
+Warlock	Δαιμονολόγος
+Spreads curses and drains life	Σκορπάει κατάρες και ρουφάει ζωή
+A demon fights for you. Spells hit #% harder but cost health	Ένας δαίμονας πολεμά για σένα. Τα ξόρκια χτυπούν #% πιο δυνατά, αλλά κοστίζουν ζωή
+Shadow Walk: curses everyone you pass through	Βήμα της Σκιάς: καταριέται όσους περνάς από μέσα τους
+Barbarian	Βάρβαρος
+Throws axes and never backs off	Πετάει τσεκούρια και δεν κάνει ποτέ πίσω
+Up to #% more damage the lower your health is	Έως #% περισσότερη ζημιά όσο λιγότερη ζωή έχεις
+Leap: slams the ground where you land	Άλμα: χτυπάει το έδαφος εκεί που πέφτεις
+Ranger	Κυνηγός
+Longest range, always moving	Η μεγαλύτερη απόσταση, πάντα σε κίνηση
+#% more damage while you are moving	#% περισσότερη ζημιά όσο κινείσαι
+Roll: drops an exploding trap	Κωλοτούμπα: αφήνει μια εκρηκτική παγίδα
+Necromancer	Νεκρομάντης
+Raises an army of the fallen	Σηκώνει στρατό από τους πεσμένους
+Some enemies you kill rise and fight for you	Μερικοί εχθροί που σκοτώνεις σηκώνονται και πολεμούν για σένα
+Grave Swap: trade places with a skeleton	Αλλαγή Τάφου: παίρνεις τη θέση ενός σκελετού
+Paladin	Παλαδίνος
+Holy light, hammer and shield	Ιερό φως, σφυρί και ασπίδα
+Heals a little with every # enemies defeated	Γιατρεύεται λίγο κάθε # εχθρούς που νικάει
+Radiant Step: burns enemies and heals you	Λαμπερό Βήμα: καίει τους εχθρούς και σε γιατρεύει
+Firebolt	Πύρινη Βολή
+A bolt that bursts and sets enemies alight	Μια βολή που σκάει και βάζει φωτιά στους εχθρούς
++# bolt	+# βολή
+Bigger bursts	Μεγαλύτερες εκρήξεις
+Bigger bursts, faster casting	Μεγαλύτερες εκρήξεις, πιο γρήγορα ξόρκια
+Frost Nova	Παγωμένο Κύμα
+A ring of ice that freezes everything near you	Ένα δαχτυλίδι πάγου που παγώνει ό,τι είναι κοντά σου
+Wider ring	Πιο φαρδύ δαχτυλίδι
+Freezes for longer	Παγώνει για περισσότερη ώρα
+Casts much faster	Έρχεται πολύ πιο γρήγορα
+Chain Lightning	Αλυσίδα Κεραυνών
+Lightning jumps between # enemies	Ο κεραυνός πηδάει σε # εχθρούς
++# jumps	+# άλματα
+Longer jumps	Πιο μακρινά άλματα
+Strikes twice	Χτυπάει δύο φορές
+Arcane Orbs	Μαγικές Σφαίρες
+# orbs circle you and batter enemies	# σφαίρες γυρίζουν γύρω σου και χτυπούν τους εχθρούς
++# orb	+# σφαίρα
+Wider circle, faster	Πιο φαρδύς κύκλος, πιο γρήγορος
++# orbs	+# σφαίρες
+Meteor	Μετεωρίτης
+A burning rock lands on the thickest crowd	Ένας φλεγόμενος βράχος πέφτει στο πιο πυκνό πλήθος
+Bigger impact	Μεγαλύτερη πρόσκρουση
++# meteor	+# μετεωρίτης
+Falls more often	Πέφτει πιο συχνά
+Arcane Rift	Μαγικό Ρήγμα
+A rift drags enemies in, then bursts	Ένα ρήγμα τραβάει μέσα τους εχθρούς και μετά σκάει
+Pulls from further away	Τραβάει από πιο μακριά
+Lasts longer	Κρατάει περισσότερο
+Bigger burst	Μεγαλύτερη έκρηξη
+Opens a second rift	Ανοίγει δεύτερο ρήγμα
+Sword Sweep	Σπαθιά
+A wide cut at the nearest enemies	Ένα φαρδύ χτύπημα στους πιο κοντινούς εχθρούς
+Longer reach	Φτάνει πιο μακριά
+Swings faster	Χτυπάει πιο γρήγορα
+A second cut behind you	Δεύτερο χτύπημα πίσω σου
+Cuts all around you	Κόβει ολόγυρά σου
+Shield Toss	Ρίψη Ασπίδας
+Your shield bounces between # enemies	Η ασπίδα σου αναπηδά σε # εχθρούς
++# bounces	+# αναπηδήσεις
+Stuns for a moment	Ζαλίζει για μια στιγμή
+Throws two shields	Πετάει δύο ασπίδες
+Ring of Blades	Κύκλος Σπαθιών
+# swords circle you	# σπαθιά γυρίζουν γύρω σου
++# sword	+# σπαθί
+Wider circle	Πιο φαρδύς κύκλος
++# swords	+# σπαθιά
+Ground Slam	Χτύπημα στο Έδαφος
+Slams the ground: stuns and throws enemies back	Χτυπάει το έδαφος: ζαλίζει τους εχθρούς και τους πετάει πίσω
+Wider slam	Πιο φαρδύ χτύπημα
+Longer stun	Μεγαλύτερη ζάλη
+A second shockwave	Δεύτερο κύμα
+Slams more often	Χτυπάει πιο συχνά
+War Banner	Λάβαρο Πολέμου
+Plants a banner: you hit #% harder near it and enemies slow down	Στήνει ένα λάβαρο: κοντά του χτυπάς #% πιο δυνατά και οι εχθροί πάνε πιο αργά
+Wider area	Μεγαλύτερη περιοχή
+Burns enemies near it	Καίει τους εχθρούς κοντά του
+You hit #% harder	Χτυπάς #% πιο δυνατά
+Heals you while you stand near it	Σε γιατρεύει όσο στέκεσαι κοντά του
+Ghost Charge	Έφοδος Φαντασμάτων
+# ghostly knights charge across the field	# ιππότες-φαντάσματα διασχίζουν το πεδίο
++# knight	+# ιππότης
+They hit wider	Χτυπούν πιο φαρδιά
+Two charges, one after the other	Δύο έφοδοι, η μία μετά την άλλη
+Poison Daggers	Δηλητηριασμένα Στιλέτα
+A fan of # daggers that poison	# στιλέτα σε βεντάλια που δηλητηριάζουν
++# dagger	+# στιλέτο
+Daggers pass through an enemy	Τα στιλέτα περνούν μέσα από έναν εχθρό
++# daggers	+# στιλέτα
+Double poison	Διπλό δηλητήριο
+Smoke Bomb	Καπνογόνο
+Enemies in the smoke slow down and miss half their blows	Μέσα στον καπνό οι εχθροί πάνε πιο αργά και αστοχούν στα μισά χτυπήματα
+Bigger cloud	Μεγαλύτερο σύννεφο
+You always hit critically from inside it	Μέσα από τον καπνό χτυπάς πάντα κρίσιμα
+Throws two	Πετάει δύο
+Shadow Twin	Δίδυμη Σκιά
+A shadow of you fights along for a while	Μια σκιά σου πολεμά μαζί σου για λίγο
+Stays longer	Μένει περισσότερο
+Attacks faster	Χτυπάει πιο γρήγορα
+Two shadows	Δύο σκιές
+They leave poison where they vanish	Αφήνουν δηλητήριο εκεί που χάνονται
+Caltrops	Καρφιά
+Drops spikes behind you as you run	Αφήνει καρφιά πίσω σου καθώς τρέχεις
+More spikes	Περισσότερα καρφιά
+They poison	Δηλητηριάζουν
+They stay twice as long	Μένουν διπλάσια ώρα
+Bouncing Star	Αστέρι που Αναπηδά
+A throwing star jumps between # enemies	Ένα αστέρι πηδάει σε # εχθρούς
++# star	+# αστέρι
+Backstab	Πισώπλατα
+You strike the strongest enemy from the shadows: always critical	Χτυπάς τον πιο δυνατό εχθρό μέσα από τις σκιές: πάντα κρίσιμα
+Strikes # enemies	Χτυπάει # εχθρούς
+Strikes more often	Χτυπάει πιο συχνά
+A kill resets one dash	Όταν σκοτώνει, κερδίζεις έναν ελιγμό
+Creeping Curse	Έρπουσα Κατάρα
+Curses # enemies. When one dies, the curse jumps on	Καταριέται # εχθρούς. Όταν πεθαίνει ένας, η κατάρα πηδάει αλλού
++# enemies	+# εχθροί
+Jumps to one more enemy	Πηδάει σε έναν εχθρό ακόμα
+Cursed enemies are slowed	Οι καταραμένοι πάνε πιο αργά
+Life Drain	Ρούφηγμα Ζωής
+A beam that turns damage into health	Μια ακτίνα που κάνει τη ζημιά ζωή
+A second beam	Δεύτερη ακτίνα
+Drains faster	Ρουφάει πιο γρήγορα
+Heals twice as much	Γιατρεύει διπλάσια
+Black Flame	Μαύρη Φλόγα
+A burning skull hunts an enemy and explodes	Ένα φλεγόμενο κρανίο κυνηγά έναν εχθρό και σκάει
++# skull	+# κρανίο
+Bigger explosion	Μεγαλύτερη έκρηξη
+Leaves fire behind	Αφήνει φωτιά πίσω του
+Hex Circle	Κύκλος Κατάρας
+A circle on the ground that slows and hurts	Ένας κύκλος στο έδαφος που καθυστερεί και πληγώνει
+Bigger circle	Μεγαλύτερος κύκλος
+Curses everyone inside	Καταριέται όποιον είναι μέσα
+Draws two circles	Φτιάχνει δύο κύκλους
+Little Demons	Μικροί Δαίμονες
+Calls # small demons that explode when they fall	Καλεί # μικρούς δαίμονες που σκάνε όταν πέφτουν
++# demon	+# δαίμονας
+Bigger explosions	Μεγαλύτερες εκρήξεις
+Calls them more often	Τους καλεί πιο συχνά
+Dread Mark	Σημάδι του Τρόμου
+Marks the strongest enemy. After # seconds it erupts	Σημαδεύει τον πιο δυνατό εχθρό. Μετά από # δευτερόλεπτα εκρήγνυται
+Bigger eruption	Μεγαλύτερη έκρηξη
+Marks # enemies	Σημαδεύει # εχθρούς
+Erupts sooner	Εκρήγνυται πιο γρήγορα
+Spinning Axes	Τσεκούρια που Γυρίζουν
+An axe flies out and comes back	Ένα τσεκούρι φεύγει και ξαναγυρίζει
++# axe	+# τσεκούρι
+Bigger axes	Μεγαλύτερα τσεκούρια
+Earthsplitter	Σχίσμα της Γης
+Splits the ground in a long line	Σκίζει το έδαφος σε μια μακριά γραμμή
+Longer line	Πιο μακριά γραμμή
+Stuns	Ζαλίζει
+A second line	Δεύτερη γραμμή
+Splits in three	Χωρίζεται στα τρία
+Thrown Boulder	Ρίψη Βράχου
+Throws a rock that crushes a crowd	Πετάει έναν βράχο που λιώνει το πλήθος
+Bigger rock	Μεγαλύτερος βράχος
+It rolls on after landing	Συνεχίζει να κυλάει όταν πέσει
++# boulder	+# βράχος
+Throws more often	Πετάει πιο συχνά
+Cyclone	Κυκλώνας
+You spin with both axes and hit everyone close	Γυρίζεις με δύο τσεκούρια και χτυπάς όποιον είναι κοντά
+Spins longer	Γυρίζει περισσότερη ώρα
+Wider	Πιο φαρδύ
+Pulls enemies in	Τραβάει μέσα τους εχθρούς
+War Cry	Πολεμική Κραυγή
+Throws enemies back. You hit #% harder for # seconds	Πετάει πίσω τους εχθρούς. Χτυπάς #% πιο δυνατά για # δευτερόλεπτα
+Heals #% of your health	Γιατρεύει #% της ζωής σου
+Louder: reaches further	Πιο δυνατή: φτάνει πιο μακριά
+Enemies who hear it take #% more damage	Όποιος την ακούει δέχεται #% περισσότερη ζημιά
+Iron Hooks	Σιδερένιοι Γάντζοι
+Hooks drag # far enemies to you	Οι γάντζοι φέρνουν κοντά σου # μακρινούς εχθρούς
++# hooks	+# γάντζοι
+Stuns them	Τους ζαλίζει
+Hooks explode on arrival	Οι γάντζοι σκάνε όταν φτάνουν
+Crossbow Bolts	Βέλη Βαλλίστρας
+A long shot that goes through # enemies	Μια μακρινή βολή που περνά μέσα από # εχθρούς
+Goes through # more	Περνά μέσα από # ακόμα
+Shoots faster	Ρίχνει πιο γρήγορα
+Arrow Rain	Βροχή από Βέλη
+Arrows rain on a crowd	Βέλη πέφτουν βροχή σε ένα πλήθος
+Bigger area	Μεγαλύτερη περιοχή
+Rains longer	Βρέχει περισσότερη ώρα
+Slows enemies	Κάνει τους εχθρούς πιο αργούς
+Rains in two places	Βρέχει σε δύο σημεία
+Explosive Traps	Εκρηκτικές Παγίδες
+Lays a trap that explodes	Στήνει μια παγίδα που σκάει
++# trap	+# παγίδα
+They freeze	Παγώνουν
+Ballista	Βαλλίστρα Πολιορκίας
+Builds a ballista that shoots for you	Στήνει μια μεγάλη βαλλίστρα που ρίχνει για σένα
+Bolts explode	Τα βέλη εκρήγνυνται
+Builds two	Στήνει δύο
+Splitting Arrow	Βέλος που Χωρίζεται
+An arrow that splits in # when it hits	Ένα βέλος που χωρίζεται στα # όταν χτυπά
+Splits in #	Χωρίζεται στα #
++# arrow	+# βέλος
+Splinters go through an enemy	Τα κομμάτια περνούν μέσα από έναν εχθρό
+Hawk	Γεράκι
+A hawk dives at enemies near you	Ένα γεράκι εφορμά στους εχθρούς κοντά σου
+Dives faster	Εφορμά πιο γρήγορα
+Hits everyone around its target	Χτυπά όλους γύρω από τον στόχο του
+A second hawk	Δεύτερο γεράκι
+Marked enemies take #% more damage	Οι σημαδεμένοι δέχονται #% περισσότερη ζημιά
+Bone Spikes	Καρφιά από Κόκαλο
+A line of spikes bursts from the ground	Μια σειρά από καρφιά πετάγεται από το έδαφος
+Bursts more often	Πετάγονται πιο συχνά
++# line	+# σειρά
+Bone Shield	Ασπίδα από Κόκαλα
+# bones circle you. Each can stop one hit, then regrows	# κόκαλα γυρίζουν γύρω σου. Το καθένα σταματά ένα χτύπημα και μετά ξαναβγαίνει
++# bone	+# κόκαλο
+Regrow faster	Ξαναβγαίνουν πιο γρήγορα
++# bones	+# κόκαλα
+Bursting Corpses	Εκρηκτικά Πτώματα
+Some enemies explode when they die	Μερικοί εχθροί σκάνε όταν πεθαίνουν
+More often	Πιο συχνά
+Every explosion heals you a little	Κάθε έκρηξη σε γιατρεύει λίγο
+Wailing Spirits	Πνεύματα που Θρηνούν
+# spirits fly out and hunt enemies	# πνεύματα πετάγονται και κυνηγούν εχθρούς
++# spirit	+# πνεύμα
+They pass through more enemies	Περνούν μέσα από περισσότερους εχθρούς
++# spirits	+# πνεύματα
+Grave Mist	Ομίχλη του Τάφου
+Poison mist surrounds you	Δηλητηριώδης ομίχλη σε τυλίγει
+Wider mist	Πιο φαρδιά ομίχλη
+Poison bites twice as fast	Το δηλητήριο χτυπά δύο φορές πιο γρήγορα
+Bone Golem	Γκόλεμ από Κόκαλα
+A golem of bones fights for you	Ένα γκόλεμ από κόκαλα πολεμά για σένα
+Tougher golem	Πιο ανθεκτικό γκόλεμ
+Its blows shake the ground	Τα χτυπήματά του σείουν το έδαφος
+Two golems	Δύο γκόλεμ
+Circling Hammers	Σφυριά σε Κύκλο
+A holy hammer spirals out from you	Ένα ιερό σφυρί ανοίγει σπείρα γύρω σου
++# hammer	+# σφυρί
+Spirals further	Η σπείρα φτάνει πιο μακριά
+Hallowed Ground	Ιερό Έδαφος
+The ground around you burns with light	Το έδαφος γύρω σου καίει με φως
+Heals you slowly	Σε γιατρεύει αργά
+Burns twice as fast	Καίει δύο φορές πιο γρήγορα
+Falling Hammer	Σφυρί από Ψηλά
+A great hammer falls from the sky and stuns	Ένα μεγάλο σφυρί πέφτει από τον ουρανό και ζαλίζει
+Sun Shield	Ασπίδα του Ήλιου
+Light stops one hit, then bursts	Το φως σταματά ένα χτύπημα και μετά σκάει
+Returns faster	Επιστρέφει πιο γρήγορα
+Burst heals you	Η έκρηξη σε γιατρεύει
+Holds two hits	Αντέχει δύο χτυπήματα
+Sun Lance	Λόγχη του Ήλιου
+A beam of light cuts through a whole line	Μια ακτίνα φωτός διαπερνά μια ολόκληρη γραμμή
+Wider beam	Πιο φαρδιά ακτίνα
+Sets enemies alight	Βάζει φωτιά στους εχθρούς
+Shines more often	Λάμπει πιο συχνά
+Seraph Feathers	Φτερά Αγγέλου
+# golden feathers seek out enemies	# χρυσά φτερά ψάχνουν τους εχθρούς
++# feathers	+# φτερά
+Each hit heals you a little	Κάθε χτύπημα σε γιατρεύει λίγο
+Sunfire Orbs	Ηλιακές Σφαίρες
+Your orbs burn. Every hit explodes in flame	Οι σφαίρες σου καίνε. Κάθε χτύπημα γίνεται φλόγα
+Shatterstorm	Θύελλα από Θραύσματα
+Frozen enemies burst into flying ice when they die	Οι παγωμένοι εχθροί σκάνε σε ιπτάμενο πάγο όταν πεθαίνουν
+Comet	Κομήτης
+Meteors become ice comets that freeze everything they hit	Οι μετεωρίτες γίνονται κομήτες από πάγο που παγώνουν ό,τι χτυπούν
+Steel Tempest	Ατσάλινη Θύελλα
+Every cut throws your circling swords outward	Κάθε χτύπημα πετάει προς τα έξω τα σπαθιά που γυρίζουν γύρω σου
+Rebound Quake	Σεισμός σε κάθε Αναπήδηση
+The shield shakes the ground at every bounce	Η ασπίδα σείει το έδαφος σε κάθε αναπήδηση
+Last Stand	Ύστατη Άμυνα
+Ghostly knights also charge out from your banner, in every direction	Ιππότες-φαντάσματα ορμούν και από το λάβαρό σου, προς κάθε κατεύθυνση
+Venom Garden	Κήπος του Δηλητηρίου
+Caltrops burst into poison clouds	Τα καρφιά σκάνε σε σύννεφα δηλητηρίου
+Thousand Cuts	Χίλιες Μαχαιριές
+Your shadows throw bouncing stars too	Και οι σκιές σου πετούν αστέρια που αναπηδούν
+Vanishing Act	Εξαφάνιση
+You backstab everyone standing in your smoke	Χτυπάς πισώπλατα όποιον στέκεται μέσα στον καπνό σου
+Hellfire Plague	Πανούκλα της Κόλασης
+Cursed enemies explode in fire when they die	Οι καταραμένοι εχθροί σκάνε στις φλόγες όταν πεθαίνουν
+Soul Harvest	Θερισμός Ψυχών
+Marks heal you, and jump to a new enemy after erupting	Τα σημάδια σε γιατρεύουν και μετά την έκρηξη πηδούν σε νέο εχθρό
+Open Gate	Ανοιχτή Πύλη
+Little demons keep climbing out of your hex circles	Μικροί δαίμονες βγαίνουν συνέχεια από τους κύκλους σου
+Storm of Axes	Θύελλα από Τσεκούρια
+While you spin, axes fly in every direction	Όσο γυρίζεις, τσεκούρια πετάγονται προς κάθε κατεύθυνση
+Earthbreaker	Γεωκτόνος
+Boulders split the ground four ways where they land	Οι βράχοι σκίζουν το έδαφος στα τέσσερα εκεί που πέφτουν
+No Escape	Καμία Διαφυγή
+Your cry pulls everyone in and stuns them	Η κραυγή σου τραβάει τους πάντες κοντά και τους ζαλίζει
+Storm Volley	Ομοβροντία
+Crossbow bolts split too	Χωρίζονται και τα βέλη της βαλλίστρας
+Minefield	Ναρκοπέδιο
+Arrow Rain leaves traps behind	Η βροχή από βέλη αφήνει παγίδες πίσω της
+Hunting Party	Ομάδα Κυνηγιού
+The ballista always shoots what your hawk hit, twice as hard	Η μεγάλη βαλλίστρα χτυπά πάντα ό,τι χτύπησε το γεράκι σου, δύο φορές πιο δυνατά
+Bone Prison	Φυλακή από Κόκαλα
+Spikes also burst in a ring around you	Καρφιά πετάγονται και σε κύκλο γύρω σου
+Haunting	Στοίχειωμα
+Spirits keep rising out of your mist	Πνεύματα βγαίνουν συνέχεια από την ομίχλη σου
+Legion of Graves	Λεγεώνα των Τάφων
+Your army is twice as large, and skeletons explode when they fall	Ο στρατός σου είναι διπλάσιος και οι σκελετοί σκάνε όταν πέφτουν
+Dawnfall	Η Αυγή που Πέφτει
+Falling hammers leave burning holy ground	Τα σφυριά αφήνουν ιερό έδαφος που καίει εκεί που πέφτουν
+Hammer of the Sun	Σφυρί του Ήλιου
+Hammers fire a ray of light at what they hit	Τα σφυριά ρίχνουν μια ακτίνα φωτός σε ό,τι χτυπούν
+Archangel	Αρχάγγελος
+When your shield bursts, # feathers fly out	Όταν σκάει η ασπίδα σου, πετάγονται # φτερά
+Deep Study	Βαθιά Μελέτη
++#% damage	+#% ζημιά
+Quick Tongue	Γρήγορη Γλώσσα
+Spells come #% faster	Τα ξόρκια έρχονται #% πιο γρήγορα
+Wide Magic	Πλατιά Μαγεία
++#% area	+#% εύρος
+Robe of Wards	Ρόμπα Προστασίας
++# health and #% less damage taken	+# ζωή και #% λιγότερη ζημιά που δέχεσαι
+Curious Mind	Περίεργο Μυαλό
++#% experience, and gems come from further away	+#% εμπειρία, και τα πετράδια έρχονται από πιο μακριά
+Heavy Blows	Βαριά Χτυπήματα
++#% damage and stronger pushes	+#% ζημιά και πιο δυνατά σπρωξίματα
+Plate Armour	Βαριά Πανοπλία
+#% less damage taken	#% λιγότερη ζημιά που δέχεσαι
+Oath of Steel	Όρκος του Ατσαλιού
++# health	+# ζωή
+Drill	Γυμνάσια
+Attacks come #% faster	Οι επιθέσεις έρχονται #% πιο γρήγορα
+Forced March	Γρήγορη Πορεία
++#% speed, and dash returns #% faster	+#% ταχύτητα, και ο ελιγμός επιστρέφει #% πιο γρήγορα
+Sharp Edges	Κοφτερές Λεπίδες
++#% critical chance	+#% πιθανότητα κρίσιμου
+Cruel Aim	Σκληρό Σημάδι
+Critical hits deal #% more	Τα κρίσιμα χτυπήματα κάνουν #% περισσότερη ζημιά
+Light Feet	Ελαφριά Πόδια
++#% speed	+#% ταχύτητα
+Nimble Hands	Επιδέξια Χέρια
+Slippery	Γλιστερός
+Dash returns #% faster, +# health	Ο ελιγμός επιστρέφει #% πιο γρήγορα, +# ζωή
+Dark Bargain	Σκοτεινή Συμφωνία
++#% damage, but -# health	+#% ζημιά, αλλά -# ζωή
+Blood Tithe	Φόρος Αίματος
+Heal for #% of damage dealt	Γιατρεύει #% της ζημιάς που κάνεις
+Lasting Torment	Μακρύ Μαρτύριο
+Effects and zones last #% longer	Οι επιδράσεις και οι ζώνες κρατούν #% περισσότερο
+Master of Demons	Κύριος των Δαιμόνων
+Demons hit #% harder	Οι δαίμονες χτυπούν #% πιο δυνατά
+Thick Skin	Χοντρό Πετσί
+Raw Strength	Ωμή Δύναμη
+Big Bones	Γερά Κόκαλα
+Blood Thirst	Δίψα για Αίμα
+Restless	Ανήσυχος
+Long Arms	Μακριά Χέρια
+Steady Eye	Σταθερό Μάτι
+Hunter's Instinct	Ένστικτο Κυνηγού
+Trail Boots	Μπότες για Μονοπάτια
+Quick Reload	Γρήγορο Γέμισμα
+Forager	Τροφοσυλλέκτης
++# health, regain # health a second	+# ζωή, κερδίζεις # ζωή το δευτερόλεπτο
+Grave Lore	Γνώση των Τάφων
+Army of One	Στρατός του Ενός
+Raised dead hit #% harder	Οι νεκροί σου χτυπούν #% πιο δυνατά
+Cold Hands	Κρύα Χέρια
+Undying	Αθάνατος
+Lingering Dead	Νεκροί που Μένουν
+Effects and raised dead last #% longer	Οι επιδράσεις και οι νεκροί σου κρατούν #% περισσότερο
+Righteous Fury	Δίκαιη Οργή
+Blessed Armour	Ευλογημένη Πανοπλία
+Inner Light	Εσωτερικό Φως
+Regain # health a second	Κερδίζεις # ζωή το δευτερόλεπτο
+Wide Halo	Πλατύ Φωτοστέφανο
+Vow of Haste	Όρκος της Ταχύτητας
+Skeleton	Σκελετός
+Bone Runner	Σκελετός Δρομέας
+Bone Brute	Σκελετός Γίγαντας
+Wraith	Στοιχειό
+The Grave Caller	Η Κράχτρα των Τάφων
+Bone Archer	Σκελετός Τοξότης
+Bone Mage	Σκελετός Μάγος
+Frost Raider	Επιδρομέας του Πάγου
+Cinder Knight	Ιππότης της Στάχτης
+The Winter King	Ο Βασιλιάς του Χειμώνα
+The Forge Lord	Ο Άρχοντας του Σιδηρουργείου
+Grave Robber	Τυμβωρύχος
+Ice Imp	Διαβολάκι του Πάγου
+Yeti	Γέτι
+Fire Cultist	Πιστός της Φωτιάς
+Ember Drake	Δράκος της Χόβολης
+Old Bonebreaker	Ο Γερο-Κοκαλοσπάστης
+The Howling Shade	Η Σκιά που Ουρλιάζει
+Hoarfang	Ασπροδόντης
+The Frost Thane	Ο Άρχοντας της Παγωνιάς
+Mother of Cinders	Η Μάνα της Στάχτης
+Ironmask	Σιδερομάσκας
+The First Mage	Ο Πρώτος Μάγος
+Ghost Apprentice	Μαθητευόμενο Φάντασμα
+Empty Armour	Άδεια Πανοπλία
+The Dark Teacher	Ο Σκοτεινός Δάσκαλος
+The Hollow Captain	Ο Κούφιος Λοχαγός
+The Runaway	Ο Φυγάς
+The Old Graveyard	Το Παλιό Νεκροταφείο
+Where the dead first woke. Home of the Grave Caller.	Εδώ ξύπνησαν οι πρώτοι νεκροί. Το σπίτι της Κράχτρας των Τάφων.
+Frosthollow Village	Το Χωριό της Παγωνιάς
+Snowed in and silent. Frost Raiders, yetis and ice imps roam here.	Χιονισμένο και βουβό. Εδώ γυρίζουν επιδρομείς, γέτι και διαβολάκια του πάγου.
+The Ember Forge	Το Σιδηρουργείο της Χόβολης
+The fires never went out. Cinder Knights, fire cultists and drakes live here.	Οι φωτιές δεν έσβησαν ποτέ. Εδώ ζουν ιππότες της στάχτης, πιστοί της φωτιάς και δράκοι.
+The First Mage's Tower	Ο Πύργος του Πρώτου Μάγου
+Here the lessons never ended. Ghost apprentices and empty armour fill the halls.	Εδώ τα μαθήματα δεν τελείωσαν ποτέ. Μαθητευόμενα φαντάσματα και άδειες πανοπλίες γεμίζουν τις αίθουσες.
+Grim	Ζοφερή
+Hard from the start	Δύσκολη από την αρχή
+Cruel	Σκληρή
+Tougher and faster	Πιο ανθεκτικοί και πιο γρήγοροι
+Nightmare	Εφιάλτης
+Bosses barely rest between attacks	Τα boss σχεδόν δεν σταματούν να χτυπούν
+Torment	Μαρτύριο
+Every mistake hurts	Κάθε λάθος πονάει
+Oblivion	Λήθη
+Nobody is meant to win this	Κανείς δεν πρέπει να το κερδίσει αυτό
+Abyss #	Άβυσσος #
+No end from here on	Από εδώ και πέρα δεν υπάρχει τέλος
+New: Mini-bosses come in pairs	Νέο: τα mini-boss έρχονται ανά δύο
+# dark rule: Mini-bosses come in pairs	# σκοτεινός κανόνας: τα mini-boss έρχονται ανά δύο
+New: Big enemies explode when they die	Νέο: οι μεγάλοι εχθροί σκάνε όταν πεθαίνουν
+# dark rules, latest: Big enemies explode when they die	# σκοτεινοί κανόνες, τελευταίος: οι μεγάλοι εχθροί σκάνε όταν πεθαίνουν
+New: The boss has a third phase	Νέο: το boss έχει τρίτη φάση
+# dark rules, latest: The boss has a third phase	# σκοτεινοί κανόνες, τελευταίος: το boss έχει τρίτη φάση
+New: You heal only half as much	Νέο: γιατρεύεσαι μόνο το μισό
+# dark rules, latest: You heal only half as much	# σκοτεινοί κανόνες, τελευταίος: γιατρεύεσαι μόνο το μισό
+New: Twice as many archers and mages	Νέο: διπλάσιοι τοξότες και μάγοι
+# dark rules, latest: Twice as many archers and mages	# σκοτεινοί κανόνες, τελευταίος: διπλάσιοι τοξότες και μάγοι
+New: They surround you more often	Νέο: σε περικυκλώνουν πιο συχνά
+All six dark rules	Και οι έξι σκοτεινοί κανόνες
+Might	Δύναμη
+Vigour	Σφρίγος
+Warding	Προστασία
+Haste	Βιασύνη
+Swiftness	Ταχύτητα
+Precision	Ακρίβεια
+Reach	Εμβέλεια
++#% area, and orbs fly to you from #% further	+#% εύρος, και τα πετράδια έρχονται από #% πιο μακριά
+Mending	Ανάρρωση
+Wisdom	Σοφία
++#% experience	+#% εμπειρία
+Greed	Απληστία
++#% souls	+#% ψυχές
+Second Thoughts	Δεύτερη Σκέψη
++# reroll of the cards in every run	+# αλλαγή στις κάρτες κάθε νύχτα
+Second Life	Δεύτερη Ζωή
+Rise again once, with half your health	Σηκώνεσαι ξανά μία φορά, με τη μισή σου ζωή
+No charm	Κανένα γούρι
+Achievements unlock charms	Τα επιτεύγματα ξεκλειδώνουν γούρια
+Lucky Tooth	Τυχερό Δόντι
++#% critical chance, +# reroll	+#% πιθανότητα κρίσιμου, +# αλλαγή
+Grave Candle	Κερί του Τάφου
+Start at level #	Ξεκινάς στο επίπεδο #
+Iron Ring	Σιδερένιο Δαχτυλίδι
+Swift Feather	Γρήγορο Φτερό
++#% speed, dash returns #% faster	+#% ταχύτητα, ο ελιγμός επιστρέφει #% πιο γρήγορα
+Blood Vial	Φιαλίδιο Αίματος
+Old Coin	Παλιό Νόμισμα
+Hourglass	Κλεψύδρα
+Cracked Crown	Ραγισμένο Στέμμα
++#% damage, but you take #% more	+#% ζημιά, αλλά δέχεσαι #% περισσότερη
+Phoenix Ash	Στάχτη του Φοίνικα
+Rise again once more	Σηκώνεσαι ξανά μία φορά ακόμα
+First Blood	Πρώτο Αίμα
+Defeat # enemies in one run	Νίκησε # εχθρούς σε μία νύχτα
+Night Shift	Νυχτερινή Βάρδια
+Survive # minutes	Άντεξε # λεπτά
+Almost Dawn	Σχεδόν Ξημέρωσε
+Two Become One	Τα Δύο Γίνονται Ένα
+Make a fusion	Κάνε μια ένωση
+Grand Design	Μεγάλο Σχέδιο
+Have all # fusions in one run	Κάνε και τις # ενώσεις σε μία νύχτα
+Helping Hand	Χέρι Βοήθειας
+Finish # events in one run	Τελείωσε # αποστολές σε μία νύχτα
+Busy Night	Γεμάτη Νύχτα
+Seen It All	Τα Είδα Όλα
+Finish # different kinds of events in one run	Τελείωσε # διαφορετικά είδη αποστολών σε μία νύχτα
+Bone Collector	Συλλέκτης Οστών
+One Against All	Ένας Εναντίον Όλων
+Old Hand	Παλιός στη Δουλειά
+Reach level #	Φτάσε στο επίπεδο #
+Silence the Caller	Σιωπή στην Κράχτρα
+Defeat the Grave Caller	Νίκησε την Κράχτρα των Τάφων
+Thaw	Λιώσιμο
+Defeat the Winter King	Νίκησε τον Βασιλιά του Χειμώνα
+Cold Iron	Κρύο Σίδερο
+Defeat the Forge Lord	Νίκησε τον Άρχοντα του Σιδηρουργείου
+Cruel Victory	Σκληρή Νίκη
+Win on Cruel	Νίκησε στη δυσκολία Σκληρή
+Wide Awake	Άγρυπνος
+Win on Nightmare	Νίκησε στη δυσκολία Εφιάλτης
+Beyond Pain	Πέρα από τον Πόνο
+Win on Torment	Νίκησε στη δυσκολία Μαρτύριο
+Nobody Told You	Κανείς δεν σου το Είπε
+Win on Oblivion	Νίκησε στη δυσκολία Λήθη
+Into the Abyss	Μέσα στην Άβυσσο
+Win on Abyss #	Νίκησε στην Άβυσσο #
+Rock Bottom	Ο Πάτος
+Close Call	Παρά Τρίχα
+Win with # health or less	Νίκησε με # ζωή ή λιγότερη
+No Lucky Charms	Χωρίς Γούρια
+Win without a charm	Νίκησε χωρίς γούρι
+Full House	Γεμάτο Σπίτι
+Have # allies at the same time	Έχε # συμμάχους μαζί
+Greedy	Άπληστος
+Bring home # souls from one run	Φέρε πίσω # ψυχές από μία νύχτα
+Class Dismissed	Τέλος Μαθήματος
+Defeat the Runaway	Νίκησε τον Φυγά
+Quiet Please	Ησυχία Παρακαλώ
+Defeat # Ghost Apprentices in one run	Νίκησε # μαθητευόμενα φαντάσματα σε μία νύχτα
+Nobody Home	Κανείς στο Σπίτι
+Defeat # Empty Armours in one run	Νίκησε # άδειες πανοπλίες σε μία νύχτα
+Glass Night	Γυάλινη Νύχτα
++#% damage, but half the health	+#% ζημιά, αλλά η μισή ζωή
+Swift Night	Γοργή Νύχτα
++#% speed and your dash returns #% faster, but -#% damage	+#% ταχύτητα και ο ελιγμός επιστρέφει #% πιο γρήγορα, αλλά -#% ζημιά
+Lucky Night	Τυχερή Νύχτα
++#% critical chance, but no healing over time	+#% πιθανότητα κρίσιμου, αλλά δεν γιατρεύεσαι με τον χρόνο
+Wide Night	Πλατιά Νύχτα
++#% area, but attacks come #% slower	+#% εύρος, αλλά οι επιθέσεις έρχονται #% πιο αργά
+Hungry Night	Πεινασμένη Νύχτα
+Heal for #% of damage dealt, but # less health	Γιατρεύει #% της ζημιάς που κάνεις, αλλά # λιγότερη ζωή
+Loud Night	Βροντερή Νύχτα
+Every # enemies defeated call lightning, but you take #% more damage	Κάθε # εχθροί που νικάς φέρνουν κεραυνό, αλλά δέχεσαι #% περισσότερη ζημιά
+Scholar's Night	Νύχτα της Μελέτης
++#% experience, but -#% damage	+#% εμπειρία, αλλά -#% ζημιά
+Echoing Night	Νύχτα της Ηχούς
+Every skill has a #% chance to come again, but you are #% slower	Κάθε ικανότητα έχει #% πιθανότητα να ξανάρθει, αλλά είσαι #% πιο αργός
+Storm Bell	Καμπάνα της Καταιγίδας
+Falling Star	Πεφταστέρι
+Frozen Tear	Παγωμένο Δάκρυ
+Restless Skull	Ανήσυχο Κρανίο
+Ghost Horn	Κέρας των Φαντασμάτων
+Rot Lantern	Φανάρι της Σήψης
+Blade Crown	Στέμμα από Λεπίδες
+Turtle Shell	Καβούκι Χελώνας
+Blood Chalice	Κύπελλο Αίματος
+Giant's Thumb	Αντίχειρας Γίγαντα
+Echo Stone	Πέτρα της Ηχούς
+Second Shadow	Δεύτερη Σκιά
+Executioner's Hood	Κουκούλα του Δήμιου
+Glass Heart	Γυάλινη Καρδιά
+Hourglass of Sand	Κλεψύδρα της Άμμου
+Lucky Finger	Τυχερό Δάχτυλο
+Grave Moss	Βρύα του Τάφου
+Cartographer's Eye	Μάτι του Χαρτογράφου
+War Drum	Τύμπανο Πολέμου
+Miser's Purse	Πουγκί του Τσιγκούνη
+Dash returns #% faster	Ο ελιγμός επιστρέφει #% πιο γρήγορα
+Effects last #% longer	Οι επιδράσεις κρατούν #% περισσότερο
+Weapon	Όπλο
+Helmet	Κράνος
+Armour	Πανοπλία
+Gloves	Γάντια
+Boots	Μπότες
+Ring	Δαχτυλίδι
+Amulet	Φυλαχτό
++#% damage and #% less damage taken	+#% ζημιά και #% λιγότερη ζημιά που δέχεσαι
+The Legendary's own power counts twice, +#% damage and #% less damage taken	Η δύναμη του Θρυλικού μετράει διπλά, +#% ζημιά και #% λιγότερη ζημιά που δέχεσαι
+Common	Κοινό
+Rare	Σπάνιο
+Epic	Επικό
+Legendary	Θρυλικό
++#% critical chance, +#% experience	+#% πιθανότητα κρίσιμου, +#% εμπειρία
++# health, #% less damage taken	+# ζωή, #% λιγότερη ζημιά που δέχεσαι
++#% damage, critical hits deal #% more	+#% ζημιά, τα κρίσιμα κάνουν #% περισσότερη
++#% area, #% less damage taken, regain # health a second	+#% εύρος, #% λιγότερη ζημιά που δέχεσαι, κερδίζεις # ζωή το δευτερόλεπτο
+Swift	Γρήγορος
+Armoured	Θωρακισμένος
+Splitting	Διπλασιαζόμενος
+Burning	Φλεγόμενος
+Double upgrade	Διπλή αναβάθμιση
+Free upgrade and souls	Δωρεάν αναβάθμιση και ψυχές
+Souls	Ψυχές
+Full heal and souls	Πλήρης ζωή και ψυχές
+Free upgrade	Δωρεάν αναβάθμιση
+Great Fireball	Μεγάλη Πύρινη Σφαίρα
+Ember Swarm	Σμήνος Σπίθας
+One huge ball that sets the ground on fire	Μια τεράστια σφαίρα που βάζει φωτιά στο έδαφος
+Seven sparks that find their own targets	Επτά σπίθες που βρίσκουν μόνες τους τον στόχο
+Winter's Heart	Καρδιά του Χειμώνα
+Absolute Zero	Απόλυτο Μηδέν
+Between novas the cold around you hurts and slows without a pause	Ανάμεσα στα κύματα το κρύο γύρω σου πληγώνει και καθυστερεί χωρίς σταματημό
+Rarer, but it freezes everything you can see	Πιο σπάνιο, αλλά παγώνει ό,τι βλέπεις
+Thundercloud	Σύννεφο Καταιγίδας
+Overload	Υπερφόρτωση
+A storm cloud follows you and strikes on its own	Ένα σύννεφο καταιγίδας σε ακολουθεί και χτυπά μόνο του
+Every jump hits harder, and the last one explodes	Κάθε άλμα χτυπά πιο δυνατά και το τελευταίο εκρήγνυται
+Giant Orb	Γιγάντια Σφαίρα
+Star Ring	Δαχτυλίδι των Άστρων
+One giant orb that crushes everything it touches	Μια γιγάντια σφαίρα που λιώνει ό,τι αγγίζει
+A second ring of orbs turns the other way, further out	Δεύτερο δαχτυλίδι από σφαίρες γυρίζει ανάποδα, πιο έξω
+Worldbreaker	Κοσμοχαλαστής
+Meteor Shower	Βροχή Μετεωριτών
+One giant rock that shakes half the screen	Ένας γιγάντιος βράχος που σείει τη μισή οθόνη
+Nine small rocks, one after the other	Εννέα μικροί βράχοι, ο ένας μετά τον άλλον
+Black Hole	Μαύρη Τρύπα
+Twin Gates	Δίδυμες Πύλες
+It hunts the crowd, and its centre tears enemies apart	Κυνηγά το πλήθος, και το κέντρο της κομματιάζει τους εχθρούς
+Whoever falls into the first gate is thrown out of the second	Όποιος πέσει στην πρώτη πύλη πετάγεται από τη δεύτερη
+Executioner's Cut	Χτύπημα του Δήμιου
+Cutting Wind	Άνεμος που Κόβει
+Every third cut is a giant one, all around you	Κάθε τρίτο χτύπημα είναι γιγάντιο, ολόγυρά σου
+Every cut also sends three blades of wind forward	Κάθε χτύπημα στέλνει μπροστά και τρεις λεπίδες ανέμου
+Tower Shield	Ασπίδα-Πύργος
+Shield Flock	Σμήνος Ασπίδων
+One huge shield that hits much harder and stuns longer	Μια τεράστια ασπίδα που χτυπά πολύ πιο δυνατά και ζαλίζει περισσότερο
+Five smaller shields, in every direction	Πέντε μικρότερες ασπίδες, προς κάθε κατεύθυνση
+Colossal Blades	Κολοσσιαία Σπαθιά
+Wall of Knives	Τείχος από Λεπίδες
+Three giant swords that hit far harder	Τρία γιγάντια σπαθιά που χτυπούν πολύ πιο δυνατά
+Thirteen quick blades. Hardly anything gets through	Δεκατρείς γρήγορες λεπίδες. Σχεδόν τίποτα δεν περνά
+Earthquake	Σεισμός
+Aftershocks	Μετασεισμοί
+A much wider, heavier slam with a long stun	Ένα πολύ πιο φαρδύ και βαρύ χτύπημα που ζαλίζει για ώρα
+Three more shockwaves follow, each one wider	Ακολουθούν τρία ακόμα κύματα, το καθένα πιο φαρδύ
+Royal Standard	Βασιλικό Λάβαρο
+Marching Banners	Λάβαρα που Βαδίζουν
+Near it you hit #% harder and take #% less damage	Κοντά του χτυπάς #% πιο δυνατά και δέχεσαι #% λιγότερη ζημιά
+Three banners walk with you	Τρία λάβαρα περπατούν μαζί σου
+Ghost King	Βασιλιάς των Φαντασμάτων
+Endless Cavalry	Ατέλειωτο Ιππικό
+One giant ghost king rides down everything in his way	Ένας γιγάντιος βασιλιάς-φάντασμα σαρώνει ό,τι βρει μπροστά του
+Two more waves of knights follow	Ακολουθούν δύο ακόμα κύματα ιπποτών
+Serpent's Fang	Δόντι του Φιδιού
+Knife Storm	Θύελλα από Μαχαίρια
+One great dagger with five times the poison. It passes through enemies	Ένα μεγάλο στιλέτο με πενταπλό δηλητήριο. Περνά μέσα από τους εχθρούς
+Sixteen daggers, all around you	Δεκαέξι στιλέτα, ολόγυρά σου
+Choking Cloud	Σύννεφο που Πνίγει
+Smoke Trail	Ίχνη Καπνού
+The smoke itself deals four times the damage	Ο ίδιος ο καπνός κάνει τετραπλάσια ζημιά
+Every dash leaves a trail of smoke	Κάθε ελιγμός αφήνει ίχνη καπνού
+Dark Double	Σκοτεινός Σωσίας
+Four Shadows	Τέσσερις Σκιές
+One big shadow that stays longer and hits a whole group	Μια μεγάλη σκιά που μένει περισσότερο και χτυπά ολόκληρη ομάδα
+Four shadows at once, each a little weaker	Τέσσερις σκιές μαζί, η καθεμία λίγο πιο αδύναμη
+Bear Trap	Δόκανο για Αρκούδες
+Carpet of Thorns	Χαλί από Αγκάθια
+Traps that snap shut again and again: heavy damage and a long stun	Παγίδες που κλείνουν ξανά και ξανά: μεγάλη ζημιά και πολλή ζάλη
+Twice as many spikes, covering more ground	Διπλάσια καρφιά, σε περισσότερο έδαφος
+Moon Blade	Λεπίδα της Σελήνης
+Star Shower	Βροχή Αστεριών
+One giant star that hits much harder	Ένα γιγάντιο αστέρι που χτυπά πολύ πιο δυνατά
+Nine small stars, in every direction	Εννέα μικρά αστέρια, προς κάθε κατεύθυνση
+Assassination	Δολοφονία
+Dance of Knives	Χορός των Μαχαιριών
+One terrible blow. Enemies below #% health die at once	Ένα φοβερό χτύπημα. Όποιος έχει κάτω από #% ζωή πεθαίνει αμέσως
+You strike up to nine enemies at once	Χτυπάς έως εννέα εχθρούς μαζί
+Plague	Πανούκλα
+Doom	Όλεθρος
+The curse also spreads by touch	Η κατάρα απλώνεται και με το άγγιγμα
+Cursed enemies die at once below #% health	Οι καταραμένοι πεθαίνουν αμέσως κάτω από #% ζωή
+Soul Chains	Αλυσίδες Ψυχών
+Blood Pact	Συμφωνία Αίματος
+Everyone near the target feels almost half of the pain	Όποιος είναι κοντά στον στόχο νιώθει σχεδόν τον μισό πόνο
+One thick beam. Healing you do not need becomes a shield	Μια χοντρή ακτίνα. Η γιατρειά που περισσεύει γίνεται ασπίδα
+Great Skull	Μεγάλο Κρανίο
+Skull Swarm	Σμήνος Κρανίων
+One giant skull that flies through everyone and explodes at each	Ένα γιγάντιο κρανίο που περνά μέσα από όλους και σκάει στον καθένα
+Seven small skulls that hunt on their own	Επτά μικρά κρανία που κυνηγούν μόνα τους
+Walking Hex	Κύκλος που Περπατά
+Sealed Hex	Σφραγισμένος Κύκλος
+The circle moves with you	Ο κύκλος κινείται μαζί σου
+Nobody can leave the circle, and it erupts at the end	Κανείς δεν βγαίνει από τον κύκλο, και στο τέλος εκρήγνυται
+Demon Brute	Δαίμονας-Θηρίο
+Hellish Crowd	Πλήθος της Κόλασης
+One big demon who hits everyone around him	Ένας μεγάλος δαίμονας που χτυπά όλους γύρω του
+Eight tiny demons every time	Οκτώ μικροσκοπικοί δαίμονες κάθε φορά
+Grand Execution	Μεγάλη Εκτέλεση
+Spreading Dread	Τρόμος που Απλώνεται
+One mark with a far bigger eruption	Ένα σημάδι με πολύ μεγαλύτερη έκρηξη
+When it erupts, three enemies nearby are marked too	Όταν εκρήγνυται, σημαδεύει και τρεις κοντινούς εχθρούς
+Headsman's Axe	Τσεκούρι του Δήμιου
+Flying Arsenal	Ιπτάμενο Οπλοστάσιο
+One giant axe that hits much harder	Ένα γιγάντιο τσεκούρι που χτυπά πολύ πιο δυνατά
+Nine axes, in every direction	Εννέα τσεκούρια, προς κάθε κατεύθυνση
+Canyon	Φαράγγι
+Spiderweb	Ιστός της Αράχνης
+One wide crack that keeps burning	Ένα φαρδύ ρήγμα που συνεχίζει να καίει
+The ground cracks in eight directions	Το έδαφος ραγίζει προς οκτώ κατευθύνσεις
+Falling Mountain	Βουνό που Πέφτει
+Rockslide	Κατολίσθηση
+One enormous rock with a long stun	Ένας πελώριος βράχος που ζαλίζει για ώρα
+Seven rocks roll over the field	Επτά βράχοι κυλούν στο πεδίο
+Tornado	Ανεμοστρόβιλος
+Little Whirlwinds	Μικροί Στρόβιλοι
+A tornado leaves you, hunts the crowd and pulls it in	Ένας ανεμοστρόβιλος φεύγει από σένα, κυνηγά το πλήθος και το τραβά μέσα
+While you spin, small whirlwinds fly off	Όσο γυρίζεις, πετάγονται μικροί στρόβιλοι
+Roar of Fury	Βρυχηθμός της Οργής
+Battle Song	Τραγούδι της Μάχης
+You hit #% harder instead of #%	Χτυπάς #% πιο δυνατά αντί για #%
+Lasts twice as long and heals you all the while	Κρατά διπλάσια ώρα και σε γιατρεύει συνέχεια
+The Anchor	Η Άγκυρα
+Net of Chains	Δίχτυ από Αλυσίδες
+One anchor for the strongest enemy. The impact hits everyone near you	Μια άγκυρα για τον πιο δυνατό εχθρό. Το χτύπημα πιάνει όλους κοντά σου
+Sixteen hooks, reaching further	Δεκαέξι γάντζοι, που φτάνουν πιο μακριά
+Siege Bolt	Βέλος Πολιορκίας
+Bolt Fan	Βεντάλια από Βέλη
+One huge bolt that goes through everything	Ένα τεράστιο βέλος που περνά μέσα από τα πάντα
+Nine lighter bolts in a wide fan	Εννέα ελαφρύτερα βέλη σε φαρδιά βεντάλια
+Falling Spears	Δόρατα που Πέφτουν
+Endless Rain	Ατέλειωτη Βροχή
+Heavy spears that stun where they land	Βαριά δόρατα που ζαλίζουν εκεί που πέφτουν
+The rain follows you	Η βροχή σε ακολουθεί
+Powder Keg	Βαρέλι με Μπαρούτι
+Trap Nest	Φωλιά από Παγίδες
+One barrel of powder with a gigantic explosion	Ένα βαρέλι μπαρούτι με τεράστια έκρηξη
+Seven smaller traps around you	Επτά μικρότερες παγίδες γύρω σου
+Great Ballista	Μεγάλη Βαλλίστρα
+Crossbow Nest	Φωλιά από Βαλλίστρες
+One huge ballista. Its bolts go through everything	Μια τεράστια βαλλίστρα. Τα βέλη της περνούν μέσα από τα πάντα
+Four small ones at once	Τέσσερις μικρές μαζί
+Bursting Arrow	Βέλος που Εκρήγνυται
+Living Branches	Ζωντανά Κλαδιά
+It also explodes where it hits	Εκρήγνυται κι εκεί που χτυπά
+Every splinter splits once more	Κάθε κομμάτι χωρίζεται ακόμα μία φορά
+Great Eagle	Μεγάλος Αετός
+The Flock	Το Κοπάδι
+One giant eagle that hits a whole crowd	Ένας γιγάντιος αετός που χτυπά ολόκληρο πλήθος
+Six hawks hunt for you	Έξι γεράκια κυνηγούν για σένα
+Bone Tower	Πύργος από Κόκαλα
+Bone Garden	Κήπος από Κόκαλα
+A tower of bone breaks out under the crowd and stuns it	Ένας πύργος από κόκαλα ξεπετάγεται κάτω από το πλήθος και το ζαλίζει
+Spikes burst out all around you, in three rings	Καρφιά πετάγονται ολόγυρά σου, σε τρία δαχτυλίδια
+Skull Ward	Φύλακες-Κρανία
+Bone Whirl	Δίνη από Κόκαλα
+Every blow it stops strikes back with an explosion	Κάθε χτύπημα που σταματά το ανταποδίδει με έκρηξη
+The bones fly much faster and wider, and hit harder	Τα κόκαλα γυρίζουν πολύ πιο γρήγορα και φαρδιά, και χτυπούν πιο δυνατά
+Grand Burst	Μεγάλη Έκρηξη
+Chain of Corpses	Αλυσίδα από Πτώματα
+Fewer enemies explode, but the explosions are huge	Σκάνε λιγότεροι εχθροί, αλλά οι εκρήξεις είναι τεράστιες
+Those killed by an explosion mostly explode as well	Όσοι σκοτώνονται από έκρηξη συνήθως σκάνε κι αυτοί
+The Wailing Lady	Η Κυρά που Θρηνεί
+Wandering Souls	Περιπλανώμενες Ψυχές
+One great spirit that flies through everyone and stuns	Ένα μεγάλο πνεύμα που περνά μέσα από όλους και ζαλίζει
+Thirteen small spirits	Δεκατρία μικρά πνεύματα
+Rotting Fog	Ομίχλη της Σήψης
+Creeping Fog	Έρπουσα Ομίχλη
+Closer around you, but it hurts almost three times as much	Πιο κοντά σου, αλλά πληγώνει σχεδόν τριπλάσια
+You leave poison pools behind	Αφήνεις πίσω σου λίμνες δηλητηρίου
+Bone Colossus	Κολοσσός από Κόκαλα
+Golem Guard	Φρουρά των Γκόλεμ
+One giant golem, far stronger and tougher	Ένα γιγάντιο γκόλεμ, πολύ πιο δυνατό και ανθεκτικό
+Five smaller golems	Πέντε μικρότερα γκόλεμ
+The Great Hammer	Το Μεγάλο Σφυρί
+Ring of Hammers	Δαχτυλίδι από Σφυριά
+One giant hammer that hits much harder	Ένα γιγάντιο σφυρί που χτυπά πολύ πιο δυνατά
+Nine lighter hammers at once	Εννέα ελαφρύτερα σφυριά μαζί
+The Sanctuary	Το Καταφύγιο
+Burning Steps	Φλεγόμενα Βήματα
+Every eight seconds holy ground opens under you that burns and heals	Κάθε οκτώ δευτερόλεπτα ανοίγει κάτω σου ιερό έδαφος που καίει και γιατρεύει
+Your steps leave burning light behind	Τα βήματά σου αφήνουν φως που καίει
+Heaven's Anvil	Αμόνι του Ουρανού
+Hammer Rain	Βροχή από Σφυριά
+One enormous hammer with a very long stun	Ένα πελώριο σφυρί που ζαλίζει για πολλή ώρα
+Eight smaller hammers	Οκτώ μικρότερα σφυριά
+Fortress of Light	Φρούριο του Φωτός
+Mirror of the Sun	Καθρέφτης του Ήλιου
+Holds up to four hits and returns much faster	Αντέχει έως τέσσερα χτυπήματα και επιστρέφει πολύ πιο γρήγορα
+When it breaks, it sends out eight beams and wipes away shots	Όταν σπάει, στέλνει οκτώ ακτίνες και σβήνει τις βολές των εχθρών
+High Noon	Καταμεσήμερο
+Rays of Dawn	Ακτίνες της Αυγής
+One enormous beam	Μια πελώρια ακτίνα
+Eight beams, in every direction	Οκτώ ακτίνες, προς κάθε κατεύθυνση
+Wings of Light	Φτερούγες του Φωτός
+Feather Storm	Θύελλα από Φτερά
+Bigger feathers, and each time you get a small shield	Μεγαλύτερα φτερά, και κάθε φορά παίρνεις μια μικρή ασπίδα
+Twice as many feathers, each a little lighter	Διπλάσια φτερά, το καθένα λίγο πιο ελαφρύ
+The crater is wider and burns longer	Ο κρατήρας είναι πιο φαρδύς και καίει περισσότερο
+Three more sparks	Τρεις ακόμα σπίθες
+The cold reaches #% further and freezes some of them solid	Το κρύο φτάνει #% πιο μακριά και παγώνει μερικούς εντελώς
+It comes much sooner, and the frozen take #% more damage	Έρχεται πολύ πιο γρήγορα, και οι παγωμένοι δέχονται #% περισσότερη ζημιά
+The cloud strikes faster, and every bolt stuns	Το σύννεφο χτυπά πιο γρήγορα, και κάθε κεραυνός ζαλίζει
+Five more jumps and a much bigger explosion at the end	Πέντε ακόμα άλματα και πολύ μεγαλύτερη έκρηξη στο τέλος
+A second giant orb	Δεύτερη γιγάντια σφαίρα
+A third ring of orbs, further out	Τρίτο δαχτυλίδι από σφαίρες, πιο έξω
+A second giant rock follows	Ακολουθεί δεύτερος γιγάντιος βράχος
+Four more rocks, and each one leaves fire behind	Τέσσερις ακόμα βράχοι, και ο καθένας αφήνει φωτιά πίσω του
+It lasts longer and bursts twice as hard	Κρατά περισσότερο και σκάει δύο φορές πιο δυνατά
+Bigger gates that swallow more and stun whoever comes out	Μεγαλύτερες πύλες που καταπίνουν περισσότερους και ζαλίζουν όποιον βγαίνει
+Every second cut is a giant one	Κάθε δεύτερο χτύπημα είναι γιγάντιο
+Seven blades of wind that fly further	Επτά λεπίδες ανέμου που πετούν πιο μακριά
+The ground quakes wherever the shield hits	Το έδαφος σείεται όπου χτυπά η ασπίδα
+Eight shields	Οκτώ ασπίδες
+Five giant swords	Πέντε γιγάντια σπαθιά
+Nineteen blades that turn even faster	Δεκαεννέα λεπίδες που γυρίζουν ακόμα πιο γρήγορα
+Six cracks run through the ground	Έξι ρωγμές ανοίγουν στο έδαφος
+Three more shockwaves	Τρία ακόμα κύματα
+Near it you hit twice as hard and heal all the while	Κοντά του χτυπάς δύο φορές πιο δυνατά και γιατρεύεσαι συνέχεια
+The banners reach further and burn hotter	Τα λάβαρα φτάνουν πιο μακριά και καίνε πιο δυνατά
+A second ghost king follows	Ακολουθεί δεύτερος βασιλιάς-φάντασμα
+Two more waves of knights	Δύο ακόμα κύματα ιπποτών
+Poison clouds wherever it hits	Σύννεφα δηλητηρίου όπου χτυπά
+A second round of daggers follows	Ακολουθεί δεύτερος γύρος από στιλέτα
+A bigger, thicker cloud	Μεγαλύτερο και πιο πυκνό σύννεφο
+The trail is wider, lasts longer and hurts far more	Τα ίχνη είναι πιο φαρδιά, κρατούν περισσότερο και πληγώνουν πολύ πιο δυνατά
+Two dark doubles	Δύο σκοτεινοί σωσίες
+Seven shadows	Επτά σκιές
+Bigger jaws that snap twice as often	Μεγαλύτερα δόντια που κλείνουν δύο φορές πιο συχνά
+The thorns are longer and cover far more ground	Τα αγκάθια είναι πιο μακριά και πιάνουν πολύ περισσότερο έδαφος
+Four small stars burst out of every hit	Τέσσερα μικρά αστέρια πετάγονται από κάθε χτύπημα
+Fifteen stars	Δεκαπέντε αστέρια
+Two blows, and enemies below #% health die at once	Δύο χτυπήματα, και όποιος έχει κάτω από #% ζωή πεθαίνει αμέσως
+You strike up to sixteen enemies	Χτυπάς έως δεκαέξι εχθρούς
+It jumps twice as far and to many more at once	Πηδά δύο φορές πιο μακριά και σε πολλούς περισσότερους μαζί
+More enemies feel it, and they feel most of the pain	Τη νιώθουν περισσότεροι εχθροί, και νιώθουν τον περισσότερο πόνο
+The beam burns everyone it passes through	Η ακτίνα καίει όποιον βρει στον δρόμο της
+Two giant skulls	Δύο γιγάντια κρανία
+Eleven skulls	Έντεκα κρανία
+A far bigger circle	Πολύ μεγαλύτερος κύκλος
+A wider circle that erupts three times	Πιο φαρδύς κύκλος που εκρήγνυται τρεις φορές
+Two demon brutes	Δύο δαίμονες-θηρία
+Thirteen tiny demons, and more of them at the same time	Δεκατρείς μικροσκοπικοί δαίμονες, και περισσότεροι μαζί
+Two marks	Δύο σημάδια
+Seven enemies nearby are marked too	Σημαδεύει και επτά κοντινούς εχθρούς
+Two giant axes	Δύο γιγάντια τσεκούρια
+Fifteen axes	Δεκαπέντε τσεκούρια
+The crack runs both ways	Το ρήγμα τρέχει και προς τις δύο μεριές
+Fourteen cracks	Δεκατέσσερις ρωγμές
+Six boulders roll away from where it lands	Έξι βράχοι κυλούν μακριά από εκεί που πέφτει
+A second wave of rocks follows	Ακολουθεί δεύτερο κύμα βράχων
+Two tornadoes	Δύο ανεμοστρόβιλοι
+Almost twice as many whirlwinds	Σχεδόν διπλάσιοι στρόβιλοι
+You hit twice as hard, and the roar itself wounds	Χτυπάς δύο φορές πιο δυνατά, και ο ίδιος ο βρυχηθμός πληγώνει
+It heals more, and you attack #% faster while it lasts	Γιατρεύει περισσότερο, και όσο κρατά χτυπάς #% πιο γρήγορα
+Two anchors	Δύο άγκυρες
+Twenty-six hooks, and every one ends in an explosion	Είκοσι έξι γάντζοι, και ο καθένας τελειώνει με έκρηξη
+It explodes at everyone it hits	Εκρήγνυται σε όποιον χτυπά
+Fifteen bolts	Δεκαπέντε βέλη
+The spears fall almost twice as fast	Τα δόρατα πέφτουν σχεδόν δύο φορές πιο γρήγορα
+The rain falls much wider	Η βροχή πέφτει πολύ πιο φαρδιά
+It leaves a sea of fire	Αφήνει μια θάλασσα από φωτιά
+A second ring of six traps	Δεύτερο δαχτυλίδι με έξι παγίδες
+It shoots much faster	Ρίχνει πολύ πιο γρήγορα
+Seven ballistas	Επτά βαλλίστρες
+A far bigger explosion	Πολύ μεγαλύτερη έκρηξη
+Every splinter splits into six	Κάθε κομμάτι χωρίζεται στα έξι
+Two giant eagles	Δύο γιγάντιοι αετοί
+Ten hawks	Δέκα γεράκια
+A second tower	Δεύτερος πύργος
+A fourth ring of spikes	Τέταρτο δαχτυλίδι από καρφιά
+Two more bones that return sooner, and a blast twice as strong	Δύο ακόμα κόκαλα που επιστρέφουν πιο γρήγορα, και έκρηξη δύο φορές πιο δυνατή
+Five more bones	Πέντε ακόμα κόκαλα
+Many more enemies explode	Σκάνε πολύ περισσότεροι εχθροί
+Bigger explosions, and the chain hardly ever ends	Μεγαλύτερες εκρήξεις, και η αλυσίδα σχεδόν δεν τελειώνει
+Two wailing ladies	Δύο κυρές που θρηνούν
+Twenty-one spirits	Είκοσι ένα πνεύματα
+The fog reaches further and hurts more	Η ομίχλη φτάνει πιο μακριά και πληγώνει περισσότερο
+The pools are wider and stronger	Οι λίμνες είναι πιο φαρδιές και πιο δυνατές
+Bigger, tougher and stronger	Μεγαλύτερο, πιο ανθεκτικό και πιο δυνατό
+Eight golems	Οκτώ γκόλεμ
+Two giant hammers	Δύο γιγάντια σφυριά
+Fifteen hammers	Δεκαπέντε σφυριά
+Every five seconds, and wider	Κάθε πέντε δευτερόλεπτα, και πιο φαρδύ
+The light is wider and burns hotter	Το φως είναι πιο φαρδύ και καίει πιο δυνατά
+Six beams of light burst from it	Έξι ακτίνες φωτός πετάγονται από μέσα του
+Fourteen hammers	Δεκατέσσερα σφυριά
+Holds six hits, and each one strikes back hard	Αντέχει έξι χτυπήματα, και το καθένα ανταποδίδει δυνατά
+Sixteen beams, and it returns sooner	Δεκαέξι ακτίνες, και επιστρέφει πιο γρήγορα
+A second beam behind you	Δεύτερη ακτίνα πίσω σου
+Fourteen beams	Δεκατέσσερις ακτίνες
+Half as many feathers again, and a stronger shield	Μισά φτερά ακόμα, και πιο δυνατή ασπίδα
+Three times as many feathers	Τριπλάσια φτερά
+Sunkeeper	Ηλιοφύλακας
+Stormglass	Γυαλί της Θύελλας
+Starfall	Αστροπτώση
+Blinkweaver	Υφάντρα του Κενού
+The Falling Sky	Ο Ουρανός που Πέφτει
+The Still Winter	Ο Ακίνητος Χειμώνας
+Riftwalker	Περιπατητής του Ρήγματος
+Emberheart	Καρδιά της Χόβολης
+Frostcrown	Στέμμα της Παγωνιάς
+Whiteout	Λευκή Τύφλα
+Ringmaker	Δαχτυλιδάς
+Overcharged	Υπερφορτισμένος
+The Torn Sky	Ο Σκισμένος Ουρανός
+The Endless Noon	Το Ατέλειωτο Μεσημέρι
+Bladewarden	Φύλακας των Σπαθιών
+Bulwark	Προμαχώνας
+Last Standard	Τελευταίο Λάβαρο
+Oathbound	Ορκισμένος
+The Black Charge	Η Μαύρη Έφοδος
+The Unbroken Wall	Το Άσπαστο Τείχος
+Ironquake	Σιδερένιος Σεισμός
+Shieldbreaker	Ασπιδοθραύστης
+Giantsword	Γιγαντόσπαθο
+Windcutter	Ανεμοκόφτης
+Ghostmarch	Πορεία Φαντασμάτων
+Aftermath	Επακόλουθο
+The Fallen King	Ο Πεσμένος Βασιλιάς
+The Steel Garden	Ο Ατσάλινος Κήπος
+Nightshade	Νυχτοβότανο
+Two-Faced	Διπρόσωπος
+Vanisher	Άφαντος
+Quickstep	Γοργό Βήμα
+The Thousandth Cut	Η Χιλιοστή Μαχαιριά
+The Empty Room	Το Άδειο Δωμάτιο
+Razorwind	Άνεμος-Ξυράφι
+Viperfang	Δόντι της Οχιάς
+Moonlit	Φεγγαρόλουστος
+Red Thread	Κόκκινο Νήμα
+Dancing Steel	Ατσάλι που Χορεύει
+Smokewalker	Περιπατητής του Καπνού
+The Silent Steps	Τα Σιωπηλά Βήματα
+The Second Face	Το Δεύτερο Πρόσωπο
+Plague Weaver	Υφαντής της Πανούκλας
+Soul Reaper	Θεριστής Ψυχών
+Gatekeeper	Θυροφύλακας
+Shadow Pact	Συμφωνία των Σκιών
+The Last Bargain	Το Τελευταίο Παζάρι
+The Undying Contract	Το Αθάνατο Συμβόλαιο
+Dreadcaller	Κήρυκας του Τρόμου
+Dirgebound	Δεμένος με Θρήνο
+Chainbound	Αλυσοδεμένος
+Skullsong	Τραγούδι του Κρανίου
+Circlewalker	Περιπατητής του Κύκλου
+Broodkeeper	Τροφός του Σμήνους
+The Closed Circle	Ο Κλειστός Κύκλος
+The Hungry Pit	Ο Πεινασμένος Λάκκος
+Whirlstorm	Στροβιλοθύελλα
+Mountainheart	Καρδιά του Βουνού
+Pit Fighter	Παλαιστής του Λάκκου
+Bloodrage	Μανία του Αίματος
+The Red Winter	Ο Κόκκινος Χειμώνας
+The Old Bear	Η Γριά Αρκούδα
+Warhowl	Ουρλιαχτό Πολέμου
+Treefeller	Ξυλοκόπος
+Webwalker	Περιπατητής του Ιστού
+Rockslider	Κυλιόβραχος
+Windborn	Γέννημα του Ανέμου
+Anchorhand	Χέρι της Άγκυρας
+The Avalanche	Η Χιονοστιβάδα
+The Long Storm	Η Μακριά Καταιγίδα
+Stormstring	Χορδή της Θύελλας
+Minelayer	Ναρκοθέτης
+Falconer	Γερακάρης
+Wayfarer	Οδοιπόρος
+The Black Arrow	Το Μαύρο Βέλος
+The Quiet Forest	Το Ήσυχο Δάσος
+Bramblebolt	Αγκάθινο Βέλος
+Gatecrasher	Πορθητής
+Longfall	Μακρινή Πτώση
+Powdermaker	Μπαρουτάς
+Nestbuilder	Χτίστης Φωλιών
+Wildwing	Άγριο Φτερό
+The Last Volley	Η Τελευταία Ομοβροντία
+The Iron Nest	Η Σιδερένια Φωλιά
+Bonecage	Κλουβί από Κόκαλα
+Mourner	Πενθών
+Gravelord	Άρχοντας των Τάφων
+Pale Shepherd	Χλωμός Βοσκός
+The Open Grave	Ο Ανοιχτός Τάφος
+The Long Sleep	Ο Μακρύς Ύπνος
+Bonechill	Ρίγος στα Κόκαλα
+Bonetower	Κοκαλόπυργος
+Gardener of Bones	Κηπουρός των Οστών
+Skullwarden	Φύλακας των Κρανίων
+Wailing	Θρήνος
+Giantraiser	Αυτός που Σηκώνει Γίγαντες
+The Crowded Grave	Ο Γεμάτος Τάφος
+The Drowned Choir	Η Πνιγμένη Χορωδία
+Dawnbringer	Αυτός που Φέρνει την Αυγή
+Sunforged	Σφυρηλατημένος στον Ήλιο
+Seraphic	Σεραφείμ
+Merciful	Ελεήμων
+The Judgement	Η Κρίση
+The Eternal Light	Το Αιώνιο Φως
+Sunspear	Ηλιόδορατο
+Heavenfall	Πτώση του Ουρανού
+Hammerstorm	Θύελλα των Σφυριών
+Giantforge	Σιδηρουργός Γιγάντων
+Lightwall	Τείχος του Φωτός
+Whitewing	Λευκή Φτερούγα
+The First Dawn	Η Πρώτη Αυγή
+The Open Wings	Οι Ανοιχτές Φτερούγες
+Put your left thumb anywhere to move. Your skills attack by themselves.	Βάλε τον αριστερό αντίχειρα όπου θέλεις για να κινηθείς. Οι ικανότητές σου χτυπούν μόνες τους.
+Put your right thumb anywhere to move. Your skills attack by themselves.	Βάλε τον δεξή αντίχειρα όπου θέλεις για να κινηθείς. Οι ικανότητές σου χτυπούν μόνες τους.
+Tap the right side to dash through danger. Nothing can hurt you while you dash.	Πάτα τη δεξιά πλευρά για ελιγμό μέσα από τον κίνδυνο. Όσο κάνεις ελιγμό, τίποτα δεν σε πληγώνει.
+Tap the left side to dash through danger. Nothing can hurt you while you dash.	Πάτα την αριστερή πλευρά για ελιγμό μέσα από τον κίνδυνο. Όσο κάνεις ελιγμό, τίποτα δεν σε πληγώνει.
+Raise both skills of a pair to level # and they fuse. The pause button shows the pairs.	Ανέβασε και τις δύο ικανότητες ενός ζευγαριού στο επίπεδο # και θα ενωθούν. Το κουμπί της παύσης δείχνει τα ζευγάρια.
+Move with W A S D or the left stick. Your skills attack by themselves.	Κινήσου με W A S D ή με τον αριστερό μοχλό. Οι ικανότητές σου χτυπούν μόνες τους.
+Space bar or A on a gamepad: dash through danger. Nothing can hurt you while you dash.	Space ή A στο χειριστήριο: ελιγμός μέσα από τον κίνδυνο. Όσο κάνεις ελιγμό, τίποτα δεν σε πληγώνει.
+Pick up the gems. They bring new levels, and every level lets you choose a card.	Μάζευε τα πετράδια. Φέρνουν νέα επίπεδα, και σε κάθε επίπεδο διαλέγεις μια κάρτα.
+The golden arrow leads to an event. Finish it for souls and healing.	Το χρυσό βέλος δείχνει μια αποστολή. Τελείωσέ την για ψυχές και ζωή.
+Raise both skills of a pair to level # and they fuse. Pause with Escape to see the pairs.	Ανέβασε και τις δύο ικανότητες ενός ζευγαριού στο επίπεδο # και θα ενωθούν. Πάτα Escape για να δεις τα ζευγάρια.
+A mini-boss carries a chest with a relic. His red marks on the ground show where he will strike.	Κάθε mini-boss κουβαλά ένα σεντούκι με κειμήλιο. Τα κόκκινα σημάδια στο έδαφος δείχνουν πού θα χτυπήσει.
+The chest is yours. You choose one of three relics, and it lasts for this run.	Το σεντούκι είναι δικό σου. Διαλέγεις ένα από τρία κειμήλια, και κρατάει για αυτή τη νύχτα.
+You found gear! It is yours forever. Look at it under Gear in the main menu.	Βρήκες εξοπλισμό! Είναι δικός σου για πάντα. Δες τον στο αρχικό μενού, στον Εξοπλισμό.
+A magnet! Touch it and every orb on the map flies to you. It is rare, so let the orbs pile up first.	Μαγνήτης! Άγγιξέ τον και κάθε πετράδι του χάρτη έρχεται σε σένα. Είναι σπάνιος, οπότε άφησε πρώτα να μαζευτούν πολλά.
+Offline. Your progress will be saved when the connection is back.	Χωρίς σύνδεση. Η πρόοδός σου θα αποθηκευτεί μόλις επιστρέψει το ίντερνετ.
+Saving	Αποθήκευση
+Loaded the newer progress of your account	Φορτώθηκε η πιο νέα πρόοδος του λογαριασμού σου
+User names have # to # letters (a to z), digits or _	Το όνομα χρήστη έχει # έως # λατινικά γράμματα (a έως z), αριθμούς ή _
+Use a password of at least # characters	Βάλε κωδικό με τουλάχιστον # χαρακτήρες
+The two passwords are not the same	Οι δύο κωδικοί δεν είναι ίδιοι
+Creating your account	Δημιουργία του λογαριασμού σου
+That user name is taken. Try another, or sign in.	Αυτό το όνομα υπάρχει ήδη. Δοκίμασε άλλο ή συνδέσου.
+Signing in	Σύνδεση
+There is no account with that name	Δεν υπάρχει λογαριασμός με αυτό το όνομα
+Wrong password	Λάθος κωδικός
+The recovery key has # letters and digits	Το κλειδί ανάκτησης έχει # γράμματα και αριθμούς
+Checking the recovery key	Έλεγχος του κλειδιού ανάκτησης
+That recovery key doesn't belong to this account	Αυτό το κλειδί ανάκτησης δεν ανήκει σε αυτόν τον λογαριασμό
+Your progress is here	Η πρόοδός σου είναι εδώ
+Loaded the progress of your account	Φορτώθηκε η πρόοδος του λογαριασμού σου
+Deleting your account	Διαγραφή του λογαριασμού σου
+Your account and its cloud save are deleted. The progress on this {a} stays.	Ο λογαριασμός σου και η αποθήκευσή του διαγράφηκαν. Η πρόοδος σε αυτή τη συσκευή μένει.
+Player	Παίκτης
+The code has four letters	Ο κωδικός έχει τέσσερα γράμματα
+Together until dawn	Μαζί μέχρι την αυγή
+You were away for too long	Έλειψες πάρα πολλή ώρα
+They come from all sides	Έρχονται από παντού
+The ground opens	Η γη ανοίγει
+No way out	Καμία διέξοδος
+The night thickens	Η νύχτα πυκνώνει
+They smell the dawn	Μυρίζονται την αυγή
+Break through the ring	Σπάσε τον κλοιό
+Watch the marks on the ground, and dash	Πρόσεχε τα σημάδια στο έδαφος και κάνε ελιγμό
+The old shrine	Το παλιό προσκυνητάρι
+A cursed chest	Ένα καταραμένο σεντούκι
+A grave robber	Ένας τυμβωρύχος
+The dead lanterns	Τα σβηστά φανάρια
+A dark ritual	Μια σκοτεινή τελετή
+A trapped soul	Μια παγιδευμένη ψυχή
+Stand in the circle until it wakes	Μείνε στον κύκλο μέχρι να ξυπνήσει
+Open it, then survive the ambush	Άνοιξέ το και άντεξε την ενέδρα
+Catch him before he gets away	Πιάσε τον πριν ξεφύγει
+Light all four lanterns	Άναψε και τα τέσσερα φανάρια
+Break it: defeat all three mages	Σταμάτησέ την: νίκησε και τους τρεις μάγους
+Keep it safe until it is free	Προστάτεψέ την μέχρι να ελευθερωθεί
+He got away	Ξέφυγε
+The soul is lost	Η ψυχή χάθηκε
+The ritual is complete	Η τελετή ολοκληρώθηκε
+Too late	Πολύ αργά
+Something big climbs out	Κάτι μεγάλο βγαίνει από μέσα
+Events	Αποστολές
+Got him	Τον έπιασες
+Well done	Μπράβο
+It was a trap	Ήταν παγίδα
+Defeat them all to open it	Νίκησέ τους όλους για να ανοίξει
+It will not die quietly	Δεν θα πεθάνει ήσυχα
+The graves answer	Οι τάφοι απαντούν
+The cold bites deeper	Το κρύο δαγκώνει πιο βαθιά
+The forge roars	Το σιδηρουργείο βρυχάται
+He turns the page	Γυρίζει σελίδα
+Two lines at once	Δύο στίχοι μαζί
+Class begins	Αρχίζει το μάθημα
+The armour wakes	Η πανοπλία ξυπνά
+It runs faster for a while	Για λίγο τρέχει πιο γρήγορα
+Lava	Λάβα
+Path	Δρόμος
+Fusion	Ένωση
+Level	Επίπεδο
+New	Νέο
+Burning champion	Φλεγόμενος πρωταθλητής
+The last seal breaks	Σπάει η τελευταία σφραγίδα
+The grave opens	Ο τάφος ανοίγει
+He will not let the night end	Δεν θα αφήσει τη νύχτα να τελειώσει
+The Winter King's cold	Το κρύο του Βασιλιά του Χειμώνα
+The Forge Lord's fire	Η φωτιά του Άρχοντα του Σιδηρουργείου
+The unfinished spell	Το ατέλειωτο ξόρκι
+He learned it from his pupil	Την έμαθε από τον μαθητή του
+The ground burns	Το έδαφος καίγεται
+He says the last words	Λέει τα τελευταία λόγια
+The Runaway has put the page down	Ο Φυγάς άφησε κάτω τη σελίδα
++# souls	+# ψυχές
+The First Mage is at rest	Ο Πρώτος Μάγος αναπαύτηκε
++# souls for the {a}	+# ψυχές. Ήρωας: {a}
+New Common item	Νέο κοινό αντικείμενο
+New Rare item	Νέο σπάνιο αντικείμενο
+New Epic item	Νέο επικό αντικείμενο
+New Legendary item	Νέο θρυλικό αντικείμενο
++# Gravedust	+# Σκόνη Τάφου
+From items you owned already	Από αντικείμενα που είχες ήδη
+{a}: survive fifteen minutes	{a}: άντεξε δεκαπέντε λεπτά
+Survive fifteen minutes	Άντεξε δεκαπέντε λεπτά
+A: choose    B: back    LB and RB: other hero	A: επιλογή    B: πίσω    LB και RB: άλλος ήρωας
+A: choose    LB and RB: other hero	A: επιλογή    LB και RB: άλλος ήρωας
+Saving your progress	Η πρόοδός σου αποθηκεύεται
+Version {a}	Έκδοση {a}
+Settings	Ρυθμίσεις
+Quit	Έξοδος
+Daily run	Νύχτα της ημέρας
+Collection	Συλλογή
+Account	Λογαριασμός
+Gear	Εξοπλισμός
+Upgrades	Αναβαθμίσεις
+Achievements #/#	Επιτεύγματα #/#
+Longest night {a}, wins #	Μεγαλύτερη νύχτα {a}, νίκες #
+Longest night {a}, wins #, Abyss #	Μεγαλύτερη νύχτα {a}, νίκες #, Άβυσσος #
+Mastery #	Μαεστρία #
+Colours	Χρώματα
+Strength	Δύναμη
+Dash	Ελιγμός
+Own skills	Δικές του ικανότητες
+More {a} gear here	Εδώ πέφτουν πιο συχνά: {a}
+More {a} gear here. Win to open a new map	Εδώ: {a}. Νίκησε για νέο χάρτη
+Difficulty: win to open {a}	Δυσκολία. Επόμενη με νίκη: {a}
+Difficulty	Δυσκολία
+{a}, souls x#	{a}, ψυχές x#
+Charm: {a}	Γούρι: {a}
+Play	Παίξε
+Enter	Enter
+With friends	Με φίλους
+Win once to unlock	Ξεκλειδώνει με μία νίκη
+At level # you choose a path	Στο επίπεδο # διαλέγεις δρόμο
+Bought with souls and kept forever, for every hero.	Αγοράζονται με ψυχές και μένουν για πάντα, για όλους τους ήρωες.
+Back	Πίσω
+Take back	Πάρ' τες πίσω
+Take back #	Πάρε πίσω #
+Complete	Πλήρες
+Charms: carry one into the night. Achievements unlock them.	Γούρια: πάρε ένα μαζί σου στη νύχτα. Ξεκλειδώνουν με επιτεύγματα.
+Carried	Το κρατάς
+Click to carry	Πάτα για να το πάρεις
+Locked	Κλειδωμένο
+Achievements	Επιτεύγματα
+# of # done. They pay souls once, and some hold a charm.	Έγιναν # από #. Δίνουν ψυχές μία φορά, και μερικά κρύβουν ένα γούρι.
+# souls	# ψυχές
+Level #	Επίπεδο #
+# defeated	# νικημένοι
+Fused	Ενωμένη
+Choose a path	Διάλεξε δρόμο
+Choose a relic	Διάλεξε κειμήλιο
+Shrine blessing	Ευλογία του προσκυνηταρίου
+Reroll (# left), R	Άλλες κάρτες (μένουν #), R
+Reroll (# left)	Άλλες κάρτες (μένουν #)
+Menu	Μενού
+Paused	Παύση
+Continue	Συνέχεια
+Leave	Αποχώρηση
+Give up	Παράτησέ το
+The night goes on meanwhile. If you leave, it ends for everyone.	Η νύχτα συνεχίζεται. Αν φύγεις, τελειώνει για όλους.
+The night goes on meanwhile. You keep the souls you have found.	Η νύχτα συνεχίζεται. Κρατάς τις ψυχές που βρήκες.
+You keep the souls you have found	Κρατάς τις ψυχές που βρήκες
+Relics	Κειμήλια
+Your skills	Οι ικανότητές σου
+{a} ({b})	{a} ({b})
+{a}, level #	{a}, επίπεδο #
+Needs {a} and {b}, both level #	Χρειάζεται: {a} και {b}, στο επίπεδο #
+Your talents	Τα ταλέντα σου
+{a}, rank #	{a}, βαθμός #
+The sun comes up	Ο ήλιος ανατέλλει
+You saw the dawn	Είδες την αυγή
+He would not let the night end	Δεν άφησε τη νύχτα να τελειώσει
+You have all fallen	Πέσατε όλοι
+The night was cut short	Η νύχτα διακόπηκε
+You have fallen	Έπεσες
+{a}, level #, {b}, {c}. {d}	{a}, επίπεδο #, {b}, {c}. {d}
+daily run, {a}	νύχτα της ημέρας, {a}
+{a} is defeated.	Νικήθηκε: {a}.
+You fell to {a}.	Σε νίκησε: {a}.
+You lasted {a}.	Άντεξες {a}.
+Where your damage came from	Από πού ήρθε η ζημιά σου
+What you bring home	Τι φέρνεις πίσω
+# defeated, # events	# νικημένοι, # αποστολές
+# defeated, # event	# νικημένοι, # αποστολή
+and # more	και # ακόμα
+Spend your souls on upgrades in the menu. Each one makes the next night a little easier.	Ξόδεψε τις ψυχές σου σε αναβαθμίσεις στο μενού. Κάθε μία κάνει την επόμενη νύχτα λίγο πιο εύκολη.
+Back to your friends	Πίσω στους φίλους σου
+Play with friends	Παίξε με φίλους
+Main menu	Αρχικό μενού
+Play again	Παίξε ξανά
+Low	Χαμηλά
+Medium	Μεσαία
+High	Υψηλά
+Music	Μουσική
+Sounds	Ήχοι
+Graphics	Γραφικά
+Full screen	Πλήρης οθόνη
+On	Ναι
+Off	Όχι
+Damage numbers	Αριθμοί ζημιάς
+Screen shake	Τράνταγμα οθόνης
+Tips for new players	Συμβουλές για νέους παίκτες
+Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, all CC0.	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, όλα CC0.
+Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, all CC0.   Version {a}	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, όλα CC0.   Έκδοση {a}
+Two to four players share one night, on computers and phones together.	Δύο έως τέσσερις παίκτες στην ίδια νύχτα, από υπολογιστές και κινητά μαζί.
+Your name	Το όνομά σου
+Open a game	Άνοιξε παιχνίδι
+You choose the map and the difficulty. Your friends join with a code of four letters.	Εσύ διαλέγεις χάρτη και δυσκολία. Οι φίλοι σου μπαίνουν με κωδικό τεσσάρων γραμμάτων.
+Type your name first	Γράψε πρώτα το όνομά σου
+Join a friend	Μπες σε φίλο
+Type the code that your friend sees.	Γράψε τον κωδικό που βλέπει ο φίλος σου.
+Join	Μπες
+You keep the souls, items and mastery you earn. A new map or difficulty opens only for players who had come that far.	Κρατάς τις ψυχές, τα αντικείμενα και τη μαεστρία που κερδίζεις. Νέος χάρτης ή δυσκολία ανοίγει μόνο σε όποιον είχε φτάσει ως εκεί.
+Opening a game	Ανοίγει παιχνίδι
+Looking for the game {a}	Ψάχνω το παιχνίδι {a}
+The code for your friends	Ο κωδικός για τους φίλους σου
+Free place	Ελεύθερη θέση
+Host	Οικοδεσπότης
+Ready	Έτοιμος
+Not ready yet	Όχι έτοιμος ακόμα
+Start	Ξεκίνα
+Tell your friends the code. You need at least one of them.	Πες τον κωδικό στους φίλους σου. Χρειάζεται τουλάχιστον ένας.
+Everyone is ready	Όλοι είναι έτοιμοι
+Waiting until everyone is ready	Περιμένουμε να ετοιμαστούν όλοι
+Not yet	Όχι ακόμα
+I am ready	Είμαι έτοιμος
+Waiting for the host to start	Περιμένουμε τον οικοδεσπότη να ξεκινήσει
+Choose your hero and say when you are ready	Διάλεξε ήρωα και πες μας όταν είσαι έτοιμος
+Orbs count for everyone. A fallen friend stands up again when you stay close.	Τα πετράδια μετρούν για όλους. Ένας πεσμένος φίλος σηκώνεται αν μείνεις κοντά του.
+Away	Λείπει
+Down	Έπεσε
+Getting up	Σηκώνεται
+Stand here to help	Μείνε εδώ για να βοηθήσεις
+You are down	Έπεσες
+A friend is helping you up	Ένας φίλος σε σηκώνει
+A friend can bring you back by standing next to you	Ένας φίλος μπορεί να σε σηκώσει αν σταθεί δίπλα σου
+{a} are choosing	Διαλέγουν: {a}
+{a} is choosing	Διαλέγει: {a}
+{a} and {b}	{a} και {b}
+Waiting for the connection	Περιμένουμε τη σύνδεση
+# of # items found	Βρήκες # από # αντικείμενα
+Other heroes	Άλλοι ήρωες
+Gravedust	Σκόνη Τάφου
+Worn	Το φοράς
+{a}, level # of #	{a}, επίπεδο # από #
+{a}, not found yet	{a}, δεν το βρήκες ακόμα
+At level #: {a}	Στο επίπεδο #: {a}
+# random bonus	# τυχαίο μπόνους
+# random bonuses	# τυχαία μπόνους
+Bosses drop two items, mini-bosses one, and cursed chests sometimes one, always for the hero you play.	Τα boss αφήνουν δύο αντικείμενα, τα mini-boss ένα, και τα καταραμένα σεντούκια μερικές φορές ένα, πάντα για τον ήρωα που παίζεις.
+Bosses drop two items, mini-bosses one, and cursed chests sometimes one, always for the hero you play. A Legendary is certain after # boss wins without one.	Τα boss αφήνουν δύο αντικείμενα, τα mini-boss ένα, και τα καταραμένα σεντούκια μερικές φορές ένα, πάντα για τον ήρωα που παίζεις. Μετά από # νίκες χωρίς Θρυλικό, το επόμενο είναι σίγουρο.
+Take off	Βγάλ' το
+Wear	Φόρα το
+Now: {a}	Τώρα: {a}
+New: {a}	Νέο: {a}
+Keep	Κράτα το
+Take	Πάρ' το
+Reroll: {a}	Αλλαγή: {a}
+Level #: {a}	Επίπεδο #: {a}
+# level	# επίπεδο
+# levels	# επίπεδα
+{a}: # souls	{a}: # ψυχές
+Highest level	Μέγιστο επίπεδο
+No set	Κανένα σετ
+Epic and Legendary items belong to sets. Wear several of the same set for its bonuses.	Τα Επικά και τα Θρυλικά αντικείμενα ανήκουν σε σετ. Φόρα πολλά από το ίδιο σετ για τα μπόνους του.
+# of # found, # worn	Βρήκες # από #, φοράς #
+# of # found	Βρήκες # από #
+# pieces: {a}	# κομμάτια: {a}
+# pieces	# κομμάτια
+With one Legendary piece	Με ένα Θρυλικό κομμάτι
+Every map, better chances on higher difficulties	Σε κάθε χάρτη, πιο συχνά στις μεγάλες δυσκολίες
+Drops more often in {a}	Πέφτει πιο συχνά εδώ: {a}
+Drops on every map	Πέφτει σε κάθε χάρτη
+Saved gear	Σετ που φύλαξες
+Three setups. Switch with one click.	Τρεις συνδυασμοί. Αλλάζεις με ένα κλικ.
+Three setups to switch	Τρεις συνδυασμοί για αλλαγή
+Damage	Ζημιά
+Attack speed	Ταχύτητα επίθεσης
+Critical chance	Πιθανότητα κρίσιμου
+Critical damage	Ζημιά κρίσιμου
+Health	Ζωή
+Damage taken	Ζημιά που δέχεσαι
+Area	Εύρος
+Speed	Ταχύτητα
+Dash wait	Αναμονή ελιγμού
+Healing a second	Ζωή το δευτερόλεπτο
+Life drain	Ρούφηγμα ζωής
+Lasting effects	Διάρκεια επιδράσεων
+Experience	Εμπειρία
+If you wear this	Αν το φορέσεις
+Owned already: +# Gravedust	Το έχεις ήδη: +# Σκόνη Τάφου
+Hide	Κρύψε
+Show	Δείξε
+Without an account your progress is only on this computer. With one it is also kept on our server, so you can play on another computer or get it back after a reinstall.	Χωρίς λογαριασμό η πρόοδός σου είναι μόνο σε αυτόν τον υπολογιστή. Με λογαριασμό μένει και στον διακομιστή μας: παίζεις και σε άλλον υπολογιστή ή τη βρίσκεις ξανά μετά από νέα εγκατάσταση.
+Without an account your progress is only on this phone. With one it is also kept on our server, and you can go on where you left off on your computer.	Χωρίς λογαριασμό η πρόοδός σου είναι μόνο σε αυτό το κινητό. Με λογαριασμό μένει και στον διακομιστή μας, και συνεχίζεις από εκεί που σταμάτησες στον υπολογιστή σου.
+Create account	Νέος λογαριασμός
+Sign in	Σύνδεση
+Forgot my password	Ξέχασα τον κωδικό
+No email needed. Nobody but you can read your save.	Δεν χρειάζεται email. Κανείς άλλος δεν μπορεί να διαβάσει την πρόοδό σου.
+User name, # to # letters or digits	Όνομα χρήστη, # έως # λατινικά γράμματα ή αριθμοί
+Password, at least # characters	Κωδικός, τουλάχιστον # χαρακτήρες
+The same password again	Ο ίδιος κωδικός ξανά
+I have an account	Έχω λογαριασμό
+User name	Όνομα χρήστη
+Password	Κωδικός
+The recovery key was shown once, when you created the account.	Το κλειδί ανάκτησης εμφανίστηκε μία φορά, όταν έφτιαξες τον λογαριασμό.
+Recovery key	Κλειδί ανάκτησης
+New password	Νέος κωδικός
+The new password again	Ο νέος κωδικός ξανά
+Set the new password	Αλλαγή κωδικού
+Your account is ready and your progress is saved. Write down this recovery key. It is the only way back in if you forget your password, and it is not shown again.	Ο λογαριασμός σου είναι έτοιμος και η πρόοδός σου αποθηκεύτηκε. Σημείωσε αυτό το κλειδί ανάκτησης. Αν ξεχάσεις τον κωδικό σου, είναι ο μόνος τρόπος να ξαναμπείς, και δεν θα το ξαναδείς.
+Copy the key	Αντιγραφή κλειδιού
+Copied. Paste it somewhere safe.	Αντιγράφηκε. Βάλ' το κάπου ασφαλώς.
+I have written it down	Το σημείωσα
+I wrote it down	Το σημείωσα
+Your account and this computer have different progress. Which one do you want to keep? The other one is replaced.	Ο λογαριασμός σου και αυτός ο υπολογιστής έχουν διαφορετική πρόοδο. Ποια θέλεις να κρατήσεις; Η άλλη θα αντικατασταθεί.
+Your account and this phone have different progress. Which one do you want to keep? The other one is replaced.	Ο λογαριασμός σου και αυτό το κινητό έχουν διαφορετική πρόοδο. Ποια θέλεις να κρατήσεις; Η άλλη θα αντικατασταθεί.
+Your account	Ο λογαριασμός σου
+This computer	Αυτός ο υπολογιστής
+This phone	Αυτό το κινητό
+Saved {a}	Αποθηκεύτηκε {a}
+Played here	Παίχτηκε εδώ
+# items found	# αντικείμενα
+# wins	# νίκες
+# win	# νίκη
+Use this one	Αυτή θέλω
+Keep this one	Αυτή κρατάω
+Signed in as {a}	Συνδεδεμένος: {a}
+Last saved {a}. This happens by itself after every run and when you close the game.	Τελευταία αποθήκευση: {a}. Γίνεται μόνη της μετά από κάθε νύχτα και όταν κλείνεις το παιχνίδι.
+Last saved {a}. This happens by itself after every run.	Τελευταία αποθήκευση: {a}. Γίνεται μόνη της μετά από κάθε νύχτα.
+Not saved yet	Δεν αποθηκεύτηκε ακόμα
+Save now	Αποθήκευση τώρα
+Sign out	Αποσύνδεση
+Delete account	Διαγραφή λογαριασμού
+Delete the account {a} and its cloud save? This can't be undone. The progress on this computer stays.	Να διαγραφεί ο λογαριασμός {a} μαζί με την αποθήκευσή του; Δεν αναιρείται. Η πρόοδος σε αυτόν τον υπολογιστή μένει.
+Delete the account {a} and its cloud save? This can't be undone. The progress on this phone stays.	Να διαγραφεί ο λογαριασμός {a} μαζί με την αποθήκευσή του; Δεν αναιρείται. Η πρόοδος σε αυτό το κινητό μένει.
+Keep my account	Κράτα τον λογαριασμό
+Delete it	Διαγραφή
+Type with the keyboard here	Γράψε εδώ με το πληκτρολόγιο
+Tap to type	Πάτα για να γράψεις
+today at {a}	σήμερα στις {a}
+The same run for everyone in the world, new every day. You have one try, with borrowed gear.	Η ίδια νύχτα για όλο τον κόσμο, καινούρια κάθε μέρα. Έχεις μία προσπάθεια, με δανεικό εξοπλισμό.
+Borrowed gear: all # pieces of {a}, level #	Δανεικός εξοπλισμός: και τα # κομμάτια του σετ «{a}», επίπεδο #
+Borrowed gear: all of {a}, level #	Δανεικός εξοπλισμός: όλο το σετ «{a}», επίπεδο #
+You start with these relics	Ξεκινάς με αυτά τα κειμήλια
+Reward for a win: # souls	Για νίκη: # ψυχές
+A win pays # souls	Μια νίκη δίνει # ψυχές
+Less if you fall, but always something. You also keep the souls and items you find, for this hero.	Λιγότερες αν πέσεις, αλλά πάντα κάτι. Κρατάς και τις ψυχές και τα αντικείμενα που βρίσκεις, για αυτόν τον ήρωα.
+Less if you fall. You keep the souls and items you find.	Λιγότερες αν πέσεις. Κρατάς τις ψυχές και τα αντικείμενα που βρίσκεις.
+Play tomorrow too: every day in a row adds #%, up to double	Παίξε και αύριο: κάθε μέρα στη σειρά δίνει +#%, έως τα διπλά
+Every day in a row adds #%, up to double	Κάθε μέρα στη σειρά δίνει +#%, έως τα διπλά
+Day # in a row: +#%	Μέρα # στη σειρά: +#%
+Won today: +# souls	Κέρδισες σήμερα: +# ψυχές
+Done for today: +# souls	Τέλος για σήμερα: +# ψυχές
+Today's try is used	Έπαιξες τη σημερινή προσπάθεια
+The next run comes in # h # min	Η επόμενη έρχεται σε # ώρ. # λεπ.
+One try. A new run comes in # h # min	Μία προσπάθεια. Νέα νύχτα σε # ώρ. # λεπ.
+One try. New run in # h # min	Μία προσπάθεια. Νέα σε # ώρ. # λεπ.
+Enemies	Εχθροί
+Sets	Σετ
+Records	Ρεκόρ
+Story	Ιστορία
+# of # met, # defeated	Συνάντησες # από #, νίκησες #
+Not met yet	Άγνωστος ακόμα
+Mini-boss	Mini-boss
+Boss	Boss
+# defeated, mini-boss	# νικημένοι, mini-boss
+# defeated, boss	# νικημένοι, boss
+# of # chapters. Click one to read it again.	# από # κεφάλαια. Πάτα ένα για να το ξαναδείς.
+# of # used. Mini-bosses bring them at # and # minutes.	Χρησιμοποίησες # από #. Τα φέρνουν τα mini-boss στα # και στα # λεπτά.
+Not used yet	Άγνωστο ακόμα
+# of #	# από #
+# runs, # wins	# νύχτες, # νίκες
+Runs	Νύχτες
+Wins	Νίκες
+Hardest win	Πιο δύσκολη νίκη
+Longest night	Μεγαλύτερη νύχτα
+Longest	Μεγαλύτερη
+Most defeated	Περισσότεροι νικημένοι
+Most killed	Περισσότεροι
+All defeated	Όλοι οι νικημένοι
+Top level	Ανώτερο επίπεδο
+Most souls	Περισσότερες ψυχές
+Update	Ενημέρωση
+Win here to open a new map	Νίκησε εδώ για να ανοίξει νέος χάρτης
+Win to open {a}	Με νίκη ανοίγει: {a}
+Charms: carry one into the night	Γούρια: πάρε ένα μαζί σου στη νύχτα
+{a}, carried	{a}, το κρατάς
+Bosses drop two items, mini-bosses one, always for the hero you play.	Τα boss αφήνουν δύο αντικείμενα, τα mini-boss ένα, πάντα για τον ήρωα που παίζεις.
++# level	+# επίπεδο
++# levels	+# επίπεδα
+All # pieces	Και τα # κομμάτια
+All # pieces: {a}	Και τα # κομμάτια: {a}
+Boosts {a}	Ενισχύει: {a}
+# pieces and a Legendary	# κομμάτια και ένα Θρυλικό
+Frame rate	Ρυθμός καρέ
+Dash button	Κουμπί ελιγμού
+Left	Αριστερά
+Right	Δεξιά
+Vibration	Δόνηση
+# fps	# fps
+# fps, saves battery	# fps, λιγότερη μπαταρία
+Moonlight	Φεγγαρόφωτο
+Frost	Παγωνιά
+Embers	Χόβολη
+Rose	Ροδί
+Venom	Δηλητήριο
+Copper	Χαλκός
+Starlight	Αστροφεγγιά
+Ghost	Φάντασμα
+{a} weapon	{a} (όπλο)
+{a} colours	{a} (χρώματα)
+{a} mastery #	{a}: μαεστρία #
++#% damage and health	+#% ζημιά και ζωή
+The highest level	Το μέγιστο επίπεδο
+# of # points to level #	# από # πόντους για το επίπεδο #
+Weapon looks	Όψεις όπλου
+From the gear	Του εξοπλισμού
+Every run with the {a} brings points: ten a minute, a hundred for a win, and more on harder nights. Each level adds #% damage and health for this hero.	Κάθε νύχτα με αυτόν τον ήρωα φέρνει πόντους: δέκα το λεπτό, εκατό για μια νίκη και περισσότερους στις δύσκολες νύχτες. Κάθε επίπεδο του δίνει #% ζημιά και ζωή.
+First colours	Πρώτα χρώματα
+Dusk	Σούρουπο
+Verdant	Πρασινάδα
+Royal	Βασιλικό
+Win once with this hero	Νίκησε μία φορά με αυτόν τον ήρωα
+Win three times with this hero	Νίκησε τρεις φορές με αυτόν τον ήρωα
+Win on Cruel with this hero	Νίκησε στη δυσκολία Σκληρή με αυτόν τον ήρωα
+Daily run won	Κέρδισες τη νύχτα της ημέρας
+Daily run done	Τέλος η νύχτα της ημέρας
++# souls. Come back tomorrow for the next one	+# ψυχές. Έλα πάλι αύριο για την επόμενη
+New colours: {a}	Νέα χρώματα: {a}
+For the {a}, in the menu	Στο μενού. Ήρωας: {a}
+New hero: the Necromancer	Νέος ήρωας: ο Νεκρομάντης
+New map: {a}	Νέος χάρτης: {a}
+Deeper: {a}	Πιο βαθιά: {a}
+New difficulty: {a}	Νέα δυσκολία: {a}
+On {a}. # times the souls	{a}. Ψυχές x#
+Achievement: {a}	Επίτευγμα: {a}
++# souls and the charm {a}	+# ψυχές και το γούρι: {a}
+Gear and relics	Εξοπλισμός και κειμήλια
+The contract holds	Το συμβόλαιο ισχύει
+Your demon died for you	Ο δαίμονάς σου πέθανε για σένα
+Not today	Όχι σήμερα
+You rise again	Σηκώνεσαι ξανά
+Relic, for this run	Κειμήλιο, για αυτή τη νύχτα
+They come in pairs down here	Εδώ κάτω έρχονται ανά δύο
+He carries a relic	Κουβαλά ένα κειμήλιο
+{a} is down	Έπεσε: {a}
+Take the chest	Πάρε το σεντούκι
+The game was closed	Το παιχνίδι έκλεισε
+Can't reach the server. Check your internet.	Δεν βρίσκω τον διακομιστή. Έλεγξε το ίντερνετ.
+There is no game with the code {a}	Δεν υπάρχει παιχνίδι με κωδικό {a}
+The other player doesn't answer	Ο άλλος παίκτης δεν απαντά
+The connection to the other player is lost	Χάθηκε η σύνδεση με τον άλλον παίκτη
+You both need the same version of the game. Yours is {a}, his is {b}.	Χρειάζεστε την ίδια έκδοση του παιχνιδιού. Η δική σου είναι {a}, η δική του {b}.
+That night has already begun	Αυτή η νύχτα έχει ήδη αρχίσει
+That game is full	Αυτό το παιχνίδι είναι γεμάτο
+{a} has left	{a}: αποχώρησε
+{a} has lost the connection	{a}: έχασε τη σύνδεση
+{a} is back	{a}: επέστρεψε
+Nothing can hurt an absent hero	Τίποτα δεν πληγώνει έναν ήρωα που λείπει
+The host has closed the game	Ο οικοδεσπότης έκλεισε το παιχνίδι
+Exploding cultists	Πιστοί που σκάνε
+A friend can bring you back	Ένας φίλος μπορεί να σε σηκώσει
+Poison	Δηλητήριο
+Leap	Άλμα
+Blink fire	Φωτιά του άλματος
+Grave Swap	Αλλαγή Τάφου
+Magnet	Μαγνήτης
+Every orb flies to you	Κάθε πετράδι έρχεται σε σένα
+Fusion: {a} + {b}	Ένωση: {a} + {b}
+Level # to #	Επίπεδο # σε #
+New skill	Νέα ικανότητα
+Counts twice	Μετράει διπλά
+Talent, rank #	Ταλέντο, βαθμός #
+Rest	Ξεκούραση
+Everything learned	Τα έμαθες όλα
+Heal # health	Γιατρεύει # ζωή
+Pocket the souls	Βάλε τις ψυχές στην τσέπη
+Demon	Δαίμονας
+Raised skeletons	Σκελετοί που σήκωσες
+The seal of bones	Η σφραγίδα των οστών
+The seal of ice	Η σφραγίδα του πάγου
+The seal of fire	Η σφραγίδα της φωτιάς
+The open grave	Ο ανοιχτός τάφος
+The first dawn	Η πρώτη αυγή
+The fourth pupil	Ο τέταρτος μαθητής
+The first page	Η πρώτη σελίδα
+Win on The Old Graveyard	Νίκησε στο Παλιό Νεκροταφείο
+Win on Frosthollow Village	Νίκησε στο Χωριό της Παγωνιάς
+Win on The Ember Forge	Νίκησε στο Σιδηρουργείο της Χόβολης
+Win Abyss # on The Old Graveyard	Νίκησε την Άβυσσο # στο Παλιό Νεκροταφείο
+Win Abyss # in Frosthollow Village	Νίκησε την Άβυσσο # στο Χωριό της Παγωνιάς
+Win Abyss # in The Ember Forge	Νίκησε την Άβυσσο # στο Σιδηρουργείο της Χόβολης
+Break all three seals	Σπάσε και τις τρεις σφραγίδες
+Defeat the First Mage	Νίκησε τον Πρώτο Μάγο
+Win on The First Mage's Tower	Νίκησε στον Πύργο του Πρώτου Μάγου
+Free the First Mage, then win on The First Mage's Tower	Ελευθέρωσε τον Πρώτο Μάγο και μετά νίκησε στον Πύργο του
+Long ago the First Mage lost everyone he loved. So he began one great spell that would end death itself.	Πριν από πολλά χρόνια ο Πρώτος Μάγος έχασε όλους όσους αγαπούσε. Τότε άρχισε ένα μεγάλο ξόρκι που θα έβαζε τέλος στον ίδιο τον θάνατο.
+He died before he could say its last word. The spell never stopped, and now the dead rise from their graves every night.	Πέθανε πριν προλάβει να πει την τελευταία του λέξη. Το ξόρκι δεν σταμάτησε ποτέ, και τώρα οι νεκροί σηκώνονται από τους τάφους τους κάθε νύχτα.
+His three pupils closed his grave with three seals. They guard them still, afraid of what would come out. Until somebody ends the spell, the sun will not rise.	Οι τρεις μαθητές του έκλεισαν τον τάφο του με τρεις σφραγίδες. Τις φυλάνε ακόμα, γιατί φοβούνται αυτό που θα έβγαινε. Μέχρι να τελειώσει κάποιος το ξόρκι, ο ήλιος δεν θα ανατείλει.
+She was his first pupil. "I only call them so that he is not alone," she whispers. Then she points north, where the snow never melts.	Ήταν η πρώτη του μαθήτρια. «Τους καλώ μόνο για να μην είναι μόνος», ψιθυρίζει. Μετά δείχνει τον βορρά, εκεί που το χιόνι δεν λιώνει ποτέ.
+He froze a whole village so that nobody in it would ever grow old. "The seals must hold," he says. "He would not know us any more."	Πάγωσε ένα ολόκληρο χωριό για να μη γεράσει ποτέ κανείς εκεί. «Οι σφραγίδες πρέπει να αντέξουν», λέει. «Δεν θα μας γνώριζε πια.»
+He made the seals with his own hammer. "They break only in the deepest night. If you go down that far, finish what he began."	Έφτιαξε τις σφραγίδες με το δικό του σφυρί. «Σπάνε μόνο στην πιο βαθιά νύχτα. Αν κατέβεις τόσο χαμηλά, τελείωσε αυτό που άρχισε.»
+The seal of bones breaks	Η σφραγίδα των οστών σπάει
+Under the old graveyard a stone cracks from edge to edge. Something below it takes a long, slow breath.	Κάτω από το παλιό νεκροταφείο μια πέτρα ραγίζει από άκρη σε άκρη. Κάτι από κάτω της παίρνει μια μεγάλη, αργή ανάσα.
+The seal of ice breaks	Η σφραγίδα του πάγου σπάει
+The ice under the village splits with a sound like thunder. For one moment every candle in Frosthollow burns violet.	Ο πάγος κάτω από το χωριό σκίζεται με ήχο σαν βροντή. Για μια στιγμή κάθε κερί του χωριού καίει με μωβ φλόγα.
+The seal of fire breaks	Η σφραγίδα της φωτιάς σπάει
+The oldest fire in the forge goes out. In the dark, a voice begins to speak the words of an old spell.	Η πιο παλιά φωτιά του σιδηρουργείου σβήνει. Μέσα στο σκοτάδι μια φωνή αρχίζει να λέει τα λόγια ενός παλιού ξορκιού.
+The grave is open	Ο τάφος είναι ανοιχτός
+All three seals are broken, and the hat is gone from the gravestone. Go back to The Old Graveyard, at Abyss # or deeper. Behind the Grave Caller, he is waiting.	Και οι τρεις σφραγίδες έσπασαν, και το καπέλο λείπει από την ταφόπλακα. Γύρνα στο Παλιό Νεκροταφείο, στην Άβυσσο # ή πιο βαθιά. Πίσω από την Κράχτρα των Τάφων, εκείνος περιμένει.
+There was a fourth pupil, the youngest. He begged the others not to close the grave. Nobody listened, so he tore the first page out of the spell and ran.	Υπήρχε κι ένας τέταρτος μαθητής, ο πιο μικρός. Παρακάλεσε τους άλλους να μην κλείσουν τον τάφο. Κανείς δεν τον άκουσε. Τότε έσκισε την πρώτη σελίδα του ξορκιού και το έσκασε.
+He hid in his master's tower. Every night he reads the page aloud to bring him home. It only wakes the dead.	Κρύφτηκε στον πύργο του δασκάλου του. Κάθε νύχτα διαβάζει δυνατά τη σελίδα, για να τον φέρει πίσω. Μόνο τους νεκρούς ξυπνά.
+"You will not take it from me," he says. He opens his paper wings, and the Runaway is gone, with the page in his hand.	«Δεν θα μου την πάρεις», λέει. Ανοίγει τις χάρτινες φτερούγες του, και ο Φυγάς χάνεται με τη σελίδα στο χέρι.
+The First Mage is at rest, and the sun has come up over the whole land. Only over his tower it is still night.	Ο Πρώτος Μάγος αναπαύτηκε, και ο ήλιος ανέτειλε σε όλη τη χώρα. Μόνο πάνω από τον πύργο του είναι ακόμα νύχτα.
+"I found him," you say. "His last word was goodbye." The Runaway says nothing for a long time.	«Τον βρήκα», του λες. «Η τελευταία του λέξη ήταν αντίο.» Ο Φυγάς δεν μιλά για πολλή ώρα.
+Then he puts the page down. One after the other the ghosts close their books, and the morning comes to the tower too.	Μετά αφήνει κάτω τη σελίδα. Ένα ένα τα φαντάσματα κλείνουν τα βιβλία τους, και το πρωί έρχεται και στον πύργο.
+"I found his last word in my own book. It was goodbye. I have written it down, so that nobody has to look for it again."	«Βρήκα την τελευταία του λέξη στο δικό μου βιβλίο. Ήταν αντίο. Την έγραψα, για να μη χρειαστεί να την ψάξει ποτέ ξανά κανείς.»
+"I swore to stand guard until morning. I had stopped believing in it. Now I will sit down for a while and watch it come."	«Ορκίστηκα να φυλάω σκοπιά μέχρι το πρωί. Είχα πάψει να το πιστεύω. Τώρα θα καθίσω λίγο και θα το δω να έρχεται.»
+"I could have taken the hat. It would sell for more than a castle. I left it there. Do not tell anyone."	«Μπορούσα να πάρω το καπέλο. Αξίζει όσο ένα κάστρο. Το άφησα εκεί. Μην το πεις πουθενά.»
+"My demons asked what that light is. I told them it is called morning, and that they will have to get used to it."	«Οι δαίμονές μου ρώτησαν τι είναι αυτό το φως. Τους είπα πως το λένε πρωί, και πως θα πρέπει να το συνηθίσουν.»
+"Good fight. The best one. Now I am hungry, and somebody here must know how to make breakfast."	«Καλή μάχη. Η καλύτερη. Τώρα πεινάω, και κάποιος εδώ θα ξέρει να φτιάχνει πρωινό.»
+"The birds came back an hour before the sun did. My hawk heard them first. I just stood there and listened."	«Τα πουλιά γύρισαν μία ώρα πριν από τον ήλιο. Τα άκουσε πρώτα το γεράκι μου. Εγώ απλώς στάθηκα εκεί και άκουγα.»
+"I let them all lie down, every bone I ever woke. They were tired. I think I was too."	«Τα άφησα όλα να ξαπλώσουν, κάθε κόκαλο που ξύπνησα ποτέ. Ήταν κουρασμένα. Νομίζω πως ήμουν κι εγώ.»
+"I prayed for this light for so many years. When it came, I forgot every word, and just laughed."	«Τόσα χρόνια προσευχόμουν για αυτό το φως. Όταν ήρθε, ξέχασα κάθε λέξη και απλώς γέλασα.»
+The First Mage looks at his hands, as if he had just woken up. "I was so afraid of the end," he says. Then he speaks the last word, and lets go.	Ο Πρώτος Μάγος κοιτάζει τα χέρια του σαν να ξύπνησε μόλις τώρα. «Φοβόμουν τόσο πολύ το τέλος», λέει. Μετά λέει την τελευταία λέξη, και αφήνεται.
+All over the land the dead lie down and sleep. And then, for the first time in a hundred years, the sun comes up over the Spellgrave.	Σε όλη τη χώρα οι νεκροί ξαπλώνουν και κοιμούνται. Και τότε, για πρώτη φορά μετά από εκατό χρόνια, ο ήλιος ανατέλλει πάνω από τον τάφο του Μάγου.
+The last word	Η τελευταία λέξη
+A game by polemarxos	Ένα παιχνίδι του polemarxos
+Heroes, skeletons and scenery: KayKit by Kay Lousberg	Ήρωες, σκελετοί και σκηνικά: KayKit από την Kay Lousberg
+Monsters: Quaternius	Τέρατα: Quaternius
+Sounds and music: the artists of Freesound	Ήχοι και μουσική: οι καλλιτέχνες του Freesound
+Lettering: Grenze Gotisch and Alegreya Sans	Γράμματα: Grenze Gotisch, Alegreya και Alegreya Sans
+Thank you for playing	Σε ευχαριστούμε που έπαιξες
+The Abyss stays open for those who want to go deeper.	Η Άβυσσος μένει ανοιχτή για όσους θέλουν να πάνε πιο βαθιά.
+# of #    Tap to go on	# από #    Πάτα για συνέχεια
+# of #    Click to go on	# από #    Κάνε κλικ για συνέχεια
+# of #    A: go on    B: skip	# από #    A: συνέχεια    B: παράλειψη
+Skip	Παράλειψη
+Over the tower it is still night. Win on The First Mage's Tower.	Πάνω από τον πύργο είναι ακόμα νύχτα. Νίκησε στον Πύργο του Πρώτου Μάγου.
+The sun is up over the whole land. The Abyss stays open.	Ο ήλιος ανέτειλε σε όλη τη χώρα. Η Άβυσσος μένει ανοιχτή.
+The grave is open. Win on The Old Graveyard, Abyss # or deeper, and face the First Mage.	Ο τάφος είναι ανοιχτός. Νίκησε στο Παλιό Νεκροταφείο, στην Άβυσσο # ή πιο βαθιά, και βρες τον Πρώτο Μάγο.
+Seals broken: # of #. Win Abyss # on a map to break its seal.	Σφραγίδες που έσπασαν: # από #. Νίκησε την Άβυσσο # σε έναν χάρτη για να σπάσει η δική του.
+Survive the night for fifteen minutes, then face what rules it.	Άντεξε τη νύχτα δεκαπέντε λεπτά και μετά αντιμετώπισε αυτό που την κυβερνά.
+Downloading the update	Λήψη της ενημέρωσης
+Downloading the update: #%	Λήψη της ενημέρωσης: #%
+Tap Install in the window that Android opened	Πάτα Εγκατάσταση στο παράθυρο που άνοιξε το Android
+The download failed. Try again later.	Η λήψη απέτυχε. Δοκίμασε αργότερα.
+A new version is out	Βγήκε νέα έκδοση
+Downloading update {a}...	Λήψη ενημέρωσης {a}...
+Downloading update {a}... #%	Λήψη ενημέρωσης {a}... #%
+Update failed: {a}	Η ενημέρωση απέτυχε: {a}
+Update ready: it installs next time you are in the menu	Η ενημέρωση είναι έτοιμη: εγκαθίσταται όταν γυρίσεις στο μενού
+Update {a} downloaded: restarting in #...	Η ενημέρωση {a} κατέβηκε: επανεκκίνηση σε #...
+Path of {a}	Δρόμος: {a}
+Path of {a}, +#% damage. {b}	Δρόμος: {a}, +#% ζημιά. {b}
+Both paths, +#% damage. {a}: {b}. {c}: {d}	Και οι δύο δρόμοι, +#% ζημιά. {a}: {b}. {c}: {d}
+Boosted by your gear	Ενισχύεται από τον εξοπλισμό σου
+Path of {a}. Boosted by your gear	Δρόμος: {a}. Ενισχύεται από τον εξοπλισμό σου
+{a}. Your set: {b}	{a}. Το σετ σου: {b}
+the hero	ο ήρωας
+Blocked	Απόκρουση
+Your spells fuse at level #	Τα ξόρκια σου ενώνονται στο επίπεδο #
+After your dash you deal double damage for # seconds	Μετά τον ελιγμό κάνεις διπλή ζημιά για # δευτερόλεπτα
+You block a hit every # seconds instead of #	Αποκρούεις ένα χτύπημα κάθε # δευτερόλεπτα αντί για #
+Critical hits poison	Τα κρίσιμα χτυπήματα δηλητηριάζουν
+When a hit would hurt you, a ready dash is used up instead	Όταν ένα χτύπημα πάει να σε πληγώσει, ξοδεύεται ένας έτοιμος ελιγμός
++# dash	+# ελιγμός
+Curses last #% longer	Οι κατάρες κρατούν #% περισσότερο
+Curses jump to # more enemy	Οι κατάρες πηδούν σε # εχθρό ακόμα
+Life Drain reaches #% further	Το Ρούφηγμα Ζωής φτάνει #% πιο μακριά
+Dread Mark erupts twice	Το Σημάδι του Τρόμου εκρήγνυται δύο φορές
+Healing at full health becomes a shield	Η γιατρειά με γεμάτη ζωή γίνεται ασπίδα
+Hex Circles last #% longer	Οι Κύκλοι Κατάρας κρατούν #% περισσότερο
+A second big demon fights for you	Δεύτερος μεγάλος δαίμονας πολεμά για σένα
+Spells cost half the health	Τα ξόρκια κοστίζουν τη μισή ζωή
+After Shadow Walk you deal double damage for # seconds	Μετά το Βήμα της Σκιάς κάνεις διπλή ζημιά για # δευτερόλεπτα
+When you would die, your demon dies instead and you heal to half health. Works again after # minutes	Όταν πας να πεθάνεις, πεθαίνει ο δαίμονάς σου και εσύ γιατρεύεσαι ως τη μισή ζωή. Ξαναδουλεύει μετά από # λεπτά
+Low health makes you even stronger: up to #% more damage	Η λίγη ζωή σε κάνει ακόμα πιο δυνατό: έως #% περισσότερη ζημιά
+Your rage never falls below half, even at full health	Η οργή σου δεν πέφτει ποτέ κάτω από τη μισή, ακόμα και με γεμάτη ζωή
+Once every # minutes a deadly hit leaves you at a third of your health instead	Μία φορά κάθε # λεπτά ένα θανάσιμο χτύπημα σε αφήνει με το ένα τρίτο της ζωής σου
+You deal #% more damage while moving instead of #%	Όσο κινείσαι κάνεις #% περισσότερη ζημιά αντί για #%
+You always count as moving	Μετράς πάντα σαν να κινείσαι
+Twice as many enemies rise for you	Διπλάσιοι εχθροί σηκώνονται για σένα
+Raised dead last #% longer	Οι νεκροί σου κρατούν #% περισσότερο
+You heal with every # enemies defeated instead of #	Γιατρεύεσαι κάθε # εχθρούς που νικάς αντί για #
+Radiant Step heals three times as much and gives a shield	Το Λαμπερό Βήμα γιατρεύει τριπλάσια και δίνει ασπίδα
++#% damage to big enemies and bosses	+#% ζημιά σε μεγάλους εχθρούς και boss
++#% damage, but #% less health	+#% ζημιά, αλλά #% λιγότερη ζωή
+Events pay double souls and heal you # health	Οι αποστολές δίνουν διπλές ψυχές και σου δίνουν # ζωή
+{a} deals #% more damage	{a}: #% περισσότερη ζημιά
+{a} comes #% faster	{a}: έρχεται #% πιο γρήγορα
+{a} has a #% chance to come again at once	{a}: #% πιθανότητα να ξανάρθει αμέσως
+{a} works from the start of every run, and both its skills deal #% more damage	{a}: δουλεύει από την αρχή κάθε νύχτας, και οι δύο ικανότητές της κάνουν #% περισσότερη ζημιά
+Start every run with {a}	Ξεκινάς κάθε νύχτα με: {a}
+Start every run with {a} at level #	Ξεκινάς κάθε νύχτα με: {a}, επίπεδο #
+Language	Γλώσσα
+As the device	Όπως η συσκευή
+English	English
+Gains {a} (#)	Κερδίζεις: {a} (#)
+Loses {a} (#)	Χάνεις: {a} (#)
+Every cursed enemy that dies explodes, even without Hellfire Plague	Κάθε καταραμένος εχθρός που πεθαίνει σκάει, ακόμα και χωρίς την Πανούκλα της Κόλασης
+Every minute you turn into a demon for # seconds: you hit #% harder and spells cost no health	Κάθε λεπτό γίνεσαι δαίμονας για # δευτερόλεπτα: χτυπάς #% πιο δυνατά και τα ξόρκια δεν κοστίζουν ζωή
+Every skill has a #% chance to come again at once	Κάθε ικανότητα έχει #% πιθανότητα να ξανάρθει αμέσως
+Every # seconds, your gear calls a meteor	Κάθε # δευτερόλεπτα: μετεωρίτης
+Every # critical hits call lightning	Κάθε # κρίσιμα χτυπήματα: κεραυνός
+Getting hit calls a meteor	Όταν σε χτυπούν: μετεωρίτης
+Your dash leaves burning ground	Ο ελιγμός σου φέρνει: φλεγόμενο έδαφος
+Every # enemies defeated make you hit #% harder for # seconds	Κάθε # εχθρούς που νικάς: #% πιο δυνατά χτυπήματα για # δευτερόλεπτα
+Every # seconds, your gear freezes everyone near you	Κάθε # δευτερόλεπτα: όλοι κοντά σου παγώνουν
+Every #th Firebolt freezes everyone near you	Πύρινη Βολή, κάθε #η φορά: όλοι κοντά σου παγώνουν
+Getting hit freezes everyone near you	Όταν σε χτυπούν: όλοι κοντά σου παγώνουν
+Your dash slows everyone near you by half	Ο ελιγμός σου φέρνει: όλοι κοντά σου πάνε στη μισή ταχύτητα
+Every # enemies defeated give you a shield of #	Κάθε # εχθρούς που νικάς: ασπίδα που αντέχει # ζημιά
+Every second Frost Nova gives you a shield of #	Παγωμένο Κύμα, κάθε 2η φορά: ασπίδα που αντέχει # ζημιά
+Your dash makes Arcane Rift ready at once	Ο ελιγμός σου φέρνει: αμέσως έτοιμη ικανότητα: Μαγικό Ρήγμα
+Every Arcane Rift calls a meteor	Μαγικό Ρήγμα, κάθε φορά: μετεωρίτης
+Every #th Firebolt leaves burning ground	Πύρινη Βολή, κάθε #η φορά: φλεγόμενο έδαφος
+Every # enemies defeated call a meteor	Κάθε # εχθρούς που νικάς: μετεωρίτης
+Every Frost Nova gives you a shield of #	Παγωμένο Κύμα, κάθε φορά: ασπίδα που αντέχει # ζημιά
+Every # critical hits freeze everyone near you	Κάθε # κρίσιμα χτυπήματα: όλοι κοντά σου παγώνουν
+Every # seconds, your gear bursts around you	Κάθε # δευτερόλεπτα: έκρηξη γύρω σου
+Every # seconds, your gear calls lightning	Κάθε # δευτερόλεπτα: κεραυνός
+Getting hit calls lightning	Όταν σε χτυπούν: κεραυνός
+Your dash calls lightning	Ο ελιγμός σου φέρνει: κεραυνός
+Every # enemies defeated make your attacks #% faster for # seconds	Κάθε # εχθρούς που νικάς: #% πιο γρήγορες επιθέσεις για # δευτερόλεπτα
+Your dash bursts around you	Ο ελιγμός σου φέρνει: έκρηξη γύρω σου
+Every #th Firebolt heals # health	Πύρινη Βολή, κάθε #η φορά: +# ζωή
+Every blocked hit bursts around you	Κάθε φορά που αποκρούεις: έκρηξη γύρω σου
+Every # seconds, your gear calls # ghostly knights	Κάθε # δευτερόλεπτα: # ιππότες-φαντάσματα
+Every # critical hits throw # blades outward	Κάθε # κρίσιμα χτυπήματα: # λεπίδες πετάγονται προς τα έξω
+Getting hit calls # ghostly knights	Όταν σε χτυπούν: # ιππότες-φαντάσματα
+Your dash splits the ground around you	Ο ελιγμός σου φέρνει: το έδαφος σκίζεται γύρω σου
+Every # seconds, your gear gives you a shield of #	Κάθε # δευτερόλεπτα: ασπίδα που αντέχει # ζημιά
+Every #th Sword Sweep gives you a shield of #	Σπαθιά, κάθε #η φορά: ασπίδα που αντέχει # ζημιά
+Every second Ground Slam heals # health	Χτύπημα στο Έδαφος, κάθε 2η φορά: +# ζωή
+Your dash gives you a shield of #	Ο ελιγμός σου φέρνει: ασπίδα που αντέχει # ζημιά
+Every # enemies defeated heal # health	Κάθε # εχθρούς που νικάς: +# ζωή
+Getting hit slows everyone near you by half	Όταν σε χτυπούν: όλοι κοντά σου πάνε στη μισή ταχύτητα
+Every Ground Slam splits the ground around you	Χτύπημα στο Έδαφος, κάθε φορά: το έδαφος σκίζεται γύρω σου
+Every second Shield Toss splits the ground around you	Ρίψη Ασπίδας, κάθε 2η φορά: το έδαφος σκίζεται γύρω σου
+Every # seconds, your gear throws # blades outward	Κάθε # δευτερόλεπτα: # λεπίδες πετάγονται προς τα έξω
+Every #th Sword Sweep throws # blades outward	Σπαθιά, κάθε #η φορά: # λεπίδες πετάγονται προς τα έξω
+Every # enemies defeated call # ghostly knights	Κάθε # εχθρούς που νικάς: # ιππότες-φαντάσματα
+Every Ground Slam gives you a shield of #	Χτύπημα στο Έδαφος, κάθε φορά: ασπίδα που αντέχει # ζημιά
+Your dash calls # ghostly knights	Ο ελιγμός σου φέρνει: # ιππότες-φαντάσματα
+Getting hit splits the ground around you	Όταν σε χτυπούν: το έδαφος σκίζεται γύρω σου
+Getting hit throws # blades outward	Όταν σε χτυπούν: # λεπίδες πετάγονται προς τα έξω
+Your dash throws # blades outward	Ο ελιγμός σου φέρνει: # λεπίδες πετάγονται προς τα έξω
+Every # critical hits make your attacks #% faster for # seconds	Κάθε # κρίσιμα χτυπήματα: #% πιο γρήγορες επιθέσεις για # δευτερόλεπτα
+Your dash makes Backstab ready at once	Ο ελιγμός σου φέρνει: αμέσως έτοιμη ικανότητα: Πισώπλατα
+Every #th Poison Daggers leaves a poison cloud	Δηλητηριασμένα Στιλέτα, κάθε #η φορά: σύννεφο δηλητηρίου
+Getting hit leaves a poison cloud	Όταν σε χτυπούν: σύννεφο δηλητηρίου
+Every Smoke Bomb makes your attacks #% faster for # seconds	Καπνογόνο, κάθε φορά: #% πιο γρήγορες επιθέσεις για # δευτερόλεπτα
+Every Smoke Bomb heals # health	Καπνογόνο, κάθε φορά: +# ζωή
+Every # enemies defeated throw # blades outward	Κάθε # εχθρούς που νικάς: # λεπίδες πετάγονται προς τα έξω
+Your dash leaves a poison cloud	Ο ελιγμός σου φέρνει: σύννεφο δηλητηρίου
+Every # critical hits make you hit #% harder for # seconds	Κάθε # κρίσιμα χτυπήματα: #% πιο δυνατά χτυπήματα για # δευτερόλεπτα
+Every Shadow Twin gives you a shield of #	Δίδυμη Σκιά, κάθε φορά: ασπίδα που αντέχει # ζημιά
+Every # critical hits curse # enemies	Κάθε # κρίσιμα χτυπήματα: κατάρα σε # εχθρούς
+Getting hit curses # enemies	Όταν σε χτυπούν: κατάρα σε # εχθρούς
+Your dash makes Black Flame ready at once	Ο ελιγμός σου φέρνει: αμέσως έτοιμη ικανότητα: Μαύρη Φλόγα
+Every fourth Creeping Curse heals # health	Έρπουσα Κατάρα, κάθε 4η φορά: +# ζωή
+Your dash heals # health	Ο ελιγμός σου φέρνει: +# ζωή
+Every # enemies defeated curse # enemies	Κάθε # εχθρούς που νικάς: κατάρα σε # εχθρούς
+Getting hit gives you a shield of #	Όταν σε χτυπούν: ασπίδα που αντέχει # ζημιά
+Every fourth Black Flame bursts around you	Μαύρη Φλόγα, κάθε 4η φορά: έκρηξη γύρω σου
+Every Hex Circle slows everyone near you by half	Κύκλος Κατάρας, κάθε φορά: όλοι κοντά σου πάνε στη μισή ταχύτητα
+Every Little Demons makes you hit #% harder for # seconds	Μικροί Δαίμονες, κάθε φορά: #% πιο δυνατά χτυπήματα για # δευτερόλεπτα
+Every # seconds, your gear curses # enemies	Κάθε # δευτερόλεπτα: κατάρα σε # εχθρούς
+Your dash curses # enemies	Ο ελιγμός σου φέρνει: κατάρα σε # εχθρούς
+Every # critical hits leave burning ground	Κάθε # κρίσιμα χτυπήματα: φλεγόμενο έδαφος
+Every #th Black Flame heals # health	Μαύρη Φλόγα, κάθε #η φορά: +# ζωή
+Every # critical hits split the ground around you	Κάθε # κρίσιμα χτυπήματα: το έδαφος σκίζεται γύρω σου
+Every #th Spinning Axes heals # health	Τσεκούρια που Γυρίζουν, κάθε #η φορά: +# ζωή
+Every Iron Hooks gives you a shield of #	Σιδερένιοι Γάντζοι, κάθε φορά: ασπίδα που αντέχει # ζημιά
+Every War Cry makes you hit #% harder for # seconds	Πολεμική Κραυγή, κάθε φορά: #% πιο δυνατά χτυπήματα για # δευτερόλεπτα
+Every second Earthsplitter splits the ground around you	Σχίσμα της Γης, κάθε 2η φορά: το έδαφος σκίζεται γύρω σου
+Every second Thrown Boulder gives you a shield of #	Ρίψη Βράχου, κάθε 2η φορά: ασπίδα που αντέχει # ζημιά
+Every Cyclone throws # blades outward	Κυκλώνας, κάθε φορά: # λεπίδες πετάγονται προς τα έξω
+Every Iron Hooks splits the ground around you	Σιδερένιοι Γάντζοι, κάθε φορά: το έδαφος σκίζεται γύρω σου
+Every # seconds, your gear splits the ground around you	Κάθε # δευτερόλεπτα: το έδαφος σκίζεται γύρω σου
+Your dash makes your attacks #% faster for # seconds	Ο ελιγμός σου φέρνει: #% πιο γρήγορες επιθέσεις για # δευτερόλεπτα
+Every War Cry heals # health	Πολεμική Κραυγή, κάθε φορά: +# ζωή
+Every #th Crossbow Bolts makes you hit #% harder for # seconds	Βέλη Βαλλίστρας, κάθε #η φορά: #% πιο δυνατά χτυπήματα για # δευτερόλεπτα
+Every # critical hits call a meteor	Κάθε # κρίσιμα χτυπήματα: μετεωρίτης
+Getting hit drops # exploding traps	Όταν σε χτυπούν: # εκρηκτικές παγίδες
+Every # seconds, your gear drops # exploding traps	Κάθε # δευτερόλεπτα: # εκρηκτικές παγίδες
+Every #th Crossbow Bolts slows everyone near you by half	Βέλη Βαλλίστρας, κάθε #η φορά: όλοι κοντά σου πάνε στη μισή ταχύτητα
+Every Ballista gives you a shield of #	Βαλλίστρα Πολιορκίας, κάθε φορά: ασπίδα που αντέχει # ζημιά
+Every Arrow Rain drops # exploding traps	Βροχή από Βέλη, κάθε φορά: # εκρηκτικές παγίδες
+Every second Arrow Rain calls a meteor	Βροχή από Βέλη, κάθε 2η φορά: μετεωρίτης
+Every # enemies defeated leave burning ground	Κάθε # εχθρούς που νικάς: φλεγόμενο έδαφος
+Every Ballista drops # exploding traps	Βαλλίστρα Πολιορκίας, κάθε φορά: # εκρηκτικές παγίδες
+Every # enemies defeated send out # golden feathers	Κάθε # εχθρούς που νικάς: # χρυσά φτερά
+Your dash drops # exploding traps	Ο ελιγμός σου φέρνει: # εκρηκτικές παγίδες
+Every #th Crossbow Bolts heals # health	Βέλη Βαλλίστρας, κάθε #η φορά: +# ζωή
+Your dash raises a skeleton that fights for you	Ο ελιγμός σου φέρνει: ένας σκελετός πολεμά για σένα
+Every # enemies defeated raise a skeleton that fights for you	Κάθε # εχθρούς που νικάς: ένας σκελετός πολεμά για σένα
+Every # critical hits burst around you	Κάθε # κρίσιμα χτυπήματα: έκρηξη γύρω σου
+Getting hit raises a skeleton that fights for you	Όταν σε χτυπούν: ένας σκελετός πολεμά για σένα
+Every # seconds, your gear slows everyone near you by half	Κάθε # δευτερόλεπτα: όλοι κοντά σου πάνε στη μισή ταχύτητα
+Every #th Bone Spikes heals # health	Καρφιά από Κόκαλο, κάθε #η φορά: +# ζωή
+Every fourth Bone Spikes splits the ground around you	Καρφιά από Κόκαλο, κάθε 4η φορά: το έδαφος σκίζεται γύρω σου
+Every # enemies defeated burst around you	Κάθε # εχθρούς που νικάς: έκρηξη γύρω σου
+Every fourth Wailing Spirits slows everyone near you by half	Πνεύματα που Θρηνούν, κάθε 4η φορά: όλοι κοντά σου πάνε στη μισή ταχύτητα
+Getting hit bursts around you	Όταν σε χτυπούν: έκρηξη γύρω σου
+Every # seconds, your gear sends out # golden feathers	Κάθε # δευτερόλεπτα: # χρυσά φτερά
+Every #th Wailing Spirits heals # health	Πνεύματα που Θρηνούν, κάθε #η φορά: +# ζωή
+Every # critical hits send out # golden feathers	Κάθε # κρίσιμα χτυπήματα: # χρυσά φτερά
+Your dash sends out # golden feathers	Ο ελιγμός σου φέρνει: # χρυσά φτερά
+Every # seconds, your gear heals # health	Κάθε # δευτερόλεπτα: +# ζωή
+Every #th Circling Hammers heals # health	Σφυριά σε Κύκλο, κάθε #η φορά: +# ζωή
+Every Seraph Feathers gives you a shield of #	Φτερά Αγγέλου, κάθε φορά: ασπίδα που αντέχει # ζημιά
+A new level heals # health	Σε κάθε νέο επίπεδο: +# ζωή
+Every second Sun Lance sends out # golden feathers	Λόγχη του Ήλιου, κάθε 2η φορά: # χρυσά φτερά
+Every second Falling Hammer splits the ground around you	Σφυρί από Ψηλά, κάθε 2η φορά: το έδαφος σκίζεται γύρω σου
+Every #th Circling Hammers makes you hit #% harder for # seconds	Σφυριά σε Κύκλο, κάθε #η φορά: #% πιο δυνατά χτυπήματα για # δευτερόλεπτα
+Every third Seraph Feathers gives you a shield of #	Φτερά Αγγέλου, κάθε 3η φορά: ασπίδα που αντέχει # ζημιά
+Getting hit sends out # golden feathers	Όταν σε χτυπούν: # χρυσά φτερά
+A new level gives you a shield of #	Σε κάθε νέο επίπεδο: ασπίδα που αντέχει # ζημιά
+Every # enemies defeated call lightning	Κάθε # εχθρούς που νικάς: κεραυνός
+Every # seconds, your gear raises a skeleton that fights for you	Κάθε # δευτερόλεπτα: ένας σκελετός πολεμά για σένα
+Apprentice's Staff	Ραβδί του Μαθητευόμενου
+Apprentice's Hat	Καπέλο του Μαθητευόμενου
+Apprentice's Robe	Ρόμπα του Μαθητευόμενου
+Apprentice's Gloves	Γάντια του Μαθητευόμενου
+Apprentice's Boots	Μπότες του Μαθητευόμενου
+Apprentice's Ring	Δαχτυλίδι του Μαθητευόμενου
+Apprentice's Amulet	Φυλαχτό του Μαθητευόμενου
+Starlit Staff	Ραβδί των Άστρων
+Starlit Hat	Καπέλο των Άστρων
+Starlit Robe	Ρόμπα των Άστρων
+Starlit Gloves	Γάντια των Άστρων
+Starlit Boots	Μπότες των Άστρων
+Starlit Ring	Δαχτυλίδι των Άστρων
+Starlit Amulet	Φυλαχτό των Άστρων
+Sunkeeper Staff	Ραβδί «Ηλιοφύλακας»
+Sunkeeper Hat	Καπέλο «Ηλιοφύλακας»
+Sunkeeper Robe	Ρόμπα «Ηλιοφύλακας»
+Sunkeeper Gloves	Γάντια «Ηλιοφύλακας»
+Sunkeeper Boots	Μπότες «Ηλιοφύλακας»
+Sunkeeper Ring	Δαχτυλίδι «Ηλιοφύλακας»
+Sunkeeper Amulet	Φυλαχτό «Ηλιοφύλακας»
+Stormglass Staff	Ραβδί «Γυαλί της Θύελλας»
+Stormglass Hat	Καπέλο «Γυαλί της Θύελλας»
+Stormglass Robe	Ρόμπα «Γυαλί της Θύελλας»
+Stormglass Gloves	Γάντια «Γυαλί της Θύελλας»
+Stormglass Boots	Μπότες «Γυαλί της Θύελλας»
+Stormglass Ring	Δαχτυλίδι «Γυαλί της Θύελλας»
+Stormglass Amulet	Φυλαχτό «Γυαλί της Θύελλας»
+Starfall Staff	Ραβδί «Αστροπτώση»
+Starfall Hat	Καπέλο «Αστροπτώση»
+Starfall Robe	Ρόμπα «Αστροπτώση»
+Starfall Gloves	Γάντια «Αστροπτώση»
+Starfall Boots	Μπότες «Αστροπτώση»
+Starfall Ring	Δαχτυλίδι «Αστροπτώση»
+Starfall Amulet	Φυλαχτό «Αστροπτώση»
+Blinkweaver Staff	Ραβδί «Υφάντρα του Κενού»
+Blinkweaver Hat	Καπέλο «Υφάντρα του Κενού»
+Blinkweaver Robe	Ρόμπα «Υφάντρα του Κενού»
+Blinkweaver Gloves	Γάντια «Υφάντρα του Κενού»
+Blinkweaver Boots	Μπότες «Υφάντρα του Κενού»
+Blinkweaver Ring	Δαχτυλίδι «Υφάντρα του Κενού»
+Blinkweaver Amulet	Φυλαχτό «Υφάντρα του Κενού»
+Staff of the Falling Sky	Ραβδί «Ο Ουρανός που Πέφτει»
+Hat of the Falling Sky	Καπέλο «Ο Ουρανός που Πέφτει»
+Robe of the Falling Sky	Ρόμπα «Ο Ουρανός που Πέφτει»
+Gloves of the Falling Sky	Γάντια «Ο Ουρανός που Πέφτει»
+Boots of the Falling Sky	Μπότες «Ο Ουρανός που Πέφτει»
+Ring of the Falling Sky	Δαχτυλίδι «Ο Ουρανός που Πέφτει»
+Amulet of the Falling Sky	Φυλαχτό «Ο Ουρανός που Πέφτει»
+Staff of the Still Winter	Ραβδί «Ο Ακίνητος Χειμώνας»
+Hat of the Still Winter	Καπέλο «Ο Ακίνητος Χειμώνας»
+Robe of the Still Winter	Ρόμπα «Ο Ακίνητος Χειμώνας»
+Gloves of the Still Winter	Γάντια «Ο Ακίνητος Χειμώνας»
+Boots of the Still Winter	Μπότες «Ο Ακίνητος Χειμώνας»
+Ring of the Still Winter	Δαχτυλίδι «Ο Ακίνητος Χειμώνας»
+Amulet of the Still Winter	Φυλαχτό «Ο Ακίνητος Χειμώνας»
+Riftwalker Staff	Ραβδί «Περιπατητής του Ρήγματος»
+Riftwalker Hat	Καπέλο «Περιπατητής του Ρήγματος»
+Riftwalker Robe	Ρόμπα «Περιπατητής του Ρήγματος»
+Riftwalker Gloves	Γάντια «Περιπατητής του Ρήγματος»
+Riftwalker Boots	Μπότες «Περιπατητής του Ρήγματος»
+Riftwalker Ring	Δαχτυλίδι «Περιπατητής του Ρήγματος»
+Riftwalker Amulet	Φυλαχτό «Περιπατητής του Ρήγματος»
+Emberheart Staff	Ραβδί «Καρδιά της Χόβολης»
+Emberheart Hat	Καπέλο «Καρδιά της Χόβολης»
+Emberheart Robe	Ρόμπα «Καρδιά της Χόβολης»
+Emberheart Gloves	Γάντια «Καρδιά της Χόβολης»
+Emberheart Boots	Μπότες «Καρδιά της Χόβολης»
+Emberheart Ring	Δαχτυλίδι «Καρδιά της Χόβολης»
+Emberheart Amulet	Φυλαχτό «Καρδιά της Χόβολης»
+Frostcrown Staff	Ραβδί «Στέμμα της Παγωνιάς»
+Frostcrown Hat	Καπέλο «Στέμμα της Παγωνιάς»
+Frostcrown Robe	Ρόμπα «Στέμμα της Παγωνιάς»
+Frostcrown Gloves	Γάντια «Στέμμα της Παγωνιάς»
+Frostcrown Boots	Μπότες «Στέμμα της Παγωνιάς»
+Frostcrown Ring	Δαχτυλίδι «Στέμμα της Παγωνιάς»
+Frostcrown Amulet	Φυλαχτό «Στέμμα της Παγωνιάς»
+Whiteout Staff	Ραβδί «Λευκή Τύφλα»
+Whiteout Hat	Καπέλο «Λευκή Τύφλα»
+Whiteout Robe	Ρόμπα «Λευκή Τύφλα»
+Whiteout Gloves	Γάντια «Λευκή Τύφλα»
+Whiteout Boots	Μπότες «Λευκή Τύφλα»
+Whiteout Ring	Δαχτυλίδι «Λευκή Τύφλα»
+Whiteout Amulet	Φυλαχτό «Λευκή Τύφλα»
+Ringmaker Staff	Ραβδί «Δαχτυλιδάς»
+Ringmaker Hat	Καπέλο «Δαχτυλιδάς»
+Ringmaker Robe	Ρόμπα «Δαχτυλιδάς»
+Ringmaker Gloves	Γάντια «Δαχτυλιδάς»
+Ringmaker Boots	Μπότες «Δαχτυλιδάς»
+Ringmaker Ring	Δαχτυλίδι «Δαχτυλιδάς»
+Ringmaker Amulet	Φυλαχτό «Δαχτυλιδάς»
+Overcharged Staff	Ραβδί «Υπερφορτισμένος»
+Overcharged Hat	Καπέλο «Υπερφορτισμένος»
+Overcharged Robe	Ρόμπα «Υπερφορτισμένος»
+Overcharged Gloves	Γάντια «Υπερφορτισμένος»
+Overcharged Boots	Μπότες «Υπερφορτισμένος»
+Overcharged Ring	Δαχτυλίδι «Υπερφορτισμένος»
+Overcharged Amulet	Φυλαχτό «Υπερφορτισμένος»
+Staff of the Torn Sky	Ραβδί «Ο Σκισμένος Ουρανός»
+Hat of the Torn Sky	Καπέλο «Ο Σκισμένος Ουρανός»
+Robe of the Torn Sky	Ρόμπα «Ο Σκισμένος Ουρανός»
+Gloves of the Torn Sky	Γάντια «Ο Σκισμένος Ουρανός»
+Boots of the Torn Sky	Μπότες «Ο Σκισμένος Ουρανός»
+Ring of the Torn Sky	Δαχτυλίδι «Ο Σκισμένος Ουρανός»
+Amulet of the Torn Sky	Φυλαχτό «Ο Σκισμένος Ουρανός»
+Staff of the Endless Noon	Ραβδί «Το Ατέλειωτο Μεσημέρι»
+Hat of the Endless Noon	Καπέλο «Το Ατέλειωτο Μεσημέρι»
+Robe of the Endless Noon	Ρόμπα «Το Ατέλειωτο Μεσημέρι»
+Gloves of the Endless Noon	Γάντια «Το Ατέλειωτο Μεσημέρι»
+Boots of the Endless Noon	Μπότες «Το Ατέλειωτο Μεσημέρι»
+Ring of the Endless Noon	Δαχτυλίδι «Το Ατέλειωτο Μεσημέρι»
+Amulet of the Endless Noon	Φυλαχτό «Το Ατέλειωτο Μεσημέρι»
+Militia Sword	Σπαθί της Πολιτοφυλακής
+Militia Helm	Κράνος της Πολιτοφυλακής
+Militia Plate	Θώρακας της Πολιτοφυλακής
+Militia Gauntlets	Σιδερένια Γάντια της Πολιτοφυλακής
+Militia Greaves	Περικνημίδες της Πολιτοφυλακής
+Militia Ring	Δαχτυλίδι της Πολιτοφυλακής
+Militia Amulet	Φυλαχτό της Πολιτοφυλακής
+Tempered Sword	Σπαθί του Ατσαλιού
+Tempered Helm	Κράνος του Ατσαλιού
+Tempered Plate	Θώρακας του Ατσαλιού
+Tempered Gauntlets	Σιδερένια Γάντια του Ατσαλιού
+Tempered Greaves	Περικνημίδες του Ατσαλιού
+Tempered Ring	Δαχτυλίδι του Ατσαλιού
+Tempered Amulet	Φυλαχτό του Ατσαλιού
+Bladewarden Sword	Σπαθί «Φύλακας των Σπαθιών»
+Bladewarden Helm	Κράνος «Φύλακας των Σπαθιών»
+Bladewarden Plate	Θώρακας «Φύλακας των Σπαθιών»
+Bladewarden Gauntlets	Σιδερένια Γάντια «Φύλακας των Σπαθιών»
+Bladewarden Greaves	Περικνημίδες «Φύλακας των Σπαθιών»
+Bladewarden Ring	Δαχτυλίδι «Φύλακας των Σπαθιών»
+Bladewarden Amulet	Φυλαχτό «Φύλακας των Σπαθιών»
+Bulwark Sword	Σπαθί «Προμαχώνας»
+Bulwark Helm	Κράνος «Προμαχώνας»
+Bulwark Plate	Θώρακας «Προμαχώνας»
+Bulwark Gauntlets	Σιδερένια Γάντια «Προμαχώνας»
+Bulwark Greaves	Περικνημίδες «Προμαχώνας»
+Bulwark Ring	Δαχτυλίδι «Προμαχώνας»
+Bulwark Amulet	Φυλαχτό «Προμαχώνας»
+Last Standard Sword	Σπαθί «Τελευταίο Λάβαρο»
+Last Standard Helm	Κράνος «Τελευταίο Λάβαρο»
+Last Standard Plate	Θώρακας «Τελευταίο Λάβαρο»
+Last Standard Gauntlets	Σιδερένια Γάντια «Τελευταίο Λάβαρο»
+Last Standard Greaves	Περικνημίδες «Τελευταίο Λάβαρο»
+Last Standard Ring	Δαχτυλίδι «Τελευταίο Λάβαρο»
+Last Standard Amulet	Φυλαχτό «Τελευταίο Λάβαρο»
+Oathbound Sword	Σπαθί «Ορκισμένος»
+Oathbound Helm	Κράνος «Ορκισμένος»
+Oathbound Plate	Θώρακας «Ορκισμένος»
+Oathbound Gauntlets	Σιδερένια Γάντια «Ορκισμένος»
+Oathbound Greaves	Περικνημίδες «Ορκισμένος»
+Oathbound Ring	Δαχτυλίδι «Ορκισμένος»
+Oathbound Amulet	Φυλαχτό «Ορκισμένος»
+Sword of the Black Charge	Σπαθί «Η Μαύρη Έφοδος»
+Helm of the Black Charge	Κράνος «Η Μαύρη Έφοδος»
+Plate of the Black Charge	Θώρακας «Η Μαύρη Έφοδος»
+Gauntlets of the Black Charge	Σιδερένια Γάντια «Η Μαύρη Έφοδος»
+Greaves of the Black Charge	Περικνημίδες «Η Μαύρη Έφοδος»
+Ring of the Black Charge	Δαχτυλίδι «Η Μαύρη Έφοδος»
+Amulet of the Black Charge	Φυλαχτό «Η Μαύρη Έφοδος»
+Sword of the Unbroken Wall	Σπαθί «Το Άσπαστο Τείχος»
+Helm of the Unbroken Wall	Κράνος «Το Άσπαστο Τείχος»
+Plate of the Unbroken Wall	Θώρακας «Το Άσπαστο Τείχος»
+Gauntlets of the Unbroken Wall	Σιδερένια Γάντια «Το Άσπαστο Τείχος»
+Greaves of the Unbroken Wall	Περικνημίδες «Το Άσπαστο Τείχος»
+Ring of the Unbroken Wall	Δαχτυλίδι «Το Άσπαστο Τείχος»
+Amulet of the Unbroken Wall	Φυλαχτό «Το Άσπαστο Τείχος»
+Ironquake Sword	Σπαθί «Σιδερένιος Σεισμός»
+Ironquake Helm	Κράνος «Σιδερένιος Σεισμός»
+Ironquake Plate	Θώρακας «Σιδερένιος Σεισμός»
+Ironquake Gauntlets	Σιδερένια Γάντια «Σιδερένιος Σεισμός»
+Ironquake Greaves	Περικνημίδες «Σιδερένιος Σεισμός»
+Ironquake Ring	Δαχτυλίδι «Σιδερένιος Σεισμός»
+Ironquake Amulet	Φυλαχτό «Σιδερένιος Σεισμός»
+Shieldbreaker Sword	Σπαθί «Ασπιδοθραύστης»
+Shieldbreaker Helm	Κράνος «Ασπιδοθραύστης»
+Shieldbreaker Plate	Θώρακας «Ασπιδοθραύστης»
+Shieldbreaker Gauntlets	Σιδερένια Γάντια «Ασπιδοθραύστης»
+Shieldbreaker Greaves	Περικνημίδες «Ασπιδοθραύστης»
+Shieldbreaker Ring	Δαχτυλίδι «Ασπιδοθραύστης»
+Shieldbreaker Amulet	Φυλαχτό «Ασπιδοθραύστης»
+Giantsword Sword	Σπαθί «Γιγαντόσπαθο»
+Giantsword Helm	Κράνος «Γιγαντόσπαθο»
+Giantsword Plate	Θώρακας «Γιγαντόσπαθο»
+Giantsword Gauntlets	Σιδερένια Γάντια «Γιγαντόσπαθο»
+Giantsword Greaves	Περικνημίδες «Γιγαντόσπαθο»
+Giantsword Ring	Δαχτυλίδι «Γιγαντόσπαθο»
+Giantsword Amulet	Φυλαχτό «Γιγαντόσπαθο»
+Windcutter Sword	Σπαθί «Ανεμοκόφτης»
+Windcutter Helm	Κράνος «Ανεμοκόφτης»
+Windcutter Plate	Θώρακας «Ανεμοκόφτης»
+Windcutter Gauntlets	Σιδερένια Γάντια «Ανεμοκόφτης»
+Windcutter Greaves	Περικνημίδες «Ανεμοκόφτης»
+Windcutter Ring	Δαχτυλίδι «Ανεμοκόφτης»
+Windcutter Amulet	Φυλαχτό «Ανεμοκόφτης»
+Ghostmarch Sword	Σπαθί «Πορεία Φαντασμάτων»
+Ghostmarch Helm	Κράνος «Πορεία Φαντασμάτων»
+Ghostmarch Plate	Θώρακας «Πορεία Φαντασμάτων»
+Ghostmarch Gauntlets	Σιδερένια Γάντια «Πορεία Φαντασμάτων»
+Ghostmarch Greaves	Περικνημίδες «Πορεία Φαντασμάτων»
+Ghostmarch Ring	Δαχτυλίδι «Πορεία Φαντασμάτων»
+Ghostmarch Amulet	Φυλαχτό «Πορεία Φαντασμάτων»
+Aftermath Sword	Σπαθί «Επακόλουθο»
+Aftermath Helm	Κράνος «Επακόλουθο»
+Aftermath Plate	Θώρακας «Επακόλουθο»
+Aftermath Gauntlets	Σιδερένια Γάντια «Επακόλουθο»
+Aftermath Greaves	Περικνημίδες «Επακόλουθο»
+Aftermath Ring	Δαχτυλίδι «Επακόλουθο»
+Aftermath Amulet	Φυλαχτό «Επακόλουθο»
+Sword of the Fallen King	Σπαθί «Ο Πεσμένος Βασιλιάς»
+Helm of the Fallen King	Κράνος «Ο Πεσμένος Βασιλιάς»
+Plate of the Fallen King	Θώρακας «Ο Πεσμένος Βασιλιάς»
+Gauntlets of the Fallen King	Σιδερένια Γάντια «Ο Πεσμένος Βασιλιάς»
+Greaves of the Fallen King	Περικνημίδες «Ο Πεσμένος Βασιλιάς»
+Ring of the Fallen King	Δαχτυλίδι «Ο Πεσμένος Βασιλιάς»
+Amulet of the Fallen King	Φυλαχτό «Ο Πεσμένος Βασιλιάς»
+Sword of the Steel Garden	Σπαθί «Ο Ατσάλινος Κήπος»
+Helm of the Steel Garden	Κράνος «Ο Ατσάλινος Κήπος»
+Plate of the Steel Garden	Θώρακας «Ο Ατσάλινος Κήπος»
+Gauntlets of the Steel Garden	Σιδερένια Γάντια «Ο Ατσάλινος Κήπος»
+Greaves of the Steel Garden	Περικνημίδες «Ο Ατσάλινος Κήπος»
+Ring of the Steel Garden	Δαχτυλίδι «Ο Ατσάλινος Κήπος»
+Amulet of the Steel Garden	Φυλαχτό «Ο Ατσάλινος Κήπος»
+Alley Knives	Μαχαίρια του Σοκακιού
+Alley Hood	Κουκούλα του Σοκακιού
+Alley Jerkin	Γιλέκο του Σοκακιού
+Alley Gloves	Γάντια του Σοκακιού
+Alley Boots	Μπότες του Σοκακιού
+Alley Ring	Δαχτυλίδι του Σοκακιού
+Alley Amulet	Φυλαχτό του Σοκακιού
+Silent Knives	Μαχαίρια της Σιωπής
+Silent Hood	Κουκούλα της Σιωπής
+Silent Jerkin	Γιλέκο της Σιωπής
+Silent Gloves	Γάντια της Σιωπής
+Silent Boots	Μπότες της Σιωπής
+Silent Ring	Δαχτυλίδι της Σιωπής
+Silent Amulet	Φυλαχτό της Σιωπής
+Nightshade Knives	Μαχαίρια «Νυχτοβότανο»
+Nightshade Hood	Κουκούλα «Νυχτοβότανο»
+Nightshade Jerkin	Γιλέκο «Νυχτοβότανο»
+Nightshade Gloves	Γάντια «Νυχτοβότανο»
+Nightshade Boots	Μπότες «Νυχτοβότανο»
+Nightshade Ring	Δαχτυλίδι «Νυχτοβότανο»
+Nightshade Amulet	Φυλαχτό «Νυχτοβότανο»
+Two-Faced Knives	Μαχαίρια «Διπρόσωπος»
+Two-Faced Hood	Κουκούλα «Διπρόσωπος»
+Two-Faced Jerkin	Γιλέκο «Διπρόσωπος»
+Two-Faced Gloves	Γάντια «Διπρόσωπος»
+Two-Faced Boots	Μπότες «Διπρόσωπος»
+Two-Faced Ring	Δαχτυλίδι «Διπρόσωπος»
+Two-Faced Amulet	Φυλαχτό «Διπρόσωπος»
+Vanisher Knives	Μαχαίρια «Άφαντος»
+Vanisher Hood	Κουκούλα «Άφαντος»
+Vanisher Jerkin	Γιλέκο «Άφαντος»
+Vanisher Gloves	Γάντια «Άφαντος»
+Vanisher Boots	Μπότες «Άφαντος»
+Vanisher Ring	Δαχτυλίδι «Άφαντος»
+Vanisher Amulet	Φυλαχτό «Άφαντος»
+Quickstep Knives	Μαχαίρια «Γοργό Βήμα»
+Quickstep Hood	Κουκούλα «Γοργό Βήμα»
+Quickstep Jerkin	Γιλέκο «Γοργό Βήμα»
+Quickstep Gloves	Γάντια «Γοργό Βήμα»
+Quickstep Boots	Μπότες «Γοργό Βήμα»
+Quickstep Ring	Δαχτυλίδι «Γοργό Βήμα»
+Quickstep Amulet	Φυλαχτό «Γοργό Βήμα»
+Knives of the Thousandth Cut	Μαχαίρια «Η Χιλιοστή Μαχαιριά»
+Hood of the Thousandth Cut	Κουκούλα «Η Χιλιοστή Μαχαιριά»
+Jerkin of the Thousandth Cut	Γιλέκο «Η Χιλιοστή Μαχαιριά»
+Gloves of the Thousandth Cut	Γάντια «Η Χιλιοστή Μαχαιριά»
+Boots of the Thousandth Cut	Μπότες «Η Χιλιοστή Μαχαιριά»
+Ring of the Thousandth Cut	Δαχτυλίδι «Η Χιλιοστή Μαχαιριά»
+Amulet of the Thousandth Cut	Φυλαχτό «Η Χιλιοστή Μαχαιριά»
+Knives of the Empty Room	Μαχαίρια «Το Άδειο Δωμάτιο»
+Hood of the Empty Room	Κουκούλα «Το Άδειο Δωμάτιο»
+Jerkin of the Empty Room	Γιλέκο «Το Άδειο Δωμάτιο»
+Gloves of the Empty Room	Γάντια «Το Άδειο Δωμάτιο»
+Boots of the Empty Room	Μπότες «Το Άδειο Δωμάτιο»
+Ring of the Empty Room	Δαχτυλίδι «Το Άδειο Δωμάτιο»
+Amulet of the Empty Room	Φυλαχτό «Το Άδειο Δωμάτιο»
+Razorwind Knives	Μαχαίρια «Άνεμος-Ξυράφι»
+Razorwind Hood	Κουκούλα «Άνεμος-Ξυράφι»
+Razorwind Jerkin	Γιλέκο «Άνεμος-Ξυράφι»
+Razorwind Gloves	Γάντια «Άνεμος-Ξυράφι»
+Razorwind Boots	Μπότες «Άνεμος-Ξυράφι»
+Razorwind Ring	Δαχτυλίδι «Άνεμος-Ξυράφι»
+Razorwind Amulet	Φυλαχτό «Άνεμος-Ξυράφι»
+Viperfang Knives	Μαχαίρια «Δόντι της Οχιάς»
+Viperfang Hood	Κουκούλα «Δόντι της Οχιάς»
+Viperfang Jerkin	Γιλέκο «Δόντι της Οχιάς»
+Viperfang Gloves	Γάντια «Δόντι της Οχιάς»
+Viperfang Boots	Μπότες «Δόντι της Οχιάς»
+Viperfang Ring	Δαχτυλίδι «Δόντι της Οχιάς»
+Viperfang Amulet	Φυλαχτό «Δόντι της Οχιάς»
+Moonlit Knives	Μαχαίρια «Φεγγαρόλουστος»
+Moonlit Hood	Κουκούλα «Φεγγαρόλουστος»
+Moonlit Jerkin	Γιλέκο «Φεγγαρόλουστος»
+Moonlit Gloves	Γάντια «Φεγγαρόλουστος»
+Moonlit Boots	Μπότες «Φεγγαρόλουστος»
+Moonlit Ring	Δαχτυλίδι «Φεγγαρόλουστος»
+Moonlit Amulet	Φυλαχτό «Φεγγαρόλουστος»
+Red Thread Knives	Μαχαίρια «Κόκκινο Νήμα»
+Red Thread Hood	Κουκούλα «Κόκκινο Νήμα»
+Red Thread Jerkin	Γιλέκο «Κόκκινο Νήμα»
+Red Thread Gloves	Γάντια «Κόκκινο Νήμα»
+Red Thread Boots	Μπότες «Κόκκινο Νήμα»
+Red Thread Ring	Δαχτυλίδι «Κόκκινο Νήμα»
+Red Thread Amulet	Φυλαχτό «Κόκκινο Νήμα»
+Dancing Steel Knives	Μαχαίρια «Ατσάλι που Χορεύει»
+Dancing Steel Hood	Κουκούλα «Ατσάλι που Χορεύει»
+Dancing Steel Jerkin	Γιλέκο «Ατσάλι που Χορεύει»
+Dancing Steel Gloves	Γάντια «Ατσάλι που Χορεύει»
+Dancing Steel Boots	Μπότες «Ατσάλι που Χορεύει»
+Dancing Steel Ring	Δαχτυλίδι «Ατσάλι που Χορεύει»
+Dancing Steel Amulet	Φυλαχτό «Ατσάλι που Χορεύει»
+Smokewalker Knives	Μαχαίρια «Περιπατητής του Καπνού»
+Smokewalker Hood	Κουκούλα «Περιπατητής του Καπνού»
+Smokewalker Jerkin	Γιλέκο «Περιπατητής του Καπνού»
+Smokewalker Gloves	Γάντια «Περιπατητής του Καπνού»
+Smokewalker Boots	Μπότες «Περιπατητής του Καπνού»
+Smokewalker Ring	Δαχτυλίδι «Περιπατητής του Καπνού»
+Smokewalker Amulet	Φυλαχτό «Περιπατητής του Καπνού»
+Knives of the Silent Steps	Μαχαίρια «Τα Σιωπηλά Βήματα»
+Hood of the Silent Steps	Κουκούλα «Τα Σιωπηλά Βήματα»
+Jerkin of the Silent Steps	Γιλέκο «Τα Σιωπηλά Βήματα»
+Gloves of the Silent Steps	Γάντια «Τα Σιωπηλά Βήματα»
+Boots of the Silent Steps	Μπότες «Τα Σιωπηλά Βήματα»
+Ring of the Silent Steps	Δαχτυλίδι «Τα Σιωπηλά Βήματα»
+Amulet of the Silent Steps	Φυλαχτό «Τα Σιωπηλά Βήματα»
+Knives of the Second Face	Μαχαίρια «Το Δεύτερο Πρόσωπο»
+Hood of the Second Face	Κουκούλα «Το Δεύτερο Πρόσωπο»
+Jerkin of the Second Face	Γιλέκο «Το Δεύτερο Πρόσωπο»
+Gloves of the Second Face	Γάντια «Το Δεύτερο Πρόσωπο»
+Boots of the Second Face	Μπότες «Το Δεύτερο Πρόσωπο»
+Ring of the Second Face	Δαχτυλίδι «Το Δεύτερο Πρόσωπο»
+Amulet of the Second Face	Φυλαχτό «Το Δεύτερο Πρόσωπο»
+Faded Tome	Τόμος του Παλαιοπώλη
+Faded Hood	Κουκούλα του Παλαιοπώλη
+Faded Robe	Ρόμπα του Παλαιοπώλη
+Faded Gloves	Γάντια του Παλαιοπώλη
+Faded Boots	Μπότες του Παλαιοπώλη
+Faded Ring	Δαχτυλίδι του Παλαιοπώλη
+Faded Amulet	Φυλαχτό του Παλαιοπώλη
+Ashen Tome	Τόμος της Στάχτης
+Ashen Hood	Κουκούλα της Στάχτης
+Ashen Robe	Ρόμπα της Στάχτης
+Ashen Gloves	Γάντια της Στάχτης
+Ashen Boots	Μπότες της Στάχτης
+Ashen Ring	Δαχτυλίδι της Στάχτης
+Ashen Amulet	Φυλαχτό της Στάχτης
+Plague Weaver Tome	Τόμος «Υφαντής της Πανούκλας»
+Plague Weaver Hood	Κουκούλα «Υφαντής της Πανούκλας»
+Plague Weaver Robe	Ρόμπα «Υφαντής της Πανούκλας»
+Plague Weaver Gloves	Γάντια «Υφαντής της Πανούκλας»
+Plague Weaver Boots	Μπότες «Υφαντής της Πανούκλας»
+Plague Weaver Ring	Δαχτυλίδι «Υφαντής της Πανούκλας»
+Plague Weaver Amulet	Φυλαχτό «Υφαντής της Πανούκλας»
+Soul Reaper Tome	Τόμος «Θεριστής Ψυχών»
+Soul Reaper Hood	Κουκούλα «Θεριστής Ψυχών»
+Soul Reaper Robe	Ρόμπα «Θεριστής Ψυχών»
+Soul Reaper Gloves	Γάντια «Θεριστής Ψυχών»
+Soul Reaper Boots	Μπότες «Θεριστής Ψυχών»
+Soul Reaper Ring	Δαχτυλίδι «Θεριστής Ψυχών»
+Soul Reaper Amulet	Φυλαχτό «Θεριστής Ψυχών»
+Gatekeeper Tome	Τόμος «Θυροφύλακας»
+Gatekeeper Hood	Κουκούλα «Θυροφύλακας»
+Gatekeeper Robe	Ρόμπα «Θυροφύλακας»
+Gatekeeper Gloves	Γάντια «Θυροφύλακας»
+Gatekeeper Boots	Μπότες «Θυροφύλακας»
+Gatekeeper Ring	Δαχτυλίδι «Θυροφύλακας»
+Gatekeeper Amulet	Φυλαχτό «Θυροφύλακας»
+Shadow Pact Tome	Τόμος «Συμφωνία των Σκιών»
+Shadow Pact Hood	Κουκούλα «Συμφωνία των Σκιών»
+Shadow Pact Robe	Ρόμπα «Συμφωνία των Σκιών»
+Shadow Pact Gloves	Γάντια «Συμφωνία των Σκιών»
+Shadow Pact Boots	Μπότες «Συμφωνία των Σκιών»
+Shadow Pact Ring	Δαχτυλίδι «Συμφωνία των Σκιών»
+Shadow Pact Amulet	Φυλαχτό «Συμφωνία των Σκιών»
+Tome of the Last Bargain	Τόμος «Το Τελευταίο Παζάρι»
+Hood of the Last Bargain	Κουκούλα «Το Τελευταίο Παζάρι»
+Robe of the Last Bargain	Ρόμπα «Το Τελευταίο Παζάρι»
+Gloves of the Last Bargain	Γάντια «Το Τελευταίο Παζάρι»
+Boots of the Last Bargain	Μπότες «Το Τελευταίο Παζάρι»
+Ring of the Last Bargain	Δαχτυλίδι «Το Τελευταίο Παζάρι»
+Amulet of the Last Bargain	Φυλαχτό «Το Τελευταίο Παζάρι»
+Tome of the Undying Contract	Τόμος «Το Αθάνατο Συμβόλαιο»
+Hood of the Undying Contract	Κουκούλα «Το Αθάνατο Συμβόλαιο»
+Robe of the Undying Contract	Ρόμπα «Το Αθάνατο Συμβόλαιο»
+Gloves of the Undying Contract	Γάντια «Το Αθάνατο Συμβόλαιο»
+Boots of the Undying Contract	Μπότες «Το Αθάνατο Συμβόλαιο»
+Ring of the Undying Contract	Δαχτυλίδι «Το Αθάνατο Συμβόλαιο»
+Amulet of the Undying Contract	Φυλαχτό «Το Αθάνατο Συμβόλαιο»
+Dreadcaller Tome	Τόμος «Κήρυκας του Τρόμου»
+Dreadcaller Hood	Κουκούλα «Κήρυκας του Τρόμου»
+Dreadcaller Robe	Ρόμπα «Κήρυκας του Τρόμου»
+Dreadcaller Gloves	Γάντια «Κήρυκας του Τρόμου»
+Dreadcaller Boots	Μπότες «Κήρυκας του Τρόμου»
+Dreadcaller Ring	Δαχτυλίδι «Κήρυκας του Τρόμου»
+Dreadcaller Amulet	Φυλαχτό «Κήρυκας του Τρόμου»
+Dirgebound Tome	Τόμος «Δεμένος με Θρήνο»
+Dirgebound Hood	Κουκούλα «Δεμένος με Θρήνο»
+Dirgebound Robe	Ρόμπα «Δεμένος με Θρήνο»
+Dirgebound Gloves	Γάντια «Δεμένος με Θρήνο»
+Dirgebound Boots	Μπότες «Δεμένος με Θρήνο»
+Dirgebound Ring	Δαχτυλίδι «Δεμένος με Θρήνο»
+Dirgebound Amulet	Φυλαχτό «Δεμένος με Θρήνο»
+Chainbound Tome	Τόμος «Αλυσοδεμένος»
+Chainbound Hood	Κουκούλα «Αλυσοδεμένος»
+Chainbound Robe	Ρόμπα «Αλυσοδεμένος»
+Chainbound Gloves	Γάντια «Αλυσοδεμένος»
+Chainbound Boots	Μπότες «Αλυσοδεμένος»
+Chainbound Ring	Δαχτυλίδι «Αλυσοδεμένος»
+Chainbound Amulet	Φυλαχτό «Αλυσοδεμένος»
+Skullsong Tome	Τόμος «Τραγούδι του Κρανίου»
+Skullsong Hood	Κουκούλα «Τραγούδι του Κρανίου»
+Skullsong Robe	Ρόμπα «Τραγούδι του Κρανίου»
+Skullsong Gloves	Γάντια «Τραγούδι του Κρανίου»
+Skullsong Boots	Μπότες «Τραγούδι του Κρανίου»
+Skullsong Ring	Δαχτυλίδι «Τραγούδι του Κρανίου»
+Skullsong Amulet	Φυλαχτό «Τραγούδι του Κρανίου»
+Circlewalker Tome	Τόμος «Περιπατητής του Κύκλου»
+Circlewalker Hood	Κουκούλα «Περιπατητής του Κύκλου»
+Circlewalker Robe	Ρόμπα «Περιπατητής του Κύκλου»
+Circlewalker Gloves	Γάντια «Περιπατητής του Κύκλου»
+Circlewalker Boots	Μπότες «Περιπατητής του Κύκλου»
+Circlewalker Ring	Δαχτυλίδι «Περιπατητής του Κύκλου»
+Circlewalker Amulet	Φυλαχτό «Περιπατητής του Κύκλου»
+Broodkeeper Tome	Τόμος «Τροφός του Σμήνους»
+Broodkeeper Hood	Κουκούλα «Τροφός του Σμήνους»
+Broodkeeper Robe	Ρόμπα «Τροφός του Σμήνους»
+Broodkeeper Gloves	Γάντια «Τροφός του Σμήνους»
+Broodkeeper Boots	Μπότες «Τροφός του Σμήνους»
+Broodkeeper Ring	Δαχτυλίδι «Τροφός του Σμήνους»
+Broodkeeper Amulet	Φυλαχτό «Τροφός του Σμήνους»
+Tome of the Closed Circle	Τόμος «Ο Κλειστός Κύκλος»
+Hood of the Closed Circle	Κουκούλα «Ο Κλειστός Κύκλος»
+Robe of the Closed Circle	Ρόμπα «Ο Κλειστός Κύκλος»
+Gloves of the Closed Circle	Γάντια «Ο Κλειστός Κύκλος»
+Boots of the Closed Circle	Μπότες «Ο Κλειστός Κύκλος»
+Ring of the Closed Circle	Δαχτυλίδι «Ο Κλειστός Κύκλος»
+Amulet of the Closed Circle	Φυλαχτό «Ο Κλειστός Κύκλος»
+Tome of the Hungry Pit	Τόμος «Ο Πεινασμένος Λάκκος»
+Hood of the Hungry Pit	Κουκούλα «Ο Πεινασμένος Λάκκος»
+Robe of the Hungry Pit	Ρόμπα «Ο Πεινασμένος Λάκκος»
+Gloves of the Hungry Pit	Γάντια «Ο Πεινασμένος Λάκκος»
+Boots of the Hungry Pit	Μπότες «Ο Πεινασμένος Λάκκος»
+Ring of the Hungry Pit	Δαχτυλίδι «Ο Πεινασμένος Λάκκος»
+Amulet of the Hungry Pit	Φυλαχτό «Ο Πεινασμένος Λάκκος»
+Rough Axes	Τσεκούρια του Πρωτάρη
+Rough Bear Hood	Αρκουδοκουκούλα του Πρωτάρη
+Rough Harness	Ζώνη Μάχης του Πρωτάρη
+Rough Bracers	Περικάρπια του Πρωτάρη
+Rough Boots	Μπότες του Πρωτάρη
+Rough Ring	Δαχτυλίδι του Πρωτάρη
+Rough Amulet	Φυλαχτό του Πρωτάρη
+Warband Axes	Τσεκούρια της Ορδής
+Warband Bear Hood	Αρκουδοκουκούλα της Ορδής
+Warband Harness	Ζώνη Μάχης της Ορδής
+Warband Bracers	Περικάρπια της Ορδής
+Warband Boots	Μπότες της Ορδής
+Warband Ring	Δαχτυλίδι της Ορδής
+Warband Amulet	Φυλαχτό της Ορδής
+Whirlstorm Axes	Τσεκούρια «Στροβιλοθύελλα»
+Whirlstorm Bear Hood	Αρκουδοκουκούλα «Στροβιλοθύελλα»
+Whirlstorm Harness	Ζώνη Μάχης «Στροβιλοθύελλα»
+Whirlstorm Bracers	Περικάρπια «Στροβιλοθύελλα»
+Whirlstorm Boots	Μπότες «Στροβιλοθύελλα»
+Whirlstorm Ring	Δαχτυλίδι «Στροβιλοθύελλα»
+Whirlstorm Amulet	Φυλαχτό «Στροβιλοθύελλα»
+Mountainheart Axes	Τσεκούρια «Καρδιά του Βουνού»
+Mountainheart Bear Hood	Αρκουδοκουκούλα «Καρδιά του Βουνού»
+Mountainheart Harness	Ζώνη Μάχης «Καρδιά του Βουνού»
+Mountainheart Bracers	Περικάρπια «Καρδιά του Βουνού»
+Mountainheart Boots	Μπότες «Καρδιά του Βουνού»
+Mountainheart Ring	Δαχτυλίδι «Καρδιά του Βουνού»
+Mountainheart Amulet	Φυλαχτό «Καρδιά του Βουνού»
+Pit Fighter Axes	Τσεκούρια «Παλαιστής του Λάκκου»
+Pit Fighter Bear Hood	Αρκουδοκουκούλα «Παλαιστής του Λάκκου»
+Pit Fighter Harness	Ζώνη Μάχης «Παλαιστής του Λάκκου»
+Pit Fighter Bracers	Περικάρπια «Παλαιστής του Λάκκου»
+Pit Fighter Boots	Μπότες «Παλαιστής του Λάκκου»
+Pit Fighter Ring	Δαχτυλίδι «Παλαιστής του Λάκκου»
+Pit Fighter Amulet	Φυλαχτό «Παλαιστής του Λάκκου»
+Bloodrage Axes	Τσεκούρια «Μανία του Αίματος»
+Bloodrage Bear Hood	Αρκουδοκουκούλα «Μανία του Αίματος»
+Bloodrage Harness	Ζώνη Μάχης «Μανία του Αίματος»
+Bloodrage Bracers	Περικάρπια «Μανία του Αίματος»
+Bloodrage Boots	Μπότες «Μανία του Αίματος»
+Bloodrage Ring	Δαχτυλίδι «Μανία του Αίματος»
+Bloodrage Amulet	Φυλαχτό «Μανία του Αίματος»
+Axes of the Red Winter	Τσεκούρια «Ο Κόκκινος Χειμώνας»
+Bear Hood of the Red Winter	Αρκουδοκουκούλα «Ο Κόκκινος Χειμώνας»
+Harness of the Red Winter	Ζώνη Μάχης «Ο Κόκκινος Χειμώνας»
+Bracers of the Red Winter	Περικάρπια «Ο Κόκκινος Χειμώνας»
+Boots of the Red Winter	Μπότες «Ο Κόκκινος Χειμώνας»
+Ring of the Red Winter	Δαχτυλίδι «Ο Κόκκινος Χειμώνας»
+Amulet of the Red Winter	Φυλαχτό «Ο Κόκκινος Χειμώνας»
+Axes of the Old Bear	Τσεκούρια «Η Γριά Αρκούδα»
+Bear Hood of the Old Bear	Αρκουδοκουκούλα «Η Γριά Αρκούδα»
+Harness of the Old Bear	Ζώνη Μάχης «Η Γριά Αρκούδα»
+Bracers of the Old Bear	Περικάρπια «Η Γριά Αρκούδα»
+Boots of the Old Bear	Μπότες «Η Γριά Αρκούδα»
+Ring of the Old Bear	Δαχτυλίδι «Η Γριά Αρκούδα»
+Amulet of the Old Bear	Φυλαχτό «Η Γριά Αρκούδα»
+Warhowl Axes	Τσεκούρια «Ουρλιαχτό Πολέμου»
+Warhowl Bear Hood	Αρκουδοκουκούλα «Ουρλιαχτό Πολέμου»
+Warhowl Harness	Ζώνη Μάχης «Ουρλιαχτό Πολέμου»
+Warhowl Bracers	Περικάρπια «Ουρλιαχτό Πολέμου»
+Warhowl Boots	Μπότες «Ουρλιαχτό Πολέμου»
+Warhowl Ring	Δαχτυλίδι «Ουρλιαχτό Πολέμου»
+Warhowl Amulet	Φυλαχτό «Ουρλιαχτό Πολέμου»
+Treefeller Axes	Τσεκούρια «Ξυλοκόπος»
+Treefeller Bear Hood	Αρκουδοκουκούλα «Ξυλοκόπος»
+Treefeller Harness	Ζώνη Μάχης «Ξυλοκόπος»
+Treefeller Bracers	Περικάρπια «Ξυλοκόπος»
+Treefeller Boots	Μπότες «Ξυλοκόπος»
+Treefeller Ring	Δαχτυλίδι «Ξυλοκόπος»
+Treefeller Amulet	Φυλαχτό «Ξυλοκόπος»
+Webwalker Axes	Τσεκούρια «Περιπατητής του Ιστού»
+Webwalker Bear Hood	Αρκουδοκουκούλα «Περιπατητής του Ιστού»
+Webwalker Harness	Ζώνη Μάχης «Περιπατητής του Ιστού»
+Webwalker Bracers	Περικάρπια «Περιπατητής του Ιστού»
+Webwalker Boots	Μπότες «Περιπατητής του Ιστού»
+Webwalker Ring	Δαχτυλίδι «Περιπατητής του Ιστού»
+Webwalker Amulet	Φυλαχτό «Περιπατητής του Ιστού»
+Rockslider Axes	Τσεκούρια «Κυλιόβραχος»
+Rockslider Bear Hood	Αρκουδοκουκούλα «Κυλιόβραχος»
+Rockslider Harness	Ζώνη Μάχης «Κυλιόβραχος»
+Rockslider Bracers	Περικάρπια «Κυλιόβραχος»
+Rockslider Boots	Μπότες «Κυλιόβραχος»
+Rockslider Ring	Δαχτυλίδι «Κυλιόβραχος»
+Rockslider Amulet	Φυλαχτό «Κυλιόβραχος»
+Windborn Axes	Τσεκούρια «Γέννημα του Ανέμου»
+Windborn Bear Hood	Αρκουδοκουκούλα «Γέννημα του Ανέμου»
+Windborn Harness	Ζώνη Μάχης «Γέννημα του Ανέμου»
+Windborn Bracers	Περικάρπια «Γέννημα του Ανέμου»
+Windborn Boots	Μπότες «Γέννημα του Ανέμου»
+Windborn Ring	Δαχτυλίδι «Γέννημα του Ανέμου»
+Windborn Amulet	Φυλαχτό «Γέννημα του Ανέμου»
+Anchorhand Axes	Τσεκούρια «Χέρι της Άγκυρας»
+Anchorhand Bear Hood	Αρκουδοκουκούλα «Χέρι της Άγκυρας»
+Anchorhand Harness	Ζώνη Μάχης «Χέρι της Άγκυρας»
+Anchorhand Bracers	Περικάρπια «Χέρι της Άγκυρας»
+Anchorhand Boots	Μπότες «Χέρι της Άγκυρας»
+Anchorhand Ring	Δαχτυλίδι «Χέρι της Άγκυρας»
+Anchorhand Amulet	Φυλαχτό «Χέρι της Άγκυρας»
+Axes of the Avalanche	Τσεκούρια «Η Χιονοστιβάδα»
+Bear Hood of the Avalanche	Αρκουδοκουκούλα «Η Χιονοστιβάδα»
+Harness of the Avalanche	Ζώνη Μάχης «Η Χιονοστιβάδα»
+Bracers of the Avalanche	Περικάρπια «Η Χιονοστιβάδα»
+Boots of the Avalanche	Μπότες «Η Χιονοστιβάδα»
+Ring of the Avalanche	Δαχτυλίδι «Η Χιονοστιβάδα»
+Amulet of the Avalanche	Φυλαχτό «Η Χιονοστιβάδα»
+Axes of the Long Storm	Τσεκούρια «Η Μακριά Καταιγίδα»
+Bear Hood of the Long Storm	Αρκουδοκουκούλα «Η Μακριά Καταιγίδα»
+Harness of the Long Storm	Ζώνη Μάχης «Η Μακριά Καταιγίδα»
+Bracers of the Long Storm	Περικάρπια «Η Μακριά Καταιγίδα»
+Boots of the Long Storm	Μπότες «Η Μακριά Καταιγίδα»
+Ring of the Long Storm	Δαχτυλίδι «Η Μακριά Καταιγίδα»
+Amulet of the Long Storm	Φυλαχτό «Η Μακριά Καταιγίδα»
+Trail Crossbow	Βαλλίστρα του Μονοπατιού
+Trail Hood	Κουκούλα του Μονοπατιού
+Trail Coat	Πανωφόρι του Μονοπατιού
+Trail Gloves	Γάντια του Μονοπατιού
+Trail Ring	Δαχτυλίδι του Μονοπατιού
+Trail Amulet	Φυλαχτό του Μονοπατιού
+Keen Crossbow	Βαλλίστρα του Σκοπευτή
+Keen Hood	Κουκούλα του Σκοπευτή
+Keen Coat	Πανωφόρι του Σκοπευτή
+Keen Gloves	Γάντια του Σκοπευτή
+Keen Boots	Μπότες του Σκοπευτή
+Keen Ring	Δαχτυλίδι του Σκοπευτή
+Keen Amulet	Φυλαχτό του Σκοπευτή
+Stormstring Crossbow	Βαλλίστρα «Χορδή της Θύελλας»
+Stormstring Hood	Κουκούλα «Χορδή της Θύελλας»
+Stormstring Coat	Πανωφόρι «Χορδή της Θύελλας»
+Stormstring Gloves	Γάντια «Χορδή της Θύελλας»
+Stormstring Boots	Μπότες «Χορδή της Θύελλας»
+Stormstring Ring	Δαχτυλίδι «Χορδή της Θύελλας»
+Stormstring Amulet	Φυλαχτό «Χορδή της Θύελλας»
+Minelayer Crossbow	Βαλλίστρα «Ναρκοθέτης»
+Minelayer Hood	Κουκούλα «Ναρκοθέτης»
+Minelayer Coat	Πανωφόρι «Ναρκοθέτης»
+Minelayer Gloves	Γάντια «Ναρκοθέτης»
+Minelayer Boots	Μπότες «Ναρκοθέτης»
+Minelayer Ring	Δαχτυλίδι «Ναρκοθέτης»
+Minelayer Amulet	Φυλαχτό «Ναρκοθέτης»
+Falconer Crossbow	Βαλλίστρα «Γερακάρης»
+Falconer Hood	Κουκούλα «Γερακάρης»
+Falconer Coat	Πανωφόρι «Γερακάρης»
+Falconer Gloves	Γάντια «Γερακάρης»
+Falconer Boots	Μπότες «Γερακάρης»
+Falconer Ring	Δαχτυλίδι «Γερακάρης»
+Falconer Amulet	Φυλαχτό «Γερακάρης»
+Wayfarer Crossbow	Βαλλίστρα «Οδοιπόρος»
+Wayfarer Hood	Κουκούλα «Οδοιπόρος»
+Wayfarer Coat	Πανωφόρι «Οδοιπόρος»
+Wayfarer Gloves	Γάντια «Οδοιπόρος»
+Wayfarer Boots	Μπότες «Οδοιπόρος»
+Wayfarer Ring	Δαχτυλίδι «Οδοιπόρος»
+Wayfarer Amulet	Φυλαχτό «Οδοιπόρος»
+Crossbow of the Black Arrow	Βαλλίστρα «Το Μαύρο Βέλος»
+Hood of the Black Arrow	Κουκούλα «Το Μαύρο Βέλος»
+Coat of the Black Arrow	Πανωφόρι «Το Μαύρο Βέλος»
+Gloves of the Black Arrow	Γάντια «Το Μαύρο Βέλος»
+Boots of the Black Arrow	Μπότες «Το Μαύρο Βέλος»
+Ring of the Black Arrow	Δαχτυλίδι «Το Μαύρο Βέλος»
+Amulet of the Black Arrow	Φυλαχτό «Το Μαύρο Βέλος»
+Crossbow of the Quiet Forest	Βαλλίστρα «Το Ήσυχο Δάσος»
+Hood of the Quiet Forest	Κουκούλα «Το Ήσυχο Δάσος»
+Coat of the Quiet Forest	Πανωφόρι «Το Ήσυχο Δάσος»
+Gloves of the Quiet Forest	Γάντια «Το Ήσυχο Δάσος»
+Boots of the Quiet Forest	Μπότες «Το Ήσυχο Δάσος»
+Ring of the Quiet Forest	Δαχτυλίδι «Το Ήσυχο Δάσος»
+Amulet of the Quiet Forest	Φυλαχτό «Το Ήσυχο Δάσος»
+Bramblebolt Crossbow	Βαλλίστρα «Αγκάθινο Βέλος»
+Bramblebolt Hood	Κουκούλα «Αγκάθινο Βέλος»
+Bramblebolt Coat	Πανωφόρι «Αγκάθινο Βέλος»
+Bramblebolt Gloves	Γάντια «Αγκάθινο Βέλος»
+Bramblebolt Boots	Μπότες «Αγκάθινο Βέλος»
+Bramblebolt Ring	Δαχτυλίδι «Αγκάθινο Βέλος»
+Bramblebolt Amulet	Φυλαχτό «Αγκάθινο Βέλος»
+Gatecrasher Crossbow	Βαλλίστρα «Πορθητής»
+Gatecrasher Hood	Κουκούλα «Πορθητής»
+Gatecrasher Coat	Πανωφόρι «Πορθητής»
+Gatecrasher Gloves	Γάντια «Πορθητής»
+Gatecrasher Boots	Μπότες «Πορθητής»
+Gatecrasher Ring	Δαχτυλίδι «Πορθητής»
+Gatecrasher Amulet	Φυλαχτό «Πορθητής»
+Longfall Crossbow	Βαλλίστρα «Μακρινή Πτώση»
+Longfall Hood	Κουκούλα «Μακρινή Πτώση»
+Longfall Coat	Πανωφόρι «Μακρινή Πτώση»
+Longfall Gloves	Γάντια «Μακρινή Πτώση»
+Longfall Boots	Μπότες «Μακρινή Πτώση»
+Longfall Ring	Δαχτυλίδι «Μακρινή Πτώση»
+Longfall Amulet	Φυλαχτό «Μακρινή Πτώση»
+Powdermaker Crossbow	Βαλλίστρα «Μπαρουτάς»
+Powdermaker Hood	Κουκούλα «Μπαρουτάς»
+Powdermaker Coat	Πανωφόρι «Μπαρουτάς»
+Powdermaker Gloves	Γάντια «Μπαρουτάς»
+Powdermaker Boots	Μπότες «Μπαρουτάς»
+Powdermaker Ring	Δαχτυλίδι «Μπαρουτάς»
+Powdermaker Amulet	Φυλαχτό «Μπαρουτάς»
+Nestbuilder Crossbow	Βαλλίστρα «Χτίστης Φωλιών»
+Nestbuilder Hood	Κουκούλα «Χτίστης Φωλιών»
+Nestbuilder Coat	Πανωφόρι «Χτίστης Φωλιών»
+Nestbuilder Gloves	Γάντια «Χτίστης Φωλιών»
+Nestbuilder Boots	Μπότες «Χτίστης Φωλιών»
+Nestbuilder Ring	Δαχτυλίδι «Χτίστης Φωλιών»
+Nestbuilder Amulet	Φυλαχτό «Χτίστης Φωλιών»
+Wildwing Crossbow	Βαλλίστρα «Άγριο Φτερό»
+Wildwing Hood	Κουκούλα «Άγριο Φτερό»
+Wildwing Coat	Πανωφόρι «Άγριο Φτερό»
+Wildwing Gloves	Γάντια «Άγριο Φτερό»
+Wildwing Boots	Μπότες «Άγριο Φτερό»
+Wildwing Ring	Δαχτυλίδι «Άγριο Φτερό»
+Wildwing Amulet	Φυλαχτό «Άγριο Φτερό»
+Crossbow of the Last Volley	Βαλλίστρα «Η Τελευταία Ομοβροντία»
+Hood of the Last Volley	Κουκούλα «Η Τελευταία Ομοβροντία»
+Coat of the Last Volley	Πανωφόρι «Η Τελευταία Ομοβροντία»
+Gloves of the Last Volley	Γάντια «Η Τελευταία Ομοβροντία»
+Boots of the Last Volley	Μπότες «Η Τελευταία Ομοβροντία»
+Ring of the Last Volley	Δαχτυλίδι «Η Τελευταία Ομοβροντία»
+Amulet of the Last Volley	Φυλαχτό «Η Τελευταία Ομοβροντία»
+Crossbow of the Iron Nest	Βαλλίστρα «Η Σιδερένια Φωλιά»
+Hood of the Iron Nest	Κουκούλα «Η Σιδερένια Φωλιά»
+Coat of the Iron Nest	Πανωφόρι «Η Σιδερένια Φωλιά»
+Gloves of the Iron Nest	Γάντια «Η Σιδερένια Φωλιά»
+Boots of the Iron Nest	Μπότες «Η Σιδερένια Φωλιά»
+Ring of the Iron Nest	Δαχτυλίδι «Η Σιδερένια Φωλιά»
+Amulet of the Iron Nest	Φυλαχτό «Η Σιδερένια Φωλιά»
+Dusty Staff	Ραβδί της Σκόνης
+Dusty Hat	Καπέλο της Σκόνης
+Dusty Shroud	Σάβανο της Σκόνης
+Dusty Wraps	Επίδεσμοι της Σκόνης
+Dusty Boots	Μπότες της Σκόνης
+Dusty Ring	Δαχτυλίδι της Σκόνης
+Dusty Amulet	Φυλαχτό της Σκόνης
+Gravebound Staff	Ραβδί των Τάφων
+Gravebound Hat	Καπέλο των Τάφων
+Gravebound Shroud	Σάβανο των Τάφων
+Gravebound Wraps	Επίδεσμοι των Τάφων
+Gravebound Boots	Μπότες των Τάφων
+Gravebound Ring	Δαχτυλίδι των Τάφων
+Gravebound Amulet	Φυλαχτό των Τάφων
+Bonecage Staff	Ραβδί «Κλουβί από Κόκαλα»
+Bonecage Hat	Καπέλο «Κλουβί από Κόκαλα»
+Bonecage Shroud	Σάβανο «Κλουβί από Κόκαλα»
+Bonecage Wraps	Επίδεσμοι «Κλουβί από Κόκαλα»
+Bonecage Boots	Μπότες «Κλουβί από Κόκαλα»
+Bonecage Ring	Δαχτυλίδι «Κλουβί από Κόκαλα»
+Bonecage Amulet	Φυλαχτό «Κλουβί από Κόκαλα»
+Mourner Staff	Ραβδί «Πενθών»
+Mourner Hat	Καπέλο «Πενθών»
+Mourner Shroud	Σάβανο «Πενθών»
+Mourner Wraps	Επίδεσμοι «Πενθών»
+Mourner Boots	Μπότες «Πενθών»
+Mourner Ring	Δαχτυλίδι «Πενθών»
+Mourner Amulet	Φυλαχτό «Πενθών»
+Gravelord Staff	Ραβδί «Άρχοντας των Τάφων»
+Gravelord Hat	Καπέλο «Άρχοντας των Τάφων»
+Gravelord Shroud	Σάβανο «Άρχοντας των Τάφων»
+Gravelord Wraps	Επίδεσμοι «Άρχοντας των Τάφων»
+Gravelord Boots	Μπότες «Άρχοντας των Τάφων»
+Gravelord Ring	Δαχτυλίδι «Άρχοντας των Τάφων»
+Gravelord Amulet	Φυλαχτό «Άρχοντας των Τάφων»
+Pale Shepherd Staff	Ραβδί «Χλωμός Βοσκός»
+Pale Shepherd Hat	Καπέλο «Χλωμός Βοσκός»
+Pale Shepherd Shroud	Σάβανο «Χλωμός Βοσκός»
+Pale Shepherd Wraps	Επίδεσμοι «Χλωμός Βοσκός»
+Pale Shepherd Boots	Μπότες «Χλωμός Βοσκός»
+Pale Shepherd Ring	Δαχτυλίδι «Χλωμός Βοσκός»
+Pale Shepherd Amulet	Φυλαχτό «Χλωμός Βοσκός»
+Staff of the Open Grave	Ραβδί «Ο Ανοιχτός Τάφος»
+Hat of the Open Grave	Καπέλο «Ο Ανοιχτός Τάφος»
+Shroud of the Open Grave	Σάβανο «Ο Ανοιχτός Τάφος»
+Wraps of the Open Grave	Επίδεσμοι «Ο Ανοιχτός Τάφος»
+Boots of the Open Grave	Μπότες «Ο Ανοιχτός Τάφος»
+Ring of the Open Grave	Δαχτυλίδι «Ο Ανοιχτός Τάφος»
+Amulet of the Open Grave	Φυλαχτό «Ο Ανοιχτός Τάφος»
+Staff of the Long Sleep	Ραβδί «Ο Μακρύς Ύπνος»
+Hat of the Long Sleep	Καπέλο «Ο Μακρύς Ύπνος»
+Shroud of the Long Sleep	Σάβανο «Ο Μακρύς Ύπνος»
+Wraps of the Long Sleep	Επίδεσμοι «Ο Μακρύς Ύπνος»
+Boots of the Long Sleep	Μπότες «Ο Μακρύς Ύπνος»
+Ring of the Long Sleep	Δαχτυλίδι «Ο Μακρύς Ύπνος»
+Amulet of the Long Sleep	Φυλαχτό «Ο Μακρύς Ύπνος»
+Bonechill Staff	Ραβδί «Ρίγος στα Κόκαλα»
+Bonechill Hat	Καπέλο «Ρίγος στα Κόκαλα»
+Bonechill Shroud	Σάβανο «Ρίγος στα Κόκαλα»
+Bonechill Wraps	Επίδεσμοι «Ρίγος στα Κόκαλα»
+Bonechill Boots	Μπότες «Ρίγος στα Κόκαλα»
+Bonechill Ring	Δαχτυλίδι «Ρίγος στα Κόκαλα»
+Bonechill Amulet	Φυλαχτό «Ρίγος στα Κόκαλα»
+Bonetower Staff	Ραβδί «Κοκαλόπυργος»
+Bonetower Hat	Καπέλο «Κοκαλόπυργος»
+Bonetower Shroud	Σάβανο «Κοκαλόπυργος»
+Bonetower Wraps	Επίδεσμοι «Κοκαλόπυργος»
+Bonetower Boots	Μπότες «Κοκαλόπυργος»
+Bonetower Ring	Δαχτυλίδι «Κοκαλόπυργος»
+Bonetower Amulet	Φυλαχτό «Κοκαλόπυργος»
+Gardener of Bones Staff	Ραβδί «Κηπουρός των Οστών»
+Gardener of Bones Hat	Καπέλο «Κηπουρός των Οστών»
+Gardener of Bones Shroud	Σάβανο «Κηπουρός των Οστών»
+Gardener of Bones Wraps	Επίδεσμοι «Κηπουρός των Οστών»
+Gardener of Bones Boots	Μπότες «Κηπουρός των Οστών»
+Gardener of Bones Ring	Δαχτυλίδι «Κηπουρός των Οστών»
+Gardener of Bones Amulet	Φυλαχτό «Κηπουρός των Οστών»
+Skullwarden Staff	Ραβδί «Φύλακας των Κρανίων»
+Skullwarden Hat	Καπέλο «Φύλακας των Κρανίων»
+Skullwarden Shroud	Σάβανο «Φύλακας των Κρανίων»
+Skullwarden Wraps	Επίδεσμοι «Φύλακας των Κρανίων»
+Skullwarden Boots	Μπότες «Φύλακας των Κρανίων»
+Skullwarden Ring	Δαχτυλίδι «Φύλακας των Κρανίων»
+Skullwarden Amulet	Φυλαχτό «Φύλακας των Κρανίων»
+Wailing Staff	Ραβδί «Θρήνος»
+Wailing Hat	Καπέλο «Θρήνος»
+Wailing Shroud	Σάβανο «Θρήνος»
+Wailing Wraps	Επίδεσμοι «Θρήνος»
+Wailing Boots	Μπότες «Θρήνος»
+Wailing Ring	Δαχτυλίδι «Θρήνος»
+Wailing Amulet	Φυλαχτό «Θρήνος»
+Giantraiser Staff	Ραβδί «Αυτός που Σηκώνει Γίγαντες»
+Giantraiser Hat	Καπέλο «Αυτός που Σηκώνει Γίγαντες»
+Giantraiser Shroud	Σάβανο «Αυτός που Σηκώνει Γίγαντες»
+Giantraiser Wraps	Επίδεσμοι «Αυτός που Σηκώνει Γίγαντες»
+Giantraiser Boots	Μπότες «Αυτός που Σηκώνει Γίγαντες»
+Giantraiser Ring	Δαχτυλίδι «Αυτός που Σηκώνει Γίγαντες»
+Giantraiser Amulet	Φυλαχτό «Αυτός που Σηκώνει Γίγαντες»
+Staff of the Crowded Grave	Ραβδί «Ο Γεμάτος Τάφος»
+Hat of the Crowded Grave	Καπέλο «Ο Γεμάτος Τάφος»
+Shroud of the Crowded Grave	Σάβανο «Ο Γεμάτος Τάφος»
+Wraps of the Crowded Grave	Επίδεσμοι «Ο Γεμάτος Τάφος»
+Boots of the Crowded Grave	Μπότες «Ο Γεμάτος Τάφος»
+Ring of the Crowded Grave	Δαχτυλίδι «Ο Γεμάτος Τάφος»
+Amulet of the Crowded Grave	Φυλαχτό «Ο Γεμάτος Τάφος»
+Staff of the Drowned Choir	Ραβδί «Η Πνιγμένη Χορωδία»
+Hat of the Drowned Choir	Καπέλο «Η Πνιγμένη Χορωδία»
+Shroud of the Drowned Choir	Σάβανο «Η Πνιγμένη Χορωδία»
+Wraps of the Drowned Choir	Επίδεσμοι «Η Πνιγμένη Χορωδία»
+Boots of the Drowned Choir	Μπότες «Η Πνιγμένη Χορωδία»
+Ring of the Drowned Choir	Δαχτυλίδι «Η Πνιγμένη Χορωδία»
+Amulet of the Drowned Choir	Φυλαχτό «Η Πνιγμένη Χορωδία»
+Pilgrim's Hammer	Σφυρί του Προσκυνητή
+Pilgrim's Helm	Κράνος του Προσκυνητή
+Pilgrim's Plate	Θώρακας του Προσκυνητή
+Pilgrim's Gauntlets	Σιδερένια Γάντια του Προσκυνητή
+Pilgrim's Greaves	Περικνημίδες του Προσκυνητή
+Pilgrim's Ring	Δαχτυλίδι του Προσκυνητή
+Pilgrim's Amulet	Φυλαχτό του Προσκυνητή
+Blessed Hammer	Σφυρί της Ευλογίας
+Blessed Helm	Κράνος της Ευλογίας
+Blessed Plate	Θώρακας της Ευλογίας
+Blessed Gauntlets	Σιδερένια Γάντια της Ευλογίας
+Blessed Greaves	Περικνημίδες της Ευλογίας
+Blessed Ring	Δαχτυλίδι της Ευλογίας
+Blessed Amulet	Φυλαχτό της Ευλογίας
+Dawnbringer Hammer	Σφυρί «Αυτός που Φέρνει την Αυγή»
+Dawnbringer Helm	Κράνος «Αυτός που Φέρνει την Αυγή»
+Dawnbringer Plate	Θώρακας «Αυτός που Φέρνει την Αυγή»
+Dawnbringer Gauntlets	Σιδερένια Γάντια «Αυτός που Φέρνει την Αυγή»
+Dawnbringer Greaves	Περικνημίδες «Αυτός που Φέρνει την Αυγή»
+Dawnbringer Ring	Δαχτυλίδι «Αυτός που Φέρνει την Αυγή»
+Dawnbringer Amulet	Φυλαχτό «Αυτός που Φέρνει την Αυγή»
+Sunforged Hammer	Σφυρί «Σφυρηλατημένος στον Ήλιο»
+Sunforged Helm	Κράνος «Σφυρηλατημένος στον Ήλιο»
+Sunforged Plate	Θώρακας «Σφυρηλατημένος στον Ήλιο»
+Sunforged Gauntlets	Σιδερένια Γάντια «Σφυρηλατημένος στον Ήλιο»
+Sunforged Greaves	Περικνημίδες «Σφυρηλατημένος στον Ήλιο»
+Sunforged Ring	Δαχτυλίδι «Σφυρηλατημένος στον Ήλιο»
+Sunforged Amulet	Φυλαχτό «Σφυρηλατημένος στον Ήλιο»
+Seraphic Hammer	Σφυρί «Σεραφείμ»
+Seraphic Helm	Κράνος «Σεραφείμ»
+Seraphic Plate	Θώρακας «Σεραφείμ»
+Seraphic Gauntlets	Σιδερένια Γάντια «Σεραφείμ»
+Seraphic Greaves	Περικνημίδες «Σεραφείμ»
+Seraphic Ring	Δαχτυλίδι «Σεραφείμ»
+Seraphic Amulet	Φυλαχτό «Σεραφείμ»
+Merciful Hammer	Σφυρί «Ελεήμων»
+Merciful Helm	Κράνος «Ελεήμων»
+Merciful Plate	Θώρακας «Ελεήμων»
+Merciful Gauntlets	Σιδερένια Γάντια «Ελεήμων»
+Merciful Greaves	Περικνημίδες «Ελεήμων»
+Merciful Ring	Δαχτυλίδι «Ελεήμων»
+Merciful Amulet	Φυλαχτό «Ελεήμων»
+Hammer of the Judgement	Σφυρί «Η Κρίση»
+Helm of the Judgement	Κράνος «Η Κρίση»
+Plate of the Judgement	Θώρακας «Η Κρίση»
+Gauntlets of the Judgement	Σιδερένια Γάντια «Η Κρίση»
+Greaves of the Judgement	Περικνημίδες «Η Κρίση»
+Ring of the Judgement	Δαχτυλίδι «Η Κρίση»
+Amulet of the Judgement	Φυλαχτό «Η Κρίση»
+Hammer of the Eternal Light	Σφυρί «Το Αιώνιο Φως»
+Helm of the Eternal Light	Κράνος «Το Αιώνιο Φως»
+Plate of the Eternal Light	Θώρακας «Το Αιώνιο Φως»
+Gauntlets of the Eternal Light	Σιδερένια Γάντια «Το Αιώνιο Φως»
+Greaves of the Eternal Light	Περικνημίδες «Το Αιώνιο Φως»
+Ring of the Eternal Light	Δαχτυλίδι «Το Αιώνιο Φως»
+Amulet of the Eternal Light	Φυλαχτό «Το Αιώνιο Φως»
+Sunspear Hammer	Σφυρί «Ηλιόδορατο»
+Sunspear Helm	Κράνος «Ηλιόδορατο»
+Sunspear Plate	Θώρακας «Ηλιόδορατο»
+Sunspear Gauntlets	Σιδερένια Γάντια «Ηλιόδορατο»
+Sunspear Greaves	Περικνημίδες «Ηλιόδορατο»
+Sunspear Ring	Δαχτυλίδι «Ηλιόδορατο»
+Sunspear Amulet	Φυλαχτό «Ηλιόδορατο»
+Heavenfall Hammer	Σφυρί «Πτώση του Ουρανού»
+Heavenfall Helm	Κράνος «Πτώση του Ουρανού»
+Heavenfall Plate	Θώρακας «Πτώση του Ουρανού»
+Heavenfall Gauntlets	Σιδερένια Γάντια «Πτώση του Ουρανού»
+Heavenfall Greaves	Περικνημίδες «Πτώση του Ουρανού»
+Heavenfall Ring	Δαχτυλίδι «Πτώση του Ουρανού»
+Heavenfall Amulet	Φυλαχτό «Πτώση του Ουρανού»
+Hammerstorm Hammer	Σφυρί «Θύελλα των Σφυριών»
+Hammerstorm Helm	Κράνος «Θύελλα των Σφυριών»
+Hammerstorm Plate	Θώρακας «Θύελλα των Σφυριών»
+Hammerstorm Gauntlets	Σιδερένια Γάντια «Θύελλα των Σφυριών»
+Hammerstorm Greaves	Περικνημίδες «Θύελλα των Σφυριών»
+Hammerstorm Ring	Δαχτυλίδι «Θύελλα των Σφυριών»
+Hammerstorm Amulet	Φυλαχτό «Θύελλα των Σφυριών»
+Giantforge Hammer	Σφυρί «Σιδηρουργός Γιγάντων»
+Giantforge Helm	Κράνος «Σιδηρουργός Γιγάντων»
+Giantforge Plate	Θώρακας «Σιδηρουργός Γιγάντων»
+Giantforge Gauntlets	Σιδερένια Γάντια «Σιδηρουργός Γιγάντων»
+Giantforge Greaves	Περικνημίδες «Σιδηρουργός Γιγάντων»
+Giantforge Ring	Δαχτυλίδι «Σιδηρουργός Γιγάντων»
+Giantforge Amulet	Φυλαχτό «Σιδηρουργός Γιγάντων»
+Lightwall Hammer	Σφυρί «Τείχος του Φωτός»
+Lightwall Helm	Κράνος «Τείχος του Φωτός»
+Lightwall Plate	Θώρακας «Τείχος του Φωτός»
+Lightwall Gauntlets	Σιδερένια Γάντια «Τείχος του Φωτός»
+Lightwall Greaves	Περικνημίδες «Τείχος του Φωτός»
+Lightwall Ring	Δαχτυλίδι «Τείχος του Φωτός»
+Lightwall Amulet	Φυλαχτό «Τείχος του Φωτός»
+Whitewing Hammer	Σφυρί «Λευκή Φτερούγα»
+Whitewing Helm	Κράνος «Λευκή Φτερούγα»
+Whitewing Plate	Θώρακας «Λευκή Φτερούγα»
+Whitewing Gauntlets	Σιδερένια Γάντια «Λευκή Φτερούγα»
+Whitewing Greaves	Περικνημίδες «Λευκή Φτερούγα»
+Whitewing Ring	Δαχτυλίδι «Λευκή Φτερούγα»
+Whitewing Amulet	Φυλαχτό «Λευκή Φτερούγα»
+Hammer of the First Dawn	Σφυρί «Η Πρώτη Αυγή»
+Helm of the First Dawn	Κράνος «Η Πρώτη Αυγή»
+Plate of the First Dawn	Θώρακας «Η Πρώτη Αυγή»
+Gauntlets of the First Dawn	Σιδερένια Γάντια «Η Πρώτη Αυγή»
+Greaves of the First Dawn	Περικνημίδες «Η Πρώτη Αυγή»
+Ring of the First Dawn	Δαχτυλίδι «Η Πρώτη Αυγή»
+Amulet of the First Dawn	Φυλαχτό «Η Πρώτη Αυγή»
+Hammer of the Open Wings	Σφυρί «Οι Ανοιχτές Φτερούγες»
+Helm of the Open Wings	Κράνος «Οι Ανοιχτές Φτερούγες»
+Plate of the Open Wings	Θώρακας «Οι Ανοιχτές Φτερούγες»
+Gauntlets of the Open Wings	Σιδερένια Γάντια «Οι Ανοιχτές Φτερούγες»
+Greaves of the Open Wings	Περικνημίδες «Οι Ανοιχτές Φτερούγες»
+Ring of the Open Wings	Δαχτυλίδι «Οι Ανοιχτές Φτερούγες»
+Amulet of the Open Wings	Φυλαχτό «Οι Ανοιχτές Φτερούγες»
+# January, #	# Ιανουαρίου, #
+# February, #	# Φεβρουαρίου, #
+# March, #	# Μαρτίου, #
+# April, #	# Απριλίου, #
+# May, #	# Μαΐου, #
+# June, #	# Ιουνίου, #
+# July, #	# Ιουλίου, #
+# August, #	# Αυγούστου, #
+# September, #	# Σεπτεμβρίου, #
+# October, #	# Οκτωβρίου, #
+# November, #	# Νοεμβρίου, #
+# December, #	# Δεκεμβρίου, #
