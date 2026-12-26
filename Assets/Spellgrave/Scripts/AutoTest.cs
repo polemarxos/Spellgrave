@@ -21,6 +21,7 @@ namespace Spellgrave
             if (sc == "sets") { if (Phone.On) { FillBags(40); g.page = Spellgrave.Page.Gear; foreach (var (c, s, k) in new[] { (0, 0, 9), (3, 2, 14), (6, 1, 5) }) { g.Select(c); g.hud.slot = s; g.hud.kind = k; for (int i = 0; i < 40; i++) Tick(1 / 30f); yield return null; yield return null; yield return Shot("s_gear" + c); Hud.PeekRollTo = 9999; Tick(.01f); yield return null; yield return null; yield return Shot("s_gear" + c + "b"); Hud.PeekRollTo = -1; } } else yield return GearShots(); FillBags(40); g.page = Spellgrave.Page.Collection; g.hud.tab = 2; Tick(.01f); yield return null; yield return Shot("s_sets"); g.page = Spellgrave.Page.None; var lo = new Loadout { map = 0, gear = new Item[7] }; var rr = new System.Random(2); for (int s = 0; s < 7; s++) lo.gear[s] = Item.Make(Cls.Mage, (Slot)s, 9, rr); g.Play(Cls.Mage, 5, lo); g.sim.god = true; g.sim.Skip(200, 0); yield return Run(203); g.sim.H.sk[0] = 4; for (int tries = 0; tries < 60 && g.sim.H.path[0] == 0; tries++) { if (g.mode != Mode.Pick) { g.sim.queue++; for (int k = 0; k < 4 && g.mode != Mode.Pick; k++) g.Step(.02f); } if (g.mode != Mode.Pick) continue; if (g.sim.picking == 3) { g.modeT = 1; Tick(.01f); yield return null; yield return Shot("s_choice"); g.Pick(0); break; } int fire = g.cards.FindIndex(q => q.name == "Firebolt"); g.Pick(fire < 0 ? 0 : fire); } yield return Run(212); yield return Shot("s_boosted"); g.mode = Mode.Pause; Tick(.01f); yield return null; yield return Shot("s_pause"); g.ToMenu(); PlayerPrefs.DeleteAll(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "tale") { yield return TaleShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "tower") { yield return TowerShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
+            if (sc == "faces") { yield return FaceShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "entry") { yield return EntryShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "magnet") { yield return MagnetShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "story") { yield return StoryShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
@@ -105,6 +106,15 @@ namespace Spellgrave
                 if (Story.On || Spellgrave.Film.On) { errors++; Debug.Log("[Test] the story does not close"); }
             }
             if (rec == 0) { g.ToMenu(); for (int k = 0; k < 60; k++) Tick(1 / 30f); yield return null; yield return Shot("v_menu_after"); }
+        }
+        /// <summary>A portrait of every mini-boss, seen by the camera of the entrances.</summary>
+        IEnumerator FaceShots()
+        {
+            PlayerPrefs.DeleteAll(); PlayerPrefs.SetInt("tips", 1023); for (int m = 0; m < MapDef.All.Length; m++) foreach (var ty in MapDef.All[m].minis)
+            {
+                g.Play((Cls)new[] { 0, 5, 1, 7 }[m], 60 + (int)ty, new Loadout { map = m }); var s = g.sim; s.god = true; s.Skip(200, 5); for (int k = 0; k < 20; k++) Play1(); s.en.Clear(); s.boss = s.Spawn(ty, s.H.x, s.H.z + 11); int lim = 0; while (!g.Entering && lim++ < 200) Play1(); if (!g.Entering) { errors++; Debug.Log("[Test] no portrait of " + ty); continue; } int n = 0; while (g.Entering && n++ < 300) { Play1(); if (n == 76 || n == 92 || n == 108 || n == 124) yield return Shot($"p_{m}_{ty}_{n:000}".ToLower()); }
+            }
+            PlayerPrefs.DeleteAll();
         }
         /// <summary>How every boss comes, that it can be skipped, and that every piece of music is there.</summary>
         IEnumerator EntryShots()

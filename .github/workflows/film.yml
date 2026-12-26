@@ -1,0 +1,36 @@
+# Films the story and the bosses with the newest Linux build of dev. Runs on a push to the branch "film".
+name: Film
+on:
+  push:
+    branches: [film]
+permissions: { contents: read, actions: read }
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: s00, args: "tale -sec 8 -chapters 0" }
+          - { name: s01, args: "tale -sec 8 -chapters 1,2,3" }
+          - { name: s04, args: "tale -sec 8 -chapters 4,5,6,7" }
+          - { name: s08, args: "tale -sec 8 -chapters 8" }
+          - { name: s11, args: "tale -sec 8 -chapters 11,12,13,14,15,16" }
+          - { name: s17, args: "tale -sec 8 -chapters 17,18,19,20,21" }
+          - { name: faces, args: "faces" }
+          - { name: entry, args: "entry" }
+    steps:
+      - name: Newest Linux build
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          RUN=$(gh run list -R "$GITHUB_REPOSITORY" --workflow visual.yml --branch dev --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n linux -D dl && mkdir lx && tar -C lx -xzf dl/spellgrave-linux.tgz
+      - name: Film
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri ffmpeg > /dev/null
+          cd lx; E=$(ls | grep -iE '^Spellgrave(\.x86_64)?$' | head -1); chmod +x "$E"; mkdir -p ../out ../keep; export LIBGL_ALWAYS_SOFTWARE=1
+          timeout 4800 xvfb-run -a -s "-screen 0 1280x720x24" "./$E" -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -force-glcore -autotest ${{ matrix.args }} -shots "$PWD/../out" -logFile "$PWD/../keep/player.log" || echo "exit $?"
+          cd ../out; if ls f0*.jpg > /dev/null 2>&1; then ffmpeg -v error -y -framerate 30 -i f%05d.jpg -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p "../keep/${{ matrix.name }}.mp4"; else cp *.jpg ../keep/; fi; grep "\[Test\]" ../keep/player.log | tail -3
+      - uses: actions/upload-artifact@v4
+        with: { name: "film-${{ matrix.name }}", path: keep, retention-days: 3 }

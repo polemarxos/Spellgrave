@@ -10,7 +10,7 @@ namespace Spellgrave
         /// <summary>How black the screen is at the two cuts.</summary>
         public float IntroDark => intro < .3f ? 1 - intro / .3f : Mathf.Clamp01((intro - IntroLen + .3f) / .3f); public Enemy Guest => met;
         /// <summary>What stands under the boss's name.</summary>
-        public static string Title(Ty t, int map) => t == Ty.First ? "He will not let the night end" : map == 0 ? "The first pupil" : map == 1 ? "The second pupil" : map == 2 ? "The third pupil" : "The fourth pupil";
+        public static string Title(Ty t, int map) => EnemyDef.Of(t).mini ? "Mini-boss" : t == Ty.First ? "He will not let the night end" : map == 0 ? "The first pupil" : map == 1 ? "The second pupil" : map == 2 ? "The third pupil" : "The fourth pupil";
         string Fight => sim.boss.ty == Ty.First ? "last" : "boss" + sim.load.map;
 
         /// <summary>True while the night waits.</summary>
