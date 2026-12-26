@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
-"""Writes Resources/Text/el.txt. names.txt and paths.txt: number of the line in the dump of Program.cs (dump.tsv) | Greek. menus.tsv: English, tab, Greek.
+"""Writes Resources/Text/el.txt. names.tsv, paths.tsv, menus.tsv, heroes.tsv: English, tab, Greek. dump.tsv: every text of the rules, written by Program.cs.
 The sentences about gear powers and the names of items are put together here by rules. Says what is missing."""
 import re, os, sys
 here = os.path.dirname(os.path.abspath(__file__)); rd = lambda n: open(os.path.join(here, n), encoding='utf-8').read().split('\n')
 dump = [l.split('\t', 1) for l in rd('dump.tsv') if l]; el = {}; order = {}; bad = []
-en = {i + 1: t for i, (k, t) in enumerate(dump)}
-for f in ('names.txt', 'paths.txt'):
+for f in ('names.tsv', 'paths.tsv', 'menus.tsv', 'heroes.tsv'):
     for l in rd(f):
-        if l: n, g = l.split('|', 1); el[en[int(n)]] = g
-for l in rd('menus.tsv'):
-    if l: a, g = l.split('\t'); el[a] = g
+        if l: a, g = l.split('\t'); el[a] = g
 T = lambda s: el[s]
 when = [(r'Every (#) enemies defeated ', 'Κάθε # εχθρούς που νικάς: '), (r'Every (#) critical hits ', 'Κάθε # κρίσιμα χτυπήματα: '), (r'Your dash ', 'Ο ελιγμός σου φέρνει: '), (r'Getting hit ', 'Όταν σε χτυπούν: '), (r'Every (#) seconds, your gear ', 'Κάθε # δευτερόλεπτα: '), (r'Finishing an event ', 'Σε κάθε αποστολή που τελειώνεις: '), (r'A new level ', 'Σε κάθε νέο επίπεδο: '), (r'Every blocked hit ', 'Κάθε φορά που αποκρούεις: ')]
 does = {r'bursts? around you': 'έκρηξη γύρω σου', r'calls? lightning': 'κεραυνός', r'freezes? everyone near you': 'όλοι κοντά σου παγώνουν', r'heals? # health': '+# ζωή', r'gives? you a shield of #': 'ασπίδα που αντέχει # ζημιά', r'makes? your attacks #% faster for # seconds': '#% πιο γρήγορες επιθέσεις για # δευτερόλεπτα', r'makes? you hit #% harder for # seconds': '#% πιο δυνατά χτυπήματα για # δευτερόλεπτα', r'leaves? a poison cloud': 'σύννεφο δηλητηρίου', r'calls? a meteor': 'μετεωρίτης', r'curses? # enemies': 'κατάρα σε # εχθρούς', r'splits? the ground around you': 'το έδαφος σκίζεται γύρω σου', r'throws? # blades outward': '# λεπίδες πετάγονται προς τα έξω', r'raises? a skeleton that fights for you': 'ένας σκελετός πολεμά για σένα', r'calls? # ghostly knights': '# ιππότες-φαντάσματα', r'drops? # exploding traps': '# εκρηκτικές παγίδες', r'sends? out # golden feathers': '# χρυσά φτερά', r'slows? everyone near you by half': 'όλοι κοντά σου πάνε στη μισή ταχύτητα', r'(?:finds?|brings?|gives?) # souls': '+# ψυχές', r'leaves? burning ground': 'φλεγόμενο έδαφος'}
@@ -29,8 +26,8 @@ skills = sorted([t for k, t in dump if k == 'skill'], key=len, reverse=True)
 el.update({'Every cursed enemy that dies explodes, even without Hellfire Plague': 'Κάθε καταραμένος εχθρός που πεθαίνει σκάει, ακόμα και χωρίς την Πανούκλα της Κόλασης',
  'Every minute you turn into a demon for # seconds: you hit #% harder and spells cost no health': 'Κάθε λεπτό γίνεσαι δαίμονας για # δευτερόλεπτα: χτυπάς #% πιο δυνατά και τα ξόρκια δεν κοστίζουν ζωή',
  'Every skill has a #% chance to come again at once': 'Κάθε ικανότητα έχει #% πιθανότητα να ξανάρθει αμέσως'})
-noun = dict(Staff='Ραβδί', Hat='Καπέλο', Robe='Ρόμπα', Gloves='Γάντια', Boots='Μπότες', Ring='Δαχτυλίδι', Amulet='Φυλαχτό', Sword='Σπαθί', Helm='Κράνος', Plate='Θώρακας', Gauntlets='Σιδερένια Γάντια', Greaves='Περικνημίδες', Knives='Μαχαίρια', Hood='Κουκούλα', Jerkin='Γιλέκο', Tome='Τόμος', Axes='Τσεκούρια', Harness='Ζώνη Μάχης', Bracers='Περικάρπια', Crossbow='Βαλλίστρα', Coat='Πανωφόρι', Shroud='Σάβανο', Wraps='Επίδεσμοι', Hammer='Σφυρί'); noun['Bear Hood'] = 'Αρκουδοκουκούλα'
-early = {"Apprentice's": 'του Μαθητευόμενου', 'Militia': 'της Πολιτοφυλακής', 'Alley': 'του Σοκακιού', 'Faded': 'του Παλαιοπώλη', 'Rough': 'του Πρωτάρη', 'Trail': 'του Μονοπατιού', 'Dusty': 'της Σκόνης', "Pilgrim's": 'του Προσκυνητή', 'Starlit': 'των Άστρων', 'Tempered': 'του Ατσαλιού', 'Silent': 'της Σιωπής', 'Ashen': 'της Στάχτης', 'Warband': 'της Ορδής', 'Keen': 'του Σκοπευτή', 'Gravebound': 'των Τάφων', 'Blessed': 'της Ευλογίας'}
+noun = dict(Antlers="Κέρατα", Fists="Γροθιές", Headband="Κορδέλα", Sandals="Σανδάλια", Beads="Χάντρες", Wrench="Κλειδί", Goggles="Γυαλιά", Apron="Ποδιά", Lute="Λαούτο", Staff='Ραβδί', Hat='Καπέλο', Robe='Ρόμπα', Gloves='Γάντια', Boots='Μπότες', Ring='Δαχτυλίδι', Amulet='Φυλαχτό', Sword='Σπαθί', Helm='Κράνος', Plate='Θώρακας', Gauntlets='Σιδερένια Γάντια', Greaves='Περικνημίδες', Knives='Μαχαίρια', Hood='Κουκούλα', Jerkin='Γιλέκο', Tome='Τόμος', Axes='Τσεκούρια', Harness='Ζώνη Μάχης', Bracers='Περικάρπια', Crossbow='Βαλλίστρα', Coat='Πανωφόρι', Shroud='Σάβανο', Wraps='Επίδεσμοι', Hammer='Σφυρί'); noun['Bear Hood'] = 'Αρκουδοκουκούλα'
+early = {"Mossy": "του Βρύου", "Novice's": "του Δόκιμου", "Rusty": "της Σκουριάς", "Street": "του Δρόμου", "Blooming": "της Άνθισης", "Temple": "του Ναού", "Polished": "της Λάμψης", "Festive": "της Γιορτής", "Apprentice's": 'του Μαθητευόμενου', 'Militia': 'της Πολιτοφυλακής', 'Alley': 'του Σοκακιού', 'Faded': 'του Παλαιοπώλη', 'Rough': 'του Πρωτάρη', 'Trail': 'του Μονοπατιού', 'Dusty': 'της Σκόνης', "Pilgrim's": 'του Προσκυνητή', 'Starlit': 'των Άστρων', 'Tempered': 'του Ατσαλιού', 'Silent': 'της Σιωπής', 'Ashen': 'της Στάχτης', 'Warband': 'της Ορδής', 'Keen': 'του Σκοπευτή', 'Gravebound': 'των Τάφων', 'Blessed': 'της Ευλογίας'}
 sets = {t: T(t) for k, t in dump if k == 'set' and t in el}
 def item(t):
     for a, g in early.items():

@@ -1,0 +1,404 @@
+Druid	Δρυΐδης
+Thorns, roots and two wild shapes	Αγκάθια, ρίζες και δύο άγριες μορφές
+Thorny skin: whoever hits you gets hurt	Αγκαθωτό δέρμα: όποιος σε χτυπάει, πληγώνεται
+Wild Shape: first a wolf, next time a bear, # seconds each	Άγρια Μορφή: πρώτα λύκος, την επόμενη φορά αρκούδα, από # δευτερόλεπτα
+Monk	Μοναχός
+Fast fists, very close	Γρήγορες γροθιές, από πολύ κοντά
+Every hit in a row makes you stronger, up to #% more damage	Κάθε χτύπημα στη σειρά σε δυναμώνει, ως #% περισσότερη ζημιά
+Flying Kick: hits everyone in your way	Ιπτάμενη Κλοτσιά: χτυπάει όποιον βρει μπροστά του
+Engineer	Μηχανικός
+Builds things that fight for him	Φτιάχνει πράγματα που πολεμούν γι' αυτόν
+A small robot always fights at your side	Ένα μικρό ρομπότ πολεμάει πάντα στο πλευρό σου
+Rocket Boots: flies over enemies and burns those behind	Μπότες-Πύραυλοι: πετάει πάνω από τους εχθρούς και καίει όσους μένουν πίσω
+Bard	Βάρδος
+Music is her weapon	Η μουσική είναι το όπλο της
+Every fourth attack is a high note with double damage. Friends near you hit #% harder	Κάθε τέταρτη επίθεση είναι μια ψηλή νότα με διπλή ζημιά. Οι φίλοι κοντά σου χτυπούν #% πιο δυνατά
+Encore: an echo of you plays on and draws the enemies	Ανκόρ: μια ηχώ σου συνεχίζει να παίζει και τραβάει τους εχθρούς
+Thorn Whip	Αγκαθωτό Μαστίγιο
+A thorny vine lashes the nearest enemies in a line	Ένα αγκαθωτό κλήμα μαστιγώνει στη σειρά τους πιο κοντινούς εχθρούς
+Longer vine	Πιο μακρύ κλήμα
+The thorns poison	Τα αγκάθια δηλητηριάζουν
+A second vine behind you	Δεύτερο κλήμα πίσω σου
+Lashes faster	Μαστιγώνει πιο γρήγορα
+Grasping Roots	Ρίζες που Αρπάζουν
+Roots hold a crowd in place and hurt it	Ρίζες κρατούν ακίνητο ένα πλήθος και το πληγώνουν
+Wider roots	Πιο απλωμένες ρίζες
+They hold for longer	Κρατούν περισσότερο
+Roots in two places	Ρίζες σε δύο σημεία
+They hurt twice as fast	Πληγώνουν δύο φορές πιο γρήγορα
+Biting Flowers	Λουλούδια που Δαγκώνουν
+A big flower grows and bites everyone near it	Φυτρώνει ένα μεγάλο λουλούδι που δαγκώνει όποιον πλησιάζει
+Bites faster	Δαγκώνει πιο γρήγορα
+Bites further	Δαγκώνει πιο μακριά
++# flower	+# λουλούδι
+Every bite heals you a little	Κάθε δαγκωματιά σε γιατρεύει λίγο
+Bee Swarm	Σμήνος Μελισσών
+Bees fly from enemy to enemy and sting	Μέλισσες πετούν από εχθρό σε εχθρό και τσιμπούν
+They sting # more enemies	Τσιμπούν # εχθρούς ακόμα
++# swarm	+# σμήνος
+Stings slow down	Τα τσιμπήματα επιβραδύνουν
+Falling Tree	Δέντρο που Πέφτει
+A tree falls and crushes a long line	Ένα δέντρο πέφτει και λιώνει όλη τη γραμμή μπροστά του
+Taller tree	Πιο ψηλό δέντρο
++# tree	+# δέντρο
+Warm Rain	Ζεστή Βροχή
+A rain cloud that heals you and your friends and slows enemies	Ένα σύννεφο βροχής που γιατρεύει εσένα και τους φίλους σου και επιβραδύνει τους εχθρούς
+The rain hurts enemies more	Η βροχή πληγώνει περισσότερο τους εχθρούς
+Wider cloud	Πιο μεγάλο σύννεφο
+Rapid Fists	Γρήγορες Γροθιές
+Very fast punches at the nearest enemies	Πολύ γρήγορες γροθιές στους πιο κοντινούς εχθρούς
+Punches faster	Γρονθοκοπάει πιο γρήγορα
+Hits wider	Χτυπάει πιο ανοιχτά
+Punches with both fists	Χτυπάει και με τις δύο γροθιές
+Whirling Kick	Στροβιλιστή Κλοτσιά
+Kicks everyone around you and pushes them away	Κλοτσάει όλους γύρω σου και τους σπρώχνει μακριά
+Wider kick	Πιο ανοιχτή κλοτσιά
+Kicks more often	Κλοτσάει πιο συχνά
+Far Fist	Μακρινή Γροθιά
+A punch so strong that it flies on through a whole line	Μια γροθιά τόσο δυνατή που συνεχίζει και περνάει μέσα από ολόκληρη σειρά
+Bigger fist	Πιο μεγάλη γροθιά
++# fist	+# γροθιά
+Flies further	Πετάει πιο μακριά
+Temple Bell	Καμπάνα του Ναού
+A golden bell falls. Its ringing stuns in growing circles	Πέφτει μια χρυσή καμπάνα. Ο ήχος της ζαλίζει σε κύκλους που μεγαλώνουν
+Wider circles	Πιο μεγάλοι κύκλοι
+Rings for longer	Χτυπάει για περισσότερη ώρα
++# bell	+# καμπάνα
+Rings faster	Χτυπάει πιο γρήγορα
+Mirror Steps	Βήματα στον Καθρέφτη
+You strike # enemies in a flash	Χτυπάς # εχθρούς σαν αστραπή
+Deep Breath	Βαθιά Ανάσα
+Heals you a little, and your next # hits are critical	Σε γιατρεύει λίγο και τα επόμενα # χτυπήματά σου είναι κρίσιμα
++# critical hits	+# κρίσιμα χτυπήματα
+Heals more	Γιατρεύει περισσότερο
+Breathes more often	Ανασαίνει πιο συχνά
+Rivet Gun	Πιστόλι Πριτσινιών
+Shoots hot rivets very fast. They pass through an enemy	Ρίχνει πολύ γρήγορα καυτά πριτσίνια. Περνούν μέσα από έναν εχθρό
++# rivet	+# πριτσίνι
+They pass through # more enemies	Περνούν μέσα από # εχθρούς ακόμα
+Gun Tower	Πύργος με Κανόνια
+Builds a tower that shoots	Στήνει έναν πύργο που πυροβολεί
+Its shots go through # more enemies	Οι βολές του περνούν μέσα από # εχθρούς ακόμα
+Builds two	Στήνει δύο
+Builds three	Στήνει τρεις
+Jumping Mines	Νάρκες που Πηδούν
+Lays # mines that jump at enemies and explode	Στρώνει # νάρκες που πηδούν στους εχθρούς και σκάνε
++# mine	+# νάρκη
+They stun	Ζαλίζουν
+Lightning Coil	Πηνίο Κεραυνών
+A coil that shocks and slows everyone near it	Ένα πηνίο που χτυπάει με ρεύμα και επιβραδύνει όσους είναι κοντά του
+Reaches further	Φτάνει πιο μακριά
+Shocks more enemies at once	Χτυπάει περισσότερους εχθρούς μαζί
+Builds a second coil	Στήνει δεύτερο πηνίο
+Rolling Saw	Πριόνι που Κυλάει
+A saw blade rolls through the crowd and turns back	Ένας δίσκος πριονιού κυλάει μέσα στο πλήθος και γυρίζει πίσω
+Bigger blade	Πιο μεγάλος δίσκος
++# saw	+# πριόνι
+Rolls further	Κυλάει πιο μακριά
+Steam Blast	Έκρηξη Ατμού
+Hot steam burns enemies close to you and throws them back	Καυτός ατμός καίει τους εχθρούς κοντά σου και τους πετάει πίσω
+Wider blast	Πιο ανοιχτή έκρηξη
+Burns hotter	Καίει πιο δυνατά
+Blasts more often	Σκάει πιο συχνά
+Flying Notes	Ιπτάμενες Νότες
+A note flies out and bounces between # enemies	Μια νότα πετάει και αναπηδάει σε # εχθρούς
++# note	+# νότα
+Power Chord	Δυνατό Ακόρντο
+A wide wave of sound that hurts and pushes	Ένα φαρδύ κύμα ήχου που πληγώνει και σπρώχνει
+Wider wave	Πιο φαρδύ κύμα
+A second wave behind you	Δεύτερο κύμα πίσω σου
+Plays faster	Παίζει πιο γρήγορα
+Drum Roll	Τυμπανοκρουσία
+# great drums fall one after the other on the crowd	# μεγάλα τύμπανα πέφτουν το ένα μετά το άλλο πάνω στο πλήθος
+Bigger drums	Πιο μεγάλα τύμπανα
++# drum	+# τύμπανο
+Wild Dance	Τρελός Χορός
+Enemies must dance and hit each other	Οι εχθροί αναγκάζονται να χορεύουν και χτυπούν ο ένας τον άλλον
+Infects a wider crowd	Παρασύρει μεγαλύτερο πλήθος
+They dance longer	Χορεύουν περισσότερη ώρα
+Dancers hit harder	Όσοι χορεύουν χτυπούν πιο δυνατά
+Calls to dance more often	Καλεί σε χορό πιο συχνά
+Lullaby	Νανούρισμα
+Enemies near you fall asleep. The first hit on a sleeper hurts double	Οι εχθροί κοντά σου αποκοιμιούνται. Το πρώτο χτύπημα σε όποιον κοιμάται κάνει διπλή ζημιά
+They sleep longer	Κοιμούνται περισσότερο
+The first hit hurts three times as much	Το πρώτο χτύπημα κάνει τριπλή ζημιά
+Sings more often	Τραγουδάει πιο συχνά
+Heroes' Song	Τραγούδι των Ηρώων
+You and your friends run and attack faster for # seconds, and heal a little	Εσύ και οι φίλοι σου τρέχετε και χτυπάτε πιο γρήγορα για # δευτερόλεπτα και γιατρεύεστε λίγο
+Everyone also hits #% harder	Όλοι χτυπούν και #% πιο δυνατά
+Hungry Garden	Πεινασμένος Κήπος
+A biting flower grows from every patch of roots	Όπου βγαίνουν ρίζες, φυτρώνει και ένα λουλούδι που δαγκώνει
+The Queen's Nest	Η Φωλιά της Βασίλισσας
+Bees fly out of every fallen tree	Από κάθε πεσμένο δέντρο πετάγονται μέλισσες
+Thorn Season	Εποχή των Αγκαθιών
+Vines lash out of the rain in every direction	Μέσα από τη βροχή πετάγονται κλήματα προς κάθε κατεύθυνση
+Storm of Fists	Θύελλα από Γροθιές
+Every punch flies far	Κάθε γροθιά πετάει μακριά
+Struck Bell	Η Καμπάνα Χτυπά
+Every kick makes your bells ring again	Κάθε κλοτσιά κάνει τις καμπάνες σου να ξαναχτυπήσουν
+One Breath	Μία Ανάσα
+While your hits are critical, you strike twice as many enemies in a flash	Όσο τα χτυπήματά σου είναι κρίσιμα, χτυπάς σαν αστραπή διπλάσιους εχθρούς
+Storm Fortress	Φρούριο της Καταιγίδας
+Lightning runs between you and your towers and burns whoever crosses it	Κεραυνοί τρέχουν ανάμεσα σε εσένα και τους πύργους σου και καίνε όποιον περνάει
+Rivet Rain	Βροχή από Πριτσίνια
+Every mine also shoots rivets in all directions	Κάθε νάρκη πετάει και πριτσίνια προς κάθε κατεύθυνση
+Steam Saws	Ατμοπρίονα
+Saws leave a trail of hot steam	Τα πριόνια αφήνουν πίσω τους καυτό ατμό
+Grand Ball	Ο Μεγάλος Χορός
+Dancing enemies throw notes around them	Οι εχθροί που χορεύουν πετούν νότες γύρω τους
+Thunder Band	Μπάντα της Βροντής
+Every drum sends out a Power Chord	Κάθε τύμπανο βγάζει και ένα Δυνατό Ακόρντο
+Sweet Dreams	Όνειρα Γλυκά
+Every sleeper you defeat heals you and your friends	Κάθε εχθρός που νικάς στον ύπνο του γιατρεύει εσένα και τους φίλους σου
+Green Thumb	Χέρι Κηπουρού
+Wild Heart	Άγρια Καρδιά
+Your animals hit #% harder and stay #% longer	Τα ζώα σου χτυπούν #% πιο δυνατά και μένουν #% περισσότερο
+Thick Bark	Χοντρός Φλοιός
+Quick Spring	Γρήγορη Άνοιξη
+Restless Paws	Ανήσυχες Πατούσες
+Hard Knuckles	Σκληρές Αρθρώσεις
+Sharp Eye	Κοφτερό Μάτι
+Empty Mind	Άδειος Νους
+Iron Belly	Σιδερένιο Στομάχι
+Light Sandals	Ελαφριά Σανδάλια
+Better Steel	Καλύτερο Ατσάλι
+Fine Gears	Καλοφτιαγμένα Γρανάζια
+Your robot and towers hit #% harder	Το ρομπότ και οι πύργοι σου χτυπούν #% πιο δυνατά
+Oiled Hands	Λαδωμένα Χέρια
+Long Fuse	Μακρύ Φιτίλι
+What you build lasts #% longer	Ό,τι φτιάχνεις κρατάει #% περισσότερο
+Leather Apron	Δερμάτινη Ποδιά
+Loud Voice	Δυνατή Φωνή
+Quick Fingers	Γρήγορα Δάχτυλα
+Great Hall	Μεγάλη Αίθουσα
+Stage Boots	Μπότες της Σκηνής
+Applause	Χειροκρότημα
+The Giant Vine	Το Γιγάντιο Κλήμα
+Dance of Vines	Χορός των Κλημάτων
+One giant vine that strikes much harder and throws enemies aside	Ένα γιγάντιο κλήμα που χτυπάει πολύ πιο δυνατά και πετάει τους εχθρούς στην άκρη
+Five vines, in every direction	Πέντε κλήματα, προς κάθε κατεύθυνση
+The Deep Roots	Οι Βαθιές Ρίζες
+Wandering Roots	Ρίζες που Περπατούν
+A much wider patch of roots that hurts far more	Πολύ πιο απλωμένες ρίζες που πληγώνουν πολύ περισσότερο
+The roots crawl after the crowd	Οι ρίζες σέρνονται πίσω από το πλήθος
+The Queen Flower	Το Λουλούδι-Βασίλισσα
+Flower Bed	Παρτέρι
+One huge flower. It swallows enemies below #% health	Ένα τεράστιο λουλούδι. Καταπίνει εχθρούς κάτω από #% ζωή
+Five small flowers at once	Πέντε μικρά λουλούδια μαζί
+The Great Swarm	Το Μεγάλο Σμήνος
+Seven Swarms	Επτά Σμήνη
+One huge swarm that stings much harder	Ένα τεράστιο σμήνος που τσιμπάει πολύ πιο δυνατά
+Seven small swarms that hunt on their own	Επτά μικρά σμήνη που κυνηγούν μόνα τους
+The Old Oak	Η Γέρικη Βελανιδιά
+Falling Forest	Το Δάσος Πέφτει
+One giant tree with a long stun	Ένα γιγάντιο δέντρο που ζαλίζει για πολλή ώρα
+Six trees fall around you, in every direction	Έξι δέντρα πέφτουν γύρω σου, προς κάθε κατεύθυνση
+Thunderstorm	Καταιγίδα
+The Faithful Cloud	Το Πιστό Σύννεφο
+Lightning strikes inside the rain, again and again	Κεραυνοί πέφτουν ξανά και ξανά μέσα στη βροχή
+The cloud follows you and rains for longer	Το σύννεφο σε ακολουθεί και βρέχει περισσότερη ώρα
+Thunder Fist	Γροθιά της Βροντής
+Hundred Hands	Εκατό Χέρια
+Every fifth punch is an explosion	Κάθε πέμπτη γροθιά είναι μια έκρηξη
+Your fists hit everyone around you	Οι γροθιές σου χτυπούν όλους γύρω σου
+Hurricane Kick	Κλοτσιά του Τυφώνα
+Endless Kicks	Ατέλειωτες Κλοτσιές
+One huge kick that hits far harder	Μια τεράστια κλοτσιά που χτυπάει πολύ πιο δυνατά
+Three more kicks follow at once	Ακολουθούν αμέσως τρεις κλοτσιές ακόμα
+The Giant's Fist	Η Γροθιά του Γίγαντα
+Eight Winds	Οκτώ Άνεμοι
+One giant fist that hits much harder	Μια γιγάντια γροθιά που χτυπάει πολύ πιο δυνατά
+Eight fists, in every direction	Οκτώ γροθιές, προς κάθε κατεύθυνση
+The Great Bell	Η Μεγάλη Καμπάνα
+Little Bells	Μικρές Καμπάνες
+One giant bell with a very long stun	Μια γιγάντια καμπάνα που ζαλίζει για πάρα πολλή ώρα
+Five small bells	Πέντε μικρές καμπάνες
+The One Strike	Το Ένα Χτύπημα
+Fifteen Steps	Δεκαπέντε Βήματα
+One terrible blow at the strongest enemy. It hits everyone around him too	Ένα τρομερό χτύπημα στον πιο δυνατό εχθρό. Χτυπάει και όλους γύρω του
+You strike up to fifteen enemies	Χτυπάς ως δεκαπέντε εχθρούς
+Iron Body	Σιδερένιο Σώμα
+Inner Fire	Εσωτερική Φωτιά
+For # seconds you also take only half the damage	Για # δευτερόλεπτα δέχεσαι και μόνο τη μισή ζημιά
+Your breath bursts out as fire	Η ανάσα σου ξεσπάει σαν φωτιά
+Red-Hot Bolts	Πυρωμένα Μπουλόνια
+Rivet Spray	Βεντάλια Πριτσινιών
+Heavy glowing bolts that go through everything	Βαριά πυρωμένα μπουλόνια που περνούν μέσα από όλα
+Seven lighter rivets in a wide spray	Επτά πιο ελαφριά πριτσίνια σε ανοιχτή βεντάλια
+The Big Gun	Το Μεγάλο Κανόνι
+Small Guns	Μικρά Κανόνια
+One huge tower. Its shells explode	Ένας τεράστιος πύργος. Οι οβίδες του σκάνε
+Five small towers at once	Πέντε μικροί πύργοι μαζί
+The Mother Mine	Η Μητέρα των Ναρκών
+Frog Mines	Νάρκες-Βάτραχοι
+One giant mine with a gigantic explosion	Μια γιγάντια νάρκη με τεράστια έκρηξη
+Six small mines that jump at once	Έξι μικρές νάρκες που πηδούν αμέσως
+The High Coil	Το Ψηλό Πηνίο
+Back Coil	Πηνίο στην Πλάτη
+A tall coil that reaches much further and stuns	Ένα ψηλό πηνίο που φτάνει πολύ πιο μακριά και ζαλίζει
+You carry the coil on your back	Κουβαλάς το πηνίο στην πλάτη σου
+The Mill Saw	Το Πριόνι του Μύλου
+Ring of Saws	Κύκλος από Πριόνια
+One giant saw that hits much harder	Ένα γιγάντιο πριόνι που χτυπάει πολύ πιο δυνατά
+Eight saws, in every direction	Οκτώ πριόνια, προς κάθε κατεύθυνση
+The Boiler	Το Καζάνι
+Steam Cloud	Σύννεφο Ατμού
+One huge blast that hits far harder and stuns	Μια τεράστια έκρηξη που χτυπάει πολύ πιο δυνατά και ζαλίζει
+The steam stays around you all the time	Ο ατμός μένει συνέχεια γύρω σου
+The Grand Note	Η Μεγάλη Νότα
+Chorus	Χορωδία
+One giant note that hits much harder	Μια γιγάντια νότα που χτυπάει πολύ πιο δυνατά
+Nine small notes that find their own targets	Εννέα μικρές νότες που βρίσκουν μόνες τους τον στόχο
+Wall of Sound	Τείχος του Ήχου
+Ring of Sound	Κύκλος του Ήχου
+One huge wave that hits much harder	Ένα τεράστιο κύμα που χτυπάει πολύ πιο δυνατά
+Six waves, in every direction	Έξι κύματα, προς κάθε κατεύθυνση
+The Great Drum	Το Μεγάλο Τύμπανο
+Marching Drums	Τύμπανα της Παρέλασης
+One giant drum that shakes half the screen	Ένα γιγάντιο τύμπανο που σείει τη μισή οθόνη
+Nine small drums all around you	Εννέα μικρά τύμπανα γύρω σου
+The Long Ball	Ο Ατέλειωτος Χορός
+Dance Fever	Πυρετός του Χορού
+A much bigger crowd dances, and for longer	Χορεύει πολύ μεγαλύτερο πλήθος και για περισσότερη ώρα
+The dance also spreads by touch	Ο χορός μεταδίδεται και με το άγγιγμα
+Stone Sleep	Πέτρινος Ύπνος
+Bad Dreams	Κακά Όνειρα
+The first hit on a sleeper hurts five times as much	Το πρώτο χτύπημα σε όποιον κοιμάται κάνει πενταπλή ζημιά
+Sleepers are hurt by their dreams	Όσοι κοιμούνται πληγώνονται από τα όνειρά τους
+Battle Hymn	Ύμνος της Μάχης
+Endless Song	Τραγούδι Χωρίς Τέλος
+Everyone hits #% harder while the song lasts	Όσο κρατάει το τραγούδι, όλοι χτυπούν #% πιο δυνατά
+You never stop singing	Δεν σταματάς ποτέ να τραγουδάς
+A second giant vine behind you	Δεύτερο γιγάντιο κλήμα πίσω σου
+Nine vines	Εννέα κλήματα
+When they let go, the ground bursts	Όταν αφήνουν τη λαβή τους, το έδαφος σκάει
+Two patches crawl through the crowd	Οι ρίζες σέρνονται σε δύο σημεία μέσα στο πλήθος
+It swallows enemies below #% health	Καταπίνει εχθρούς κάτω από #% ζωή
+Eight flowers	Οκτώ λουλούδια
+Two huge swarms	Δύο τεράστια σμήνη
+Eleven swarms	Έντεκα σμήνη
+A second old oak falls	Πέφτει και δεύτερη γέρικη βελανιδιά
+Ten trees	Δέκα δέντρα
+Lightning strikes almost twice as often	Οι κεραυνοί πέφτουν σχεδόν δύο φορές πιο συχνά
+You attack #% faster under the cloud	Κάτω από το σύννεφο χτυπάς #% πιο γρήγορα
+Every third punch explodes	Κάθε τρίτη γροθιά σκάει
+Your fists reach further and hit harder	Οι γροθιές σου φτάνουν πιο μακριά και χτυπούν πιο δυνατά
+A whirlwind stays behind	Μένει πίσω ένας ανεμοστρόβιλος
+Five more kicks	Πέντε κλοτσιές ακόμα
+The fist flies back to you	Η γροθιά γυρίζει πίσω σε εσένα
+Fourteen fists	Δεκατέσσερις γροθιές
+Two giant bells	Δύο γιγάντιες καμπάνες
+Eight bells	Οκτώ καμπάνες
+Two terrible blows	Δύο τρομερά χτυπήματα
+You strike up to twenty-four enemies	Χτυπάς ως είκοσι τέσσερις εχθρούς
+It lasts # seconds and burns those near you	Κρατάει # δευτερόλεπτα και καίει όσους είναι κοντά σου
+A wider fire, and twice as many critical hits	Πιο απλωμένη φωτιά και διπλάσια κρίσιμα χτυπήματα
+The bolts explode at everyone they hit	Τα μπουλόνια σκάνε σε όποιον βρουν
+Eleven rivets	Έντεκα πριτσίνια
+Eight towers	Οκτώ πύργοι
+Ten mines	Δέκα νάρκες
+It shocks twice as often	Χτυπάει δύο φορές πιο συχνά
+It reaches further and stuns	Φτάνει πιο μακριά και ζαλίζει
+Two giant saws	Δύο γιγάντια πριόνια
+Thirteen saws	Δεκατρία πριόνια
+A second blast follows	Ακολουθεί δεύτερη έκρηξη
+The cloud is wider and hotter	Το σύννεφο είναι πιο μεγάλο και πιο καυτό
+It bursts at everyone it hits	Σκάει σε όποιον βρει
+Fourteen notes	Δεκατέσσερις νότες
+A second huge wave follows	Ακολουθεί δεύτερο τεράστιο κύμα
+Ten waves	Δέκα κύματα
+Two giant drums	Δύο γιγάντια τύμπανα
+Fourteen drums	Δεκατέσσερα τύμπανα
+They hit each other twice as hard	Χτυπούν ο ένας τον άλλον δύο φορές πιο δυνατά
+It spreads further and lasts longer	Απλώνεται πιο μακριά και κρατάει περισσότερο
+Reaches much further, and they sleep longer	Φτάνει πολύ πιο μακριά και κοιμούνται περισσότερο
+The dreams hurt twice as much	Τα όνειρα πληγώνουν διπλά
+Everyone also takes #% less damage	Όλοι δέχονται και #% λιγότερη ζημιά
+The song heals all the while	Όσο κρατάει, το τραγούδι γιατρεύει
+Mossmother	Μητέρα των Βρύων
+Hivekeeper	Φύλακας της Κυψέλης
+Greenlash	Πράσινη Μαστιγιά
+Skinchanger	Πολύμορφος
+The Oldest Tree	Το Πιο Παλιό Δέντρο
+The First Spring	Η Πρώτη Άνοιξη
+Thornwood	Αγκαθόδασος
+Deeproot	Βαθιά Ρίζα
+Rosemaw	Τριαντάφυλλο με Δόντια
+Honeystorm	Θύελλα από Μέλι
+Logfall	Κορμοί που Πέφτουν
+Thundercap	Σύννεφο της Βροντής
+The Hungry Meadow	Το Πεινασμένο Λιβάδι
+The Two Beasts	Τα Δύο Θηρία
+Hundredfold	Εκατό Φορές
+Bellringer	Κωδωνοκρούστης
+Stillwater	Ήρεμα Νερά
+Highstep	Ψηλό Βήμα
+The Last Lesson	Το Τελευταίο Μάθημα
+The Quiet Bell	Η Σιωπηλή Καμπάνα
+Thunderhand	Χέρι της Βροντής
+Many Hands	Πολλά Χέρια
+Typhoon	Τυφώνας
+Mountainfist	Γροθιά του Βουνού
+Deadly Calm	Θανάσιμη Ηρεμία
+Ironskin	Σιδερένιο Δέρμα
+The Rising Wind	Ο Άνεμος που Σηκώνεται
+The Inner Sun	Ο Ήλιος Μέσα σου
+Stormwright	Μάστορας της Καταιγίδας
+Rivethead	Πριτσινάς
+Steamworks	Ατμομηχανή
+Skyrunner	Δρομέας του Ουρανού
+The Clockwork Heart	Η Κουρδιστή Καρδιά
+The Caged Storm	Η Καταιγίδα στο Κλουβί
+Hotmetal	Καυτό Μέταλλο
+Longbarrel	Μακριά Κάννη
+Smallworks	Μικρομάστορας
+Groundbreaker	Σκαπανέας
+Millwright	Μυλωνάς
+Kettleback	Καζάνι στην Πλάτη
+The Loud Garden	Ο Θορυβώδης Κήπος
+The Iron Harvest	Η Σιδερένια Σοδειά
+Merrymaker	Γλεντζές
+Thunderclap	Μπουμπουνητό
+Moonsinger	Τραγουδιστής του Φεγγαριού
+Wandering Star	Περιπλανώμενο Αστέρι
+The Last Dance	Ο Τελευταίος Χορός
+The Silent Hall	Η Σιωπηλή Αίθουσα
+Golden Voice	Χρυσή Φωνή
+Wallshaker	Σείστης των Τειχών
+Ringdancer	Χορευτής του Κύκλου
+Heartbeat	Χτύπος της Καρδιάς
+Masquerade	Χορός Μεταμφιεσμένων
+Homecoming	Γυρισμός στο Σπίτι
+The Great Storm Song	Το Μεγάλο Τραγούδι της Καταιγίδας
+The Long Way Home	Ο Μακρύς Δρόμος για το Σπίτι
+Your animals hit #% harder	Τα ζώα σου χτυπούν #% πιο δυνατά
+Your animals stay #% longer	Τα ζώα σου μένουν #% περισσότερο
+Attack	Επίθεση
+Bear	Αρκούδα
+Wolf	Λύκος
+Next: bear	Μετά: αρκούδα
+Next: wolf	Μετά: λύκος
+Robot	Ρομπότ
+Rocket Boots	Μπότες-Πύραυλοι
+Thorny skin	Αγκαθωτό δέρμα
+Encore	Ανκόρ
+Beta	Beta
+# to #	# ως #
+# to #	# ως #
+A fresh start	Νέα αρχή
+Yours from then on	Μένει δικός σου για πάντα
+Your account was used with a newer version. Update the game first.	Ο λογαριασμός σου άνοιξε με νεότερη έκδοση. Ενημέρωσε πρώτα το παιχνίδι.
+The Druid	Ο Δρυΐδης
+The Monk	Ο Μοναχός
+The Engineer	Ο Μηχανικός
+The Bard	Η Βάρδος
+"The trees knew it first. By noon there will be flowers on every grave here. I only had to ask them once."	«Τα δέντρα το κατάλαβαν πρώτα. Ως το μεσημέρι θα έχει λουλούδια σε κάθε τάφο. Μία φορά χρειάστηκε να τους το ζητήσω.»
+"I counted my breaths until morning. Then I lost count, and it did not matter any more."	«Μετρούσα τις ανάσες μου ως το πρωί. Μετά έχασα το μέτρημα, και δεν πείραζε πια.»
+"My robot has never seen the sun. He has a hundred questions. I have time for all of them now."	«Το ρομπότ μου δεν έχει ξαναδεί τον ήλιο. Έχει εκατό ερωτήσεις. Τώρα έχω χρόνο για όλες.»
+"I had a sad song ready for this night. I will not need it. So I wrote a new one, and it starts with the sun."	«Είχα έτοιμο ένα λυπημένο τραγούδι για αυτή τη νύχτα. Δεν θα το χρειαστώ. Έγραψα λοιπόν ένα καινούργιο, και αρχίζει με τον ήλιο.»
+Spellgrave is in beta. While we change prices, heroes and gear, every update starts everyone from zero. That way the game stays fair and we can test it properly.	Το Spellgrave είναι σε beta. Όσο αλλάζουμε τιμές, ήρωες και εξοπλισμό, κάθε ενημέρωση ξεκινάει όλους από το μηδέν. Έτσι το παιχνίδι μένει δίκαιο και μπορούμε να το δοκιμάσουμε σωστά.
+Your account and your settings are still here. When the beta ends, your progress stays for good.	Ο λογαριασμός και οι ρυθμίσεις σου είναι ακόμα εδώ. Όταν τελειώσει η beta, η πρόοδός σου θα μένει για πάντα.
+Buy: #	Αγόρασε: #
+# souls to go	Θέλεις ακόμα # ψυχές
+# critical hits	# κρίσιμα χτυπήματα
+Beta #	Beta #

@@ -30,6 +30,22 @@ hero	Paladin
 hero	Holy light, hammer and shield
 hero	Heals a little with every # enemies defeated
 hero	Radiant Step: burns enemies and heals you
+hero	Druid
+hero	Thorns, roots and two wild shapes
+hero	Thorny skin: whoever hits you gets hurt
+hero	Wild Shape: first a wolf, next time a bear, # seconds each
+hero	Monk
+hero	Fast fists, very close
+hero	Every hit in a row makes you stronger, up to #% more damage
+hero	Flying Kick: hits everyone in your way
+hero	Engineer
+hero	Builds things that fight for him
+hero	A small robot always fights at your side
+hero	Rocket Boots: flies over enemies and burns those behind
+hero	Bard
+hero	Music is her weapon
+hero	Every fourth attack is a high note with double damage. Friends near you hit #% harder
+hero	Encore: an echo of you plays on and draws the enemies
 skill	Firebolt
 skilltext	A bolt that bursts and sets enemies alight
 skilltext	+# bolt
@@ -265,6 +281,117 @@ skill	Seraph Feathers
 skilltext	# golden feathers seek out enemies
 skilltext	+# feathers
 skilltext	Each hit heals you a little
+skill	Thorn Whip
+skilltext	A thorny vine lashes the nearest enemies in a line
+skilltext	Longer vine
+skilltext	The thorns poison
+skilltext	A second vine behind you
+skilltext	Lashes faster
+skill	Grasping Roots
+skilltext	Roots hold a crowd in place and hurt it
+skilltext	Wider roots
+skilltext	They hold for longer
+skilltext	Roots in two places
+skilltext	They hurt twice as fast
+skill	Biting Flowers
+skilltext	A big flower grows and bites everyone near it
+skilltext	Bites faster
+skilltext	Bites further
+skilltext	+# flower
+skilltext	Every bite heals you a little
+skill	Bee Swarm
+skilltext	Bees fly from enemy to enemy and sting
+skilltext	They sting # more enemies
+skilltext	+# swarm
+skilltext	Stings slow down
+skill	Falling Tree
+skilltext	A tree falls and crushes a long line
+skilltext	Taller tree
+skilltext	+# tree
+skill	Warm Rain
+skilltext	A rain cloud that heals you and your friends and slows enemies
+skilltext	The rain hurts enemies more
+skilltext	Wider cloud
+skill	Rapid Fists
+skilltext	Very fast punches at the nearest enemies
+skilltext	Punches faster
+skilltext	Hits wider
+skilltext	Punches with both fists
+skill	Whirling Kick
+skilltext	Kicks everyone around you and pushes them away
+skilltext	Wider kick
+skilltext	Kicks more often
+skill	Far Fist
+skilltext	A punch so strong that it flies on through a whole line
+skilltext	Bigger fist
+skilltext	+# fist
+skilltext	Flies further
+skill	Temple Bell
+skilltext	A golden bell falls. Its ringing stuns in growing circles
+skilltext	Wider circles
+skilltext	Rings for longer
+skilltext	+# bell
+skilltext	Rings faster
+skill	Mirror Steps
+skilltext	You strike # enemies in a flash
+skill	Deep Breath
+skilltext	Heals you a little, and your next # hits are critical
+skilltext	+# critical hits
+skilltext	Heals more
+skilltext	Breathes more often
+skill	Rivet Gun
+skilltext	Shoots hot rivets very fast. They pass through an enemy
+skilltext	+# rivet
+skilltext	They pass through # more enemies
+skill	Gun Tower
+skilltext	Builds a tower that shoots
+skilltext	Its shots go through # more enemies
+skilltext	Builds three
+skill	Jumping Mines
+skilltext	Lays # mines that jump at enemies and explode
+skilltext	+# mine
+skilltext	They stun
+skill	Lightning Coil
+skilltext	A coil that shocks and slows everyone near it
+skilltext	Reaches further
+skilltext	Shocks more enemies at once
+skilltext	Builds a second coil
+skill	Rolling Saw
+skilltext	A saw blade rolls through the crowd and turns back
+skilltext	Bigger blade
+skilltext	+# saw
+skilltext	Rolls further
+skill	Steam Blast
+skilltext	Hot steam burns enemies close to you and throws them back
+skilltext	Wider blast
+skilltext	Burns hotter
+skilltext	Blasts more often
+skill	Flying Notes
+skilltext	A note flies out and bounces between # enemies
+skilltext	+# note
+skill	Power Chord
+skilltext	A wide wave of sound that hurts and pushes
+skilltext	Wider wave
+skilltext	A second wave behind you
+skilltext	Plays faster
+skill	Drum Roll
+skilltext	# great drums fall one after the other on the crowd
+skilltext	Bigger drums
+skilltext	+# drum
+skill	Wild Dance
+skilltext	Enemies must dance and hit each other
+skilltext	Infects a wider crowd
+skilltext	They dance longer
+skilltext	Dancers hit harder
+skilltext	Calls to dance more often
+skill	Lullaby
+skilltext	Enemies near you fall asleep. The first hit on a sleeper hurts double
+skilltext	They sleep longer
+skilltext	The first hit hurts three times as much
+skilltext	Sings more often
+skill	Heroes' Song
+skilltext	You and your friends run and attack faster for # seconds, and heal a little
+skilltext	Everyone also hits #% harder
 fusion	Sunfire Orbs
 fusion	Your orbs burn. Every hit explodes in flame
 fusion	Shatterstorm
@@ -313,6 +440,30 @@ fusion	Hammer of the Sun
 fusion	Hammers fire a ray of light at what they hit
 fusion	Archangel
 fusion	When your shield bursts, # feathers fly out
+fusion	Hungry Garden
+fusion	A biting flower grows from every patch of roots
+fusion	The Queen's Nest
+fusion	Bees fly out of every fallen tree
+fusion	Thorn Season
+fusion	Vines lash out of the rain in every direction
+fusion	Storm of Fists
+fusion	Every punch flies far
+fusion	Struck Bell
+fusion	Every kick makes your bells ring again
+fusion	One Breath
+fusion	While your hits are critical, you strike twice as many enemies in a flash
+fusion	Storm Fortress
+fusion	Lightning runs between you and your towers and burns whoever crosses it
+fusion	Rivet Rain
+fusion	Every mine also shoots rivets in all directions
+fusion	Steam Saws
+fusion	Saws leave a trail of hot steam
+fusion	Grand Ball
+fusion	Dancing enemies throw notes around them
+fusion	Thunder Band
+fusion	Every drum sends out a Power Chord
+fusion	Sweet Dreams
+fusion	Every sleeper you defeat heals you and your friends
 talent	Deep Study
 talent	+#% damage
 talent	Quick Tongue
@@ -375,6 +526,30 @@ talent	Inner Light
 talent	Regain # health a second
 talent	Wide Halo
 talent	Vow of Haste
+talent	Green Thumb
+talent	Wild Heart
+talent	Your animals hit #% harder and stay #% longer
+talent	Thick Bark
+talent	Quick Spring
+talent	Restless Paws
+talent	Dash returns #% faster
+talent	Hard Knuckles
+talent	Sharp Eye
+talent	Empty Mind
+talent	Iron Belly
+talent	Light Sandals
+talent	Better Steel
+talent	Fine Gears
+talent	Your robot and towers hit #% harder
+talent	Oiled Hands
+talent	Long Fuse
+talent	What you build lasts #% longer
+talent	Leather Apron
+talent	Loud Voice
+talent	Quick Fingers
+talent	Great Hall
+talent	Stage Boots
+talent	Applause
 enemy	Skeleton
 enemy	Bone Runner
 enemy	Bone Brute
@@ -553,7 +728,6 @@ relic	Grave Moss
 relic	Cartographer's Eye
 relic	War Drum
 relic	Miser's Purse
-affix	Dash returns #% faster
 affix	Effects last #% longer
 slot	Weapon
 slot	Helmet
@@ -764,6 +938,102 @@ path	Wings of Light
 path	Feather Storm
 pathtext	Bigger feathers, and each time you get a small shield
 pathtext	Twice as many feathers, each a little lighter
+path	The Giant Vine
+path	Dance of Vines
+pathtext	One giant vine that strikes much harder and throws enemies aside
+pathtext	Five vines, in every direction
+path	The Deep Roots
+path	Wandering Roots
+pathtext	A much wider patch of roots that hurts far more
+pathtext	The roots crawl after the crowd
+path	The Queen Flower
+path	Flower Bed
+pathtext	One huge flower. It swallows enemies below #% health
+pathtext	Five small flowers at once
+path	The Great Swarm
+path	Seven Swarms
+pathtext	One huge swarm that stings much harder
+pathtext	Seven small swarms that hunt on their own
+path	The Old Oak
+path	Falling Forest
+pathtext	One giant tree with a long stun
+pathtext	Six trees fall around you, in every direction
+path	Thunderstorm
+path	The Faithful Cloud
+pathtext	Lightning strikes inside the rain, again and again
+pathtext	The cloud follows you and rains for longer
+path	Thunder Fist
+path	Hundred Hands
+pathtext	Every fifth punch is an explosion
+pathtext	Your fists hit everyone around you
+path	Hurricane Kick
+path	Endless Kicks
+pathtext	One huge kick that hits far harder
+pathtext	Three more kicks follow at once
+path	The Giant's Fist
+path	Eight Winds
+pathtext	One giant fist that hits much harder
+pathtext	Eight fists, in every direction
+path	The Great Bell
+path	Little Bells
+pathtext	One giant bell with a very long stun
+pathtext	Five small bells
+path	The One Strike
+path	Fifteen Steps
+pathtext	One terrible blow at the strongest enemy. It hits everyone around him too
+pathtext	You strike up to fifteen enemies
+path	Iron Body
+path	Inner Fire
+pathtext	For # seconds you also take only half the damage
+pathtext	Your breath bursts out as fire
+path	Red-Hot Bolts
+path	Rivet Spray
+pathtext	Heavy glowing bolts that go through everything
+pathtext	Seven lighter rivets in a wide spray
+path	The Big Gun
+path	Small Guns
+pathtext	One huge tower. Its shells explode
+pathtext	Five small towers at once
+path	The Mother Mine
+path	Frog Mines
+pathtext	One giant mine with a gigantic explosion
+pathtext	Six small mines that jump at once
+path	The High Coil
+path	Back Coil
+pathtext	A tall coil that reaches much further and stuns
+pathtext	You carry the coil on your back
+path	The Mill Saw
+path	Ring of Saws
+pathtext	One giant saw that hits much harder
+pathtext	Eight saws, in every direction
+path	The Boiler
+path	Steam Cloud
+pathtext	One huge blast that hits far harder and stuns
+pathtext	The steam stays around you all the time
+path	The Grand Note
+path	Chorus
+pathtext	One giant note that hits much harder
+pathtext	Nine small notes that find their own targets
+path	Wall of Sound
+path	Ring of Sound
+pathtext	One huge wave that hits much harder
+pathtext	Six waves, in every direction
+path	The Great Drum
+path	Marching Drums
+pathtext	One giant drum that shakes half the screen
+pathtext	Nine small drums all around you
+path	The Long Ball
+path	Dance Fever
+pathtext	A much bigger crowd dances, and for longer
+pathtext	The dance also spreads by touch
+path	Stone Sleep
+path	Bad Dreams
+pathtext	The first hit on a sleeper hurts five times as much
+pathtext	Sleepers are hurt by their dreams
+path	Battle Hymn
+path	Endless Song
+pathtext	Everyone hits #% harder while the song lasts
+pathtext	You never stop singing
 boost	The crater is wider and burns longer
 boost	Three more sparks
 boost	The cold reaches #% further and freezes some of them solid
@@ -859,6 +1129,52 @@ boost	A second beam behind you
 boost	Fourteen beams
 boost	Half as many feathers again, and a stronger shield
 boost	Three times as many feathers
+boost	A second giant vine behind you
+boost	Nine vines
+boost	When they let go, the ground bursts
+boost	Two patches crawl through the crowd
+boost	It swallows enemies below #% health
+boost	Eight flowers
+boost	Two huge swarms
+boost	Eleven swarms
+boost	A second old oak falls
+boost	Ten trees
+boost	Lightning strikes almost twice as often
+boost	You attack #% faster under the cloud
+boost	Every third punch explodes
+boost	Your fists reach further and hit harder
+boost	A whirlwind stays behind
+boost	Five more kicks
+boost	The fist flies back to you
+boost	Fourteen fists
+boost	Two giant bells
+boost	Eight bells
+boost	Two terrible blows
+boost	You strike up to twenty-four enemies
+boost	It lasts # seconds and burns those near you
+boost	A wider fire, and twice as many critical hits
+boost	The bolts explode at everyone they hit
+boost	Eleven rivets
+boost	Eight towers
+boost	Ten mines
+boost	It shocks twice as often
+boost	It reaches further and stuns
+boost	Two giant saws
+boost	Thirteen saws
+boost	A second blast follows
+boost	The cloud is wider and hotter
+boost	It bursts at everyone it hits
+boost	Fourteen notes
+boost	A second huge wave follows
+boost	Ten waves
+boost	Two giant drums
+boost	Fourteen drums
+boost	They hit each other twice as hard
+boost	It spreads further and lasts longer
+boost	Reaches much further, and they sleep longer
+boost	The dreams hurt twice as much
+boost	Everyone also takes #% less damage
+boost	The song heals all the while
 set	Sunkeeper
 set	Stormglass
 set	Starfall
@@ -971,6 +1287,62 @@ set	Lightwall
 set	Whitewing
 set	The First Dawn
 set	The Open Wings
+set	Mossmother
+set	Hivekeeper
+set	Greenlash
+set	Skinchanger
+set	The Oldest Tree
+set	The First Spring
+set	Thornwood
+set	Deeproot
+set	Rosemaw
+set	Honeystorm
+set	Logfall
+set	Thundercap
+set	The Hungry Meadow
+set	The Two Beasts
+set	Hundredfold
+set	Bellringer
+set	Stillwater
+set	Highstep
+set	The Last Lesson
+set	The Quiet Bell
+set	Thunderhand
+set	Many Hands
+set	Typhoon
+set	Mountainfist
+set	Deadly Calm
+set	Ironskin
+set	The Rising Wind
+set	The Inner Sun
+set	Stormwright
+set	Rivethead
+set	Steamworks
+set	Skyrunner
+set	The Clockwork Heart
+set	The Caged Storm
+set	Hotmetal
+set	Longbarrel
+set	Smallworks
+set	Groundbreaker
+set	Millwright
+set	Kettleback
+set	The Loud Garden
+set	The Iron Harvest
+set	Merrymaker
+set	Thunderclap
+set	Moonsinger
+set	Wandering Star
+set	The Last Dance
+set	The Silent Hall
+set	Golden Voice
+set	Wallshaker
+set	Ringdancer
+set	Heartbeat
+set	Masquerade
+set	Homecoming
+set	The Great Storm Song
+set	The Long Way Home
 perk	Arcane Orbs deals #% more damage
 perk	Firebolt has a #% chance to come again at once
 perk	Sunfire Orbs works from the start of every run, and both its skills deal #% more damage
@@ -1258,6 +1630,110 @@ perk	Sun Lance has a #% chance to come again at once
 perk	Getting hit sends out # golden feathers
 perk	Start every run with Seraph Feathers at level #
 perk	A new level gives you a shield of #
+perk	Grasping Roots deals #% more damage
+perk	Biting Flowers comes #% faster
+perk	Hungry Garden works from the start of every run, and both its skills deal #% more damage
+perk	Bee Swarm deals #% more damage
+perk	Falling Tree has a #% chance to come again at once
+perk	The Queen's Nest works from the start of every run, and both its skills deal #% more damage
+perk	Thorn Whip deals #% more damage
+perk	Warm Rain comes #% faster
+perk	Thorn Season works from the start of every run, and both its skills deal #% more damage
+perk	Your animals hit #% harder
+perk	Falling Tree comes #% faster
+perk	Every #th Thorn Whip heals # health
+perk	Start every run with Warm Rain
+perk	Every Warm Rain gives you a shield of #
+perk	Thorn Whip has a #% chance to come again at once
+perk	Every Grasping Roots splits the ground around you
+perk	Biting Flowers deals #% more damage
+perk	Every # enemies defeated leave a poison cloud
+perk	Bee Swarm comes #% faster
+perk	Every #th Bee Swarm makes your attacks #% faster for # seconds
+perk	Falling Tree deals #% more damage
+perk	Every second Falling Tree gives you a shield of #
+perk	Warm Rain deals #% more damage
+perk	Start every run with Biting Flowers at level #
+perk	Your animals stay #% longer
+perk	Rapid Fists deals #% more damage
+perk	Far Fist deals #% more damage
+perk	Storm of Fists works from the start of every run, and both its skills deal #% more damage
+perk	Temple Bell deals #% more damage
+perk	Whirling Kick comes #% faster
+perk	Struck Bell works from the start of every run, and both its skills deal #% more damage
+perk	Deep Breath comes #% faster
+perk	Mirror Steps deals #% more damage
+perk	One Breath works from the start of every run, and both its skills deal #% more damage
+perk	Rapid Fists has a #% chance to come again at once
+perk	Mirror Steps has a #% chance to come again at once
+perk	Your dash makes you hit #% harder for # seconds
+perk	Every #th Rapid Fists heals # health
+perk	Start every run with Temple Bell
+perk	Every Temple Bell heals # health
+perk	Every #th Rapid Fists calls lightning
+perk	Whirling Kick deals #% more damage
+perk	Every third Whirling Kick throws # blades outward
+perk	Every fourth Far Fist splits the ground around you
+perk	Start every run with Whirling Kick at level #
+perk	Deep Breath deals #% more damage
+perk	Start every run with Deep Breath at level #
+perk	Far Fist has a #% chance to come again at once
+perk	Every Deep Breath makes you hit #% harder for # seconds
+perk	Gun Tower deals #% more damage
+perk	Lightning Coil deals #% more damage
+perk	Storm Fortress works from the start of every run, and both its skills deal #% more damage
+perk	Rivet Gun deals #% more damage
+perk	Jumping Mines deals #% more damage
+perk	Rivet Rain works from the start of every run, and both its skills deal #% more damage
+perk	Rolling Saw deals #% more damage
+perk	Steam Blast comes #% faster
+perk	Steam Saws works from the start of every run, and both its skills deal #% more damage
+perk	Rivet Gun has a #% chance to come again at once
+perk	Every # critical hits drop # exploding traps
+perk	Gun Tower has a #% chance to come again at once
+perk	Every #th Rivet Gun calls lightning
+perk	Start every run with Lightning Coil
+perk	Lightning Coil comes #% faster
+perk	Every Lightning Coil gives you a shield of #
+perk	Every #th Rivet Gun leaves burning ground
+perk	Every Gun Tower makes you hit #% harder for # seconds
+perk	Gun Tower comes #% faster
+perk	Every # enemies defeated drop # exploding traps
+perk	Every second Jumping Mines splits the ground around you
+perk	Rolling Saw comes #% faster
+perk	Steam Blast deals #% more damage
+perk	Start every run with Jumping Mines at level #
+perk	Jumping Mines comes #% faster
+perk	Your dash calls a meteor
+perk	Start every run with Rolling Saw at level #
+perk	Rolling Saw has a #% chance to come again at once
+perk	Flying Notes deals #% more damage
+perk	Wild Dance comes #% faster
+perk	Grand Ball works from the start of every run, and both its skills deal #% more damage
+perk	Power Chord deals #% more damage
+perk	Drum Roll deals #% more damage
+perk	Thunder Band works from the start of every run, and both its skills deal #% more damage
+perk	Lullaby comes #% faster
+perk	Heroes' Song comes #% faster
+perk	Sweet Dreams works from the start of every run, and both its skills deal #% more damage
+perk	Every # enemies defeated slow everyone near you by half
+perk	Flying Notes has a #% chance to come again at once
+perk	Wild Dance deals #% more damage
+perk	Every #th Flying Notes heals # health
+perk	Start every run with Lullaby
+perk	Every Heroes' Song gives you a shield of #
+perk	Every #th Flying Notes sends out # golden feathers
+perk	Every third Power Chord splits the ground around you
+perk	Power Chord comes #% faster
+perk	Every second Drum Roll makes you hit #% harder for # seconds
+perk	Wild Dance has a #% chance to come again at once
+perk	Every Wild Dance slows everyone near you by half
+perk	Every Heroes' Song heals # health
+perk	Start every run with Drum Roll at level #
+perk	Power Chord has a #% chance to come again at once
+perk	Every # seconds, your gear makes your attacks #% faster for # seconds
+perk	Start every run with Heroes' Song at level #
+perk	Every #th Flying Notes makes your attacks #% faster for # seconds
 perk	Every # enemies defeated call lightning
 perk	Every # seconds, your gear raises a skeleton that fights for you
 perk	Every skill has a #% chance to come again at once
@@ -2168,3 +2644,451 @@ item	Gauntlets of the Open Wings
 item	Greaves of the Open Wings
 item	Ring of the Open Wings
 item	Amulet of the Open Wings
+item	Mossy Staff
+item	Mossy Antlers
+item	Mossy Coat
+item	Mossy Wraps
+item	Mossy Boots
+item	Mossy Ring
+item	Mossy Amulet
+item	Blooming Staff
+item	Blooming Antlers
+item	Blooming Coat
+item	Blooming Wraps
+item	Blooming Boots
+item	Blooming Ring
+item	Blooming Amulet
+item	Mossmother Staff
+item	Mossmother Antlers
+item	Mossmother Coat
+item	Mossmother Wraps
+item	Mossmother Boots
+item	Mossmother Ring
+item	Mossmother Amulet
+item	Hivekeeper Staff
+item	Hivekeeper Antlers
+item	Hivekeeper Coat
+item	Hivekeeper Wraps
+item	Hivekeeper Boots
+item	Hivekeeper Ring
+item	Hivekeeper Amulet
+item	Greenlash Staff
+item	Greenlash Antlers
+item	Greenlash Coat
+item	Greenlash Wraps
+item	Greenlash Boots
+item	Greenlash Ring
+item	Greenlash Amulet
+item	Skinchanger Staff
+item	Skinchanger Antlers
+item	Skinchanger Coat
+item	Skinchanger Wraps
+item	Skinchanger Boots
+item	Skinchanger Ring
+item	Skinchanger Amulet
+item	Staff of the Oldest Tree
+item	Antlers of the Oldest Tree
+item	Coat of the Oldest Tree
+item	Wraps of the Oldest Tree
+item	Boots of the Oldest Tree
+item	Ring of the Oldest Tree
+item	Amulet of the Oldest Tree
+item	Staff of the First Spring
+item	Antlers of the First Spring
+item	Coat of the First Spring
+item	Wraps of the First Spring
+item	Boots of the First Spring
+item	Ring of the First Spring
+item	Amulet of the First Spring
+item	Thornwood Staff
+item	Thornwood Antlers
+item	Thornwood Coat
+item	Thornwood Wraps
+item	Thornwood Boots
+item	Thornwood Ring
+item	Thornwood Amulet
+item	Deeproot Staff
+item	Deeproot Antlers
+item	Deeproot Coat
+item	Deeproot Wraps
+item	Deeproot Boots
+item	Deeproot Ring
+item	Deeproot Amulet
+item	Rosemaw Staff
+item	Rosemaw Antlers
+item	Rosemaw Coat
+item	Rosemaw Wraps
+item	Rosemaw Boots
+item	Rosemaw Ring
+item	Rosemaw Amulet
+item	Honeystorm Staff
+item	Honeystorm Antlers
+item	Honeystorm Coat
+item	Honeystorm Wraps
+item	Honeystorm Boots
+item	Honeystorm Ring
+item	Honeystorm Amulet
+item	Logfall Staff
+item	Logfall Antlers
+item	Logfall Coat
+item	Logfall Wraps
+item	Logfall Boots
+item	Logfall Ring
+item	Logfall Amulet
+item	Thundercap Staff
+item	Thundercap Antlers
+item	Thundercap Coat
+item	Thundercap Wraps
+item	Thundercap Boots
+item	Thundercap Ring
+item	Thundercap Amulet
+item	Staff of the Hungry Meadow
+item	Antlers of the Hungry Meadow
+item	Coat of the Hungry Meadow
+item	Wraps of the Hungry Meadow
+item	Boots of the Hungry Meadow
+item	Ring of the Hungry Meadow
+item	Amulet of the Hungry Meadow
+item	Staff of the Two Beasts
+item	Antlers of the Two Beasts
+item	Coat of the Two Beasts
+item	Wraps of the Two Beasts
+item	Boots of the Two Beasts
+item	Ring of the Two Beasts
+item	Amulet of the Two Beasts
+item	Novice's Fists
+item	Novice's Headband
+item	Novice's Robe
+item	Novice's Wraps
+item	Novice's Sandals
+item	Novice's Ring
+item	Novice's Beads
+item	Temple Fists
+item	Temple Headband
+item	Temple Robe
+item	Temple Wraps
+item	Temple Sandals
+item	Temple Ring
+item	Temple Beads
+item	Hundredfold Fists
+item	Hundredfold Headband
+item	Hundredfold Robe
+item	Hundredfold Wraps
+item	Hundredfold Sandals
+item	Hundredfold Ring
+item	Hundredfold Beads
+item	Bellringer Fists
+item	Bellringer Headband
+item	Bellringer Robe
+item	Bellringer Wraps
+item	Bellringer Sandals
+item	Bellringer Ring
+item	Bellringer Beads
+item	Stillwater Fists
+item	Stillwater Headband
+item	Stillwater Robe
+item	Stillwater Wraps
+item	Stillwater Sandals
+item	Stillwater Ring
+item	Stillwater Beads
+item	Highstep Fists
+item	Highstep Headband
+item	Highstep Robe
+item	Highstep Wraps
+item	Highstep Sandals
+item	Highstep Ring
+item	Highstep Beads
+item	Fists of the Last Lesson
+item	Headband of the Last Lesson
+item	Robe of the Last Lesson
+item	Wraps of the Last Lesson
+item	Sandals of the Last Lesson
+item	Ring of the Last Lesson
+item	Beads of the Last Lesson
+item	Fists of the Quiet Bell
+item	Headband of the Quiet Bell
+item	Robe of the Quiet Bell
+item	Wraps of the Quiet Bell
+item	Sandals of the Quiet Bell
+item	Ring of the Quiet Bell
+item	Beads of the Quiet Bell
+item	Thunderhand Fists
+item	Thunderhand Headband
+item	Thunderhand Robe
+item	Thunderhand Wraps
+item	Thunderhand Sandals
+item	Thunderhand Ring
+item	Thunderhand Beads
+item	Many Hands Fists
+item	Many Hands Headband
+item	Many Hands Robe
+item	Many Hands Wraps
+item	Many Hands Sandals
+item	Many Hands Ring
+item	Many Hands Beads
+item	Typhoon Fists
+item	Typhoon Headband
+item	Typhoon Robe
+item	Typhoon Wraps
+item	Typhoon Sandals
+item	Typhoon Ring
+item	Typhoon Beads
+item	Mountainfist Fists
+item	Mountainfist Headband
+item	Mountainfist Robe
+item	Mountainfist Wraps
+item	Mountainfist Sandals
+item	Mountainfist Ring
+item	Mountainfist Beads
+item	Deadly Calm Fists
+item	Deadly Calm Headband
+item	Deadly Calm Robe
+item	Deadly Calm Wraps
+item	Deadly Calm Sandals
+item	Deadly Calm Ring
+item	Deadly Calm Beads
+item	Ironskin Fists
+item	Ironskin Headband
+item	Ironskin Robe
+item	Ironskin Wraps
+item	Ironskin Sandals
+item	Ironskin Ring
+item	Ironskin Beads
+item	Fists of the Rising Wind
+item	Headband of the Rising Wind
+item	Robe of the Rising Wind
+item	Wraps of the Rising Wind
+item	Sandals of the Rising Wind
+item	Ring of the Rising Wind
+item	Beads of the Rising Wind
+item	Fists of the Inner Sun
+item	Headband of the Inner Sun
+item	Robe of the Inner Sun
+item	Wraps of the Inner Sun
+item	Sandals of the Inner Sun
+item	Ring of the Inner Sun
+item	Beads of the Inner Sun
+item	Rusty Wrench
+item	Rusty Goggles
+item	Rusty Apron
+item	Rusty Gloves
+item	Rusty Boots
+item	Rusty Ring
+item	Rusty Amulet
+item	Polished Wrench
+item	Polished Goggles
+item	Polished Apron
+item	Polished Gloves
+item	Polished Boots
+item	Polished Ring
+item	Polished Amulet
+item	Stormwright Wrench
+item	Stormwright Goggles
+item	Stormwright Apron
+item	Stormwright Gloves
+item	Stormwright Boots
+item	Stormwright Ring
+item	Stormwright Amulet
+item	Rivethead Wrench
+item	Rivethead Goggles
+item	Rivethead Apron
+item	Rivethead Gloves
+item	Rivethead Boots
+item	Rivethead Ring
+item	Rivethead Amulet
+item	Steamworks Wrench
+item	Steamworks Goggles
+item	Steamworks Apron
+item	Steamworks Gloves
+item	Steamworks Boots
+item	Steamworks Ring
+item	Steamworks Amulet
+item	Skyrunner Wrench
+item	Skyrunner Goggles
+item	Skyrunner Apron
+item	Skyrunner Gloves
+item	Skyrunner Boots
+item	Skyrunner Ring
+item	Skyrunner Amulet
+item	Wrench of the Clockwork Heart
+item	Goggles of the Clockwork Heart
+item	Apron of the Clockwork Heart
+item	Gloves of the Clockwork Heart
+item	Boots of the Clockwork Heart
+item	Ring of the Clockwork Heart
+item	Amulet of the Clockwork Heart
+item	Wrench of the Caged Storm
+item	Goggles of the Caged Storm
+item	Apron of the Caged Storm
+item	Gloves of the Caged Storm
+item	Boots of the Caged Storm
+item	Ring of the Caged Storm
+item	Amulet of the Caged Storm
+item	Hotmetal Wrench
+item	Hotmetal Goggles
+item	Hotmetal Apron
+item	Hotmetal Gloves
+item	Hotmetal Boots
+item	Hotmetal Ring
+item	Hotmetal Amulet
+item	Longbarrel Wrench
+item	Longbarrel Goggles
+item	Longbarrel Apron
+item	Longbarrel Gloves
+item	Longbarrel Boots
+item	Longbarrel Ring
+item	Longbarrel Amulet
+item	Smallworks Wrench
+item	Smallworks Goggles
+item	Smallworks Apron
+item	Smallworks Gloves
+item	Smallworks Boots
+item	Smallworks Ring
+item	Smallworks Amulet
+item	Groundbreaker Wrench
+item	Groundbreaker Goggles
+item	Groundbreaker Apron
+item	Groundbreaker Gloves
+item	Groundbreaker Boots
+item	Groundbreaker Ring
+item	Groundbreaker Amulet
+item	Millwright Wrench
+item	Millwright Goggles
+item	Millwright Apron
+item	Millwright Gloves
+item	Millwright Boots
+item	Millwright Ring
+item	Millwright Amulet
+item	Kettleback Wrench
+item	Kettleback Goggles
+item	Kettleback Apron
+item	Kettleback Gloves
+item	Kettleback Boots
+item	Kettleback Ring
+item	Kettleback Amulet
+item	Wrench of the Loud Garden
+item	Goggles of the Loud Garden
+item	Apron of the Loud Garden
+item	Gloves of the Loud Garden
+item	Boots of the Loud Garden
+item	Ring of the Loud Garden
+item	Amulet of the Loud Garden
+item	Wrench of the Iron Harvest
+item	Goggles of the Iron Harvest
+item	Apron of the Iron Harvest
+item	Gloves of the Iron Harvest
+item	Boots of the Iron Harvest
+item	Ring of the Iron Harvest
+item	Amulet of the Iron Harvest
+item	Street Lute
+item	Street Hat
+item	Street Coat
+item	Street Gloves
+item	Street Boots
+item	Street Ring
+item	Street Amulet
+item	Festive Lute
+item	Festive Hat
+item	Festive Coat
+item	Festive Gloves
+item	Festive Boots
+item	Festive Ring
+item	Festive Amulet
+item	Merrymaker Lute
+item	Merrymaker Hat
+item	Merrymaker Coat
+item	Merrymaker Gloves
+item	Merrymaker Boots
+item	Merrymaker Ring
+item	Merrymaker Amulet
+item	Thunderclap Lute
+item	Thunderclap Hat
+item	Thunderclap Coat
+item	Thunderclap Gloves
+item	Thunderclap Boots
+item	Thunderclap Ring
+item	Thunderclap Amulet
+item	Moonsinger Lute
+item	Moonsinger Hat
+item	Moonsinger Coat
+item	Moonsinger Gloves
+item	Moonsinger Boots
+item	Moonsinger Ring
+item	Moonsinger Amulet
+item	Wandering Star Lute
+item	Wandering Star Hat
+item	Wandering Star Coat
+item	Wandering Star Gloves
+item	Wandering Star Boots
+item	Wandering Star Ring
+item	Wandering Star Amulet
+item	Lute of the Last Dance
+item	Hat of the Last Dance
+item	Coat of the Last Dance
+item	Gloves of the Last Dance
+item	Boots of the Last Dance
+item	Ring of the Last Dance
+item	Amulet of the Last Dance
+item	Lute of the Silent Hall
+item	Hat of the Silent Hall
+item	Coat of the Silent Hall
+item	Gloves of the Silent Hall
+item	Boots of the Silent Hall
+item	Ring of the Silent Hall
+item	Amulet of the Silent Hall
+item	Golden Voice Lute
+item	Golden Voice Hat
+item	Golden Voice Coat
+item	Golden Voice Gloves
+item	Golden Voice Boots
+item	Golden Voice Ring
+item	Golden Voice Amulet
+item	Wallshaker Lute
+item	Wallshaker Hat
+item	Wallshaker Coat
+item	Wallshaker Gloves
+item	Wallshaker Boots
+item	Wallshaker Ring
+item	Wallshaker Amulet
+item	Ringdancer Lute
+item	Ringdancer Hat
+item	Ringdancer Coat
+item	Ringdancer Gloves
+item	Ringdancer Boots
+item	Ringdancer Ring
+item	Ringdancer Amulet
+item	Heartbeat Lute
+item	Heartbeat Hat
+item	Heartbeat Coat
+item	Heartbeat Gloves
+item	Heartbeat Boots
+item	Heartbeat Ring
+item	Heartbeat Amulet
+item	Masquerade Lute
+item	Masquerade Hat
+item	Masquerade Coat
+item	Masquerade Gloves
+item	Masquerade Boots
+item	Masquerade Ring
+item	Masquerade Amulet
+item	Homecoming Lute
+item	Homecoming Hat
+item	Homecoming Coat
+item	Homecoming Gloves
+item	Homecoming Boots
+item	Homecoming Ring
+item	Homecoming Amulet
+item	Lute of the Great Storm Song
+item	Hat of the Great Storm Song
+item	Coat of the Great Storm Song
+item	Gloves of the Great Storm Song
+item	Boots of the Great Storm Song
+item	Ring of the Great Storm Song
+item	Amulet of the Great Storm Song
+item	Lute of the Long Way Home
+item	Hat of the Long Way Home
+item	Coat of the Long Way Home
+item	Gloves of the Long Way Home
+item	Boots of the Long Way Home
+item	Ring of the Long Way Home
+item	Amulet of the Long Way Home

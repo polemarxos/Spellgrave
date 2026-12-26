@@ -1,0 +1,583 @@
+Mage	Μάγος
+Blasts crowds from a distance	Διαλύει πλήθη από μακριά
+Fuses spells at level # instead of #	Ενώνει ξόρκια στο επίπεδο # αντί στο #
+Blink: jumps ahead and leaves fire behind	Άλμα Μαγείας: πηδάει μπροστά και αφήνει φωτιά πίσω του
+Knight	Ιππότης
+Stands his ground up close	Κρατάει τη θέση του από κοντά
+Takes #% less damage and blocks a hit every # seconds	Δέχεται #% λιγότερη ζημιά και αποκρούει ένα χτύπημα κάθε # δευτερόλεπτα
+Shield charge: knocks everyone away	Έφοδος με ασπίδα: πετάει πέρα τους πάντες
+Rogue	Κλέφτης
+Fast, with poison and tricks	Γρήγορος, με δηλητήριο και κόλπα
+#% critical hits and faster feet	#% κρίσιμα χτυπήματα και πιο γρήγορα πόδια
+Two dashes in a row	Δύο ελιγμοί στη σειρά
+Warlock	Δαιμονολόγος
+Spreads curses and drains life	Σκορπάει κατάρες και ρουφάει ζωή
+A demon fights for you. Spells hit #% harder but cost health	Ένας δαίμονας πολεμά για σένα. Τα ξόρκια χτυπούν #% πιο δυνατά, αλλά κοστίζουν ζωή
+Shadow Walk: curses everyone you pass through	Βήμα της Σκιάς: καταριέται όσους περνάς από μέσα τους
+Barbarian	Βάρβαρος
+Throws axes and never backs off	Πετάει τσεκούρια και δεν κάνει ποτέ πίσω
+Up to #% more damage the lower your health is	Έως #% περισσότερη ζημιά όσο λιγότερη ζωή έχεις
+Leap: slams the ground where you land	Άλμα: χτυπάει το έδαφος εκεί που πέφτεις
+Ranger	Κυνηγός
+Longest range, always moving	Η μεγαλύτερη απόσταση, πάντα σε κίνηση
+#% more damage while you are moving	#% περισσότερη ζημιά όσο κινείσαι
+Roll: drops an exploding trap	Τούμπα: αφήνει μια εκρηκτική παγίδα
+Necromancer	Νεκρομάντης
+Raises an army of the fallen	Σηκώνει στρατό από τους πεσμένους
+Some enemies you kill rise and fight for you	Μερικοί εχθροί που σκοτώνεις σηκώνονται και πολεμούν για σένα
+Grave Swap: trade places with a skeleton	Αλλαγή Τάφου: παίρνεις τη θέση ενός σκελετού
+Paladin	Παλαδίνος
+Holy light, hammer and shield	Ιερό φως, σφυρί και ασπίδα
+Heals a little with every # enemies defeated	Γιατρεύεται λίγο κάθε # εχθρούς που νικάει
+Radiant Step: burns enemies and heals you	Λαμπερό Βήμα: καίει τους εχθρούς και σε γιατρεύει
+Firebolt	Πύρινη Βολή
+A bolt that bursts and sets enemies alight	Μια βολή που σκάει και βάζει φωτιά στους εχθρούς
++# bolt	+# βολή
+Bigger bursts	Μεγαλύτερες εκρήξεις
+Bigger bursts, faster casting	Μεγαλύτερες εκρήξεις, πιο γρήγορα ξόρκια
+Frost Nova	Παγωμένο Κύμα
+A ring of ice that freezes everything near you	Ένα δαχτυλίδι πάγου που παγώνει ό,τι είναι κοντά σου
+Wider ring	Πιο φαρδύ δαχτυλίδι
+Freezes for longer	Παγώνει για περισσότερη ώρα
+Casts much faster	Έρχεται πολύ πιο γρήγορα
+Chain Lightning	Αλυσίδα Κεραυνών
+Lightning jumps between # enemies	Ο κεραυνός πηδάει σε # εχθρούς
++# jumps	+# άλματα
+Longer jumps	Πιο μακρινά άλματα
+Strikes twice	Χτυπάει δύο φορές
+Arcane Orbs	Μαγικές Σφαίρες
+# orbs circle you and batter enemies	# σφαίρες γυρίζουν γύρω σου και χτυπούν τους εχθρούς
++# orb	+# σφαίρα
+Wider circle, faster	Πιο φαρδύς κύκλος, πιο γρήγορος
++# orbs	+# σφαίρες
+Meteor	Μετεωρίτης
+A burning rock lands on the thickest crowd	Ένας φλεγόμενος βράχος πέφτει στο πιο πυκνό πλήθος
+Bigger impact	Μεγαλύτερη πρόσκρουση
++# meteor	+# μετεωρίτης
+Falls more often	Πέφτει πιο συχνά
+Arcane Rift	Μαγικό Ρήγμα
+A rift drags enemies in, then bursts	Ένα ρήγμα τραβάει μέσα τους εχθρούς και μετά σκάει
+Pulls from further away	Τραβάει από πιο μακριά
+Lasts longer	Κρατάει περισσότερο
+Bigger burst	Μεγαλύτερη έκρηξη
+Opens a second rift	Ανοίγει δεύτερο ρήγμα
+Sword Sweep	Σπαθιά
+A wide cut at the nearest enemies	Ένα φαρδύ χτύπημα στους πιο κοντινούς εχθρούς
+Longer reach	Φτάνει πιο μακριά
+Swings faster	Χτυπάει πιο γρήγορα
+A second cut behind you	Δεύτερο χτύπημα πίσω σου
+Cuts all around you	Κόβει ολόγυρά σου
+Shield Toss	Ρίψη Ασπίδας
+Your shield bounces between # enemies	Η ασπίδα σου αναπηδά σε # εχθρούς
++# bounces	+# αναπηδήσεις
+Stuns for a moment	Ζαλίζει για μια στιγμή
+Throws two shields	Πετάει δύο ασπίδες
+Ring of Blades	Κύκλος Σπαθιών
+# swords circle you	# σπαθιά γυρίζουν γύρω σου
++# sword	+# σπαθί
+Wider circle	Πιο φαρδύς κύκλος
++# swords	+# σπαθιά
+Ground Slam	Χτύπημα στο Έδαφος
+Slams the ground: stuns and throws enemies back	Χτυπάει το έδαφος: ζαλίζει τους εχθρούς και τους πετάει πίσω
+Wider slam	Πιο φαρδύ χτύπημα
+Longer stun	Μεγαλύτερη ζάλη
+A second shockwave	Δεύτερο κύμα
+Slams more often	Χτυπάει πιο συχνά
+War Banner	Λάβαρο Πολέμου
+Plants a banner: you hit #% harder near it and enemies slow down	Στήνει ένα λάβαρο: κοντά του χτυπάς #% πιο δυνατά και οι εχθροί πάνε πιο αργά
+Wider area	Μεγαλύτερη περιοχή
+Burns enemies near it	Καίει τους εχθρούς κοντά του
+You hit #% harder	Χτυπάς #% πιο δυνατά
+Heals you while you stand near it	Σε γιατρεύει όσο στέκεσαι κοντά του
+Ghost Charge	Έφοδος Φαντασμάτων
+# ghostly knights charge across the field	# ιππότες-φαντάσματα διασχίζουν το πεδίο
++# knight	+# ιππότης
+They hit wider	Χτυπούν πιο φαρδιά
+Two charges, one after the other	Δύο έφοδοι, η μία μετά την άλλη
+Poison Daggers	Δηλητηριασμένα Στιλέτα
+A fan of # daggers that poison	# στιλέτα σε βεντάλια που δηλητηριάζουν
++# dagger	+# στιλέτο
+Daggers pass through an enemy	Τα στιλέτα περνούν μέσα από έναν εχθρό
++# daggers	+# στιλέτα
+Double poison	Διπλό δηλητήριο
+Smoke Bomb	Καπνογόνο
+Enemies in the smoke slow down and miss half their blows	Μέσα στον καπνό οι εχθροί πάνε πιο αργά και αστοχούν στα μισά χτυπήματα
+Bigger cloud	Μεγαλύτερο σύννεφο
+You always hit critically from inside it	Μέσα από τον καπνό χτυπάς πάντα κρίσιμα
+Throws two	Πετάει δύο
+Shadow Twin	Δίδυμη Σκιά
+A shadow of you fights along for a while	Μια σκιά σου πολεμά μαζί σου για λίγο
+Stays longer	Μένει περισσότερο
+Attacks faster	Χτυπάει πιο γρήγορα
+Two shadows	Δύο σκιές
+They leave poison where they vanish	Αφήνουν δηλητήριο εκεί που χάνονται
+Caltrops	Καρφιά
+Drops spikes behind you as you run	Αφήνει καρφιά πίσω σου καθώς τρέχεις
+More spikes	Περισσότερα καρφιά
+They poison	Δηλητηριάζουν
+They stay twice as long	Μένουν διπλάσια ώρα
+Bouncing Star	Αστέρι που Αναπηδά
+A throwing star jumps between # enemies	Ένα αστέρι πηδάει σε # εχθρούς
++# star	+# αστέρι
+Backstab	Πισώπλατα
+You strike the strongest enemy from the shadows: always critical	Χτυπάς τον πιο δυνατό εχθρό μέσα από τις σκιές: πάντα κρίσιμα
+Strikes # enemies	Χτυπάει # εχθρούς
+Strikes more often	Χτυπάει πιο συχνά
+A kill resets one dash	Όταν σκοτώνει, κερδίζεις έναν ελιγμό
+Creeping Curse	Έρπουσα Κατάρα
+Curses # enemies. When one dies, the curse jumps on	Καταριέται # εχθρούς. Όταν πεθαίνει ένας, η κατάρα πηδάει αλλού
++# enemies	+# εχθροί
+Jumps to one more enemy	Πηδάει σε έναν εχθρό ακόμα
+Cursed enemies are slowed	Οι καταραμένοι πάνε πιο αργά
+Life Drain	Ρούφηγμα Ζωής
+A beam that turns damage into health	Μια ακτίνα που κάνει τη ζημιά ζωή
+A second beam	Δεύτερη ακτίνα
+Drains faster	Ρουφάει πιο γρήγορα
+Heals twice as much	Γιατρεύει διπλάσια
+Black Flame	Μαύρη Φλόγα
+A burning skull hunts an enemy and explodes	Ένα φλεγόμενο κρανίο κυνηγά έναν εχθρό και σκάει
++# skull	+# κρανίο
+Bigger explosion	Μεγαλύτερη έκρηξη
+Leaves fire behind	Αφήνει φωτιά πίσω του
+Hex Circle	Κύκλος Κατάρας
+A circle on the ground that slows and hurts	Ένας κύκλος στο έδαφος που καθυστερεί και πληγώνει
+Bigger circle	Μεγαλύτερος κύκλος
+Curses everyone inside	Καταριέται όποιον είναι μέσα
+Draws two circles	Φτιάχνει δύο κύκλους
+Little Demons	Μικροί Δαίμονες
+Calls # small demons that explode when they fall	Καλεί # μικρούς δαίμονες που σκάνε όταν πέφτουν
++# demon	+# δαίμονας
+Bigger explosions	Μεγαλύτερες εκρήξεις
+Calls them more often	Τους καλεί πιο συχνά
+Dread Mark	Σημάδι του Τρόμου
+Marks the strongest enemy. After # seconds it erupts	Σημαδεύει τον πιο δυνατό εχθρό. Μετά από # δευτερόλεπτα εκρήγνυται
+Bigger eruption	Μεγαλύτερη έκρηξη
+Marks # enemies	Σημαδεύει # εχθρούς
+Erupts sooner	Εκρήγνυται πιο γρήγορα
+Spinning Axes	Τσεκούρια που Γυρίζουν
+An axe flies out and comes back	Ένα τσεκούρι φεύγει και ξαναγυρίζει
++# axe	+# τσεκούρι
+Bigger axes	Μεγαλύτερα τσεκούρια
+Earthsplitter	Σχίσμα της Γης
+Splits the ground in a long line	Σκίζει το έδαφος σε μια μακριά γραμμή
+Longer line	Πιο μακριά γραμμή
+Stuns	Ζαλίζει
+A second line	Δεύτερη γραμμή
+Splits in three	Χωρίζεται στα τρία
+Thrown Boulder	Ρίψη Βράχου
+Throws a rock that crushes a crowd	Πετάει έναν βράχο που λιώνει το πλήθος
+Bigger rock	Μεγαλύτερος βράχος
+It rolls on after landing	Συνεχίζει να κυλάει όταν πέσει
++# boulder	+# βράχος
+Throws more often	Πετάει πιο συχνά
+Cyclone	Κυκλώνας
+You spin with both axes and hit everyone close	Γυρίζεις με δύο τσεκούρια και χτυπάς όποιον είναι κοντά
+Spins longer	Γυρίζει περισσότερη ώρα
+Wider	Πιο φαρδύ
+Pulls enemies in	Τραβάει μέσα τους εχθρούς
+War Cry	Πολεμική Κραυγή
+Throws enemies back. You hit #% harder for # seconds	Πετάει πίσω τους εχθρούς. Χτυπάς #% πιο δυνατά για # δευτερόλεπτα
+Heals #% of your health	Γιατρεύει #% της ζωής σου
+Louder: reaches further	Πιο δυνατή: φτάνει πιο μακριά
+Enemies who hear it take #% more damage	Όποιος την ακούει δέχεται #% περισσότερη ζημιά
+Iron Hooks	Σιδερένιοι Γάντζοι
+Hooks drag # far enemies to you	Οι γάντζοι φέρνουν κοντά σου # μακρινούς εχθρούς
++# hooks	+# γάντζοι
+Stuns them	Τους ζαλίζει
+Hooks explode on arrival	Οι γάντζοι σκάνε όταν φτάνουν
+Crossbow Bolts	Βέλη Βαλλίστρας
+A long shot that goes through # enemies	Μια μακρινή βολή που περνά μέσα από # εχθρούς
+Goes through # more	Περνά μέσα από # ακόμα
+Shoots faster	Ρίχνει πιο γρήγορα
+Arrow Rain	Βροχή από Βέλη
+Arrows rain on a crowd	Βέλη πέφτουν βροχή σε ένα πλήθος
+Bigger area	Μεγαλύτερη περιοχή
+Rains longer	Βρέχει περισσότερη ώρα
+Slows enemies	Κάνει τους εχθρούς πιο αργούς
+Rains in two places	Βρέχει σε δύο σημεία
+Explosive Traps	Εκρηκτικές Παγίδες
+Lays a trap that explodes	Στήνει μια παγίδα που σκάει
++# trap	+# παγίδα
+They freeze	Παγώνουν
+Ballista	Βαλλίστρα Πολιορκίας
+Builds a ballista that shoots for you	Στήνει μια μεγάλη βαλλίστρα που ρίχνει για σένα
+Bolts explode	Τα βέλη εκρήγνυνται
+Builds two	Στήνει δύο
+Splitting Arrow	Βέλος που Χωρίζεται
+An arrow that splits in # when it hits	Ένα βέλος που χωρίζεται στα # όταν χτυπά
+Splits in #	Χωρίζεται στα #
++# arrow	+# βέλος
+Splinters go through an enemy	Τα κομμάτια περνούν μέσα από έναν εχθρό
+Hawk	Γεράκι
+A hawk dives at enemies near you	Ένα γεράκι εφορμά στους εχθρούς κοντά σου
+Dives faster	Εφορμά πιο γρήγορα
+Hits everyone around its target	Χτυπά όλους γύρω από τον στόχο του
+A second hawk	Δεύτερο γεράκι
+Marked enemies take #% more damage	Οι σημαδεμένοι δέχονται #% περισσότερη ζημιά
+Bone Spikes	Καρφιά από Κόκαλο
+A line of spikes bursts from the ground	Μια σειρά από καρφιά πετάγεται από το έδαφος
+Bursts more often	Πετάγονται πιο συχνά
++# line	+# σειρά
+Bone Shield	Ασπίδα από Κόκαλα
+# bones circle you. Each can stop one hit, then regrows	# κόκαλα γυρίζουν γύρω σου. Το καθένα σταματά ένα χτύπημα και μετά ξαναβγαίνει
++# bone	+# κόκαλο
+Regrow faster	Ξαναβγαίνουν πιο γρήγορα
++# bones	+# κόκαλα
+Bursting Corpses	Εκρηκτικά Πτώματα
+Some enemies explode when they die	Μερικοί εχθροί σκάνε όταν πεθαίνουν
+More often	Πιο συχνά
+Every explosion heals you a little	Κάθε έκρηξη σε γιατρεύει λίγο
+Wailing Spirits	Πνεύματα που Θρηνούν
+# spirits fly out and hunt enemies	# πνεύματα πετάγονται και κυνηγούν εχθρούς
++# spirit	+# πνεύμα
+They pass through more enemies	Περνούν μέσα από περισσότερους εχθρούς
++# spirits	+# πνεύματα
+Grave Mist	Ομίχλη του Τάφου
+Poison mist surrounds you	Δηλητηριώδης ομίχλη σε τυλίγει
+Wider mist	Πιο φαρδιά ομίχλη
+Poison bites twice as fast	Το δηλητήριο χτυπά δύο φορές πιο γρήγορα
+Bone Golem	Γκόλεμ από Κόκαλα
+A golem of bones fights for you	Ένα γκόλεμ από κόκαλα πολεμά για σένα
+Tougher golem	Πιο ανθεκτικό γκόλεμ
+Its blows shake the ground	Τα χτυπήματά του σείουν το έδαφος
+Two golems	Δύο γκόλεμ
+Circling Hammers	Σφυριά σε Κύκλο
+A holy hammer spirals out from you	Ένα ιερό σφυρί ανοίγει σπείρα γύρω σου
++# hammer	+# σφυρί
+Spirals further	Η σπείρα φτάνει πιο μακριά
+Hallowed Ground	Ιερό Έδαφος
+The ground around you burns with light	Το έδαφος γύρω σου καίει με φως
+Heals you slowly	Σε γιατρεύει αργά
+Burns twice as fast	Καίει δύο φορές πιο γρήγορα
+Falling Hammer	Σφυρί από Ψηλά
+A great hammer falls from the sky and stuns	Ένα μεγάλο σφυρί πέφτει από τον ουρανό και ζαλίζει
+Sun Shield	Ασπίδα του Ήλιου
+Light stops one hit, then bursts	Το φως σταματά ένα χτύπημα και μετά σκάει
+Returns faster	Επιστρέφει πιο γρήγορα
+Burst heals you	Η έκρηξη σε γιατρεύει
+Holds two hits	Αντέχει δύο χτυπήματα
+Sun Lance	Λόγχη του Ήλιου
+A beam of light cuts through a whole line	Μια ακτίνα φωτός διαπερνά μια ολόκληρη γραμμή
+Wider beam	Πιο φαρδιά ακτίνα
+Sets enemies alight	Βάζει φωτιά στους εχθρούς
+Shines more often	Λάμπει πιο συχνά
+Seraph Feathers	Φτερά Αγγέλου
+# golden feathers seek out enemies	# χρυσά φτερά ψάχνουν τους εχθρούς
++# feathers	+# φτερά
+Each hit heals you a little	Κάθε χτύπημα σε γιατρεύει λίγο
+Sunfire Orbs	Ηλιακές Σφαίρες
+Your orbs burn. Every hit explodes in flame	Οι σφαίρες σου καίνε. Κάθε χτύπημα γίνεται φλόγα
+Shatterstorm	Θύελλα από Θραύσματα
+Frozen enemies burst into flying ice when they die	Οι παγωμένοι εχθροί σκάνε σε ιπτάμενο πάγο όταν πεθαίνουν
+Comet	Κομήτης
+Meteors become ice comets that freeze everything they hit	Οι μετεωρίτες γίνονται κομήτες από πάγο που παγώνουν ό,τι χτυπούν
+Steel Tempest	Ατσάλινη Θύελλα
+Every cut throws your circling swords outward	Κάθε χτύπημα πετάει προς τα έξω τα σπαθιά που γυρίζουν γύρω σου
+Rebound Quake	Σεισμός σε κάθε Αναπήδηση
+The shield shakes the ground at every bounce	Η ασπίδα σείει το έδαφος σε κάθε αναπήδηση
+Last Stand	Ύστατη Άμυνα
+Ghostly knights also charge out from your banner, in every direction	Ιππότες-φαντάσματα ορμούν και από το λάβαρό σου, προς κάθε κατεύθυνση
+Venom Garden	Κήπος του Δηλητηρίου
+Caltrops burst into poison clouds	Τα καρφιά σκάνε σε σύννεφα δηλητηρίου
+Thousand Cuts	Χίλιες Μαχαιριές
+Your shadows throw bouncing stars too	Και οι σκιές σου πετούν αστέρια που αναπηδούν
+Vanishing Act	Εξαφάνιση
+You backstab everyone standing in your smoke	Χτυπάς πισώπλατα όποιον στέκεται μέσα στον καπνό σου
+Hellfire Plague	Πανούκλα της Κόλασης
+Cursed enemies explode in fire when they die	Οι καταραμένοι εχθροί σκάνε στις φλόγες όταν πεθαίνουν
+Soul Harvest	Θερισμός Ψυχών
+Marks heal you, and jump to a new enemy after erupting	Τα σημάδια σε γιατρεύουν και μετά την έκρηξη πηδούν σε νέο εχθρό
+Open Gate	Ανοιχτή Πύλη
+Little demons keep climbing out of your hex circles	Μικροί δαίμονες βγαίνουν συνέχεια από τους κύκλους σου
+Storm of Axes	Θύελλα από Τσεκούρια
+While you spin, axes fly in every direction	Όσο γυρίζεις, τσεκούρια πετάγονται προς κάθε κατεύθυνση
+Earthbreaker	Γεωκτόνος
+Boulders split the ground four ways where they land	Οι βράχοι σκίζουν το έδαφος στα τέσσερα εκεί που πέφτουν
+No Escape	Καμία Διαφυγή
+Your cry pulls everyone in and stuns them	Η κραυγή σου τραβάει τους πάντες κοντά και τους ζαλίζει
+Storm Volley	Ομοβροντία
+Crossbow bolts split too	Χωρίζονται και τα βέλη της βαλλίστρας
+Minefield	Ναρκοπέδιο
+Arrow Rain leaves traps behind	Η βροχή από βέλη αφήνει παγίδες πίσω της
+Hunting Party	Ομάδα Κυνηγιού
+The ballista always shoots what your hawk hit, twice as hard	Η μεγάλη βαλλίστρα χτυπά πάντα ό,τι χτύπησε το γεράκι σου, δύο φορές πιο δυνατά
+Bone Prison	Φυλακή από Κόκαλα
+Spikes also burst in a ring around you	Καρφιά πετάγονται και σε κύκλο γύρω σου
+Haunting	Στοίχειωμα
+Spirits keep rising out of your mist	Πνεύματα βγαίνουν συνέχεια από την ομίχλη σου
+Legion of Graves	Λεγεώνα των Τάφων
+Your army is twice as large, and skeletons explode when they fall	Ο στρατός σου είναι διπλάσιος και οι σκελετοί σκάνε όταν πέφτουν
+Dawnfall	Η Αυγή που Πέφτει
+Falling hammers leave burning holy ground	Τα σφυριά αφήνουν ιερό έδαφος που καίει εκεί που πέφτουν
+Hammer of the Sun	Σφυρί του Ήλιου
+Hammers fire a ray of light at what they hit	Τα σφυριά ρίχνουν μια ακτίνα φωτός σε ό,τι χτυπούν
+Archangel	Αρχάγγελος
+When your shield bursts, # feathers fly out	Όταν σκάει η ασπίδα σου, πετάγονται # φτερά
+Deep Study	Βαθιά Μελέτη
++#% damage	+#% ζημιά
+Quick Tongue	Γρήγορη Γλώσσα
+Spells come #% faster	Τα ξόρκια έρχονται #% πιο γρήγορα
+Wide Magic	Πλατιά Μαγεία
++#% area	+#% εύρος
+Robe of Wards	Ρόμπα Προστασίας
++# health and #% less damage taken	+# ζωή και #% λιγότερη ζημιά που δέχεσαι
+Curious Mind	Περίεργο Μυαλό
++#% experience, and gems come from further away	+#% εμπειρία, και τα πετράδια έρχονται από πιο μακριά
+Heavy Blows	Βαριά Χτυπήματα
++#% damage and stronger pushes	+#% ζημιά και πιο δυνατά σπρωξίματα
+Plate Armour	Βαριά Πανοπλία
+#% less damage taken	#% λιγότερη ζημιά που δέχεσαι
+Oath of Steel	Όρκος του Ατσαλιού
++# health	+# ζωή
+Drill	Γυμνάσια
+Attacks come #% faster	Οι επιθέσεις έρχονται #% πιο γρήγορα
+Forced March	Γρήγορη Πορεία
++#% speed, and dash returns #% faster	+#% ταχύτητα, και ο ελιγμός επιστρέφει #% πιο γρήγορα
+Sharp Edges	Κοφτερές Λεπίδες
++#% critical chance	+#% πιθανότητα κρίσιμου
+Cruel Aim	Σκληρό Σημάδι
+Critical hits deal #% more	Τα κρίσιμα χτυπήματα κάνουν #% περισσότερη ζημιά
+Light Feet	Ελαφριά Πόδια
++#% speed	+#% ταχύτητα
+Nimble Hands	Επιδέξια Χέρια
+Slippery	Γλιστερός
+Dash returns #% faster, +# health	Ο ελιγμός επιστρέφει #% πιο γρήγορα, +# ζωή
+Dark Bargain	Σκοτεινή Συμφωνία
++#% damage, but -# health	+#% ζημιά, αλλά -# ζωή
+Blood Tithe	Φόρος Αίματος
+Heal for #% of damage dealt	Γιατρεύει #% της ζημιάς που κάνεις
+Lasting Torment	Μακρύ Μαρτύριο
+Effects and zones last #% longer	Οι επιδράσεις και οι ζώνες κρατούν #% περισσότερο
+Master of Demons	Κύριος των Δαιμόνων
+Demons hit #% harder	Οι δαίμονες χτυπούν #% πιο δυνατά
+Thick Skin	Χοντρό Πετσί
+Raw Strength	Ωμή Δύναμη
+Big Bones	Γερά Κόκαλα
+Blood Thirst	Δίψα για Αίμα
+Restless	Ανήσυχος
+Long Arms	Μακριά Χέρια
+Steady Eye	Σταθερό Μάτι
+Hunter's Instinct	Ένστικτο Κυνηγού
+Trail Boots	Μπότες για Μονοπάτια
+Quick Reload	Γρήγορο Γέμισμα
+Forager	Τροφοσυλλέκτης
++# health, regain # health a second	+# ζωή, κερδίζεις # ζωή το δευτερόλεπτο
+Grave Lore	Γνώση των Τάφων
+Army of One	Στρατός του Ενός
+Raised dead hit #% harder	Οι νεκροί σου χτυπούν #% πιο δυνατά
+Cold Hands	Κρύα Χέρια
+Undying	Αθάνατος
+Lingering Dead	Νεκροί που Μένουν
+Effects and raised dead last #% longer	Οι επιδράσεις και οι νεκροί σου κρατούν #% περισσότερο
+Righteous Fury	Δίκαιη Οργή
+Blessed Armour	Ευλογημένη Πανοπλία
+Inner Light	Εσωτερικό Φως
+Regain # health a second	Κερδίζεις # ζωή το δευτερόλεπτο
+Wide Halo	Πλατύ Φωτοστέφανο
+Vow of Haste	Όρκος της Ταχύτητας
+Skeleton	Σκελετός
+Bone Runner	Σκελετός Δρομέας
+Bone Brute	Σκελετός Γίγαντας
+Wraith	Στοιχειό
+The Grave Caller	Η Κράχτρα των Τάφων
+Bone Archer	Σκελετός Τοξότης
+Bone Mage	Σκελετός Μάγος
+Frost Raider	Επιδρομέας του Πάγου
+Cinder Knight	Ιππότης της Στάχτης
+The Winter King	Ο Βασιλιάς του Χειμώνα
+The Forge Lord	Ο Άρχοντας της Φωτιάς
+Grave Robber	Τυμβωρύχος
+Ice Imp	Διαβολάκι του Πάγου
+Yeti	Γέτι
+Fire Cultist	Πιστός της Φωτιάς
+Ember Drake	Δράκος της Χόβολης
+Old Bonebreaker	Ο Γερο-Κοκαλοσπάστης
+The Howling Shade	Η Σκιά που Ουρλιάζει
+Hoarfang	Ασπροδόντης
+The Frost Thane	Ο Άρχοντας της Παγωνιάς
+Mother of Cinders	Η Μάνα της Στάχτης
+Ironmask	Σιδερομάσκας
+The First Mage	Ο Πρώτος Μάγος
+Ghost Apprentice	Μαθητευόμενο Φάντασμα
+Empty Armour	Άδεια Πανοπλία
+The Dark Teacher	Ο Σκοτεινός Δάσκαλος
+The Hollow Captain	Ο Κούφιος Λοχαγός
+The Runaway	Ο Φυγάς
+The Old Graveyard	Το Παλιό Νεκροταφείο
+Where the dead first woke. Home of the Grave Caller.	Εδώ ξύπνησαν οι πρώτοι νεκροί. Το σπίτι της Κράχτρας των Τάφων.
+Frosthollow Village	Το Χωριό της Παγωνιάς
+Snowed in and silent. Frost Raiders, yetis and ice imps roam here.	Χιονισμένο και βουβό. Εδώ γυρίζουν επιδρομείς, γέτι και διαβολάκια του πάγου.
+The Ember Forge	Το Σιδηρουργείο της Χόβολης
+The fires never went out. Cinder Knights, fire cultists and drakes live here.	Οι φωτιές δεν έσβησαν ποτέ. Εδώ ζουν ιππότες της στάχτης, πιστοί της φωτιάς και δράκοι.
+The First Mage's Tower	Ο Πύργος του Πρώτου Μάγου
+Here the lessons never ended. Ghost apprentices and empty armour fill the halls.	Εδώ τα μαθήματα δεν τελείωσαν ποτέ. Μαθητευόμενα φαντάσματα και άδειες πανοπλίες γεμίζουν τις αίθουσες.
+Grim	Ζοφερή
+Hard from the start	Δύσκολη από την αρχή
+Cruel	Σκληρή
+Tougher and faster	Πιο ανθεκτικοί και πιο γρήγοροι
+Nightmare	Εφιάλτης
+Bosses barely rest between attacks	Τα boss σχεδόν δεν σταματούν να χτυπούν
+Torment	Μαρτύριο
+Every mistake hurts	Κάθε λάθος πονάει
+Oblivion	Λήθη
+Nobody is meant to win this	Κανείς δεν πρέπει να το κερδίσει αυτό
+Abyss #	Άβυσσος #
+No end from here on	Από εδώ και πέρα δεν υπάρχει τέλος
+New: Mini-bosses come in pairs	Νέο: τα mini-boss έρχονται ανά δύο
+# dark rule: Mini-bosses come in pairs	# σκοτεινός κανόνας: τα mini-boss έρχονται ανά δύο
+New: Big enemies explode when they die	Νέο: οι μεγάλοι εχθροί σκάνε όταν πεθαίνουν
+# dark rules, latest: Big enemies explode when they die	# σκοτεινοί κανόνες, τελευταίος: οι μεγάλοι εχθροί σκάνε όταν πεθαίνουν
+New: The boss has a third phase	Νέο: το boss έχει τρίτη φάση
+# dark rules, latest: The boss has a third phase	# σκοτεινοί κανόνες, τελευταίος: το boss έχει τρίτη φάση
+New: You heal only half as much	Νέο: γιατρεύεσαι μόνο το μισό
+# dark rules, latest: You heal only half as much	# σκοτεινοί κανόνες, τελευταίος: γιατρεύεσαι μόνο το μισό
+New: Twice as many archers and mages	Νέο: διπλάσιοι τοξότες και μάγοι
+# dark rules, latest: Twice as many archers and mages	# σκοτεινοί κανόνες, τελευταίος: διπλάσιοι τοξότες και μάγοι
+New: They surround you more often	Νέο: σε περικυκλώνουν πιο συχνά
+All six dark rules	Και οι έξι σκοτεινοί κανόνες
+Might	Δύναμη
+Vigour	Σφρίγος
+Warding	Προστασία
+Haste	Βιασύνη
+Swiftness	Ταχύτητα
+Precision	Ακρίβεια
+Reach	Εμβέλεια
++#% area, and orbs fly to you from #% further	+#% εύρος, και τα πετράδια έρχονται από #% πιο μακριά
+Mending	Ανάρρωση
+Wisdom	Σοφία
++#% experience	+#% εμπειρία
+Greed	Απληστία
++#% souls	+#% ψυχές
+Second Thoughts	Δεύτερη Σκέψη
++# reroll of the cards in every run	+# αλλαγή στις κάρτες κάθε νύχτα
+Second Life	Δεύτερη Ζωή
+Rise again once, with half your health	Σηκώνεσαι ξανά μία φορά, με τη μισή σου ζωή
+No charm	Κανένα γούρι
+Achievements unlock charms	Τα επιτεύγματα ξεκλειδώνουν γούρια
+Lucky Tooth	Τυχερό Δόντι
++#% critical chance, +# reroll	+#% πιθανότητα κρίσιμου, +# αλλαγή
+Grave Candle	Κερί του Τάφου
+Start at level #	Ξεκινάς στο επίπεδο #
+Iron Ring	Σιδερένιο Δαχτυλίδι
+Swift Feather	Γρήγορο Φτερό
++#% speed, dash returns #% faster	+#% ταχύτητα, ο ελιγμός επιστρέφει #% πιο γρήγορα
+Blood Vial	Φιαλίδιο Αίματος
+Old Coin	Παλιό Νόμισμα
+Hourglass	Κλεψύδρα
+Cracked Crown	Ραγισμένο Στέμμα
++#% damage, but you take #% more	+#% ζημιά, αλλά δέχεσαι #% περισσότερη
+Phoenix Ash	Στάχτη του Φοίνικα
+Rise again once more	Σηκώνεσαι ξανά μία φορά ακόμα
+First Blood	Πρώτο Αίμα
+Defeat # enemies in one run	Νίκησε # εχθρούς σε μία νύχτα
+Night Shift	Νυχτερινή Βάρδια
+Survive # minutes	Άντεξε # λεπτά
+Almost Dawn	Σχεδόν Ξημέρωσε
+Two Become One	Τα Δύο Γίνονται Ένα
+Make a fusion	Κάνε μια ένωση
+Grand Design	Μεγάλο Σχέδιο
+Have all # fusions in one run	Κάνε και τις # ενώσεις σε μία νύχτα
+Helping Hand	Χέρι Βοήθειας
+Finish # events in one run	Τελείωσε # αποστολές σε μία νύχτα
+Busy Night	Γεμάτη Νύχτα
+Seen It All	Τα Είδα Όλα
+Finish # different kinds of events in one run	Τελείωσε # διαφορετικά είδη αποστολών σε μία νύχτα
+Bone Collector	Συλλέκτης Οστών
+One Against All	Ένας Εναντίον Όλων
+Old Hand	Παλιός στη Δουλειά
+Reach level #	Φτάσε στο επίπεδο #
+Silence the Caller	Σιωπή στην Κράχτρα
+Defeat the Grave Caller	Νίκησε την Κράχτρα των Τάφων
+Thaw	Λιώσιμο
+Defeat the Winter King	Νίκησε τον Βασιλιά του Χειμώνα
+Cold Iron	Κρύο Σίδερο
+Defeat the Forge Lord	Νίκησε τον Άρχοντα της Φωτιάς
+Cruel Victory	Σκληρή Νίκη
+Win on Cruel	Νίκησε στη δυσκολία Σκληρή
+Wide Awake	Άγρυπνος
+Win on Nightmare	Νίκησε στη δυσκολία Εφιάλτης
+Beyond Pain	Πέρα από τον Πόνο
+Win on Torment	Νίκησε στη δυσκολία Μαρτύριο
+Nobody Told You	Κανείς δεν σου το Είπε
+Win on Oblivion	Νίκησε στη δυσκολία Λήθη
+Into the Abyss	Μέσα στην Άβυσσο
+Win on Abyss #	Νίκησε στην Άβυσσο #
+Rock Bottom	Ο Πάτος
+Close Call	Παρά Τρίχα
+Win with # health or less	Νίκησε με # ζωή ή λιγότερη
+No Lucky Charms	Χωρίς Γούρια
+Win without a charm	Νίκησε χωρίς γούρι
+Full House	Γεμάτο Σπίτι
+Have # allies at the same time	Έχε # συμμάχους μαζί
+Greedy	Άπληστος
+Bring home # souls from one run	Φέρε πίσω # ψυχές από μία νύχτα
+Class Dismissed	Τέλος Μαθήματος
+Defeat the Runaway	Νίκησε τον Φυγά
+Quiet Please	Ησυχία Παρακαλώ
+Defeat # Ghost Apprentices in one run	Νίκησε # μαθητευόμενα φαντάσματα σε μία νύχτα
+Nobody Home	Κανείς στο Σπίτι
+Defeat # Empty Armours in one run	Νίκησε # άδειες πανοπλίες σε μία νύχτα
+Glass Night	Γυάλινη Νύχτα
++#% damage, but half the health	+#% ζημιά, αλλά η μισή ζωή
+Swift Night	Γοργή Νύχτα
++#% speed and your dash returns #% faster, but -#% damage	+#% ταχύτητα και ο ελιγμός επιστρέφει #% πιο γρήγορα, αλλά -#% ζημιά
+Lucky Night	Τυχερή Νύχτα
++#% critical chance, but no healing over time	+#% πιθανότητα κρίσιμου, αλλά δεν γιατρεύεσαι με τον χρόνο
+Wide Night	Πλατιά Νύχτα
++#% area, but attacks come #% slower	+#% εύρος, αλλά οι επιθέσεις έρχονται #% πιο αργά
+Hungry Night	Πεινασμένη Νύχτα
+Heal for #% of damage dealt, but # less health	Γιατρεύει #% της ζημιάς που κάνεις, αλλά # λιγότερη ζωή
+Loud Night	Βροντερή Νύχτα
+Every # enemies defeated call lightning, but you take #% more damage	Κάθε # εχθροί που νικάς φέρνουν κεραυνό, αλλά δέχεσαι #% περισσότερη ζημιά
+Scholar's Night	Νύχτα της Μελέτης
++#% experience, but -#% damage	+#% εμπειρία, αλλά -#% ζημιά
+Echoing Night	Νύχτα της Ηχούς
+Every skill has a #% chance to come again, but you are #% slower	Κάθε ικανότητα έχει #% πιθανότητα να ξανάρθει, αλλά είσαι #% πιο αργός
+Storm Bell	Καμπάνα της Καταιγίδας
+Falling Star	Πεφταστέρι
+Frozen Tear	Παγωμένο Δάκρυ
+Restless Skull	Ανήσυχο Κρανίο
+Ghost Horn	Κέρας των Φαντασμάτων
+Rot Lantern	Φανάρι της Σήψης
+Blade Crown	Στέμμα από Λεπίδες
+Turtle Shell	Καβούκι Χελώνας
+Blood Chalice	Κύπελλο Αίματος
+Giant's Thumb	Αντίχειρας Γίγαντα
+Echo Stone	Πέτρα της Ηχούς
+Second Shadow	Δεύτερη Σκιά
+Executioner's Hood	Κουκούλα του Δήμιου
+Glass Heart	Γυάλινη Καρδιά
+Hourglass of Sand	Κλεψύδρα της Άμμου
+Lucky Finger	Τυχερό Δάχτυλο
+Grave Moss	Βρύα του Τάφου
+Cartographer's Eye	Μάτι του Χαρτογράφου
+War Drum	Τύμπανο Πολέμου
+Miser's Purse	Πουγκί του Τσιγκούνη
+Dash returns #% faster	Ο ελιγμός επιστρέφει #% πιο γρήγορα
+Effects last #% longer	Οι επιδράσεις κρατούν #% περισσότερο
+Weapon	Όπλο
+Helmet	Κράνος
+Armour	Πανοπλία
+Gloves	Γάντια
+Boots	Μπότες
+Ring	Δαχτυλίδι
+Amulet	Φυλαχτό
++#% damage and #% less damage taken	+#% ζημιά και #% λιγότερη ζημιά που δέχεσαι
+The Legendary's own power counts twice, +#% damage and #% less damage taken	Η δύναμη του Θρυλικού μετράει διπλά, +#% ζημιά και #% λιγότερη ζημιά που δέχεσαι
+Common	Κοινό
+Rare	Σπάνιο
+Epic	Επικό
+Legendary	Θρυλικό
++#% critical chance, +#% experience	+#% πιθανότητα κρίσιμου, +#% εμπειρία
++# health, #% less damage taken	+# ζωή, #% λιγότερη ζημιά που δέχεσαι
++#% damage, critical hits deal #% more	+#% ζημιά, τα κρίσιμα κάνουν #% περισσότερη
++#% area, #% less damage taken, regain # health a second	+#% εύρος, #% λιγότερη ζημιά που δέχεσαι, κερδίζεις # ζωή το δευτερόλεπτο
+Swift	Γρήγορος
+Armoured	Θωρακισμένος
+Splitting	Διπλασιαζόμενος
+Burning	Φλεγόμενος
+Double upgrade	Διπλή αναβάθμιση
+Free upgrade and souls	Δωρεάν αναβάθμιση και ψυχές
+Souls	Ψυχές
+Full heal and souls	Πλήρης ζωή και ψυχές
+Free upgrade	Δωρεάν αναβάθμιση
