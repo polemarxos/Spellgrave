@@ -215,8 +215,8 @@ namespace Spellgrave
             int f = 0; IEnumerator Frame() { yield return new WaitForEndOfFrame(); var t = ScreenCapture.CaptureScreenshotAsTexture(); File.WriteAllBytes(Path.Combine(dir, $"f{f++:00000}.jpg"), t.EncodeToJPG(92)); Destroy(t); }
             int sec = int.Parse(Arg("-sec", "4")); string who = Arg("-who", "0123456m"); PlayerPrefs.DeleteAll();  foreach (char ch in who)
             {
-                if (ch == 'm') { g.ToMenu(); for (int i = 0; i < 8; i++) { g.Select(new[] { 0, 7, 1, 3, 5, 6, 4, 2 }[i]); for (int k = 0; k < 24; k++) { yield return null; g.Step(1 / 30f); g.Draw(1 / 30f); yield return Frame(); } } continue; }
-                bool bossy = ch == 'b'; int c = bossy ? 7 : ch - '0'; g.Play((Cls)c, 900 + c, new Loadout { map = bossy ? 2 : c % 3 }); g.sim.god = true; g.sim.Skip(bossy ? 898 : 500 + c * 20, 34); yield return Run(bossy ? 9999 : g.sim.t + 6); g.msgT = bossy ? g.msgT : 0;
+                if (ch == 'm' || ch == 'n') { g.ToMenu(); var show = ch == 'n' ? new[] { 0, 8, 9, 10, 11 } : new[] { 0, 7, 1, 3, 5, 6, 4, 2 }; for (int i = 0; i < show.Length; i++) { g.Select(show[i]); for (int k = 0; k < (ch == 'n' ? 32 : 24); k++) { yield return null; g.Step(1 / 30f); g.Draw(1 / 30f); yield return Frame(); } } continue; }
+                bool bossy = ch == 'b'; int c = bossy ? 7 : ch >= 'A' ? ch - 'A' + 10 : ch - '0'; bool fresh = c > 7; g.Play((Cls)c, 900 + c, new Loadout { map = bossy ? 2 : fresh ? c % 4 : c % 3 }); g.sim.god = true; g.sim.Skip(bossy ? 898 : fresh ? 330 : 500 + c * 20, fresh ? 18 : 34); yield return Run(bossy ? 9999 : g.sim.t + 6); g.msgT = bossy ? g.msgT : 0;
                 for (int k = 0; k < sec * 30; k++) { yield return null; for (int q = 0; q < 2; q++) { Decide(); g.sim.Bot(); if (k % 75 == 40 && q == 0) g.sim.Dash(); g.Step(1 / 60f); } Decide(); g.Draw(1 / 30f); yield return Frame(); }
             }
         }
