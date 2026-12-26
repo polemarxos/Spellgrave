@@ -581,6 +581,20 @@ Free upgrade and souls	Δωρεάν αναβάθμιση και ψυχές
 Souls	Ψυχές
 Full heal and souls	Πλήρης ζωή και ψυχές
 Free upgrade	Δωρεάν αναβάθμιση
+Drowned Sailor	Πνιγμένος Ναύτης
+Lantern Crab	Φαναροκάβουρας
+Fog Ghost	Φάντασμα της Ομίχλης
+The Harbour Master	Ο Λιμενάρχης
+Old Lanternback	Ο Γερο-Φάρος
+The Ferrywoman	Η Βαρκάρισσα
+The Last Ferry	Η Τελευταία Βάρκα
+The dead wait on the old piers for a boat that does not come. Drowned sailors, lantern crabs and fog ghosts.	Οι νεκροί περιμένουν στις παλιές προβλήτες μια βάρκα που δεν έρχεται. Πνιγμένοι ναύτες, φαναροκάβουρες και φαντάσματα της ομίχλης.
+Safe Crossing	Καλό Πέρασμα
+Defeat the Ferrywoman	Νίκησε τη Βαρκάρισσα
+Crab Season	Εποχή για Καβούρια
+Defeat # Lantern Crabs in one run	Νίκησε # Φαναροκάβουρες σε μία νύχτα
+Man Overboard	Άνθρωπος στη Θάλασσα
+Defeat # Drowned Sailors in one run	Νίκησε # Πνιγμένους Ναύτες σε μία νύχτα
 Great Fireball	Μεγάλη Πύρινη Σφαίρα
 Ember Swarm	Σμήνος Σπίθας
 One huge ball that sets the ground on fire	Μια τεράστια σφαίρα που βάζει φωτιά στο έδαφος
@@ -1471,7 +1485,7 @@ Win Abyss # in The Ember Forge	Νίκησε την Άβυσσο # στο Σιδ�
 Break all three seals	Σπάσε και τις τρεις σφραγίδες
 Defeat the First Mage	Νίκησε τον Πρώτο Μάγο
 Win on The First Mage's Tower	Νίκησε στον Πύργο του Πρώτου Μάγου
-Free the First Mage, then win on The First Mage's Tower	Μετά τον Πρώτο Μάγο, νίκησε στον Πύργο του
+After the First Mage, win on his tower	Μετά τον Πρώτο Μάγο, νίκησε στον Πύργο του
 Long ago the First Mage lost everyone he loved. So he began one great spell that would end death itself.	Πριν από πολλά χρόνια ο Πρώτος Μάγος έχασε όλους όσους αγαπούσε. Τότε άρχισε ένα μεγάλο ξόρκι που θα έβαζε τέλος στον ίδιο τον θάνατο.
 He died before he could say its last word. The spell never stopped, and now the dead rise from their graves every night.	Πέθανε πριν προλάβει να πει την τελευταία του λέξη. Το ξόρκι δεν σταμάτησε ποτέ, και τώρα οι νεκροί σηκώνονται από τους τάφους τους κάθε νύχτα.
 His three pupils closed his grave with three seals. They guard them still, afraid of what would come out. Until somebody ends the spell, the sun will not rise.	Οι τρεις μαθητές του έκλεισαν τον τάφο του με τρεις σφραγίδες. Τις φυλάνε ακόμα, γιατί φοβούνται αυτό που θα έβγαινε. Μέχρι να τελειώσει κάποιος το ξόρκι, ο ήλιος δεν θα ανατείλει.
@@ -1591,6 +1605,25 @@ The third pupil	Ο τρίτος μαθητής
 Tap to skip	Πάτα για παράλειψη
 A: skip	A: παράλειψη
 Space: skip	Space: παράλειψη
+The last ferry	Η τελευταία βάρκα
+The crossing	Το πέρασμα
+The spell is over. So the dead walk down to the old harbour, to be taken to the other shore. But no ferry comes.	Το ξόρκι τελείωσε. Έτσι οι νεκροί κατεβαίνουν στο παλιό λιμάνι, για να περάσουν στην άλλη όχθη. Όμως καμία βάρκα δεν έρχεται.
+The dead walk down to the old harbour, to be taken to the other shore. But for a hundred years no ferry has come.	Οι νεκροί κατεβαίνουν στο παλιό λιμάνι, για να περάσουν στην άλλη όχθη. Όμως εδώ και εκατό χρόνια δεν έχει έρθει καμία βάρκα.
+At the end of the pier stands a little girl with a lantern. Her father promised to come for her. That was a hundred years ago.	Στην άκρη της προβλήτας στέκεται ένα κοριτσάκι με ένα φανάρι. Ο πατέρας της υποσχέθηκε ότι θα έρθει να την πάρει. Πάνε εκατό χρόνια από τότε.
+The Ferrywoman has waited too, for so long that she forgot what for. Now she lets nobody on her boat, and nobody off it.	Περίμενε και η Βαρκάρισσα, τόσο πολύ που ξέχασε τι περιμένει. Τώρα δεν αφήνει κανέναν να ανέβει στη βάρκα της και κανέναν να κατέβει.
+The mask and the crown fall into the water. Under them there is only the spirit of an old, tired woman. She looks at her hands, and picks up her oar.	Η μάσκα και το στέμμα πέφτουν στο νερό. Από κάτω υπάρχει μόνο το πνεύμα μιας γριάς, κουρασμένης γυναίκας. Κοιτάζει τα χέρια της και πιάνει ξανά το κουπί.
+The girl sees the hat before she sees the man. "You are late," she says. "I know," says the First Mage. "I am here now."	Το κορίτσι βλέπει πρώτα το καπέλο και μετά τον άνθρωπο. «Άργησες», του λέει. «Το ξέρω», λέει ο Πρώτος Μάγος. «Τώρα είμαι εδώ.»
+All morning the boats go over, one after the other. And when the sun is high, the old harbour is empty for the first time.	Όλο το πρωί οι βάρκες περνούν απέναντι, η μία μετά την άλλη. Και όταν ο ήλιος ανεβαίνει ψηλά, το παλιό λιμάνι είναι άδειο για πρώτη φορά.
+But the little girl does not get on. "I am waiting for my father," she says. "He always wears a big hat."	Όμως το κοριτσάκι δεν ανεβαίνει. «Περιμένω τον πατέρα μου», λέει. «Φοράει πάντα ένα μεγάλο καπέλο.»
+The dead still wait at the harbour. Win on The Last Ferry.	Οι νεκροί περιμένουν ακόμα στο λιμάνι. Νίκησε στην Τελευταία Βάρκα.
+The sun is up and the ferry goes again. The Abyss stays open.	Ο ήλιος ανέτειλε και η βάρκα περνά ξανά. Η Άβυσσος μένει ανοιχτή.
+Win on The Last Ferry	Νίκησε στην Τελευταία Βάρκα
+The ferry goes again	Η βάρκα περνά ξανά
+All hands on deck	Όλοι στο κατάστρωμα
+His sailors run faster for a while	Οι ναύτες του τρέχουν πιο γρήγορα για λίγο
+Nobody leaves this harbour	Κανείς δεν φεύγει από αυτό το λιμάνι
+Two waves at once	Δύο κύματα μαζί
+She lets nobody across	Δεν αφήνει κανέναν να περάσει
 Druid	Δρυΐδης
 Thorns, roots and two wild shapes	Αγκάθια, ρίζες και δύο άγριες μορφές
 Thorny skin: whoever hits you gets hurt	Αγκαθωτό δέρμα: όποιος σε χτυπάει, πληγώνεται

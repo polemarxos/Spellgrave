@@ -10,7 +10,7 @@ namespace Spellgrave
         public class Page { public string pic, title, text; public bool credits; }
         static Page P(string pic, string title, string text) => new Page { pic = pic, title = title, text = text };
         public static readonly string[] Name = { "The unfinished spell", "The Grave Caller", "The Winter King", "The Forge Lord", "The seal of bones", "The seal of ice", "The seal of fire", "The open grave", "The first dawn", "The fourth pupil", "The first page", "The last ferry", "The crossing" };
-        public static readonly string[] How = { "", "Win on The Old Graveyard", "Win on Frosthollow Village", "Win on The Ember Forge", "Win Abyss 10 on The Old Graveyard", "Win Abyss 10 in Frosthollow Village", "Win Abyss 10 in The Ember Forge", "Break all three seals", "Defeat the First Mage", "Win on The First Mage's Tower", "Free the First Mage, then win on The First Mage's Tower", "Win on The First Mage's Tower", "Win on The Last Ferry" };
+        public static readonly string[] How = { "", "Win on The Old Graveyard", "Win on Frosthollow Village", "Win on The Ember Forge", "Win Abyss 10 on The Old Graveyard", "Win Abyss 10 in Frosthollow Village", "Win Abyss 10 in The Ember Forge", "Break all three seals", "Defeat the First Mage", "Win on The First Mage's Tower", "After the First Mage, win on his tower", "Win on The First Mage's Tower", "Win on The Last Ferry" };
         public static readonly string[] Cover = { "grave", "boss0", "boss1", "boss2", "seal0", "seal1", "seal2", "open", "dawn", "reads", "sleep", "lantern", "cross" }; public const int Count = 13;
         static readonly Page[][] All =
         {

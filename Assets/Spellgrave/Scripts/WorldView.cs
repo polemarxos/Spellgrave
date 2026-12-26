@@ -181,17 +181,17 @@ namespace Spellgrave
         {
             if (e.ty == Ty.Sailor) return 0; if (e.ty == Ty.Crab) { if (!e.Dead && e.id % 3 == 0) fx.Mark(3, e.x, e.z, 1.5f, Art.Hex(0xffa040), .35f); return 0; } if (e.ty == Ty.Fog) { if (!e.Dead) { fx.Mark(3, e.x, e.z, 1.9f, Art.Hex(0x7ad0ff), .35f); if (Random.value < .1f) fx.Smoke(e.x, e.z, 1, .9f, 0x9ac8d8, .16f); } return 0; }
             if (e.ty == Ty.Master) { if (!e.Dead) fx.Mark(3, e.x, e.z, 3.2f, Art.Hex(0x3ac8c0), .4f); return 0; }
-            if (e.ty == Ty.Beacon) { if (!e.Dead) { var top = new Vector3(e.x, y0(e) + 2.8f * e.sc, e.z); Light(top, e.rot, e.c == Cl.Long && e.ct > .35f ? 1 : .22f, 16, time); fx.Mark(3, e.x, e.z, 3.4f, Art.Hex(0xffd070), .4f); } return 0; }
+            if (e.ty == Ty.Beacon) { if (!e.Dead) { var top = new Vector3(e.x, y0(e) + 2.8f * e.sc, e.z); Light(fx, top, e.rot, e.c == Cl.Long && e.ct > .35f ? 1 : .22f, 16, time); fx.Mark(3, e.x, e.z, 3.4f, Art.Hex(0xffd070), .4f); } return 0; }
             if (e.ty == Ty.Ferry) { if (!e.Dead) { fx.Mark(3, e.x, e.z, 3.6f, Art.Hex(0x2ab8c8), .6f); if (Random.value < .35f) fx.Part(e.x + Random.Range(-1.6f, 1.6f), .2f, e.z + Random.Range(-1.6f, 1.6f), 0, 1.4f, 0, 1.2f, .22f, 0x8af4ff, 1.8f, -.3f, 0, 1, false); if (Random.value < .12f) fx.Smoke(e.x, e.z, 1, 1.6f, 0x6aa0b0, .22f); } return 0; }
             if (e.ty == Ty.Teacher) { if (!e.Dead) fx.Mark(3, e.x, e.z, 3.4f, Art.Hex(0x8a4aff), .35f); return 0; }
             if (e.ty == Ty.Captain) { if (!e.Dead) for (int i = 0; i < 2; i++) if (Random.value < .5f) fx.Part(e.x + Random.Range(-.4f, .4f), 4.6f + Random.Range(0, .8f), e.z + Random.Range(-.4f, .4f), Random.Range(-.4f, .4f), 2.6f, Random.Range(-.4f, .4f), .6f, .9f, Random.value < .6f ? 0x2a78ff : 0x9ae0ff, 1.7f, -1, 0, 1, false); return 0; }
             bool up = !e.Dead && e.st != St.Rise && e.hp < e.max * .5f; e.lift = Mathf.MoveTowards(e.lift, up ? 1.1f : 0, Time.deltaTime * 1.4f); float y = e.lift > 0 ? e.lift + Mathf.Sin(time * 2) * .16f * e.lift : 0; if (e.Dead && e.tm > 1.2f) return y; Runaway(new Vector3(e.x, y + e.y, e.z), e.rot, e.sc, time, up ? 1 : .45f); fx.Mark(3, e.x + Mathf.Sin(e.rot - 1) * 2.3f, e.z + Mathf.Cos(e.rot - 1) * 2.3f, 3.4f, Art.Hex(Sim.PageCol), .6f); fx.Mark(4, e.x, e.z, 3.4f, Art.Hex(Sim.PageCol), .5f, .001f); if (Random.value < .3f) fx.Part(e.x + Random.Range(-2.4f, 2.4f), 2 + y + Random.Range(0, 3f), e.z + Random.Range(-1f, 1f), 0, -.9f, 0, 1.4f, .22f, 0xf6e6bc, 1, 0, 0, 1, true); return y;
         }
         static float y0(Enemy e) => e.y; /// <summary>The beam of a lighthouse: a flat fan of light that gets wider and weaker.</summary>
-        public void Light(Vector3 top, float yaw, float power, float len, float time)
+        public void Light(FxView fx, Vector3 top, float yaw, float power, float len, float time)
         {
-            var q = Quaternion.Euler(0, yaw * Mathf.Rad2Deg, 0) * Quaternion.Euler(Mathf.Atan2(top.y - .2f, len) * Mathf.Rad2Deg, 0, 0); float l = Mathf.Sqrt(len * len + top.y * top.y); glow.Add(Matrix4x4.TRS(top, Quaternion.identity, Vector3.one * (.34f + .05f * Mathf.Sin(time * 9))), Hot(0xffd890, 1.2f + power));
-            for (int i = 0; i < 3; i++) glow.Add(Matrix4x4.TRS(top + q * new Vector3(0, 0, l * .5f), q, new Vector3(.1f + .28f * i, .04f, l * .5f)), Hot(0xffd890, power * (i == 0 ? .5f : .16f)));
+            glow.Add(Matrix4x4.TRS(top, Quaternion.identity, Vector3.one * (.34f + .05f * Mathf.Sin(time * 9))), Hot(0xffd890, 1.2f + power));
+            for (int i = 0; i < 13; i++) { float k = (i + 1) / 13f, d = 1 + (len - 1) * k * (.4f + .6f * k); fx.Mark(3, top.x + Mathf.Sin(yaw) * d, top.z + Mathf.Cos(yaw) * d, .7f + 1.7f * k, Art.Hex(0xffe0a0, 1.2f), power * (1 - .72f * k)); }
         }
         /// <summary>His wings of torn pages and the first page of the spell above his hand.</summary>
         public void Runaway(Vector3 p, float yaw, float sc, float time, float beat)

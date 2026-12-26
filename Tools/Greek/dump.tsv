@@ -578,6 +578,12 @@ enemy	Empty Armour
 enemy	The Dark Teacher
 enemy	The Hollow Captain
 enemy	The Runaway
+enemy	Drowned Sailor
+enemy	Lantern Crab
+enemy	Fog Ghost
+enemy	The Harbour Master
+enemy	Old Lanternback
+enemy	The Ferrywoman
 map	The Old Graveyard
 map	Where the dead first woke. Home of the Grave Caller.
 map	Frosthollow Village
@@ -586,6 +592,8 @@ map	The Ember Forge
 map	The fires never went out. Cinder Knights, fire cultists and drakes live here.
 map	The First Mage's Tower
 map	Here the lessons never ended. Ghost apprentices and empty armour fill the halls.
+map	The Last Ferry
+map	The dead wait on the old piers for a boat that does not come. Drowned sailors, lantern crabs and fog ghosts.
 level	Grim
 level	Hard from the start
 level	Cruel
@@ -692,6 +700,12 @@ feat	Quiet Please
 feat	Defeat # Ghost Apprentices in one run
 feat	Nobody Home
 feat	Defeat # Empty Armours in one run
+feat	Safe Crossing
+feat	Defeat the Ferrywoman
+feat	Crab Season
+feat	Defeat # Lantern Crabs in one run
+feat	Man Overboard
+feat	Defeat # Drowned Sailors in one run
 daily	Glass Night
 daily	+#% damage, but half the health
 daily	Swift Night
