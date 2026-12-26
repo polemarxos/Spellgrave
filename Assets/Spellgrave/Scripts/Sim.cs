@@ -15,7 +15,8 @@ namespace Spellgrave
         public Cl c = Cl.Rise, p = Cl.Rise; public float ct, pt, mix = 1, fade = .16f, rate = 1, pr = 1; public int side = 1;
         public float freeze, stun, slow, slowK = 1, vuln, smoke, burn, burnD, poison, poisonD, curse, curseD, dotT, orbT = -9, bladeT = -9, marked, dmg; public bool hit, p2, still; /// <summary>A champion: 1 swift, 2 armoured, 3 splitting, 4 burning.</summary>
         public int champ; public float ct2; public Seat own; public ushort id; public Glide g; public int seen, sent = -1; public float wx, wz; public object tag;
-        public string job, next, last; public float jt, cd; public int jn; public float jx, jz;
+        public string job, next, last; /// <summary>Seconds left of running faster.</summary>
+        public float rush, lift; public float jt, cd; public int jn; public float jx, jz;
         public bool Dead => st == St.Die; public bool Boss => T.boss; public bool Solid => !Dead && !(T.boss && st == St.Rise);
         public void Play(Cl k, float f = .16f) { if (c == k) return; p = c; pt = ct; pr = rate; c = k; ct = 0; mix = 0; fade = f; }
     }
@@ -124,6 +125,7 @@ namespace Spellgrave
                 string[] bits = { "barrel", "crate_long_A", "resource_lumber", "sack", "rock_single_A", "wheelbarrow", "rock_single_C" }; Scatter(30, 7, 1.1f, (x, z, i) => Put(bits[i % 7], x, z, R(Tau), i % 7 == 4 || i % 7 == 6 ? 4 : 5, .6f));
                 Fence("fence", "fence_broken", .3f, 4 * K, K, 0); Edge(new[] { "tree_single_A", "tree_single_B", "tree_single_A", "tree_dead_large", "tree_single_B" }, 230, 3.6f, 5.6f, 5); foreach (var p in props) if (p.name == "tree_dead_large") p.s = R(1.1f, 1.7f);
             }
+            else if (load.map == 3) Tower();
             else
             {
                 Put("building_blacksmith_red", -3, 32, Pi, 6.4f, 4.6f); float[,] halls = { { 13, -9, .35f }, { -14, -12, -.4f }, { -12, 21, .15f }, { 27, -4, 1.3f }, { -30, -8, 1.8f }, { 15, 29, -.2f }, { -28, 26, .6f }, { -14, -32, .2f }, { 24, -25, .8f } };
@@ -131,6 +133,20 @@ namespace Spellgrave
                 Lamps("post_lantern", K); string[] bits = { "barrel_large", "keg_decorated", "rubble_half", "crates_stacked", "coin_stack_medium", "rock_single_C", "box_stacked", "rock_single_E" }; Scatter(52, 7, 1.3f, (x, z, i) => { int b = i % 8; Put(bits[b], x, z, R(Tau), b == 2 ? .6f : b == 5 || b == 7 ? 4.5f : b == 4 ? .8f : .9f, b == 4 ? 0 : b == 2 ? 1.1f : 1); });
                 Fence("wall_broken", "wall_cracked", .45f, 4.05f, 1.02f, 0); Edge(new[] { "rock_single_C", "pillar", "rubble_large", "rock_single_E", "column", "rock_single_A" }, 120, 1, 1.4f, 6); foreach (var p in props) if (Len(p.x, p.z) > Arena + 4 && p.name[0] == 'r' && p.name[1] == 'o') p.s = R(7, 14);
             }
+        }
+
+        /// <summary>The First Mage's tower: a round hall with rows of bookcases, tables to read at and a wall of books around it.</summary>
+        void Tower()
+        {
+            void Row(float x, float z, float ry, string n, float w, int k) { for (int i = 0; i < k; i++) { float o = (i - (k - 1) / 2f) * w, px = x + Cos(ry) * o, pz = z - Sin(ry) * o; if (!Free(px, pz, 1.7f)) continue; Put(n, px, pz, ry, 1); foreach (float s in new[] { -.3f, .3f }) cols.Add(new Col { x = px + Cos(ry) * s * w, z = pz - Sin(ry) * s * w, r = w * .3f }); } }
+            Row(-3, 35, Pi, "bookwall_A", 5.2f, 3); foreach (float s in new[] { -1f, 1f }) { Put("pillar_decorated", -3 + s * 9, 34, 0, 1.2f, 1); lamps.Add((-3 + s * 9, 33, 5)); } Put("lectern", -3, 30.5f, 0, 1.5f, .8f); Put("book_open", -3, 32.6f, 0, 1);
+            float[,] rows = { { 13, -10, .35f, 0 }, { -14, -12, -.4f, 1 }, { -12, 22, .15f, 0 }, { 29, -5, 1.25f, 1 }, { -31, -10, 1.85f, 0 }, { 14, 31, -.2f, 1 }, { -29, 27, .7f, 0 }, { -14, -33, .2f, 1 }, { 25, -26, .8f, 0 }, { 38, 7, -1.5f, 0 }, { -38, 8, 1.45f, 1 } };
+            for (int i = 0; i < rows.GetLength(0); i++) { bool a = rows[i, 3] < 1; float ry = Math.Abs(rows[i, 2]) < 1 && rows[i, 1] > 0 ? rows[i, 2] : rows[i, 2]; Row(rows[i, 0], rows[i, 1], ry, a ? "bookcase_A" : "bookcase_B", a ? 4.7f : 3.8f, 2 + i % 2); }
+            foreach (var q in plazas) { for (int i = 0; i < 4; i++) { float a = i / 4f * Tau + .78f, x = q.x + Cos(a) * 5.7f, z = q.z + Sin(a) * 5.7f; Put("candles_tall", x, z, R(Tau), 2.1f, .5f); lamps.Add((x, z, 5.5f)); } float l = Len(q.x, q.z); for (int i = 0; i < 2; i++) { float k = i == 0 ? .38f : .7f, g = i == 0 ? -3.1f : 3.1f, x = q.x * k - q.z / l * g, z = q.z * k + q.x / l * g; Put("lamp_lantern", x, z, R(Tau), 1.5f, .35f); lamps.Add((x, z, 3.8f)); } }
+            // places to read: a table with books and a candle, and chairs around it
+            Scatter(9, 11, 3.2f, (x, z, i) => { float ry = R(Tau), c = Cos(ry), s = Sin(ry); bool lng = i % 3 != 2; Put(lng ? "table_long" : "table_medium", x, z, ry, .95f); if (lng) { cols.Add(new Col { x = x + c * .9f, z = z - s * .9f, r = 1.1f }); cols.Add(new Col { x = x - c * .9f, z = z + s * .9f, r = 1.1f }); } else cols.Add(new Col { x = x, z = z, r = 1.3f }); Put(i % 2 == 0 ? "books_A" : "book_open", x + c * .8f, z - s * .8f, ry + R(-.5f, .5f), .9f, 0, .95f); Put("candles_tall", x - c * .7f, z + s * .7f, R(Tau), .8f, 0, .95f); lamps.Add((x - c * .7f, z + s * .7f, 4)); foreach (float q in new[] { -1f, 1f }) Put("chair", x + s * q * 1.6f, z + c * q * 1.6f, ry + (q < 0 ? 0 : Pi) + R(-.4f, .4f), 1, .5f); });
+            Scatter(6, 9, 2, (x, z, i) => Put("pillar_decorated", x, z, R(Tau), 1.15f, 1)); string[] bits = { "books_A", "books_B", "globe", "books_A", "lectern", "books_B", "armchair", "books_A", "candles_tall" }; Scatter(44, 7, 1.2f, (x, z, i) => { int b = i % 9; Put(bits[b], x, z, R(Tau), b == 6 ? 1.05f : b == 8 ? 1.3f : b == 2 || b == 4 ? 1.2f : 1.25f, b == 1 || b == 5 ? 0 : b == 6 ? 1 : b == 8 ? .3f : .6f); if (b == 8) lamps.Add((x, z, 3)); });
+            Fence("bookwall_A", "bookwall_B", .5f, 5.25f, 1, 0); int n = 24; for (int i = 0; i < n; i++) { float a = i * Tau / n, r = Arena + 2.2f; Put("pillar_decorated", Cos(a) * r, Sin(a) * r, -a - Pi / 2, 1.6f); } n = 40; for (int i = 0; i < n; i++) { float a = i * Tau / n, r = Arena + 9; Put(i % 2 == 0 ? "bookwall_A" : "bookwall_B", Cos(a) * r, Sin(a) * r, -a - Pi / 2, 1.7f); }
         }
 
         // ---------- numbers ----------
@@ -214,7 +230,7 @@ namespace Spellgrave
                 else if (e.still) { e.Play(Cl.Atk, .2f); if (e.ct > T.dur[(int)Cl.Atk]) e.ct = 0; e.rot += Clamp(Turn(e.rot, e.jx), -4 * dt, 4 * dt); }
                 else if (e.st == St.Move)
                 {
-                    e.Play(Cl.Walk); float s = Sin(aim), c = Cos(aim), sx = 0, sz = 0, sp = e.sp * slow;
+                    e.Play(Cl.Walk); float s = Sin(aim), c = Cos(aim), sx = 0, sz = 0, sp = e.sp * slow; if (e.rush > 0) { e.rush -= dt; sp *= 1.55f; if (R() < dt * 9) fx.Part(e.x + R(-.5f, .5f), R(.4f, 2.6f), e.z + R(-.5f, .5f), 0, 1.6f, 0, .5f, .6f, 0x4aa8ff, 1.5f, -1); }
                     Near(e.x, e.z, 1.7f, q => { if (q == e) return; float ax = e.x - q.x, az = e.z - q.z, m = Math.Max(Len(ax, az), .01f), w = (T.r + q.T.r) * 1.15f - m; if (w > -.4f) { float f = (w + .4f) / m; sx += ax * f; sz += az * f; } });
                     if (e.ty == Ty.Thief) { float hd = Len(H.x - e.x, H.z - e.z), out1 = Len(e.x, e.z), a = Atan(e.x - H.x, e.z - H.z); if (out1 > 34) { float tan = Atan(e.x, e.z) + e.side * 1.75f; a = tan; } sp *= hd < 9 ? 1.12f : hd > 16 ? .25f : .8f; wx = Sin(a) * sp; wz = Cos(a) * sp; if ((e.jt -= dt) <= 0) { e.jt = .8f; gems.Add(new Gem { x = e.x, z = e.z, v = 2 + (int)(t / 200), a = R(Tau) }); } goto moved; }
                     float cr = Clamp(Len(sx, sz) * .9f, 0, 1.1f), go = 1; if (T.range > 0) { go = d > T.range * .85f ? 1 : d < T.range * .45f ? -.7f : 0; cr = Math.Max(cr, go == 0 ? .5f : 0); }
@@ -272,7 +288,7 @@ namespace Spellgrave
             else { float k = 1 - Exp(-dt * (m > 0 ? 16 : 20)); H.vx += (x * sp - H.vx) * k; H.vz += (z * sp - H.vz) * k; if (m > .1f) { H.dx = x / m; H.dz = z / m; } }
             H.x += H.vx * dt; H.z += H.vz * dt; Block(ref H.x, ref H.z, .5f); float v = Len(H.vx, H.vz); if (v > .6f) H.rot += Turn(H.rot, Atan(H.vx, H.vz)) * (1 - Exp(-dt * 15));
             if (H.dead > 0) { H.dead += dt; if (H.dead > 2.6f && AllDown && !mirror) over = true; } if (won > 0 && !mirror && me == seats[0]) { won += dt; if (won > 3.8f) over = true; }
-            if (v > 4 && R() < dt * 9) fx.Part(H.x, .1f, H.z, R(-.5f, .5f), .6f, R(-.5f, .5f), .5f, .7f, load.map == 1 ? 0xd8e8f8 : 0x6a5444, 1, 1, 0, .3f, true);
+            if (v > 4 && R() < dt * 9) fx.Part(H.x, .1f, H.z, R(-.5f, .5f), .6f, R(-.5f, .5f), .5f, .7f, load.map == 1 ? 0xd8e8f8 : load.map == 3 ? 0x6a6488 : 0x6a5444, 1, 1, 0, .3f, true);
         }
         void Block(ref float x, ref float z, float r) { foreach (var c in cols) { float dx = x - c.x, dz = z - c.z, rr = c.r + r; if (dx > rr || dx < -rr || dz > rr || dz < -rr) continue; float m = Math.Max(Len(dx, dz), .01f); if (m < rr) { x = c.x + dx / m * rr; z = c.z + dz / m * rr; } } float a = Len(x, z); if (a > Arena - .5f) { x *= (Arena - .5f) / a; z *= (Arena - .5f) / a; } }
         public void Dash()

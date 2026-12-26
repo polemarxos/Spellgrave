@@ -13,7 +13,7 @@ namespace Spellgrave
     }
     /// <summary>Three fusions per hero: owner = index / 3.</summary>
     public enum Fu { Sunfire, Shatter, Comet, Tempest, Rebound, Cavalry, Venom, Cuts, Vanish, Hellfire, Harvest, Gate, StormAxes, Earth, Escape, Storm, Minefield, Hunt, Prison, Haunt, Legion, Dawnfall, SunHammer, Archangel, Count }
-    public enum Ty { Minion, Rogue, Warrior, Wraith, Caller, Archer, Caster, Raider, Cinder, King, Forge, Thief, Imp, Yeti, Cultist, Drake, Breaker, Shade, Fang, Thane, Mother, Mask, First, Count }
+    public enum Ty { Minion, Rogue, Warrior, Wraith, Caller, Archer, Caster, Raider, Cinder, King, Forge, Thief, Imp, Yeti, Cultist, Drake, Breaker, Shade, Fang, Thane, Mother, Mask, First, Ghost, Armour, Teacher, Captain, Runaway, Count }
     public enum Cl { Walk, Rise, Die, Hit, Atk, Idle, Cast, Long, Summon, Count }
     public enum Look { Fire, Shard, Shield, Dagger, Star, Skull, Axe, Boulder, Hook, Bolt, Splinter, Hawk, Spirit, Hammer, Feather, Rider, Blade, Shard2 }
 
@@ -175,6 +175,12 @@ namespace Spellgrave
             new EnemyDef { name = "Mother of Cinders", hp = 1700, sp = 3.4f, dmg = 25, r = 1.4f, sc = 1.55f, reach = 3.6f, wind = .6f, boss = true, mini = true, fly = true, pool = new[] { "bullets", "lava", "charge" }, skel = "drake", mesh = "drake", tex = "atlas", rim = 0xff7a20, clips = new[] { "Fast_Flying", "Flying_Idle", "Death", "HitReact", "Headbutt", "Flying_Idle", "Headbutt", "Headbutt", "Headbutt" } },
             new EnemyDef { name = "Ironmask", hp = 1750, sp = 3.1f, dmg = 26, r = 1.3f, sc = 2.1f, reach = 3.6f, wind = .6f, boss = true, mini = true, pool = new[] { "cross", "charge", "wave" }, mesh = "knight", tex = "cinder", rim = 0xff5a14, clips = Boss("Walking_A", Chop2) },
             new EnemyDef { name = "The First Mage", hp = 1.7f, sp = 2.8f, dmg = 34, r = 1.5f, sc = 2, reach = 4.4f, wind = .7f, boss = true, mesh = "mage", tex = "first", rim = 0xb48aff, clips = Boss("Walking_A", "2H_Melee_Attack_Slice") },
+            // the tower. New enemies only at the end: saved numbers know them by their place, and there is room for 32
+            new EnemyDef { name = "Ghost Apprentice", hp = 13, sp = 4.6f, dmg = 8, r = .55f, sc = .74f, xp = 1, reach = 1.8f, wind = .38f, kb = 1.2f, fly = true, skel = "ghost", mesh = "ghost", tex = "ghost0", glow = 0x8ac4ff, rim = 0x4a7ad0, clips = new[] { "Fast_Flying", "Flying_Idle", "Death", "HitReact", "Punch", "Flying_Idle" } },
+            new EnemyDef { name = "Empty Armour", hp = 145, sp = 3.7f, dmg = 27, r = .9f, sc = 1.42f, xp = 9, reach = 2.8f, wind = .55f, kb = .2f, big = true, mesh = "hollow", tex = "hollow", glow = 0x5ac0ff, rim = 0x4a5ad8, clips = new[] { "Running_A", "Spawn_Ground", D, H, "1H_Melee_Attack_Slice_Horizontal", I } },
+            new EnemyDef { name = "The Dark Teacher", hp = 1800, sp = 3.5f, dmg = 26, r = 1.3f, sc = 1.5f, reach = 3.6f, wind = .6f, boss = true, mini = true, fly = true, pool = new[] { "vanish", "point", "class", "pages" }, skel = "teacher", mesh = "teacher", tex = "teacher", glow = 0xff5a86, rim = 0x7a4ae0, clips = new[] { "Fast_Flying", "Flying_Idle", "Death", "HitReact", "Punch", "Flying_Idle", "Cast", "Vanish", "Point" } },
+            new EnemyDef { name = "The Hollow Captain", hp = 1850, sp = 3.2f, dmg = 27, r = 1.35f, sc = 2.15f, reach = 3.6f, wind = .6f, boss = true, mini = true, pool = new[] { "sweep", "flame", "rally", "wave" }, mesh = "captain", tex = "captain", glow = 0x3a9aff, rim = 0x3a6aff, clips = Boss("Walking_A", "2H_Melee_Attack_Slice") },
+            new EnemyDef { name = "The Runaway", hp = 1.5f, sp = 3, dmg = 36, r = 1.6f, sc = 2.45f, reach = 4.6f, wind = .7f, boss = true, mesh = "runaway", tex = "runaway", glow = 0xffd070, rim = 0x6a8aff, clips = Boss("Walking_A", "Spellcast_Shoot") },
         };
         public static EnemyDef Of(Ty t) => All[(int)t];
     }
@@ -187,6 +193,7 @@ namespace Spellgrave
             new MapDef { name = "The Old Graveyard", text = "Where the dead first woke. Home of the Grave Caller.", boss = Ty.Caller, elite = Ty.Warrior, minis = new[] { Ty.Breaker, Ty.Shade }, tex = "skeleton", glow = 0xffc23a },
             new MapDef { name = "Frosthollow Village", text = "Snowed in and silent. Frost Raiders, yetis and ice imps roam here.", boss = Ty.King, elite = Ty.Raider, minis = new[] { Ty.Fang, Ty.Thane }, tex = "skeleton", hp = 1.22f, dmg = 1.1f, souls = 1.35f, glow = 0x7ae8ff },
             new MapDef { name = "The Ember Forge", text = "The fires never went out. Cinder Knights, fire cultists and drakes live here.", boss = Ty.Forge, elite = Ty.Cinder, minis = new[] { Ty.Mask, Ty.Mother }, tex = "skeleton", hp = 1.45f, dmg = 1.2f, souls = 1.75f, glow = 0xff7a2a },
+            new MapDef { name = "The First Mage's Tower", text = "Here the lessons never ended. Ghost apprentices and empty armour fill the halls.", boss = Ty.Runaway, elite = Ty.Armour, minis = new[] { Ty.Teacher, Ty.Captain }, tex = "skeleton", hp = 1.7f, dmg = 1.3f, souls = 2.2f, glow = 0x8ad0ff },
         };
     }
 
@@ -251,6 +258,7 @@ namespace Spellgrave
             F("Silence the Caller", "Defeat the Grave Caller", 200, "ring", r => r.win && r.map == 0), F("Thaw", "Defeat the Winter King", 250, "vial", r => r.win && r.map == 1), F("Cold Iron", "Defeat the Forge Lord", 300, "ash", r => r.win && r.map == 2),
             F("Cruel Victory", "Win on Cruel", 300, null, r => r.win && r.diff >= 1), F("Wide Awake", "Win on Nightmare", 500, null, r => r.win && r.diff >= 2), F("Beyond Pain", "Win on Torment", 800, null, r => r.win && r.diff >= 3), F("Nobody Told You", "Win on Oblivion", 1500, null, r => r.win && r.diff >= 4), F("Into the Abyss", "Win on Abyss 1", 2000, null, r => r.win && r.diff >= 5), F("Rock Bottom", "Win on Abyss 10", 10000, null, r => r.win && r.diff >= 14),
             F("Close Call", "Win with 10 health or less", 150, null, r => r.win && r.hp <= 10), F("No Lucky Charms", "Win without a charm", 150, null, r => r.win && r.charm == "none"), F("Full House", "Have 12 allies at the same time", 100, null, r => r.allies >= 12), F("Greedy", "Bring home 400 souls from one run", 100, null, r => r.souls >= 400),
+            F("Class Dismissed", "Defeat the Runaway", 400, null, r => r.win && r.map == 3), F("Quiet Please", "Defeat 1,500 Ghost Apprentices in one run", 200, null, r => r.by[(int)Ty.Ghost] >= 1500), F("Nobody Home", "Defeat 400 Empty Armours in one run", 200, null, r => r.by[(int)Ty.Armour] >= 400),
         };
     }
 
@@ -273,7 +281,7 @@ namespace Spellgrave
         {
             uint x = (uint)(day * 2654435761 % 4294967291) | 1; for (int i = 0; i < 8; i++) Next(ref x); int N(int n, ref uint y) => (int)(Next(ref y) % (uint)n); int round = day / 8, at = day % 8; uint rs = (uint)(round * 40503 + 977) | 1; for (int i = 0; i < 8; i++) Next(ref rs);
             var order = new int[8]; for (int i = 0; i < 8; i++) order[i] = i; for (int i = 7; i > 0; i--) { int k = N(i + 1, ref rs), t = order[i]; order[i] = order[k]; order[k] = t; } // every hero once in eight days
-            var d = new Daily { day = day, cls = (Cls)order[at], rule = Rules[N(Rules.Length, ref x)] }; int[] epic = Array.FindAll(Gear.Order, k => Item.Quality(k) == Q.Epic); d.fit = epic[N(epic.Length, ref x)]; var l = d.load = new Loadout { map = N(3, ref x), diff = 1 + N(2, ref x), daily = d }; var bonus = new int[] { 0, 1, 2, 3, 4, 5, 6, 7 };
+            var d = new Daily { day = day, cls = (Cls)order[at], rule = Rules[N(Rules.Length, ref x)] }; int[] epic = Array.FindAll(Gear.Order, k => Item.Quality(k) == Q.Epic); d.fit = epic[N(epic.Length, ref x)]; var l = d.load = new Loadout { map = N(4, ref x), diff = 1 + N(2, ref x), daily = d }; var bonus = new int[] { 0, 1, 2, 3, 4, 5, 6, 7 };
             for (int s = 0; s < 7; s++) { var it = new Item { hero = d.cls, slot = (Slot)s, kind = d.fit, lv = 25 }; for (int b = 0; b < 3; b++) it.bonus.Add((bonus[(s + b * 3 + day) % 8], .5f)); l.gear[s] = it; } for (int i = 0; i < l.ups.Length; i++) l.ups[i] = UpgradeDef.All[i].max / 2; int r1 = N(RelicDef.All.Length, ref x), r2 = N(RelicDef.All.Length - 1, ref x); l.relics.Add(r1); l.relics.Add(r2 >= r1 ? r2 + 1 : r2); return d;
         }
     }

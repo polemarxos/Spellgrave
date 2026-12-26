@@ -10,7 +10,7 @@ namespace Spellgrave
         public static readonly string[] ChampName = { "", "Swift", "Armoured", "Splitting", "Burning" }; public static readonly int[] ChampCol = { 0, 0x6affd0, 0x8ab8ff, 0xd08aff, 0xff7a2a }; float champAt = 62; public int champsDown;
         void Champions(float dt)
         {
-            if (boss == null && won <= 0 && !AllDown && t > champAt && t < BossAt - 30) { champAt += R(38, 58); int m = Minute; Ty[] who = load.map == 1 ? new[] { Ty.Minion, Ty.Rogue, Ty.Imp } : load.map == 2 ? new[] { Ty.Minion, Ty.Rogue, Ty.Caster } : new[] { Ty.Minion, Ty.Rogue, Ty.Archer }; Champion(who[rng.Next(who.Length)], 1 + rng.Next(4)); if (m >= 9) Champion(Ty.Minion, 1 + rng.Next(4)); }
+            if (boss == null && won <= 0 && !AllDown && t > champAt && t < BossAt - 30) { champAt += R(38, 58); int m = Minute; Ty[] who = load.map == 1 ? new[] { Ty.Minion, Ty.Rogue, Ty.Imp } : load.map == 2 ? new[] { Ty.Minion, Ty.Rogue, Ty.Caster } : load.map == 3 ? new[] { Ty.Minion, Ty.Rogue, Ty.Ghost } : new[] { Ty.Minion, Ty.Rogue, Ty.Archer }; Champion(who[rng.Next(who.Length)], 1 + rng.Next(4)); if (m >= 9) Champion(Ty.Minion, 1 + rng.Next(4)); }
             foreach (var e in en) { if (e.champ == 0 || e.Dead) continue; if (e.champ != 4 || e.st == St.Rise) continue; if ((e.ct2 -= dt) > 0) continue; e.ct2 = .7f; AddZone(Zk.Lava, e.x, e.z, 1.2f, 2.6f, e.dmg * .3f, "Burning champion"); }
         }
         public Enemy Champion(Ty ty, int power) { var (x, z) = RingPos(); var e = Spawn(ty, x, z); if (e == null) return null; e.champ = power; e.sc *= 1.75f; e.hp = e.max *= power == 3 ? 11 : 16; e.dmg *= 1.35f; if (power == 1) e.sp *= 1.45f; fx.Ring(x, z, .5f, 5, .6f, ChampCol[power], 2); return e; }
