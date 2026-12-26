@@ -66,7 +66,7 @@ namespace Spellgrave
         /// <summary>The camera stands low in front of him.</summary>
         void IntroCam()
         {
-            var e = met; float k = intro / IntroLen, h = e.sc, side = .5f - .62f * k, d = (5 - .9f * k) * h; if (Phone.On) d *= .94f; if (Pose) { d *= 1.16f; side = -.42f; } float a = introYaw + side; var c = new Vector3(baseX + Mathf.Sin(a) * d, (.6f + .45f * k) * h, baseZ + Mathf.Cos(a) * d); float s = fx.shake * fx.shake * .35f, up = Mathf.Clamp(e.y, -1.4f * h, 3.4f * h); c += new Vector3(Random.Range(-s, s), Random.Range(-s, s), Random.Range(-s, s)); cam.transform.position = c; cam.transform.LookAt(new Vector3(baseX, .98f * h + up * .8f, baseZ)); cam.fieldOfView = 40;
+            var e = met; float k = intro / IntroLen, h = e.sc, side = .5f - .62f * k, d = (5 - .9f * k) * h; if (Phone.On) d *= .94f; if (!Pose && sim.load.map == 4 && e.ty != Ty.First) d *= e.ty == Ty.Beacon ? 1.3f : e.ty == Ty.Ferry ? 1.3f : 1.18f; if (Pose) { d *= 1.16f; side = -.42f; } float a = introYaw + side; var c = new Vector3(baseX + Mathf.Sin(a) * d, (.6f + .45f * k) * h, baseZ + Mathf.Cos(a) * d); float s = fx.shake * fx.shake * .35f, up = Mathf.Clamp(e.y, -1.4f * h, 3.4f * h); c += new Vector3(Random.Range(-s, s), Random.Range(-s, s), Random.Range(-s, s)); cam.transform.position = c; cam.transform.LookAt(new Vector3(baseX, (sim.load.map == 4 && !Pose ? 1.12f : .98f) * h + up * .8f, baseZ)); cam.fieldOfView = 40;
         }
         void IntroThings()
         {

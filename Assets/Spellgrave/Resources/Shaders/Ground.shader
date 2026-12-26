@@ -26,7 +26,7 @@ Shader "Spellgrave/Ground"
                 if (sea > 0)
                 {
                     float T = _SgTime; float2 u = w * .34; float h1 = sgF(u + float2(T * .11, T * .07)), h2 = sgF(u * 1.9 + float2(-T * .13, T * .1) + 40), h = h1 * .6 + h2 * .4; float3 deep = float3(.006, .038, .052), mid = float3(.018, .1, .125); c = lerp(deep, mid, smoothstep(.36, .66, h)); c *= 1 - .75 * smoothstep(1.1, 0, sea); // the wall of the quay throws its shadow on it
-                    float crest = smoothstep(.024, .004, abs(h - .57)) * smoothstep(.4, .7, h2); glow = float3(.16, .33, .36) * crest * .5; float foam = smoothstep(.35, .0, abs(sea - .55 - .3 * sin(T * .9 + sgN(w * .5) * 6))) * smoothstep(.42, .6, sgN(w * 1.7 + T * .2)); c += float3(.2, .3, .32) * foam * .5; float3 lit = SgLights(IN.worldPos, float3(0, 1, 0)); glow += lit * (.05 + .5 * smoothstep(.5, .62, h)); o.Albedo = c; o.Emission = glow; return;
+                    float crest = smoothstep(.024, .004, abs(h - .57)) * smoothstep(.4, .7, h2); glow = float3(.16, .33, .36) * crest * .5; float foam = smoothstep(.35, .0, abs(sea - .55 - .3 * sin(T * .9 + sgN(w * .5) * 6))) * smoothstep(.42, .6, sgN(w * 1.7 + T * .2)); c += float3(.2, .3, .32) * foam * .5; float3 lit = SgLights(IN.worldPos, float3(0, 1, 0)); glow += lit * (.03 + .15 * smoothstep(.5, .62, h)); o.Albedo = c; o.Emission = glow; return;
                 }
                 o.Albedo = c; o.Emission = (c + wet * .09) * SgLights(IN.worldPos, float3(0, 1, 0)); return;
             }

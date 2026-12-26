@@ -17,7 +17,7 @@ for k,v in O.items():
         f=R+'Models/props.bytes';a=open(f,'rb').read();old=struct.unpack('<i',a[:4])[0];q=4;ends=[];names=[]
         for _ in range(old):
             s=q;l=struct.unpack('<i',a[q:q+4])[0];names.append(a[q+4:q+4+l].decode());q+=4+l+4;c=struct.unpack('<i',a[q:q+4])[0];q+=4+c*32;t=struct.unpack('<i',a[q:q+4])[0];q+=4+t*4;ends.append((s,q))
-        keep=[i for i,x in enumerate(names) if not(x.startswith(('pier_','bollard','rope_fence','harbour_lantern','lighthouse','big_anchor','net_pile','rowboat','shipwreck','fish_','ferry_mask','hand_lantern','dead_hand')))]
+        keep=[i for i,x in enumerate(names) if not(x.startswith(('pier_','bollard','rope_fence','harbour_lantern','lighthouse','big_anchor','net_pile','rowboat','shipwreck','fish_','ferry_','ferryboat','hand_lantern','dead_hand')))]
         open(f,'wb').write(struct.pack('<i',len(keep)+n)+b''.join(a[ends[i][0]:ends[i][1]] for i in keep)+d);print('props',old,'->',len(keep)+n)
     elif k.startswith('TEX'): open(R+'Tex/'+k[3:]+'.png','wb').write(d)
     else: open(R+'Models/'+k+'.bytes','wb').write(d)
