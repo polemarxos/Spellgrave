@@ -374,7 +374,7 @@ Hardest win	Πιο δύσκολη νίκη
 Longest night	Μεγαλύτερη νύχτα
 Longest	Μεγαλύτερη
 Most defeated	Ρεκόρ νικημένων
-Most killed	Περισσότεροι
+Most killed	Ρεκόρ νικημένων
 All defeated	Όλοι οι νικημένοι
 Top level	Ανώτερο επίπεδο
 Most souls	Ρεκόρ ψυχών
@@ -491,7 +491,7 @@ Win Abyss # in The Ember Forge	Νίκησε την Άβυσσο # στο Σιδ�
 Break all three seals	Σπάσε και τις τρεις σφραγίδες
 Defeat the First Mage	Νίκησε τον Πρώτο Μάγο
 Win on The First Mage's Tower	Νίκησε στον Πύργο του Πρώτου Μάγου
-Free the First Mage, then win on The First Mage's Tower	Ελευθέρωσε τον Πρώτο Μάγο και μετά νίκησε στον Πύργο του
+Free the First Mage, then win on The First Mage's Tower	Μετά τον Πρώτο Μάγο, νίκησε στον Πύργο του
 Long ago the First Mage lost everyone he loved. So he began one great spell that would end death itself.	Πριν από πολλά χρόνια ο Πρώτος Μάγος έχασε όλους όσους αγαπούσε. Τότε άρχισε ένα μεγάλο ξόρκι που θα έβαζε τέλος στον ίδιο τον θάνατο.
 He died before he could say its last word. The spell never stopped, and now the dead rise from their graves every night.	Πέθανε πριν προλάβει να πει την τελευταία του λέξη. Το ξόρκι δεν σταμάτησε ποτέ, και τώρα οι νεκροί σηκώνονται από τους τάφους τους κάθε νύχτα.
 His three pupils closed his grave with three seals. They guard them still, afraid of what would come out. Until somebody ends the spell, the sun will not rise.	Οι τρεις μαθητές του έκλεισαν τον τάφο του με τρεις σφραγίδες. Τις φυλάνε ακόμα, γιατί φοβούνται αυτό που θα έβγαινε. Μέχρι να τελειώσει κάποιος το ξόρκι, ο ήλιος δεν θα ανατείλει.
@@ -597,3 +597,12 @@ As the device	Όπως η συσκευή
 English	English
 Gains {a} (#)	Κερδίζεις: {a} (#)
 Loses {a} (#)	Χάνεις: {a} (#)
+Flames	Φλόγες
+The Mage	Ο Μάγος
+The Knight	Ο Ιππότης
+The Rogue	Ο Κλέφτης
+The Warlock	Ο Δαιμονολόγος
+The Barbarian	Ο Βάρβαρος
+The Ranger	Ο Κυνηγός
+The Necromancer	Ο Νεκρομάντης
+The Paladin	Ο Παλαδίνος
