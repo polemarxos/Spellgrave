@@ -6,7 +6,7 @@ namespace Spellgrave
     public partial class Game
     {
         /// <summary>Seconds into the entrance, below zero when there is none.</summary>
-        public float intro = -1; public const float IntroLen = 4.6f; Enemy met; float introWas, introYaw; bool introOut; public bool Entering => intro >= 0;
+        public float intro = -1; public const float IntroLen = 4.6f; Enemy met; System.Collections.Generic.List<Gem> kept; float introWas, introYaw; bool introOut; public bool Entering => intro >= 0;
         /// <summary>How black the screen is at the two cuts.</summary>
         public float IntroDark => intro < .3f ? 1 - intro / .3f : Mathf.Clamp01((intro - IntroLen + .3f) / .3f); public Enemy Guest => met;
         /// <summary>What stands under the boss's name.</summary>
@@ -16,8 +16,8 @@ namespace Spellgrave
         /// <summary>True while the night waits.</summary>
         bool Entrance(float dt)
         {
-            if (Co || mode != Mode.Play) return false; if (sim.boss != null && sim.boss != met && sim.won <= 0 && !sim.boss.Dead) { met = sim.boss; intro = 0; introWas = -.01f; introOut = false; introYaw = Angle(met); sound.Music(Fight); if (settings) settings = false; }
-            if (intro < 0) return false; if (settings) return true; introWas = intro; intro += dt; if (introOut && intro < IntroLen - .3f) intro = IntroLen - .3f; var e = met; if (intro >= IntroLen) { intro = -1; e.y = 0; e.tm = Mathf.Max(e.tm, 1.45f); e.Play(Cl.Idle, .2f); fx.shake = 0; return false; }
+            if (Co || mode != Mode.Play) return false; if (sim.boss != null && sim.boss != met && sim.won <= 0 && !sim.boss.Dead) { met = sim.boss; intro = 0; introWas = -.01f; introOut = false; introYaw = Angle(met); sim.en.RemoveAll(q => q.Dead && q != met); kept = new System.Collections.Generic.List<Gem>(sim.gems); sim.gems.Clear(); sound.Music(Fight); if (settings) settings = false; }
+            if (intro < 0) return false; if (settings) return true; introWas = intro; intro += dt; if (introOut && intro < IntroLen - .3f) intro = IntroLen - .3f; var e = met; if (intro >= IntroLen) { EndIntro(); e.y = 0; e.tm = Mathf.Max(e.tm, 1.45f); e.Play(Cl.Idle, .2f); fx.shake = 0; return false; }
             foreach (var q in sim.en) if (q.Dead && q != e) { q.tm += dt; q.ct += dt; q.mix = Mathf.Min(1, q.mix + dt / .16f); } var H = sim.H; H.vx = H.vz = 0; e.ct += dt * e.rate; e.pt += dt; e.mix = Mathf.Min(1, e.mix + dt / Mathf.Max(.01f, e.fade)); e.rate = 1; float t = intro; bool At(float s) => introWas < s && t >= s; float R(float a, float b) => Random.Range(a, b); float S(float a, float b) { float x = Mathf.Clamp01((t - a) / (b - a)); return x * x * (3 - 2 * x); }
             e.rot = Mathf.Atan2(H.x - e.x, H.z - e.z) * 0 + introYaw; if (e.ty == Ty.First)
             {
@@ -41,17 +41,19 @@ namespace Spellgrave
             }
             return true;
         }
+        /// <summary>Everything that lay on the ground is there again.</summary>
+        void EndIntro() { if (kept != null) { sim.gems.InsertRange(0, kept); kept = null; } intro = -1; }
         public void SkipIntro() { if (intro > .6f) introOut = true; }
         /// <summary>Looks for the side from which nothing stands in the way.</summary>
         float Angle(Enemy e)
         {
-            float to = Mathf.Atan2(sim.H.x - e.x, sim.H.z - e.z), best = -1, yaw = Mathf.PI; for (int i = 0; i < 24; i++) { float a = Mathf.PI + (i % 2 == 0 ? 1 : -1) * (i / 2) * .27f, free = 9; for (float d = 2; d < 11; d += .8f) { float x = e.x + Mathf.Sin(a) * d, z = e.z + Mathf.Cos(a) * d; if (x * x + z * z > 42 * 42) free = Mathf.Min(free, 0); foreach (var c in sim.cols) free = Mathf.Min(free, Mathf.Sqrt((c.x - x) * (c.x - x) + (c.z - z) * (c.z - z)) - c.r); } float v = Mathf.Min(free, 2.2f) - i * .02f; if (v > best) { best = v; yaw = a; } }
+            float best = -1, yaw = Mathf.PI; for (int i = 0; i < 24; i++) { float a = Mathf.PI + (i % 2 == 0 ? 1 : -1) * (i / 2) * .27f, free = 9; for (float d = 2; d < 14; d += .8f) { float x = e.x + Mathf.Sin(a) * d, z = e.z + Mathf.Cos(a) * d; if (x * x + z * z > 42 * 42) free = Mathf.Min(free, 0); foreach (var c in sim.allies) free = Mathf.Min(free, Mathf.Sqrt((c.x - x) * (c.x - x) + (c.z - z) * (c.z - z)) - 1.2f); free = Mathf.Min(free, Mathf.Sqrt((sim.H.x - x) * (sim.H.x - x) + (sim.H.z - z) * (sim.H.z - z)) - 1.2f); foreach (var c in sim.cols) free = Mathf.Min(free, Mathf.Sqrt((c.x - x) * (c.x - x) + (c.z - z) * (c.z - z)) - c.r); } float v = Mathf.Min(free, 2.2f) - i * .02f; if (v > best) { best = v; yaw = a; } }
             return yaw;
         }
         /// <summary>The camera stands low in front of him.</summary>
         void IntroCam()
         {
-            var e = met; float k = intro / IntroLen, h = e.sc, side = .5f - .62f * k, d = (3.5f - .75f * k) * h; if (Phone.On) d *= .94f; float a = introYaw + side; var c = new Vector3(e.x + Mathf.Sin(a) * d, (.55f + .5f * k) * h, e.z + Mathf.Cos(a) * d); float s = fx.shake * fx.shake * .35f, up = Mathf.Clamp(e.y, -1.4f * h, 3.4f * h); c += new Vector3(Random.Range(-s, s), Random.Range(-s, s), Random.Range(-s, s)); cam.transform.position = c; cam.transform.LookAt(new Vector3(e.x, 1.35f * h + up * .75f, e.z)); cam.fieldOfView = 40;
+            var e = met; float k = intro / IntroLen, h = e.sc, side = .5f - .62f * k, d = (5 - .9f * k) * h; if (Phone.On) d *= .94f; float a = introYaw + side; var c = new Vector3(e.x + Mathf.Sin(a) * d, (.6f + .45f * k) * h, e.z + Mathf.Cos(a) * d); float s = fx.shake * fx.shake * .35f, up = Mathf.Clamp(e.y, -1.4f * h, 3.4f * h); c += new Vector3(Random.Range(-s, s), Random.Range(-s, s), Random.Range(-s, s)); cam.transform.position = c; cam.transform.LookAt(new Vector3(e.x, .98f * h + up * .8f, e.z)); cam.fieldOfView = 40;
         }
         void IntroThings()
         {
