@@ -1994,7 +1994,7 @@ Buy: #	Αγόρασε: #
 # critical hits	# κρίσιμα χτυπήματα
 Beta #	Beta #
 Beta: everything is open	Beta: όλα ανοιχτά
-Spellgrave is in beta. While we change prices, heroes and gear, every update starts everyone from zero. In the beta all heroes and all gear are yours and your souls never run out, so you can try everything.	Το Spellgrave είναι σε beta. Όσο αλλάζουμε τιμές, ήρωες και εξοπλισμό, κάθε ενημέρωση ξεκινάει όλους από το μηδέν. Στη beta έχεις όλους τους ήρωες και όλο τον εξοπλισμό, και οι ψυχές σου δεν τελειώνουν ποτέ, για να τα δοκιμάσεις όλα.
+Spellgrave is in beta. While we change prices, heroes and gear, every update starts everyone from zero. In the beta all heroes, gear, maps and charms are open and your souls never run out, so you can try everything.	Το Spellgrave είναι σε beta. Όσο αλλάζουμε τιμές, ήρωες και εξοπλισμό, κάθε ενημέρωση ξεκινάει όλους από το μηδέν. Στη beta είναι ανοιχτοί όλοι οι ήρωες, οι χάρτες, ο εξοπλισμός και τα γούρια, και οι ψυχές σου δεν τελειώνουν ποτέ, για να τα δοκιμάσεις όλα.
 Every cursed enemy that dies explodes, even without Hellfire Plague	Κάθε καταραμένος εχθρός που πεθαίνει σκάει, ακόμα και χωρίς την Πανούκλα της Κόλασης
 Every minute you turn into a demon for # seconds: you hit #% harder and spells cost no health	Κάθε λεπτό γίνεσαι δαίμονας για # δευτερόλεπτα: χτυπάς #% πιο δυνατά και τα ξόρκια δεν κοστίζουν ζωή
 Every skill has a #% chance to come again at once	Κάθε ικανότητα έχει #% πιθανότητα να ξανάρθει αμέσως

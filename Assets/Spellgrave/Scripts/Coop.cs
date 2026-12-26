@@ -14,7 +14,7 @@ namespace Spellgrave
         public void CoOpen() { coopWhy = ""; Pref.Save(); room = new Room(true, "", Me(), Application.version); room.onBegin = Begin; CoRules(); Application.runInBackground = true; }
         public void CoJoin(string code) { code = Room.Clean(code); if (code.Length < 4) { coopWhy = "The code has four letters"; return; } coopWhy = ""; Pref.Save(); room = new Room(false, code, Me(), Application.version); room.onBegin = Begin; Application.runInBackground = true; }
         /// <summary>The host's map and difficulty hold for everyone.</summary>
-        public void CoRules() { if (room == null || !room.host) return; room.map = Pref.Map; room.diff = Mathf.Min(Pref.Diff, Mathf.Max(0, Pref.Open(Pref.Map))); room.last = room.map == 0 && room.diff >= Pref.Seal && Pref.Seals == 3; room.Changed(); }
+        public void CoRules() { if (room == null || !room.host) return; room.map = Pref.Map; room.diff = Mathf.Min(Pref.Diff, Mathf.Max(0, Pref.Top(Pref.Map))); room.last = room.map == 0 && room.diff >= Pref.Seal && Pref.Seals == 3; room.Changed(); }
         public void CoHero(int d) { int i = Array.IndexOf(Order, sel); do i = (i + d + Order.Length) % Order.Length; while (!Unlocked((Cls)Order[i])); Select(Order[i]); Fill(room.me); room.me.ready = false; room.Changed(); }
         public void CoReady() { Fill(room.me); room.me.ready = !room.me.ready; room.Changed(); sound.Play("chime", .5f); }
         public void CoLeave(string why = "") { if (room == null) return; var r = room; room = null; r.Close(); coopWhy = why; Application.runInBackground = false; }
