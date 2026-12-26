@@ -20,7 +20,7 @@ namespace Spellgrave
         public static int WornKind(int c, int slot) { int k = PlayerPrefs.GetInt(Key(c, Outfit(c), slot), -1); return k >= 0 && k < Gear.Kinds && Of(c)[slot * Gear.Wide + k] != null ? k : -1; }
         public static void Wear(int c, int slot, int kind) { PlayerPrefs.SetInt(Key(c, Outfit(c), slot), kind); PlayerPrefs.Save(); }
         public static Item[] Worn(int c) { var o = new Item[7]; for (int s = 0; s < 7; s++) { int k = WornKind(c, s); if (k >= 0) o[s] = Of(c)[s * Gear.Wide + k]; } return o; }
-        public static bool Any { get { for (int c = 0; c < 8; c++) if (Count(c) > 0) return true; return false; } } public static int Count(int c) { int n = 0; foreach (var i in Of(c)) if (i != null) n++; return n; } public static bool New(int c) => PlayerPrefs.GetInt("gnew" + c, 0) == 1; public static void Seen(int c) => PlayerPrefs.SetInt("gnew" + c, 0);
+        public static bool Any { get { for (int c = 0; c < ClassDef.All.Length; c++) if (Count(c) > 0) return true; return false; } } public static int Count(int c) { int n = 0; foreach (var i in Of(c)) if (i != null) n++; return n; } public static bool New(int c) => PlayerPrefs.GetInt("gnew" + c, 0) == 1; public static void Seen(int c) => PlayerPrefs.SetInt("gnew" + c, 0);
         public static bool Raise(Item i, int levels) { int to = Mathf.Min(50, i.lv + levels), p = Item.CostTo(i.lv, to); if (to == i.lv || Pref.Souls < p) return false; Pref.Souls -= p; i.lv = to; Keep((int)i.hero); return true; }
         public static bool CanRoll(Item i) => Dust((int)i.hero) >= (int)i.q + 1;
         /// <summary>Pays the dust and shows a new bonus. Nothing changes until it is taken.</summary>

@@ -33,7 +33,7 @@ namespace Spellgrave
     /// </summary>
     public class Room : IDisposable
     {
-        public const byte Proto = 2; const byte Lobby = 1, Begin = 2, Frame = 3, Bye = 4, Join = 11, Input = 12, Leave = 13, Again = 14, Pick = 15, Fresh = 16; public const int Max = 4; const string Letters = "ABCDEFGHJKLMNPQRSTUVWXYZ"; public const float CardTime = 20;
+        public const byte Proto = 3; const byte Lobby = 1, Begin = 2, Frame = 3, Bye = 4, Join = 11, Input = 12, Leave = 13, Again = 14, Pick = 15, Fresh = 16; public const int Max = 4; const string Letters = "ABCDEFGHJKLMNPQRSTUVWXYZ"; public const float CardTime = 20;
         public enum State { Opening, Looking, Lobby, Night, Closed } public State state; public readonly bool host; public string code, why = ""; public readonly List<Mate> mates = new List<Mate>(); public Mate me; public int map, diff; public bool last; public string version = ""; readonly string pid; Link link; float wait, beat, quiet; static readonly Random rnd = new Random();
         public Sim sim; public NetFx nfx; IFx plain; byte[] begin; int night; uint seq, seenSeq; float frameT, infoT, now; bool full; public Action<int> onBegin; public int Night => night; public bool Alone => mates.Count < 2;
         string T(string s) => CloudNet.Root + "r/" + code + "/" + s; public Link Line => link; public bool Playing => state == State.Night && sim != null;
@@ -66,7 +66,7 @@ namespace Spellgrave
         void Resync() { beat = 0; link.Send(T("u"), Msg(Again, w => w.Write(pid))); }
 
         // ---------- the lobby ----------
-        static void Put(BinaryWriter w, Mate q) { w.Write(q.pid); w.Write(q.name); w.Write((byte)q.cls); w.Write(q.skin); w.Write(q.look); w.Write(q.ready); Pack.Load(w, q.load); } static Mate Get(BinaryReader r) { var q = new Mate { pid = r.ReadString(), name = CleanName(r.ReadString()), cls = (Cls)Math.Min((int)r.ReadByte(), 7), skin = r.ReadByte(), look = r.ReadByte(), ready = r.ReadBoolean() }; if (q.name == "") q.name = "Player"; q.load = Pack.Load(r, q.cls); return q; }
+        static void Put(BinaryWriter w, Mate q) { w.Write(q.pid); w.Write(q.name); w.Write((byte)q.cls); w.Write(q.skin); w.Write(q.look); w.Write(q.ready); Pack.Load(w, q.load); } static Mate Get(BinaryReader r) { var q = new Mate { pid = r.ReadString(), name = CleanName(r.ReadString()), cls = (Cls)Math.Min((int)r.ReadByte(), ClassDef.All.Length - 1), skin = r.ReadByte(), look = r.ReadByte(), ready = r.ReadBoolean() }; if (q.name == "") q.name = "Player"; q.load = Pack.Load(r, q.cls); return q; }
         void SendJoin() => link.Send(T("u"), Msg(Join, w => { w.Write(Proto); w.Write(version); Put(w, me); })); byte[] LobbyMsg() => Msg(Lobby, w => { w.Write((byte)map); w.Write((short)diff); w.Write(last); w.Write((byte)mates.Count); foreach (var q in mates) Put(w, q); });
         /// <summary>My hero, gear, name or readiness has changed.</summary>
         public void Changed() { beat = 9; }

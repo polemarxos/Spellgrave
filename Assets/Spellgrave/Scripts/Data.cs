@@ -4,29 +4,30 @@ using System.Collections.Generic;
 namespace Spellgrave
 {
     // Pure game data: no Unity types, so the rules can also run in the balance test.
-    public enum Cls { Mage, Knight, Rogue, Warlock, Barbarian, Ranger, Necromancer, Paladin }
+    public enum Cls { Mage, Knight, Rogue, Warlock, Barbarian, Ranger, Necromancer, Paladin, Druid, Monk, Engineer, Bard }
     /// <summary>Six skills per hero, in the order of Cls: owner = index / 6.</summary>
     public enum Sk
     {
         Fire, Frost, Chain, Orbs, Meteor, Rift, Sword, Toss, Blades, Slam, Banner, Lance, Daggers, Smoke, Twin, Caltrops, Star, Backstab, Curse, Drain, Flame, Hex, Imps, Dread,
-        Axes, Split, Boulder, Cyclone, Cry, Hooks, Bolts, Rain, Traps, Ballista, Splinter, Hawk, Bones, Ring, Burst, Spirits, Mist, Golem, Hammers, Hallow, SkyHammer, SunShield, SunLance, Feathers, Count
+        Axes, Split, Boulder, Cyclone, Cry, Hooks, Bolts, Rain, Traps, Ballista, Splinter, Hawk, Bones, Ring, Burst, Spirits, Mist, Golem, Hammers, Hallow, SkyHammer, SunShield, SunLance, Feathers,
+        Whip, Roots, Flower, Bees, Tree, Shower, Fists, Kick, FarFist, Bell, Steps, Breath, Rivets, Tower, Mines, Coil, Saw, Steam, Notes, Chord, Drums, Dance, Lullaby, Song, Count
     }
     /// <summary>Three fusions per hero: owner = index / 3.</summary>
-    public enum Fu { Sunfire, Shatter, Comet, Tempest, Rebound, Cavalry, Venom, Cuts, Vanish, Hellfire, Harvest, Gate, StormAxes, Earth, Escape, Storm, Minefield, Hunt, Prison, Haunt, Legion, Dawnfall, SunHammer, Archangel, Count }
+    public enum Fu { Sunfire, Shatter, Comet, Tempest, Rebound, Cavalry, Venom, Cuts, Vanish, Hellfire, Harvest, Gate, StormAxes, Earth, Escape, Storm, Minefield, Hunt, Prison, Haunt, Legion, Dawnfall, SunHammer, Archangel, Garden, Nest, Thorns, FistStorm, Struck, OneBreath, Fortress, RivetRain, SteamSaw, Ball, Band, Dreams, Count }
     public enum Ty { Minion, Rogue, Warrior, Wraith, Caller, Archer, Caster, Raider, Cinder, King, Forge, Thief, Imp, Yeti, Cultist, Drake, Breaker, Shade, Fang, Thane, Mother, Mask, First, Ghost, Armour, Teacher, Captain, Runaway, Count }
     public enum Cl { Walk, Rise, Die, Hit, Atk, Idle, Cast, Long, Summon, Count }
-    public enum Look { Fire, Shard, Shield, Dagger, Star, Skull, Axe, Boulder, Hook, Bolt, Splinter, Hawk, Spirit, Hammer, Feather, Rider, Blade, Shard2 }
+    public enum Look { Fire, Shard, Shield, Dagger, Star, Skull, Axe, Boulder, Hook, Bolt, Splinter, Hawk, Spirit, Hammer, Feather, Rider, Blade, Shard2, Bee, Fist, Mirror, Rivet, Saw, Note, Chord }
 
     public class Stats
     {
-        public float power = 1, haste = 1, speed = 1, hp, taken = 1, crit, critD = 2, area = 1, magnet, regen, dash = 1, leech, summon = 1, dur = 1, xp = 1, souls = 1, knock = 1, echo, big, hpK = 1, eventK, strength = 1; public int revive, rerolls, startLevel, dashes;
+        public float power = 1, haste = 1, speed = 1, hp, taken = 1, crit, critD = 2, area = 1, magnet, regen, dash = 1, leech, summon = 1, dur = 1, xp = 1, souls = 1, knock = 1, echo, big, hpK = 1, eventK, strength = 1, form = 1; public int revive, rerolls, startLevel, dashes;
         // per skill: extra damage, cooldown factor, chance to come again at once
         public float[] skD = new float[(int)Sk.Count], skC = new float[(int)Sk.Count], skE = new float[(int)Sk.Count]; public byte[] boost = new byte[(int)Sk.Count]; public bool[] fl = new bool[(int)Fl.Count]; public List<Power> powers = new List<Power>(); public List<Fu> freeFu = new List<Fu>(); public List<(Sk, int)> known = new List<(Sk, int)>();
         public Stats() { for (int i = 0; i < skC.Length; i++) skC[i] = 1; }
     }
     public class ClassDef
     {
-        public string name, role, strength, dash, model, tex, skel = "kay"; public float hp, speed, crit = .08f, taken = 1, might = 1; public int color, dashes = 1; public Sk start => (Sk)(System.Array.IndexOf(All, this) * 6);
+        public string name, role, strength, dash, model, tex, skel = "kay"; public float hp, speed, crit = .08f, taken = 1, might = 1; public int color, dashes = 1; public const int Price = 15000; public Sk start => (Sk)(System.Array.IndexOf(All, this) * 6);
         public static readonly ClassDef[] All =
         {
             new ClassDef { name = "Mage", role = "Blasts crowds from a distance", strength = "Fuses spells at level 2 instead of 3", dash = "Blink: jumps ahead and leaves fire behind", model = "mage", tex = "mage", might = 1.8f, hp = 126, speed = 6.3f, color = 0x9a7cff },
@@ -37,6 +38,10 @@ namespace Spellgrave
             new ClassDef { name = "Ranger", role = "Longest range, always moving", strength = "25% more damage while you are moving", dash = "Roll: drops an exploding trap", model = "ranger", tex = "rogue", might = 1.32f, hp = 109, speed = 6.6f, crit = .12f, color = 0xa8d850 },
             new ClassDef { name = "Necromancer", role = "Raises an army of the fallen", strength = "Some enemies you kill rise and fight for you", dash = "Grave Swap: trade places with a skeleton", model = "skelmage", tex = "necro", hp = 92, speed = 6f, color = 0x5fe0d8 },
             new ClassDef { name = "Paladin", role = "Holy light, hammer and shield", strength = "Heals a little with every 12 enemies defeated", dash = "Radiant Step: burns enemies and heals you", model = "paladin", tex = "paladin", might = .93f, hp = 120, speed = 5.9f, taken = .88f, color = 0xffd45a },
+            new ClassDef { name = "Druid", role = "Thorns, roots and two wild shapes", strength = "Thorny skin: whoever hits you gets hurt", dash = "Wild Shape: first a wolf, next time a bear, 6 seconds each", model = "druid", tex = "druid", might = 1.45f, hp = 120, speed = 6.1f, color = 0x7ac84a },
+            new ClassDef { name = "Monk", role = "Fast fists, very close", strength = "Every hit in a row makes you stronger, up to 60% more damage", dash = "Flying Kick: hits everyone in your way", model = "monk", tex = "monk", might = 1, hp = 122, speed = 6.6f, taken = .88f, crit = .1f, color = 0xffb030 },
+            new ClassDef { name = "Engineer", role = "Builds things that fight for him", strength = "A small robot always fights at your side", dash = "Rocket Boots: flies over enemies and burns those behind", model = "engineer", tex = "engineer", might = 1.8f, taken = .82f, hp = 118, speed = 6.1f, color = 0x5ac8e8 },
+            new ClassDef { name = "Bard", role = "Music is her weapon", strength = "Every fourth attack is a high note with double damage. Friends near you hit 10% harder", dash = "Encore: an echo of you plays on and draws the enemies", model = "bard", tex = "bard", might = .88f, hp = 104, speed = 6.4f, color = 0xff6a9a },
         };
         public static ClassDef Of(Cls c) => All[(int)c];
     }
@@ -103,6 +108,34 @@ namespace Spellgrave
             S("Sun Shield", 0xffc85a, "Light stops one hit, then bursts", "Bigger burst", "Returns faster", "Burst heals you", "Holds two hits"),
             S("Sun Lance", 0xfff8d0, "A beam of light cuts through a whole line", "Wider beam", "Sets enemies alight", "A second beam", "Shines more often"),
             S("Seraph Feathers", 0xfff0d8, "4 golden feathers seek out enemies", "+2 feathers", "Each hit heals you a little", "+2 feathers", "+4 feathers"),
+            // Druid
+            S("Thorn Whip", 0x8ad84a, "A thorny vine lashes the nearest enemies in a line", "Longer vine", "The thorns poison", "A second vine behind you", "Lashes faster"),
+            S("Grasping Roots", 0xb08a50, "Roots hold a crowd in place and hurt it", "Wider roots", "They hold for longer", "Roots in two places", "They hurt twice as fast"),
+            S("Biting Flowers", 0xff7ab0, "A big flower grows and bites everyone near it", "Bites faster", "Bites further", "+1 flower", "Every bite heals you a little"),
+            S("Bee Swarm", 0xffd040, "Bees fly from enemy to enemy and sting", "They sting 3 more enemies", "+1 swarm", "Stings slow down", "+1 swarm"),
+            S("Falling Tree", 0x6ab86a, "A tree falls and crushes a long line", "Taller tree", "Stuns", "+1 tree", "Falls more often"),
+            S("Warm Rain", 0x7ac8ff, "A rain cloud that heals you and your friends and slows enemies", "Rains longer", "The rain hurts enemies more", "Wider cloud", "Heals twice as much"),
+            // Monk
+            S("Rapid Fists", 0xffc860, "Very fast punches at the nearest enemies", "Longer reach", "Punches faster", "Hits wider", "Punches with both fists"),
+            S("Whirling Kick", 0xff8a4a, "Kicks everyone around you and pushes them away", "Wider kick", "Stuns for a moment", "Wider kick", "Kicks more often"),
+            S("Far Fist", 0xffe070, "A punch so strong that it flies on through a whole line", "Bigger fist", "+1 fist", "Flies further", "+1 fist"),
+            S("Temple Bell", 0xe8b040, "A golden bell falls. Its ringing stuns in growing circles", "Wider circles", "Rings for longer", "+1 bell", "Rings faster"),
+            S("Mirror Steps", 0xffd8a0, "You strike 5 enemies in a flash", "+2 enemies", "Stuns them", "+3 enemies", "Strikes more often"),
+            S("Deep Breath", 0x9ae8d0, "Heals you a little, and your next 8 hits are critical", "+4 critical hits", "Heals more", "+6 critical hits", "Breathes more often"),
+            // Engineer
+            S("Rivet Gun", 0xffa860, "Shoots hot rivets very fast. They pass through an enemy", "+1 rivet", "They pass through 2 more enemies", "+1 rivet", "Shoots faster"),
+            S("Gun Tower", 0xe06a4a, "Builds a tower that shoots", "Shoots faster", "Builds two", "Its shots go through 2 more enemies", "Builds three"),
+            S("Jumping Mines", 0xff6a4a, "Lays 3 mines that jump at enemies and explode", "+1 mine", "Bigger explosions", "+1 mine", "They stun"),
+            S("Lightning Coil", 0x7ae0ff, "A coil that shocks and slows everyone near it", "Reaches further", "Lasts longer", "Shocks more enemies at once", "Builds a second coil"),
+            S("Rolling Saw", 0xc8d0d8, "A saw blade rolls through the crowd and turns back", "Bigger blade", "+1 saw", "Rolls further", "+1 saw"),
+            S("Steam Blast", 0xe0e8f0, "Hot steam burns enemies close to you and throws them back", "Wider blast", "Burns hotter", "Wider blast", "Blasts more often"),
+            // Bard
+            S("Flying Notes", 0xffd86a, "A note flies out and bounces between 4 enemies", "+2 bounces", "+1 note", "+2 bounces", "+1 note"),
+            S("Power Chord", 0xff7ab8, "A wide wave of sound that hurts and pushes", "Wider wave", "Stuns for a moment", "A second wave behind you", "Plays faster"),
+            S("Drum Roll", 0xd88a4a, "3 great drums fall one after the other on the crowd", "Bigger drums", "+1 drum", "They stun", "+1 drum"),
+            S("Wild Dance", 0xc08aff, "Enemies must dance and hit each other", "Infects a wider crowd", "They dance longer", "Dancers hit harder", "Calls to dance more often"),
+            S("Lullaby", 0x8ab8ff, "Enemies near you fall asleep. The first hit on a sleeper hurts double", "Reaches further", "They sleep longer", "The first hit hurts three times as much", "Sings more often"),
+            S("Heroes' Song", 0x8af0b0, "You and your friends run and attack faster for 5 seconds, and heal a little", "Lasts longer", "Heals more", "Everyone also hits 20% harder", "Sings more often"),
         };
         static SkillDef() { for (int i = 0; i < All.Length; i++) All[i].owner = (Cls)(i / 6); }
         public static SkillDef Of(Sk s) => All[(int)s];
@@ -122,6 +155,10 @@ namespace Spellgrave
             F("Storm Volley", Sk.Bolts, Sk.Splinter, 0xd0f0a0, "Crossbow bolts split too"), F("Minefield", Sk.Rain, Sk.Traps, 0xffb060, "Arrow Rain leaves traps behind"), F("Hunting Party", Sk.Ballista, Sk.Hawk, 0xf0d090, "The ballista always shoots what your hawk hit, twice as hard"),
             F("Bone Prison", Sk.Bones, Sk.Ring, 0xf0ead0, "Spikes also burst in a ring around you"), F("Haunting", Sk.Spirits, Sk.Mist, 0x8ae0c0, "Spirits keep rising out of your mist"), F("Legion of Graves", Sk.Burst, Sk.Golem, 0x5fe0d8, "Your army is twice as large, and skeletons explode when they fall"),
             F("Dawnfall", Sk.Hallow, Sk.SkyHammer, 0xfff0a0, "Falling hammers leave burning holy ground"), F("Hammer of the Sun", Sk.Hammers, Sk.SunLance, 0xffe070, "Hammers fire a ray of light at what they hit"), F("Archangel", Sk.SunShield, Sk.Feathers, 0xffffff, "When your shield bursts, 14 feathers fly out"),
+            F("Hungry Garden", Sk.Roots, Sk.Flower, 0xff9ac0, "A biting flower grows from every patch of roots"), F("The Queen's Nest", Sk.Bees, Sk.Tree, 0xffd860, "Bees fly out of every fallen tree"), F("Thorn Season", Sk.Whip, Sk.Shower, 0x9af07a, "Vines lash out of the rain in every direction"),
+            F("Storm of Fists", Sk.Fists, Sk.FarFist, 0xffe08a, "Every punch flies far"), F("Struck Bell", Sk.Kick, Sk.Bell, 0xffb860, "Every kick makes your bells ring again"), F("One Breath", Sk.Steps, Sk.Breath, 0xb0f0d8, "While your hits are critical, you strike twice as many enemies in a flash"),
+            F("Storm Fortress", Sk.Tower, Sk.Coil, 0x8ae8ff, "Lightning runs between you and your towers and burns whoever crosses it"), F("Rivet Rain", Sk.Rivets, Sk.Mines, 0xffb070, "Every mine also shoots rivets in all directions"), F("Steam Saws", Sk.Saw, Sk.Steam, 0xe8f0f8, "Saws leave a trail of hot steam"),
+            F("Grand Ball", Sk.Notes, Sk.Dance, 0xffb0e0, "Dancing enemies throw notes around them"), F("Thunder Band", Sk.Chord, Sk.Drums, 0xffa060, "Every drum sends out a Power Chord"), F("Sweet Dreams", Sk.Lullaby, Sk.Song, 0xa8d8ff, "Every sleeper you defeat heals you and your friends"),
         };
         static FusionDef() { for (int i = 0; i < All.Length; i++) All[i].owner = (Cls)(i / 3); }
     }
@@ -141,6 +178,10 @@ namespace Spellgrave
             new[] { T("Steady Eye", "+11% damage", "power", s => s.power += .11f), T("Hunter's Instinct", "+5% critical chance", "crit", s => s.crit += .05f), T("Trail Boots", "+6% speed", "speed", s => s.speed += .06f), T("Quick Reload", "Attacks come 8% faster", "haste", s => s.haste *= .92f), T("Forager", "+12 health, regain 0.2 health a second", "heart", s => { s.hp += 12; s.regen += .2f; }) },
             new[] { T("Grave Lore", "+11% damage", "power", s => s.power += .11f), T("Army of One", "Raised dead hit 22% harder", "summon", s => s.summon += .22f), T("Cold Hands", "Spells come 7% faster", "haste", s => s.haste *= .93f), T("Undying", "+16 health, regain 0.25 health a second", "heart", s => { s.hp += 16; s.regen += .25f; }), T("Lingering Dead", "Effects and raised dead last 14% longer", "area", s => s.dur += .14f) },
             new[] { T("Righteous Fury", "+11% damage", "power", s => s.power += .11f), T("Blessed Armour", "6% less damage taken", "armour", s => s.taken *= .94f), T("Inner Light", "Regain 0.4 health a second", "leech", s => s.regen += .4f), T("Wide Halo", "+9% area", "area", s => s.area += .09f), T("Vow of Haste", "Attacks come 7% faster", "haste", s => s.haste *= .93f) },
+            new[] { T("Green Thumb", "+11% damage", "power", s => s.power += .11f), T("Wild Heart", "Your animals hit 18% harder and stay 10% longer", "summon", s => { s.summon += .18f; s.form += .1f; }), T("Thick Bark", "+22 health and 3% less damage taken", "heart", s => { s.hp += 22; s.taken *= .97f; }), T("Quick Spring", "Attacks come 7% faster", "haste", s => s.haste *= .93f), T("Restless Paws", "Dash returns 12% faster", "dash", s => s.dash *= .88f) },
+            new[] { T("Hard Knuckles", "+11% damage", "power", s => s.power += .11f), T("Sharp Eye", "+6% critical chance", "crit", s => s.crit += .06f), T("Empty Mind", "Attacks come 7% faster", "haste", s => s.haste *= .93f), T("Iron Belly", "+18 health and 4% less damage taken", "heart", s => { s.hp += 18; s.taken *= .96f; }), T("Light Sandals", "+6% speed, and dash returns 8% faster", "speed", s => { s.speed += .06f; s.dash *= .92f; }) },
+            new[] { T("Better Steel", "+11% damage", "power", s => s.power += .11f), T("Fine Gears", "Your robot and towers hit 20% harder", "summon", s => s.summon += .2f), T("Oiled Hands", "Attacks come 8% faster", "haste", s => s.haste *= .92f), T("Long Fuse", "What you build lasts 12% longer", "area", s => s.dur += .12f), T("Leather Apron", "+20 health", "heart", s => s.hp += 20) },
+            new[] { T("Loud Voice", "+11% damage", "power", s => s.power += .11f), T("Quick Fingers", "Attacks come 8% faster", "haste", s => s.haste *= .92f), T("Great Hall", "+10% area", "area", s => s.area += .1f), T("Stage Boots", "+7% speed", "speed", s => s.speed += .07f), T("Applause", "+16 health, regain 0.25 health a second", "heart", s => { s.hp += 16; s.regen += .25f; }) },
         };
     }
 
@@ -279,8 +320,8 @@ namespace Spellgrave
         static uint Next(ref uint x) { x ^= x << 13; x ^= x >> 17; x ^= x << 5; return x; }
         public static Daily Of(int day)
         {
-            uint x = (uint)(day * 2654435761 % 4294967291) | 1; for (int i = 0; i < 8; i++) Next(ref x); int N(int n, ref uint y) => (int)(Next(ref y) % (uint)n); int round = day / 8, at = day % 8; uint rs = (uint)(round * 40503 + 977) | 1; for (int i = 0; i < 8; i++) Next(ref rs);
-            var order = new int[8]; for (int i = 0; i < 8; i++) order[i] = i; for (int i = 7; i > 0; i--) { int k = N(i + 1, ref rs), t = order[i]; order[i] = order[k]; order[k] = t; } // every hero once in eight days
+            uint x = (uint)(day * 2654435761 % 4294967291) | 1; for (int i = 0; i < 8; i++) Next(ref x); int N(int n, ref uint y) => (int)(Next(ref y) % (uint)n); int H = ClassDef.All.Length, round = day / H, at = day % H; uint rs = (uint)(round * 40503 + 977) | 1; for (int i = 0; i < 8; i++) Next(ref rs);
+            var order = new int[H]; for (int i = 0; i < H; i++) order[i] = i; for (int i = H - 1; i > 0; i--) { int k = N(i + 1, ref rs), t = order[i]; order[i] = order[k]; order[k] = t; } // every hero once before anyone comes again
             var d = new Daily { day = day, cls = (Cls)order[at], rule = Rules[N(Rules.Length, ref x)] }; int[] epic = Array.FindAll(Gear.Order, k => Item.Quality(k) == Q.Epic); d.fit = epic[N(epic.Length, ref x)]; var l = d.load = new Loadout { map = N(4, ref x), diff = 1 + N(2, ref x), daily = d }; var bonus = new int[] { 0, 1, 2, 3, 4, 5, 6, 7 };
             for (int s = 0; s < 7; s++) { var it = new Item { hero = d.cls, slot = (Slot)s, kind = d.fit, lv = 25 }; for (int b = 0; b < 3; b++) it.bonus.Add((bonus[(s + b * 3 + day) % 8], .5f)); l.gear[s] = it; } for (int i = 0; i < l.ups.Length; i++) l.ups[i] = UpgradeDef.All[i].max / 2; int r1 = N(RelicDef.All.Length, ref x), r2 = N(RelicDef.All.Length - 1, ref x); l.relics.Add(r1); l.relics.Add(r2 >= r1 ? r2 + 1 : r2); return d;
         }

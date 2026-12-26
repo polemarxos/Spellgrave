@@ -71,7 +71,7 @@ namespace Spellgrave
             void Sets(Item[] w, Item[] other, bool good) { foreach (var i in w) { if (i == null || i.Set == null) continue; int n = 0, m = 0, first = -1; for (int s = 0; s < 7; s++) { if (w[s] != null && w[s].kind == i.kind) { n++; if (first < 0) first = s; } if (other[s] != null && other[s].kind == i.kind) m++; } if (first != (int)i.slot) continue; for (int p = 0; p < i.Set.perks.Length; p++) if (n >= Gear.Needs(i.Set, p) && m < Gear.Needs(i.Set, p)) l.Add(($"{(good ? "Gains" : "Loses")} {i.Set.name} ({Gear.Needs(i.Set, p)})", good)); } } Sets(b, a, true); Sets(a, b, false);
             return l;
         }
-        public void Turn(int s) { int i = g.sel; do i = (i + s + 8) % 8; while (!Game.Unlocked((Cls)i)); g.Select(i); kind = -1; rollItem = null; }
+        public void Turn(int s) { int i = g.sel; do i = (i + s + ClassDef.All.Length) % ClassDef.All.Length; while (!Game.Unlocked((Cls)i)); g.Select(i); kind = -1; rollItem = null; }
 
         /// <summary>Items found in this run, on the left for a few seconds.</summary>
         void Loot(float left)

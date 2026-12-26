@@ -125,7 +125,7 @@ namespace Spellgrave
         public void BotAll() { Each(Bot); }
         public void Bot()
         {
-            float x = 0, z = 0; int n = 0; bool melee = H.cls == Cls.Knight || H.cls == Cls.Barbarian || H.cls == Cls.Paladin; float care = melee ? (H.hp < H.max * .5f ? 1.1f : .5f) : 1;
+            float x = 0, z = 0; int n = 0; bool melee = H.cls == Cls.Knight || H.cls == Cls.Barbarian || H.cls == Cls.Paladin || H.cls == Cls.Monk; float care = melee ? (H.hp < H.max * .5f ? 1.1f : .5f) : 1;
             foreach (var e in en) { if (e.Dead || e.ty == Ty.Thief) continue; float dx = H.x - e.x, dz = H.z - e.z; if (dx > 8 || dx < -8 || dz > 8 || dz < -8) continue; float d = Math.Max(Len(dx, dz), .05f); if (d < 8) { float w = (e.Boss ? 6 : e.T.big ? 2 : 1) / (d * d + .3f) * 3 * care; x += dx / d * w; z += dz / d * w; if (d < 2.6f) n++; } }
             if (melee && ev == null) { var e = Closest(H.x, H.z, 14); if (e != null) { float d = Math.Max(Len(e.x - H.x, e.z - H.z), .1f); if (d > 2.6f + e.T.r) { x += (e.x - H.x) / d * 1.2f; z += (e.z - H.z) / d * 1.2f; } } }
             if (Co) foreach (var q in seats) if (q.H.dead > .6f && !q.left && H.hp > H.max * .35f) { float dx = q.H.x - H.x, dz = q.H.z - H.z, d = Len(dx, dz) + .1f; if (d > 1.6f) { x += dx / d * 3; z += dz / d * 3; } }
@@ -136,7 +136,7 @@ namespace Spellgrave
             if (ev != null && (H.hp > H.max * .45f || ev.k == Ev.Lanterns)) { float gx = ev.x, gz = ev.z, near = ev.k == Ev.Shrine || ev.k == Ev.Soul || (ev.k == Ev.Chest && ev.on) ? 3.2f : ev.k == Ev.Thief || ev.k == Ev.Ritual ? 4 : .8f; if (ev.k == Ev.Lanterns) { float b = 1e9f; foreach (var s in ev.spots) if (!s.lit) { float d2 = Len(s.x - H.x, s.z - H.z); if (d2 < b) { b = d2; gx = s.x; gz = s.z; } } } float dx = gx - H.x, dz = gz - H.z, d = Len(dx, dz), k = d < near ? .3f : 1.5f; x += dx / (d + .1f) * k; z += dz / (d + .1f) * k; }
             float r = Len(H.x, H.z); if (r > 36) { x -= H.x / r * 2; z -= H.z / r * 2; }
             foreach (var w in waves) if (Math.Abs(Len(H.x - w.x, H.z - w.z) - w.r) < 1.3f && H.charges > 0) { float l = Math.Max(Len(w.x - H.x, w.z - H.z), .1f); H.dx = (w.x - H.x) / l; H.dz = (w.z - H.z) / l; Dash(); }
-            if (n > 4) Dash(); float m = Len(x, z); bx = bx * .85f + (m > .25f ? x / m : 0) * .15f; bz = bz * .85f + (m > .25f ? z / m : 0) * .15f; ix = bx; iz = bz;
+            if (n > 4 || H.cls == Cls.Druid && H.form == 0 && n > 1) Dash(); float m = Len(x, z); bx = bx * .85f + (m > .25f ? x / m : 0) * .15f; bz = bz * .85f + (m > .25f ? z / m : 0) * .15f; ix = bx; iz = bz;
         }
         /// <summary>For the self-test: jump ahead in the night with this many levels to spend.</summary>
         public void Skip(float to, int levels) { t = Math.Max(t, to); surge = (int)((t + 60) / SurgeT); minis = t >= 600 ? 2 : t >= 300 ? 1 : 0; eliteAt = t + 20; nextEv = t + 9999; queue += levels; H.lv += levels; H.need = Need(H.lv); }

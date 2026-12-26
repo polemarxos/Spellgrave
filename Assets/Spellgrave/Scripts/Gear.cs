@@ -71,8 +71,9 @@ namespace Spellgrave
         {
             new[] { "Staff", "Hat", "Robe", "Gloves", "Boots", "Ring", "Amulet" }, new[] { "Sword", "Helm", "Plate", "Gauntlets", "Greaves", "Ring", "Amulet" }, new[] { "Knives", "Hood", "Jerkin", "Gloves", "Boots", "Ring", "Amulet" }, new[] { "Tome", "Hood", "Robe", "Gloves", "Boots", "Ring", "Amulet" },
             new[] { "Axes", "Bear Hood", "Harness", "Bracers", "Boots", "Ring", "Amulet" }, new[] { "Crossbow", "Hood", "Coat", "Gloves", "Boots", "Ring", "Amulet" }, new[] { "Staff", "Hat", "Shroud", "Wraps", "Boots", "Ring", "Amulet" }, new[] { "Hammer", "Helm", "Plate", "Gauntlets", "Greaves", "Ring", "Amulet" },
+            new[] { "Staff", "Antlers", "Coat", "Wraps", "Boots", "Ring", "Amulet" }, new[] { "Fists", "Headband", "Robe", "Wraps", "Sandals", "Ring", "Beads" }, new[] { "Wrench", "Goggles", "Apron", "Gloves", "Boots", "Ring", "Amulet" }, new[] { "Lute", "Hat", "Coat", "Gloves", "Boots", "Ring", "Amulet" },
         };
-        static readonly string[] Plain = { "Apprentice's", "Militia", "Alley", "Faded", "Rough", "Trail", "Dusty", "Pilgrim's" }, Fine = { "Starlit", "Tempered", "Silent", "Ashen", "Warband", "Keen", "Gravebound", "Blessed" };
+        static readonly string[] Plain = { "Apprentice's", "Militia", "Alley", "Faded", "Rough", "Trail", "Dusty", "Pilgrim's", "Mossy", "Novice's", "Rusty", "Street" }, Fine = { "Starlit", "Tempered", "Silent", "Ashen", "Warband", "Keen", "Gravebound", "Blessed", "Blooming", "Temple", "Polished", "Festive" };
         public static string Name(Cls c, Slot s, int kind) { string n = Noun[(int)c][(int)s]; if (kind == 0) return Plain[(int)c] + " " + n; if (kind == 1) return Fine[(int)c] + " " + n; var S = Sets[(int)c][kind - 2]; return !S.legend ? S.name + " " + n : n + " of " + S.name.Replace("The ", "the "); }
 
         static SetDef E(string n, int col, int map, params Perk[] p) => new SetDef { name = n, color = col, map = map, perks = p }; static SetDef L(string n, int col, Perk all, params Perk[] own) => new SetDef { name = n, color = col, legend = true, perks = new[] { all }, own = own };
@@ -193,6 +194,62 @@ namespace Spellgrave
                 E("Whitewing", 0xd0e8ff, 3, D(Sk.Feathers, .35f), C(Sk.Feathers, .25f), W(Tr.Cast, 3, Ef.Ward, 8, Sk.Feathers)).B(Sk.Feathers, 1),
                 L("The First Dawn", 0xffb0a0, W(Tr.Kill, 50, Ef.Nova), D(Sk.SunLance, .6f), K(Sk.SunLance, 2), O("+40 health", s => s.hp += 40), X(Sk.SunLance, .35f), W(Tr.Dash, 1, Ef.Nova), W(Tr.Crit, 30, Ef.Might, 4), W(Tr.Hurt, 1, Ef.Feathers)).B(Sk.SunLance, Sk.Hallow),
                 L("The Open Wings", 0xa0c0ff, W(Tr.Time, 4, Ef.Feathers), D(Sk.Feathers, .7f), K(Sk.Feathers, 2), W(Tr.Hurt, 1, Ef.Freeze), C(Sk.Feathers, .25f), W(Tr.Dash, 1, Ef.Haste, 3), W(Tr.Kill, 80, Ef.Feathers), W(Tr.Level, 1, Ef.Ward, 30)).B(Sk.Feathers, Sk.Hammers),
+            },
+            new[] // Druid
+            {
+                E("Mossmother", 0x8ac850, 0, D(Sk.Roots, .4f), C(Sk.Flower, .25f), Y(Fu.Garden)).B(Sk.Flower, 2), E("Hivekeeper", 0xffd040, 1, D(Sk.Bees, .3f), X(Sk.Tree, .3f), Y(Fu.Nest)).B(Sk.Bees, 2), E("Greenlash", 0x50d870, 2, D(Sk.Whip, .3f), C(Sk.Shower, .25f), Y(Fu.Thorns)).B(Sk.Whip, 2), E("Skinchanger", 0xc89060, 3, DashFast(.2f), O("Your animals hit 40% harder", s => s.summon += .4f), F(Fl.DashMight, "After your dash you deal double damage for 3 seconds")).B(Sk.Shower, 2),
+                L("The Oldest Tree", 0xd8a050, W(Tr.Time, 5, Ef.Quake), X(Sk.Tree, .35f), W(Tr.Crit, 25, Ef.Quake), W(Tr.Hurt, 1, Ef.Slow), C(Sk.Tree, .25f), W(Tr.Dash, 1, Ef.Quake), W(Tr.Kill, 90, Ef.Might, 5), D(Sk.Roots, .7f)).B(Sk.Tree, Sk.Roots),
+                L("The First Spring", 0xffa0c8, W(Tr.Time, 10, Ef.Heal, 15), W(Tr.Cast, 6, Ef.Heal, 2, Sk.Whip), K(Sk.Shower), O("+40 health", s => s.hp += 40), W(Tr.Cast, 1, Ef.Ward, 9, Sk.Shower), W(Tr.Dash, 1, Ef.Ward, 6), W(Tr.Kill, 120, Ef.Heal, 14), W(Tr.Hurt, 1, Ef.Ward, 12)).B(Sk.Shower, Sk.Flower),
+                E("Thornwood", 0x709040, 0, D(Sk.Whip, .35f), X(Sk.Whip, .3f), W(Tr.Hurt, 1, Ef.Blades)).B(Sk.Whip, 1),
+                E("Deeproot", 0xa06a40, 1, D(Sk.Roots, .45f), O("+10% area", s => s.area += .1f), W(Tr.Cast, 1, Ef.Quake, 1, Sk.Roots)).B(Sk.Roots, 1),
+                E("Rosemaw", 0xe04880, 2, D(Sk.Flower, .45f), O("+25 health", s => s.hp += 25), W(Tr.Kill, 60, Ef.Venom)).B(Sk.Flower, 1),
+                E("Honeystorm", 0xffa820, 1, D(Sk.Bees, .35f), C(Sk.Bees, .25f), W(Tr.Cast, 6, Ef.Haste, 3, Sk.Bees)).B(Sk.Bees, 1),
+                E("Logfall", 0xc0a080, 2, D(Sk.Tree, .35f), C(Sk.Tree, .25f), W(Tr.Cast, 2, Ef.Ward, 12, Sk.Tree)).B(Sk.Tree, 1),
+                E("Thundercap", 0x80a0ff, 3, K(Sk.Shower), D(Sk.Shower, .8f), W(Tr.Crit, 25, Ef.Chain)).B(Sk.Shower, 1),
+                L("The Hungry Meadow", 0xb060d0, W(Tr.Kill, 50, Ef.Venom), D(Sk.Flower, .7f), K(Sk.Flower, 2), W(Tr.Hurt, 1, Ef.Venom), D(Sk.Bees, .6f), W(Tr.Dash, 1, Ef.Slow), W(Tr.Kill, 90, Ef.Haste, 5), O("+35 health", s => s.hp += 35)).B(Sk.Flower, Sk.Bees),
+                L("The Two Beasts", 0xff7040, O("Your animals hit 60% harder", s => s.summon += .6f), X(Sk.Whip, .3f), W(Tr.Kill, 90, Ef.Might, 6), O("+45 health", s => s.hp += 45), O("Your animals stay 30% longer", s => s.form += .3f), O("+1 dash", s => s.dashes++), W(Tr.Crit, 40, Ef.Haste, 4), W(Tr.Dash, 1, Ef.Nova)).B(Sk.Whip, Sk.Tree),
+            },
+            new[] // Monk
+            {
+                E("Hundredfold", 0xffc850, 0, D(Sk.Fists, .25f), D(Sk.FarFist, .3f), Y(Fu.FistStorm)).B(Sk.FarFist, 2), E("Bellringer", 0xe0a030, 1, D(Sk.Bell, .35f), C(Sk.Kick, .2f), Y(Fu.Struck)).B(Sk.Bell, 2), E("Stillwater", 0x80e0d0, 2, C(Sk.Breath, .25f), D(Sk.Steps, .35f), Y(Fu.OneBreath)).B(Sk.Steps, 2), E("Highstep", 0xff8a50, 3, DashFast(.2f), O("+10% speed", s => s.speed += .1f), W(Tr.Dash, 1, Ef.Quake)).B(Sk.Kick, 2),
+                L("The Last Lesson", 0xff5040, W(Tr.Crit, 30, Ef.Quake), X(Sk.Fists, .3f), W(Tr.Crit, 50, Ef.Might, 4), W(Tr.Hurt, 1, Ef.Nova), X(Sk.Steps, .35f), W(Tr.Dash, 1, Ef.Might, 3), O("Critical hits deal 40% more", s => s.critD += .4f), D(Sk.Steps, .6f)).B(Sk.Fists, Sk.Steps),
+                L("The Quiet Bell", 0xd8c070, W(Tr.Time, 9, Ef.Ward, 24), W(Tr.Cast, 14, Ef.Heal, 3, Sk.Fists), K(Sk.Bell), O("+45 health", s => s.hp += 45), W(Tr.Cast, 1, Ef.Heal, 6, Sk.Bell), W(Tr.Dash, 1, Ef.Ward, 6), W(Tr.Kill, 120, Ef.Ward, 15), W(Tr.Hurt, 1, Ef.Slow)).B(Sk.Bell, Sk.Breath),
+                E("Thunderhand", 0x90a0ff, 0, D(Sk.Fists, .3f), X(Sk.Fists, .25f), W(Tr.Cast, 16, Ef.Chain, 1, Sk.Fists)).B(Sk.Fists, 1),
+                E("Many Hands", 0xffb0a0, 1, D(Sk.Fists, .3f), O("+10% area", s => s.area += .1f), W(Tr.Kill, 60, Ef.Haste, 4)).B(Sk.Fists, 2),
+                E("Typhoon", 0x60c0e0, 2, D(Sk.Kick, .4f), C(Sk.Kick, .25f), W(Tr.Cast, 3, Ef.Blades, 1, Sk.Kick)).B(Sk.Kick, 1),
+                E("Mountainfist", 0xc0a090, 1, D(Sk.FarFist, .35f), O("Critical hits deal 40% more", s => s.critD += .4f), W(Tr.Cast, 4, Ef.Quake, 1, Sk.FarFist)).B(Sk.FarFist, 1),
+                E("Deadly Calm", 0xe04060, 2, D(Sk.Steps, .4f), O("+8% critical chance", s => s.crit += .08f), W(Tr.Crit, 45, Ef.Might, 4)).B(Sk.Steps, 1),
+                E("Ironskin", 0xa0b0c0, 3, C(Sk.Breath, .25f), O("+30 health", s => s.hp += 30), W(Tr.Hurt, 1, Ef.Ward, 14)).B(Sk.Breath, 1),
+                L("The Rising Wind", 0x90f0b0, W(Tr.Kill, 60, Ef.Haste, 6), D(Sk.Kick, .7f), K(Sk.Kick, 2), W(Tr.Hurt, 1, Ef.Blades), C(Sk.Kick, .25f), O("+1 dash", s => s.dashes++), W(Tr.Kill, 100, Ef.Heal, 12), W(Tr.Dash, 1, Ef.Blades)).B(Sk.Kick, Sk.FarFist),
+                L("The Inner Sun", 0xffa830, W(Tr.Time, 4, Ef.Nova), D(Sk.Breath, .8f), K(Sk.Breath, 2), O("+40 health", s => s.hp += 40), X(Sk.FarFist, .35f), W(Tr.Dash, 1, Ef.Fire), W(Tr.Crit, 40, Ef.Fire), W(Tr.Cast, 1, Ef.Might, 5, Sk.Breath)).B(Sk.Breath, Sk.Fists),
+            },
+            new[] // Engineer
+            {
+                E("Stormwright", 0x70d8ff, 0, D(Sk.Tower, .3f), D(Sk.Coil, .35f), Y(Fu.Fortress)).B(Sk.Coil, 2), E("Rivethead", 0xffa050, 1, D(Sk.Rivets, .25f), D(Sk.Mines, .35f), Y(Fu.RivetRain)).B(Sk.Rivets, 2), E("Steamworks", 0xe0e8f0, 2, D(Sk.Saw, .3f), C(Sk.Steam, .25f), Y(Fu.SteamSaw)).B(Sk.Saw, 2), E("Skyrunner", 0xff6a40, 3, DashFast(.2f), W(Tr.Dash, 1, Ef.Traps), F(Fl.DashMight, "After your dash you deal double damage for 3 seconds")).B(Sk.Mines, 2),
+                L("The Clockwork Heart", 0xe0b050, O("Your robot and towers hit 45% harder", s => s.summon += .45f), X(Sk.Rivets, .3f), W(Tr.Crit, 25, Ef.Traps), W(Tr.Hurt, 1, Ef.Ward, 14), X(Sk.Tower, .35f), W(Tr.Dash, 1, Ef.Haste, 3), W(Tr.Kill, 90, Ef.Might, 5), D(Sk.Tower, .6f)).B(Sk.Tower, Sk.Rivets),
+                L("The Caged Storm", 0x7080ff, W(Tr.Time, 4, Ef.Chain), W(Tr.Cast, 9, Ef.Chain, 1, Sk.Rivets), K(Sk.Coil), W(Tr.Hurt, 1, Ef.Chain), C(Sk.Coil, .3f), W(Tr.Dash, 1, Ef.Chain), W(Tr.Kill, 100, Ef.Haste, 5), W(Tr.Cast, 1, Ef.Ward, 12, Sk.Coil)).B(Sk.Coil, Sk.Steam),
+                E("Hotmetal", 0xff5030, 0, D(Sk.Rivets, .3f), X(Sk.Rivets, .25f), W(Tr.Cast, 12, Ef.Fire, 1, Sk.Rivets)).B(Sk.Rivets, 1),
+                E("Longbarrel", 0x909cb0, 1, D(Sk.Tower, .4f), O("Critical hits deal 40% more", s => s.critD += .4f), W(Tr.Cast, 1, Ef.Might, 6, Sk.Tower)).B(Sk.Tower, 1),
+                E("Smallworks", 0xd0c060, 2, C(Sk.Tower, .25f), O("Your robot and towers hit 25% harder", s => s.summon += .25f), W(Tr.Kill, 60, Ef.Traps)).B(Sk.Tower, 2),
+                E("Groundbreaker", 0xc04a30, 1, D(Sk.Mines, .4f), O("+10% area", s => s.area += .1f), W(Tr.Cast, 2, Ef.Quake, 1, Sk.Mines)).B(Sk.Mines, 1),
+                E("Millwright", 0xb0d0e0, 2, D(Sk.Saw, .4f), C(Sk.Saw, .2f), W(Tr.Crit, 30, Ef.Blades)).B(Sk.Saw, 1),
+                E("Kettleback", 0x80c0b0, 3, D(Sk.Steam, .5f), O("+30 health", s => s.hp += 30), W(Tr.Hurt, 1, Ef.Slow)).B(Sk.Steam, 2),
+                L("The Loud Garden", 0xff8060, W(Tr.Time, 6, Ef.Traps), D(Sk.Mines, .7f), K(Sk.Mines, 2), O("+40 health", s => s.hp += 40), C(Sk.Mines, .25f), W(Tr.Dash, 1, Ef.Meteor, 2), W(Tr.Kill, 70, Ef.Meteor, 3), W(Tr.Hurt, 1, Ef.Traps)).B(Sk.Mines, Sk.Tower),
+                L("The Iron Harvest", 0xc0c8d8, W(Tr.Kill, 50, Ef.Blades), D(Sk.Saw, .7f), K(Sk.Saw, 2), W(Tr.Hurt, 1, Ef.Blades), X(Sk.Saw, .3f), W(Tr.Dash, 1, Ef.Blades), W(Tr.Crit, 40, Ef.Haste, 4), D(Sk.Steam, .7f)).B(Sk.Saw, Sk.Rivets),
+            },
+            new[] // Bard
+            {
+                E("Merrymaker", 0xff90d0, 0, D(Sk.Notes, .25f), C(Sk.Dance, .25f), Y(Fu.Ball)).B(Sk.Dance, 2), E("Thunderclap", 0xff8a40, 1, D(Sk.Chord, .3f), D(Sk.Drums, .3f), Y(Fu.Band)).B(Sk.Drums, 2), E("Moonsinger", 0x90b8ff, 2, C(Sk.Lullaby, .25f), C(Sk.Song, .25f), Y(Fu.Dreams)).B(Sk.Lullaby, 2), E("Wandering Star", 0xf0e070, 3, DashFast(.2f), O("+10% speed", s => s.speed += .1f), W(Tr.Dash, 1, Ef.Haste, 4)).B(Sk.Notes, 2),
+                L("The Last Dance", 0xe050a0, W(Tr.Kill, 60, Ef.Slow), X(Sk.Notes, .3f), W(Tr.Crit, 25, Ef.Nova), W(Tr.Hurt, 1, Ef.Slow), C(Sk.Dance, .3f), W(Tr.Dash, 1, Ef.Nova), W(Tr.Kill, 90, Ef.Might, 5), D(Sk.Dance, .7f)).B(Sk.Dance, Sk.Notes),
+                L("The Silent Hall", 0x7090c0, W(Tr.Time, 9, Ef.Freeze), W(Tr.Cast, 5, Ef.Heal, 2, Sk.Notes), K(Sk.Lullaby), W(Tr.Hurt, 1, Ef.Freeze), C(Sk.Lullaby, .3f), W(Tr.Dash, 1, Ef.Ward, 6), W(Tr.Kill, 120, Ef.Ward, 14), W(Tr.Cast, 1, Ef.Ward, 12, Sk.Song)).B(Sk.Lullaby, Sk.Song),
+                E("Golden Voice", 0xffc840, 0, D(Sk.Notes, .35f), O("+8% critical chance", s => s.crit += .08f), W(Tr.Cast, 6, Ef.Feathers, 1, Sk.Notes)).B(Sk.Notes, 1),
+                E("Wallshaker", 0xd05060, 1, D(Sk.Chord, .4f), O("+10% area", s => s.area += .1f), W(Tr.Cast, 3, Ef.Quake, 1, Sk.Chord)).B(Sk.Chord, 1),
+                E("Ringdancer", 0xb080ff, 2, D(Sk.Chord, .3f), C(Sk.Chord, .25f), W(Tr.Kill, 70, Ef.Nova)).B(Sk.Chord, 2),
+                E("Heartbeat", 0xc07040, 1, D(Sk.Drums, .4f), O("Critical hits deal 40% more", s => s.critD += .4f), W(Tr.Cast, 2, Ef.Might, 4, Sk.Drums)).B(Sk.Drums, 1),
+                E("Masquerade", 0xa04ac0, 2, D(Sk.Dance, .45f), X(Sk.Dance, .35f), W(Tr.Cast, 1, Ef.Slow, 1, Sk.Dance)).B(Sk.Dance, 1),
+                E("Homecoming", 0x80e0a0, 3, C(Sk.Song, .3f), O("+30 health", s => s.hp += 30), W(Tr.Cast, 1, Ef.Heal, 10, Sk.Song)).B(Sk.Song, 1),
+                L("The Great Storm Song", 0xff6a30, W(Tr.Time, 5, Ef.Quake), D(Sk.Drums, .7f), K(Sk.Drums, 2), W(Tr.Hurt, 1, Ef.Nova), X(Sk.Chord, .35f), W(Tr.Dash, 1, Ef.Quake), W(Tr.Crit, 30, Ef.Chain), D(Sk.Chord, .6f)).B(Sk.Drums, Sk.Chord),
+                L("The Long Way Home", 0xf0d090, W(Tr.Time, 8, Ef.Haste, 4), X(Sk.Notes, .3f), K(Sk.Song, 2), O("+40 health", s => s.hp += 40), W(Tr.Cast, 7, Ef.Haste, 3, Sk.Notes), O("+1 dash", s => s.dashes++), W(Tr.Kill, 100, Ef.Heal, 14), W(Tr.Level, 1, Ef.Ward, 30)).B(Sk.Song, Sk.Notes),
             },
         };
         /// <summary>Everything the worn items give, set bonuses included.</summary>

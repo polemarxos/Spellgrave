@@ -21,7 +21,7 @@ namespace Spellgrave
         public static bool Off; public static string User => PlayerPrefs.GetString("acct_user", ""); static byte[] Key { get { try { var s = PlayerPrefs.GetString("acct_key", ""); return s.Length > 0 ? Convert.FromBase64String(s) : null; } catch (FormatException) { return null; } } } public static bool In => User.Length > 0 && Key != null; public static long At => long.TryParse(PlayerPrefs.GetString("cloud_t", "0"), out var t) ? t : 0; static string Sig { get => PlayerPrefs.GetString("cloud_sig", ""); set => PlayerPrefs.SetString("cloud_sig", value); }
         static long Now => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
-        void Awake() { I = this; step = In ? Step.In : Step.Out; if (!Off && !Application.isMobilePlatform) Application.wantsToQuit += Quit; } void OnDestroy() => Application.wantsToQuit -= Quit;
+        void Awake() { I = this; version = Application.version; step = In ? Step.In : Step.Out; if (!Off && !Application.isMobilePlatform) Application.wantsToQuit += Quit; } void OnDestroy() => Application.wantsToQuit -= Quit;
 
         // ---- the progress as text ----
         public static string Pack() { var b = new StringBuilder(); foreach (var k in Pref.Keys()) { if (!PlayerPrefs.HasKey(k)) continue; if (k.StartsWith("gear")) b.Append(k).Append("\ts\t").Append(PlayerPrefs.GetString(k)).Append('\n'); else b.Append(k).Append("\ti\t").Append(PlayerPrefs.GetInt(k)).Append('\n'); } return b.ToString(); }
@@ -38,8 +38,9 @@ namespace Spellgrave
             while (main.TryDequeue(out var a)) a(); if (Off || !In || busy || step == Step.Choose || step == Step.Key || Time.unscaledTime < next || Game.I.mode == Mode.Play || Game.I.mode == Mode.Pick) return; next = Time.unscaledTime + 10;
             if (!started || Sign(Pack()) != Sig) Sync();
         }
-        static Copy Open(byte[] k, string json) { if (json == null) return null; var b = JsonUtility.FromJson<Blob>(json); var t = CloudCrypto.OpenText(k, b.s); if (t == null) return null; int cut = t.IndexOf('\n'); return Look(t.Substring(cut + 1), b.t); }
-        static string Close(byte[] k, string text, long t) => JsonUtility.ToJson(new Blob { t = t, s = CloudCrypto.SealText(k, "spellgrave 1\n" + text) });
+        static Copy Open(byte[] k, string json) { if (json == null) return null; var b = JsonUtility.FromJson<Blob>(json); var t = CloudCrypto.OpenText(k, b.s); if (t == null) return null; int cut = t.IndexOf('\n'); if (Pref.Beta) { var h = t.Substring(0, cut).Split(' '); long by = h.Length > 2 ? Rank(h[2]) : 0, me = Rank(version); if (by > me) throw new Exception("Your account was used with a newer version. Update the game first."); if (by < me) return null; /* a save from before this update */ } return Look(t.Substring(cut + 1), b.t); }
+        static string Close(byte[] k, string text, long t) => JsonUtility.ToJson(new Blob { t = t, s = CloudCrypto.SealText(k, "spellgrave 2 " + version + "\n" + text) }); static string version = "0"; /// <summary>Which version wrote it, as one number that can be compared.</summary>
+        static long Rank(string v) { long n = 0; var p = v.Split('.'); for (int i = 0; i < 3; i++) n = n * 100000 + (i < p.Length && int.TryParse(p[i], out int k) ? k : 0); return n; }
 
         /// <summary>Looks at the server first, then sends this computer's progress or takes the newer one.</summary>
         public void Sync(bool say = false)

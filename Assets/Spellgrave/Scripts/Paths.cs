@@ -56,7 +56,31 @@ namespace Spellgrave
             P("Heaven's Anvil", "One enormous hammer with a very long stun", "Hammer Rain", "Eight smaller hammers"),
             P("Fortress of Light", "Holds up to four hits and returns much faster", "Mirror of the Sun", "When it breaks, it sends out eight beams and wipes away shots"),
             P("High Noon", "One enormous beam", "Rays of Dawn", "Eight beams, in every direction"),
-            P("Wings of Light", "Bigger feathers, and each time you get a small shield", "Feather Storm", "Twice as many feathers, each a little lighter")
+            P("Wings of Light", "Bigger feathers, and each time you get a small shield", "Feather Storm", "Twice as many feathers, each a little lighter"),
+            P("The Giant Vine", "One giant vine that strikes much harder and throws enemies aside", "Dance of Vines", "Five vines, in every direction"),
+            P("The Deep Roots", "A much wider patch of roots that hurts far more", "Wandering Roots", "The roots crawl after the crowd"),
+            P("The Queen Flower", "One huge flower. It swallows enemies below 20% health", "Flower Bed", "Five small flowers at once"),
+            P("The Great Swarm", "One huge swarm that stings much harder", "Seven Swarms", "Seven small swarms that hunt on their own"),
+            P("The Old Oak", "One giant tree with a long stun", "Falling Forest", "Six trees fall around you, in every direction"),
+            P("Thunderstorm", "Lightning strikes inside the rain, again and again", "The Faithful Cloud", "The cloud follows you and rains for longer"),
+            P("Thunder Fist", "Every fifth punch is an explosion", "Hundred Hands", "Your fists hit everyone around you"),
+            P("Hurricane Kick", "One huge kick that hits far harder", "Endless Kicks", "Three more kicks follow at once"),
+            P("The Giant's Fist", "One giant fist that hits much harder", "Eight Winds", "Eight fists, in every direction"),
+            P("The Great Bell", "One giant bell with a very long stun", "Little Bells", "Five small bells"),
+            P("The One Strike", "One terrible blow at the strongest enemy. It hits everyone around him too", "Fifteen Steps", "You strike up to fifteen enemies"),
+            P("Iron Body", "For 4 seconds you also take only half the damage", "Inner Fire", "Your breath bursts out as fire"),
+            P("Red-Hot Bolts", "Heavy glowing bolts that go through everything", "Rivet Spray", "Seven lighter rivets in a wide spray"),
+            P("The Big Gun", "One huge tower. Its shells explode", "Small Guns", "Five small towers at once"),
+            P("The Mother Mine", "One giant mine with a gigantic explosion", "Frog Mines", "Six small mines that jump at once"),
+            P("The High Coil", "A tall coil that reaches much further and stuns", "Back Coil", "You carry the coil on your back"),
+            P("The Mill Saw", "One giant saw that hits much harder", "Ring of Saws", "Eight saws, in every direction"),
+            P("The Boiler", "One huge blast that hits far harder and stuns", "Steam Cloud", "The steam stays around you all the time"),
+            P("The Grand Note", "One giant note that hits much harder", "Chorus", "Nine small notes that find their own targets"),
+            P("Wall of Sound", "One huge wave that hits much harder", "Ring of Sound", "Six waves, in every direction"),
+            P("The Great Drum", "One giant drum that shakes half the screen", "Marching Drums", "Nine small drums all around you"),
+            P("The Long Ball", "A much bigger crowd dances, and for longer", "Dance Fever", "The dance also spreads by touch"),
+            P("Stone Sleep", "The first hit on a sleeper hurts five times as much", "Bad Dreams", "Sleepers are hurt by their dreams"),
+            P("Battle Hymn", "Everyone hits 40% harder while the song lasts", "Endless Song", "You never stop singing")
         };
         /// <summary>What a set adds to each path.</summary>
         public static readonly string[][] Boost =
@@ -68,7 +92,11 @@ namespace Spellgrave
             new[] { "Two giant axes", "Fifteen axes" }, new[] { "The crack runs both ways", "Fourteen cracks" }, new[] { "Six boulders roll away from where it lands", "A second wave of rocks follows" }, new[] { "Two tornadoes", "Almost twice as many whirlwinds" }, new[] { "You hit twice as hard, and the roar itself wounds", "It heals more, and you attack 20% faster while it lasts" }, new[] { "Two anchors", "Twenty-six hooks, and every one ends in an explosion" },
             new[] { "It explodes at everyone it hits", "Fifteen bolts" }, new[] { "The spears fall almost twice as fast", "The rain falls much wider" }, new[] { "It leaves a sea of fire", "A second ring of six traps" }, new[] { "It shoots much faster", "Seven ballistas" }, new[] { "A far bigger explosion", "Every splinter splits into six" }, new[] { "Two giant eagles", "Ten hawks" },
             new[] { "A second tower", "A fourth ring of spikes" }, new[] { "Two more bones that return sooner, and a blast twice as strong", "Five more bones" }, new[] { "Many more enemies explode", "Bigger explosions, and the chain hardly ever ends" }, new[] { "Two wailing ladies", "Twenty-one spirits" }, new[] { "The fog reaches further and hurts more", "The pools are wider and stronger" }, new[] { "Bigger, tougher and stronger", "Eight golems" },
-            new[] { "Two giant hammers", "Fifteen hammers" }, new[] { "Every five seconds, and wider", "The light is wider and burns hotter" }, new[] { "Six beams of light burst from it", "Fourteen hammers" }, new[] { "Holds six hits, and each one strikes back hard", "Sixteen beams, and it returns sooner" }, new[] { "A second beam behind you", "Fourteen beams" }, new[] { "Half as many feathers again, and a stronger shield", "Three times as many feathers" }
+            new[] { "Two giant hammers", "Fifteen hammers" }, new[] { "Every five seconds, and wider", "The light is wider and burns hotter" }, new[] { "Six beams of light burst from it", "Fourteen hammers" }, new[] { "Holds six hits, and each one strikes back hard", "Sixteen beams, and it returns sooner" }, new[] { "A second beam behind you", "Fourteen beams" }, new[] { "Half as many feathers again, and a stronger shield", "Three times as many feathers" },
+            new[] { "A second giant vine behind you", "Nine vines" }, new[] { "When they let go, the ground bursts", "Two patches crawl through the crowd" }, new[] { "It swallows enemies below 40% health", "Eight flowers" }, new[] { "Two huge swarms", "Eleven swarms" }, new[] { "A second old oak falls", "Ten trees" }, new[] { "Lightning strikes almost twice as often", "You attack 20% faster under the cloud" },
+            new[] { "Every third punch explodes", "Your fists reach further and hit harder" }, new[] { "A whirlwind stays behind", "Five more kicks" }, new[] { "The fist flies back to you", "Fourteen fists" }, new[] { "Two giant bells", "Eight bells" }, new[] { "Two terrible blows", "You strike up to twenty-four enemies" }, new[] { "It lasts 7 seconds and burns those near you", "A wider fire, and twice as many critical hits" },
+            new[] { "The bolts explode at everyone they hit", "Eleven rivets" }, new[] { "It shoots much faster", "Eight towers" }, new[] { "It leaves a sea of fire", "Ten mines" }, new[] { "It shocks twice as often", "It reaches further and stuns" }, new[] { "Two giant saws", "Thirteen saws" }, new[] { "A second blast follows", "The cloud is wider and hotter" },
+            new[] { "It bursts at everyone it hits", "Fourteen notes" }, new[] { "A second huge wave follows", "Ten waves" }, new[] { "Two giant drums", "Fourteen drums" }, new[] { "They hit each other twice as hard", "It spreads further and lasts longer" }, new[] { "Reaches much further, and they sleep longer", "The dreams hurt twice as much" }, new[] { "Everyone also takes 25% less damage", "The song heals all the while" }
         };
     }
     public partial class Sim
@@ -112,7 +140,7 @@ namespace Spellgrave
             if (q.seal) Near(q.x, q.z, q.r, e => { if (e.Boss) return; float dx = e.x - q.x, dz = e.z - q.z, d = Len(dx, dz), m = q.r - .5f; if (d > m && d > .01f) { e.x = q.x + dx / d * m; e.z = q.z + dz / d * m; } });
         }
         void Tornado(float x, float z, float r, float life, float d, float vx, float vz, float hunt) { var q = AddZone(Zk.Tornado, x, z, r, life, d, "Cyclone"); q.vx = vx; q.vz = vz; q.hunt = hunt; }
-        void TornadoStep(Zone q, bool tick) { for (int i = 0; i < 3; i++) { float u = R(), a = clock * 9 + R(Tau), w = q.r * (.2f + .7f * u); fx.Part(q.x + Sin(a) * w, u * 4, q.z + Cos(a) * w, Cos(a) * 7, 1.5f, -Sin(a) * 7, .35f, .3f + u * .7f, R() < .5f ? 0xa8845c : 0x7a5c40, .8f, 0, 0, .7f, true); } Near(q.x, q.z, q.r * 1.6f, e => { if (e.Boss) return; float dx = e.x - q.x, dz = e.z - q.z, d = Len(dx, dz); if (d < .5f) return; e.kx -= dx / d * 20 * PathDt * e.T.kb; e.kz -= dz / d * 20 * PathDt * e.T.kb; }); if (tick) { q.tick = .3f; Near(q.x, q.z, q.r, e => Hurt(e, q.d, quiet: true, by: "Cyclone")); } }
+        void TornadoStep(Zone q, bool tick) { for (int i = 0; i < 3; i++) { float u = R(), a = clock * 9 + R(Tau), w = q.r * (.2f + .7f * u); fx.Part(q.x + Sin(a) * w, u * 4, q.z + Cos(a) * w, Cos(a) * 7, 1.5f, -Sin(a) * 7, .35f, .3f + u * .7f, R() < .5f ? 0xa8845c : 0x7a5c40, .8f, 0, 0, .7f, true); } Near(q.x, q.z, q.r * 1.6f, e => { if (e.Boss) return; float dx = e.x - q.x, dz = e.z - q.z, d = Len(dx, dz); if (d < .5f) return; e.kx -= dx / d * 20 * PathDt * e.T.kb; e.kz -= dz / d * 20 * PathDt * e.T.kb; }); if (tick) { q.tick = .3f; Near(q.x, q.z, q.r, e => Hurt(e, q.d, quiet: true, by: q.src)); } }
         float PathDt;
     }
 }

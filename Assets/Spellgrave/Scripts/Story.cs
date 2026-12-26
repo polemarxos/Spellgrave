@@ -37,6 +37,10 @@ namespace Spellgrave
             "\"The birds came back an hour before the sun did. My hawk heard them first. I just stood there and listened.\"",
             "\"I let them all lie down, every bone I ever woke. They were tired. I think I was too.\"",
             "\"I prayed for this light for so many years. When it came, I forgot every word, and just laughed.\"",
+            "\"The trees knew it first. By noon there will be flowers on every grave here. I only had to ask them once.\"",
+            "\"I counted my breaths until morning. Then I lost count, and it did not matter any more.\"",
+            "\"My robot has never seen the sun. He has a hundred questions. I have time for all of them now.\"",
+            "\"I had a sad song ready for this night. I will not need it. So I wrote a new one, and it starts with the sun.\"",
         };
         static readonly string[] End = { "The First Mage looks at his hands, as if he had just woken up. \"I was so afraid of the end,\" he says. Then he speaks the last word, and lets go.", "All over the land the dead lie down and sleep. And then, for the first time in a hundred years, the sun comes up over the Spellgrave." };
         /// <summary>Who stands in the moving pictures.</summary>
@@ -48,7 +52,7 @@ namespace Spellgrave
         }
         public static bool Open(int chapter) => chapter == 0 || (chapter < 4 ? Pref.Open(chapter - 1) > 0 : chapter < 7 ? Pref.Broken(chapter - 4) : chapter == 7 ? Pref.Seals == 3 : chapter == 8 ? Pref.Ended != 0 : chapter == 9 ? Pref.Open(3) > 0 : Pref.Page);
         /// <summary>The heroes who have seen the end, for reading it again.</summary>
-        public static int LastHero(int now) { if ((Pref.Ended & 1 << now) != 0) return now; for (int i = 0; i < 8; i++) if ((Pref.Ended & 1 << i) != 0) return i; return now; }
+        public static int LastHero(int now) { if ((Pref.Ended & 1 << now) != 0) return now; for (int i = 0; i < ClassDef.All.Length; i++) if ((Pref.Ended & 1 << i) != 0) return i; return now; }
 
         // ---------- the book on the screen ----------
         public static List<Page> Book; public static int At; public static float T; static string shown; static Texture2D pic, was; public static Texture2D Pic => pic; public static Texture2D Was => was;

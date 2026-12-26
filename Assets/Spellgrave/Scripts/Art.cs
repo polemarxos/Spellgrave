@@ -38,6 +38,12 @@ namespace Spellgrave
             var map = new Dictionary<int, int>(); var p = new List<Vector3>(); var n = new List<Vector3>(); var u = new List<Vector2>(); var t = new List<int>(); for (int i = 0; i < d.tris.Length; i++) { int v = d.tris[i]; if (d.parts[(int)d.part[v]] != part) continue; if (!map.TryGetValue(v, out var k)) { map[v] = k = p.Count; p.Add(new Vector3(d.pos[v * 3], d.pos[v * 3 + 1], d.pos[v * 3 + 2])); n.Add(new Vector3(d.nor[v * 3], d.nor[v * 3 + 1], d.nor[v * 3 + 2])); u.Add(new Vector2(d.uv[v * 2], d.uv[v * 2 + 1])); } t.Add(k); }
             var b = new Bounds(p[0], Vector3.zero); foreach (var v in p) b.Encapsulate(v); var o = new Vector3(b.center.x, b.min.y, b.center.z); for (int i = 0; i < p.Count; i++) p[i] -= o; var m = new Mesh(); m.SetVertices(p); m.SetNormals(n); m.SetUVs(0, u); m.SetTriangles(t, 0); m.RecalculateBounds(); return m;
         }
+        /// <summary>One named piece exactly where it was made.</summary>
+        public static Mesh Raw(MeshData d, string part)
+        {
+            if (System.Array.IndexOf(d.parts, part) < 0) Debug.LogError("[Art] no part " + part); var map = new Dictionary<int, int>(); var p = new List<Vector3>(); var n = new List<Vector3>(); var u = new List<Vector2>(); var t = new List<int>(); for (int i = 0; i < d.tris.Length; i++) { int v = d.tris[i]; if (d.parts[(int)d.part[v]] != part) continue; if (!map.TryGetValue(v, out var k)) { map[v] = k = p.Count; p.Add(new Vector3(d.pos[v * 3], d.pos[v * 3 + 1], d.pos[v * 3 + 2])); n.Add(new Vector3(d.nor[v * 3], d.nor[v * 3 + 1], d.nor[v * 3 + 2])); u.Add(new Vector2(d.uv[v * 2], d.uv[v * 2 + 1])); } t.Add(k); }
+            var m = new Mesh { name = part }; m.SetVertices(p); m.SetNormals(n); m.SetUVs(0, u); m.SetTriangles(t, 0); m.RecalculateBounds(); return m;
+        }
         public static Dictionary<string, (Mesh m, int tex)> Props()
         {
             var o = new Dictionary<string, (Mesh, int)>(); var r = new BinaryReader(new MemoryStream(Resources.Load<TextAsset>("Models/props").bytes));
@@ -104,7 +110,7 @@ namespace Spellgrave
         public struct Span { public int st, n; public bool loop; public float foot; } public readonly Dictionary<string, Span> clips = new Dictionary<string, Span>(); public readonly Batch batch;
         public Crowd(string skel, string mesh, string tex, int glow, int rim, IEnumerable<string> names)
         {
-            var sk = Art.Skeleton(skel); var d = Art.Data(mesh, sk); var loops = new HashSet<string> { "Running_A", "Running_C", "Walking_A", "2H_Melee_Attack_Spin", "Idle_Combat", "Fast_Flying", "Flying_Idle", "Idle", "Run", "Walk" }; int rows = 0; var list = new List<Skel.Clip>();
+            var sk = Art.Skeleton(skel); var d = Art.Data(mesh, sk); var loops = new HashSet<string> { "Running_A", "Running_C", "Walking_A", "2H_Melee_Attack_Spin", "Idle_Combat", "Fast_Flying", "Flying_Idle", "Idle", "Run", "Walk", "Gallop", "Unarmed_Idle" }; int rows = 0; var list = new List<Skel.Clip>();
             foreach (var n in names) { if (clips.ContainsKey(n)) continue; var c = sk.Get(n); int k = Mathf.Max(2, Mathf.RoundToInt(c.dur * 60)); clips[n] = new Span { st = rows, n = k, loop = loops.Contains(n), foot = c.foot }; rows += k; list.Add(c); }
             int w = d.slots * 3; var px = new float[w * 4 * rows]; var pose = new float[sk.bones * 10]; var world = new float[sk.bones * 12]; foreach (var c in list) { var s = clips[c.name]; for (int i = 0; i < s.n; i++) { sk.Sample(c, i / 60f, false, pose); sk.World(pose, world); d.Row(world, px, (s.st + i) * w * 4); } }
             var t = new Texture2D(w, rows, TextureFormat.RGBAFloat, false, true) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp }; t.SetPixelData(px, 0); t.Apply(false, true);
@@ -116,18 +122,21 @@ namespace Spellgrave
     /// <summary>One hero: posed on the CPU, so the legs can run while the arms attack.</summary>
     public class HeroRig
     {
-        public int cls; readonly Skel sk; readonly List<(MeshData d, Mesh m, Material mat, Texture2D t, float[] px)> parts = new List<(MeshData, Mesh, Material, Texture2D, float[])>(); readonly float[] pose, tmp, world, upper; Skel.Clip cur, prev, cast; float ct, pt, mix = 1, castT, castSp; bool loop = true, prevLoop; public string clip; readonly string idle; readonly int hand, left; readonly bool reader; readonly float[] leftArm; readonly Skel.Clip hold; readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
+        public int cls; public HeroRig beast; public float wolfT, biteT = 9; public int bites; readonly float[] arms; readonly bool player; readonly Skel sk; readonly List<(MeshData d, Mesh m, Material mat, Texture2D t, float[] px)> parts = new List<(MeshData, Mesh, Material, Texture2D, float[])>(); readonly float[] pose, tmp, world, upper; Skel.Clip cur, prev, cast; float ct, pt, mix = 1, castT, castSp; bool loop = true, prevLoop; public string clip; readonly string idle; readonly int hand, left; readonly bool reader; readonly float[] leftArm; readonly Skel.Clip hold; readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
         public HeroRig(ClassDef d)
         {
-            sk = Art.Skeleton("kay"); pose = new float[sk.bones * 10]; tmp = new float[sk.bones * 10]; world = new float[sk.bones * 12]; upper = sk.Mask("chest", .85f); hand = sk.Bone("handslotr"); left = sk.Bone("handslotl"); reader = d.model == "warlock"; if (reader) { leftArm = sk.Mask("upperarml"); hold = sk.Get("2H_Ranged_Aiming"); } idle = d.model == "mage" || d.model == "skelmage" ? "2H_Melee_Idle" : d.model == "ranger" ? "2H_Ranged_Aiming" : d.model == "barbarian" || d.model == "knight" || d.model == "paladin" ? "Idle_Combat" : "Idle";
-            name = d.model; Add(reader ? "warlock" : "b_" + name, d.tex, name == "skelmage" ? 0x5fffe8 : 0); Weapon(0, 0x8a8494); Play("idle", 0);
+            sk = Art.Skeleton("kay"); pose = new float[sk.bones * 10]; tmp = new float[sk.bones * 10]; world = new float[sk.bones * 12]; upper = sk.Mask("chest", .85f); hand = sk.Bone("handslotr"); left = sk.Bone("handslotl"); reader = d.model == "warlock"; if (reader) { leftArm = sk.Mask("upperarml"); hold = sk.Get("2H_Ranged_Aiming"); } idle = d.model == "mage" || d.model == "skelmage" ? "2H_Melee_Idle" : d.model == "ranger" ? "2H_Ranged_Aiming" : d.model == "barbarian" || d.model == "knight" || d.model == "paladin" || d.model == "engineer" || d.model == "bear" ? "Idle_Combat" : d.model == "druid" ? "2H_Melee_Idle" : d.model == "monk" ? "Unarmed_Idle" : "Idle"; player = d.model == "bard"; if (player) { arms = sk.Mask("upperarml"); var o = sk.Mask("upperarmr"); for (int i = 0; i < o.Length; i++) arms[i] = Mathf.Max(arms[i], o[i]); hold = sk.Get("2H_Ranged_Aiming"); }
+            name = d.model; Add(reader ? "warlock" : name == "bear" ? "bear" : "b_" + name, d.tex, name == "skelmage" ? 0x5fffe8 : name == "engineer" ? 0x6ae0ff : name == "bear" ? 0x9aff6a : 0); Weapon(0, 0x8a8494); Play("idle", 0);
         }
+        /// <summary>The Druid as a bear: the same bones, so every movement fits.</summary>
+        public static HeroRig Bear() => new HeroRig(new ClassDef { model = "bear", tex = "bear" });
+        bool Newer => name == "druid" || name == "monk" || name == "engineer" || name == "bard";
         readonly string name; string held = "";
         /// <summary>Common and Rare gear and the first two Epic sets use one weapon shape, the rest the other. The set gives the colour.</summary>
         public void Weapon(int kind, int color, bool look = false)
         {
-            string shape = kind < 4 || name == "ranger" ? "a" : "b", mesh = reader ? "warlockbook" : $"w_{name}_{shape}", tex = reader ? "mage" : name == "ranger" ? "rogue" : name == "skelmage" ? (shape == "a" ? "skeleton" : "mage") : shape == "b" && (name == "barbarian" || name == "rogue" || name == "mage") ? "skeleton" : name;
-            if (held != mesh) { if (parts.Count > 1) parts.RemoveAt(1); Add(mesh, tex, 0); held = mesh; } var c = Art.Hex(color); parts[1].mat.SetVector("_Dye", new Vector4(c.r, c.g, c.b, look ? .7f : kind < 1 ? 0 : kind < 2 ? .3f : .62f)); parts[1].mat.SetFloat("_DyeGlow", look ? .8f : kind < 2 ? 0 : kind != 6 && kind != 7 && kind < 14 ? .35f : .9f);
+            if (name == "bear") return; string shape = kind < 4 || name == "ranger" ? "a" : "b", mesh = reader ? "warlockbook" : $"w_{name}_{shape}", tex = Newer ? name : reader ? "mage" : name == "ranger" ? "rogue" : name == "skelmage" ? (shape == "a" ? "skeleton" : "mage") : shape == "b" && (name == "barbarian" || name == "rogue" || name == "mage") ? "skeleton" : name;
+            if (held != mesh) { if (parts.Count > 1) parts.RemoveAt(1); Add(mesh, tex, name == "druid" ? shape == "a" ? 0x8aff5a : 0xffd060 : name == "monk" ? 0xffc04a : name == "engineer" ? 0x6ae0ff : name == "bard" ? 0xfff4d0 : 0); held = mesh; } var c = Art.Hex(color); parts[1].mat.SetVector("_Dye", new Vector4(c.r, c.g, c.b, look ? .7f : kind < 1 ? 0 : kind < 2 ? .3f : .62f)); parts[1].mat.SetFloat("_DyeGlow", look ? .8f : kind < 2 ? 0 : kind != 6 && kind != 7 && kind < 14 ? .35f : .9f);
         }
         void Add(string mesh, string tex, int glow) { var d = Art.Data(mesh, sk); var t = new Texture2D(d.slots * 3, 1, TextureFormat.RGBAFloat, false, true) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp }; var m = Art.Mat("Crowd"); m.enableInstancing = true; m.SetTexture("_MainTex", Art.Tex(tex)); m.SetTexture("_BoneTex", t); m.SetVector("_BoneSize", new Vector4(d.slots * 3, 1)); m.SetColor("_Glow", Art.Ui(glow)); m.SetColor("_Rim", new Color(.72f, .56f, .4f)); parts.Add((d, Art.Build(d), m, t, new float[d.slots * 12])); }
         public void Play(string n, float fade = .14f) { if (clip == n) return; clip = n; prev = cur; pt = ct; prevLoop = loop; string real = n == "idle" ? idle : n == "run" ? "Running_A" : n == "dash" ? "Dodge_Forward" : n == "leap" ? "1H_Melee_Attack_Jump_Chop" : n == "die" ? "Death_A" : n == "cheer" ? "Cheer" : n == "spin" ? "2H_Melee_Attack_Spin" : n; cur = sk.Get(real); loop = n == "idle" || n == "run" || n == "cheer" || n == "spin"; ct = 0; mix = prev == null || fade <= 0 ? 1 : 0; fadeT = fade; }
@@ -136,7 +145,7 @@ namespace Spellgrave
         public void Tick(float dt, float rate)
         {
             ct += dt * rate; pt += dt; if (mix < 1) mix = Mathf.Min(1, mix + dt / fadeT); sk.Sample(cur, ct, loop, pose); if (mix < 1 && prev != null) { sk.Sample(prev, pt, prevLoop, tmp); sk.Blend(pose, tmp, 1 - mix * mix * (3 - 2 * mix)); }
-            if (cast != null) { castT += dt * castSp; float u = castT / cast.dur; if (u >= 1) cast = null; else { sk.Sample(cast, castT, false, tmp); sk.Blend(pose, tmp, Mathf.Clamp01(Mathf.Min(u / .12f, (1 - u) / .28f)), upper); } }
+            float busy = 0; if (cast != null) { castT += dt * castSp; float u = castT / cast.dur; if (u >= 1) cast = null; else { sk.Sample(cast, castT, false, tmp); busy = Mathf.Clamp01(Mathf.Min(u / .12f, (1 - u) / .28f)); sk.Blend(pose, tmp, busy, upper); } } if (player && clip != "die" && clip != "dash" && clip != "cheer") { sk.Sample(hold, .3f, false, tmp); sk.Blend(pose, tmp, 1 - busy * .75f, arms); }
             if (reader && clip != "die" && clip != "dash") { sk.Sample(hold, .3f, false, tmp); sk.Blend(pose, tmp, 1, leftArm); }
             sk.World(pose, world); for (int i = 0; i < parts.Count; i++) { var p = parts[i]; if (reader && i == 1 && clip != "die") Open(p.px); else p.d.Row(world, p.px, 0); p.t.SetPixelData(p.px, 0); p.t.Apply(false); }
         }
