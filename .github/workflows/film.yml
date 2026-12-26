@@ -16,8 +16,10 @@ jobs:
           - { name: s01, args: "tale -sec 8 -chapters 1,2,3" }
           - { name: s04, args: "tale -sec 8 -chapters 4,5,6,7" }
           - { name: s08, args: "tale -sec 8 -chapters 8" }
-          - { name: s11, args: "tale -sec 8 -chapters 11,12,13,14,15,16" }
-          - { name: s17, args: "tale -sec 8 -chapters 17,18,19,20,21" }
+          - { name: s11, args: "tale -sec 8 -chapters 21,22,23,24,25,26" }
+          - { name: s17, args: "tale -sec 8 -chapters 27,28,29,30,31" }
+          - { name: s09, args: "tale -sec 8 -chapters 9,10" }
+          - { name: s12, args: "tale -sec 8 -chapters 11,12" }
           - { name: faces, args: "faces" }
           - { name: entry, args: "entry" }
     steps:

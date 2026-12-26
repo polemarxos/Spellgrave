@@ -1,6 +1,6 @@
 Shader "Spellgrave/Ground"
 {
-    Properties { _X ("X", Float) = 0 }
+    Properties { _X ("X", Float) = 0 _Quay ("Quay", Float) = 47.6 }
     SubShader
     {
         Tags { "RenderType"="Opaque" }
@@ -8,7 +8,7 @@ Shader "Spellgrave/Ground"
         #pragma surface surf Lambert finalcolor:fin noforwardadd nolightmap nodynlightmap nodirlightmap nometa nofog
         #pragma target 3.5
         #include "SgCommon.cginc"
-        float4 _Shrines[3]; float _X, _SgTime;
+        float4 _Shrines[3]; float4 _Pools[5]; float _X, _SgTime, _Quay;
         struct Input { float3 worldPos; };
         float seg(float2 p, float2 b) { return length(p - b * saturate(dot(p, b) / dot(b, b))); }
         void surf(Input IN, inout SurfaceOutput o)
@@ -17,6 +17,19 @@ Shader "Spellgrave/Ground"
             float3 c = lerp(float3(.105, .135, .075), float3(.21, .205, .085), smoothstep(.3, .7, n)); c = lerp(c, float3(.27, .15, .07), smoothstep(.5, .72, sgF(w * .4 + 50)) * .7); c *= .72 + .5 * d + .16 * f;
             float p = length(w) - 4; for (int i = 0; i < 3; i++) { float2 s = _Shrines[i].xz; p = min(p, min(seg(w, s) - 1.5, length(w - s) - 5)); }
             float e = p + (d - .5) * 2.6 + (f - .5) * .5; float3 dirt = float3(.2, .155, .105) * (.7 + .55 * sgF(w * 2.3) + .2 * f), glow = 0;
+            if (_X > 3.5)
+            {   // the harbour: wet slabs, planks on the paths, and black water around it and in the basins
+                float sea = length(w) - _Quay; for (int k = 0; k < 5; k++) sea = max(sea, _Pools[k].z - length(w - _Pools[k].xy)); // above zero = water
+                float2 t = w * float2(.42, .55); t.x += floor(t.y) * .5 + .2 * sgH(floor(t.yy)); float2 q = abs(frac(t) - .5); float he = max(q.x + .0, q.y); float3 st = lerp(float3(.105, .125, .15), float3(.185, .205, .23), sgH(floor(t))) * (.72 + .4 * d + .2 * f); st *= 1 - .62 * smoothstep(.452, .49, he); float wet = smoothstep(.52, .68, sgF(w * .23 + 11)); st = lerp(st, st * float3(.45, .62, .72), wet); st += float3(.03, .06, .05) * smoothstep(.6, .75, sgF(w * .9 + 70)) * smoothstep(.44, .3, he);
+                float2 v = float2(w.x * 2.05, w.y * .32); v.y += sgH(floor(v.xx)) * 3; float2 b = abs(frac(v) - .5); float3 pl = lerp(float3(.13, .085, .055), float3(.215, .145, .095), sgH(floor(v))) * (.75 + .3 * f + .3 * sgN(float2(w.x * 30, w.y * 1.5))); pl *= 1 - .7 * smoothstep(.44, .49, b.x) - .4 * smoothstep(.485, .497, b.y);
+                c = lerp(pl, st, smoothstep(-.03, .05, p)); c *= 1 - .45 * smoothstep(.4, 0, p) * step(0, p); c *= 1 - .35 * smoothstep(-1.6, -.1, sea); float rim = smoothstep(-.55, -.45, sea) * step(sea, 0); c = lerp(c, float3(.24, .27, .3) * (.7 + .5 * f), rim * .8);
+                if (sea > 0)
+                {
+                    float T = _SgTime; float2 u = w * .34; float h1 = sgF(u + float2(T * .11, T * .07)), h2 = sgF(u * 1.9 + float2(-T * .13, T * .1) + 40), h = h1 * .6 + h2 * .4; float3 deep = float3(.006, .038, .052), mid = float3(.018, .1, .125); c = lerp(deep, mid, smoothstep(.36, .66, h)); c *= 1 - .75 * smoothstep(1.1, 0, sea); // the wall of the quay throws its shadow on it
+                    float crest = smoothstep(.024, .004, abs(h - .57)) * smoothstep(.4, .7, h2); glow = float3(.16, .33, .36) * crest * .5; float foam = smoothstep(.35, .0, abs(sea - .55 - .3 * sin(T * .9 + sgN(w * .5) * 6))) * smoothstep(.42, .6, sgN(w * 1.7 + T * .2)); c += float3(.2, .3, .32) * foam * .5; float3 lit = SgLights(IN.worldPos, float3(0, 1, 0)); glow += lit * (.05 + .5 * smoothstep(.5, .62, h)); o.Albedo = c; o.Emission = glow; return;
+                }
+                o.Albedo = c; o.Emission = (c + wet * .09) * SgLights(IN.worldPos, float3(0, 1, 0)); return;
+            }
             if (_X > 2.5)
             {   // the tower: six-sided stones, purple carpets with a golden edge and a star in every round place
                 const float2 s = float2(1, 1.7320508); float2 u = w * .42; float4 hc = floor(float4(u, u - float2(.5, 1)) / s.xyxy) + .5; float4 h = float4(u - hc.xy * s, u - (hc.zw + .5) * s); bool k0 = dot(h.xy, h.xy) < dot(h.zw, h.zw); float2 q = abs(k0 ? h.xy : h.zw), id = k0 ? hc.xy : hc.zw + 7.3; float he = max(dot(q, s * .5), q.x);

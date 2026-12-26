@@ -48,7 +48,7 @@ namespace Spellgrave
     }
     public class Foe { public float x, z, vx, vz, l, dmg, home; public bool orb; public int col = 0xffe0a0; }
     public class Meteor { public Seat o; public float big = 1, x, z, l, L, r, d, rx, fx, fz, stun; public Mk k; public string src; public Action<Meteor> land; }
-    public class Warn { public float x, z, r, l, L, dmg; public bool slam, lava, ball; public float sx, sz; public int col; public float P => Math.Max(0, Math.Min(1, 1 - l / L)); }
+    public class Warn { public float x, z, r, l, L, dmg; public bool slam, lava, ball, quiet; public float sx, sz; public int col; public float P => Math.Max(0, Math.Min(1, 1 - l / L)); }
     public class Wave { public float x, z, r = 1, sp = 10, dmg = 18; public int hit; public int col; }
     public class Gem { public ushort id; public int sent, by; public float x, y = .5f, z, vy = 3, a, pull; public int v, kind; public bool gone; }
     public class Zone { public ushort id; public Glide g; public int seen; public float show; public Seat o; public Zk k; public string src; public float x, z, r, l, L, d, tick, age, vx, vz, ox, oz, hunt, huntT, rot, bite = -9; public int lv, p; public bool follow, seal; public Enemy prey; public Zone mate; }
@@ -128,6 +128,7 @@ namespace Spellgrave
                 Fence("fence", "fence_broken", .3f, 4 * K, K, 0); Edge(new[] { "tree_single_A", "tree_single_B", "tree_single_A", "tree_dead_large", "tree_single_B" }, 230, 3.6f, 5.6f, 5); foreach (var p in props) if (p.name == "tree_dead_large") p.s = R(1.1f, 1.7f);
             }
             else if (load.map == 3) Tower();
+            else if (load.map == 4) Harbour();
             else
             {
                 Put("building_blacksmith_red", -3, 32, Pi, 6.4f, 4.6f); float[,] halls = { { 13, -9, .35f }, { -14, -12, -.4f }, { -12, 21, .15f }, { 27, -4, 1.3f }, { -30, -8, 1.8f }, { 15, 29, -.2f }, { -28, 26, .6f }, { -14, -32, .2f }, { 24, -25, .8f } };
@@ -149,6 +150,23 @@ namespace Spellgrave
             Scatter(9, 11, 3.2f, (x, z, i) => { float ry = R(Tau), c = Cos(ry), s = Sin(ry); bool lng = i % 3 != 2; Put(lng ? "table_long" : "table_medium", x, z, ry, .95f); if (lng) { cols.Add(new Col { x = x + c * .9f, z = z - s * .9f, r = 1.1f }); cols.Add(new Col { x = x - c * .9f, z = z + s * .9f, r = 1.1f }); } else cols.Add(new Col { x = x, z = z, r = 1.3f }); Put(i % 2 == 0 ? "books_A" : "book_open", x + c * .8f, z - s * .8f, ry + R(-.5f, .5f), .9f, 0, .95f); Put("candles_tall", x - c * .7f, z + s * .7f, R(Tau), .8f, 0, .95f); lamps.Add((x - c * .7f, z + s * .7f, 4)); foreach (float q in new[] { -1f, 1f }) Put("chair", x + s * q * 1.6f, z + c * q * 1.6f, ry + (q < 0 ? 0 : Pi) + R(-.4f, .4f), 1, .5f); });
             Scatter(6, 9, 2, (x, z, i) => Put("pillar_decorated", x, z, R(Tau), 1.15f, 1)); string[] bits = { "books_A", "books_B", "globe", "books_A", "lectern", "books_B", "armchair", "books_A", "candles_tall" }; Scatter(44, 7, 1.2f, (x, z, i) => { int b = i % 9; Put(bits[b], x, z, R(Tau), b == 6 ? 1.05f : b == 8 ? 1.3f : b == 2 || b == 4 ? 1.2f : 1.25f, b == 1 || b == 5 ? 0 : b == 6 ? 1 : b == 8 ? .3f : .6f); if (b == 8) lamps.Add((x, z, 3)); });
             Fence("bookwall_A", "bookwall_B", .5f, 5.25f, 1, 0); int n = 24; for (int i = 0; i < n; i++) { float a = i * Tau / n, r = Arena + 2.2f; Put("pillar_decorated", Cos(a) * r, Sin(a) * r, -a - Pi / 2, 1.6f); } n = 40; for (int i = 0; i < n; i++) { float a = i * Tau / n, r = Arena + 9; Put(i % 2 == 0 ? "bookwall_A" : "bookwall_B", Cos(a) * r, Sin(a) * r, -a - Pi / 2, 1.7f); }
+        }
+
+        /// <summary>The harbour: a stone quay with basins of black water, a lighthouse, and piers that lead out into the sea around it.</summary>
+        public static readonly (float x, float z, float r)[] Pools = { (-15, -16, 5.6f), (23, -13, 6.2f), (-13, 25, 5.4f), (-36, -11, 4.4f), (17, 36, 4.6f) };
+        /// <summary>What falls into a basin is washed to its edge.</summary>
+        void Ashore(Gem g) { if (load.map != 4) return; foreach (var p in Pools) { float dx = g.x - p.x, dz = g.z - p.z, d = Math.Max(Len(dx, dz), .1f); if (d < p.r + .7f) { g.x = p.x + dx / d * (p.r + .8f); g.z = p.z + dz / d * (p.r + .8f); } } }
+        void Harbour()
+        {
+            const float K = 1.2f; string[] boats = { "rowboat", "rowboat_grey" }; int b = 0; foreach (var p in Pools) { cols.Add(new Col { x = p.x, z = p.z, r = p.r }); int n = p.r > 5 ? 2 : 1; float a0 = R(Tau); for (int i = 0; i < n; i++) { float a = a0 + i * Pi, q = n > 1 ? 2.5f : .4f; Put(boats[b++ % 2], p.x + Cos(a) * q, p.z + Sin(a) * q, a + R(-.5f, .5f), 2.1f, 0, -.35f); } n = (int)(p.r * 1.3f); for (int i = 0; i < n; i++) { float a = a0 + (i + .5f) / n * Tau; Put("bollard", p.x + Cos(a) * (p.r + .1f), p.z + Sin(a) * (p.r + .1f), R(Tau), 1.1f); } }
+            Put("lighthouse_lantern", 0, 38, Pi, 1.9f, 4); lamps.Add((0, 33, 9)); void Lamp(float x, float z, float ry) { Put("harbour_lantern", x, z, ry, 1.35f, .35f); lamps.Add((x + Cos(ry) * .75f, z - Sin(ry) * .75f, 5.2f)); }
+            foreach (var q in plazas) { for (int i = 0; i < 4; i++) { float a = i / 4f * Tau + .78f; Lamp(q.x + Cos(a) * 5.6f, q.z + Sin(a) * 5.6f, Pi - a); } float l = Len(q.x, q.z); for (int i = 0; i < 2; i++) { float k = i == 0 ? .38f : .7f, g = i == 0 ? -3.1f : 3.1f; Lamp(q.x * k - q.z / l * g, q.z * k + q.x / l * g, R(Tau)); } }
+            Scatter(5, 11, 3, (x, z, i) => { Put("fish_stall", x, z, R(Tau), 2.9f, 2.3f); Put("fish_bucket", x + 2.7f, z + .6f, R(Tau), .85f, .6f); lamps.Add((x, z, 3)); });
+            Scatter(5, 10, 2.4f, (x, z, i) => Put("big_anchor", x, z, R(Tau), .85f, 1.3f)); string[] bits = { "crates_stacked", "barrel_large", "net_pile", "box_stacked", "fish_bucket", "keg_decorated", "net_pile", "bollard" };
+            Scatter(48, 7, 1.3f, (x, z, i) => { int k = i % 8; Put(bits[k], x, z, R(Tau), k == 2 || k == 6 ? 1.15f : k == 7 ? 1.2f : .9f, k == 2 || k == 6 ? .65f : k == 7 ? .4f : 1); if (k == 0 && i % 16 == 0) lamps.Add((x, z, 2.5f)); });
+            // out at sea
+            Fence("rope_fence", "bollard", .16f, 4.05f * K, K, 0); for (int i = 0; i < 9; i++) { float a = i * Tau / 9 + .35f, c = Cos(a), s = Sin(a); int n = 2 + i % 3; for (int k = 0; k < n; k++) { float r = Arena + 5 + k * 7.1f; Put(k == n - 1 && i % 2 == 0 ? "pier_B" : "pier_A", c * r, s * r, Pi / 2 - a, 1.18f); } float e = Arena + 5 + (n - 1) * 7.1f; Put("harbour_lantern", c * e - s * 2.2f, s * e + c * 2.2f, a, 1.35f); lamps.Add((c * (Arena + 6), s * (Arena + 6), 6)); for (int k = 0; k < 2; k++) { float r = Arena + R(6, 6 + n * 5), o = (k * 2 - 1) * R(4.6f, 6); Put(boats[(i + k) % 2], c * r - s * o, s * r + c * o, R(Tau), R(2.1f, 2.6f), 0, -.4f); } }
+            Put("shipwreck", -58, 33, .7f, 2.1f, 0, -3.2f); Put("shipwreck", 63, -26, -2.2f, 2.3f, 0, -4); Put("shipwreck", -48, -52, 2.6f, 1.9f, 0, -3); Put("lighthouse_lantern", 58, 48, -2.3f, 2.4f, 0, -1); Put("lighthouse_lantern", -76, -24, 1.4f, 2.2f, 0, -1);
         }
 
         // ---------- numbers ----------
@@ -243,7 +261,7 @@ namespace Spellgrave
                 else if (e.st == St.Atk)
                 {
                     if (e.tm < T.wind * .8f || T.range > 0) e.rot += Clamp(Turn(e.rot, aim), -6 * dt, 6 * dt);
-                    if (!e.hit && e.tm > T.wind) { e.hit = true; if (T.range > 0) { bool orb = e.ty == Ty.Caster; float a = aim, v = orb ? 5.2f : 11; if (T.lob) { float lt = .95f; warns.Add(new Warn { x = tx + H.vx * .35f, z = tz + H.vz * .35f, r = 1.9f, l = lt, L = lt, dmg = e.dmg, ball = true, sx = e.x, sz = e.z, col = 0xb8e4ff }); } else for (int sh = 0; sh < T.spread; sh++) foes.Add(new Foe { x = e.x + Sin(a = aim + (sh - (T.spread - 1) / 2f) * .3f), z = e.z + Cos(a), vx = Sin(a) * v, vz = Cos(a) * v, l = orb ? 4 : 1.4f, dmg = e.dmg, orb = orb || T.spread > 1, home = orb ? .9f : 0, col = T.spread > 1 ? 0xff7a2a : orb ? 0xc86aff : 0xffb0a0 }); e.cd = orb || T.lob || T.spread > 1 ? 3.2f : 2.6f; fx.Snd(orb ? "whoosh_light" : "swing", .15f); } else if (T.boom) { Explode2(e); } else if (d < T.reach + .55f) { if (ta != null) { ta.hp -= e.dmg; ta.fl = 1; } else HeroHit(e.dmg, e); } if (T.big) { fx.Smoke(e.x + Sin(e.rot) * 2, e.z + Cos(e.rot) * 2, 5, .8f); fx.Shake(.12f); } }
+                    if (!e.hit && e.tm > T.wind) { e.hit = true; if (T.range > 0) { bool orb = e.ty == Ty.Caster || e.ty == Ty.Fog; float a = aim, v = orb ? 5.2f : 11; if (T.lob) { float lt = .95f; warns.Add(new Warn { x = tx + H.vx * .35f, z = tz + H.vz * .35f, r = 1.9f, l = lt, L = lt, dmg = e.dmg, ball = true, sx = e.x, sz = e.z, col = 0xb8e4ff }); } else for (int sh = 0; sh < T.spread; sh++) foes.Add(new Foe { x = e.x + Sin(a = aim + (sh - (T.spread - 1) / 2f) * .3f), z = e.z + Cos(a), vx = Sin(a) * v, vz = Cos(a) * v, l = orb ? 4 : 1.4f, dmg = e.dmg, orb = orb || T.spread > 1, home = orb ? .9f : 0, col = T.spread > 1 ? 0xff7a2a : e.ty == Ty.Fog ? 0xa8ecff : orb ? 0xc86aff : 0xffb0a0 }); e.cd = orb || T.lob || T.spread > 1 ? 3.2f : 2.6f; fx.Snd(orb ? "whoosh_light" : "swing", .15f); } else if (T.boom) { Explode2(e); } else if (d < T.reach + .55f) { if (ta != null) { ta.hp -= e.dmg; ta.fl = 1; } else HeroHit(e.dmg, e); } if (T.big) { fx.Smoke(e.x + Sin(e.rot) * 2, e.z + Cos(e.rot) * 2, 5, .8f); fx.Shake(.12f); } }
                     if (e.tm > Math.Min(T.dur[(int)Cl.Atk], 1.25f)) { e.st = St.Move; e.Play(Cl.Walk, .2f); }
                 }
                 moved: if (e.st == St.Boss) { wx = e.wx * slow; wz = e.wz * slow; }
@@ -290,7 +308,7 @@ namespace Spellgrave
             else { float k = 1 - Exp(-dt * (m > 0 ? 16 : 20)); H.vx += (x * sp - H.vx) * k; H.vz += (z * sp - H.vz) * k; if (m > .1f) { H.dx = x / m; H.dz = z / m; } }
             H.x += H.vx * dt; H.z += H.vz * dt; Block(ref H.x, ref H.z, .5f); float v = Len(H.vx, H.vz); if (v > .6f) H.rot += Turn(H.rot, Atan(H.vx, H.vz)) * (1 - Exp(-dt * 15));
             if (H.dead > 0) { H.dead += dt; if (H.dead > 2.6f && AllDown && !mirror) over = true; } if (won > 0 && !mirror && me == seats[0]) { won += dt; if (won > 3.8f) over = true; }
-            if (v > 4 && R() < dt * 9) fx.Part(H.x, .1f, H.z, R(-.5f, .5f), .6f, R(-.5f, .5f), .5f, .7f, load.map == 1 ? 0xd8e8f8 : load.map == 3 ? 0x6a6488 : 0x6a5444, 1, 1, 0, .3f, true);
+            if (v > 4 && R() < dt * 9) fx.Part(H.x, .1f, H.z, R(-.5f, .5f), .6f, R(-.5f, .5f), .5f, .7f, load.map == 1 ? 0xd8e8f8 : load.map == 3 ? 0x6a6488 : load.map == 4 ? 0x7a94a8 : 0x6a5444, 1, 1, 0, .3f, true);
         }
         void Block(ref float x, ref float z, float r) { foreach (var c in cols) { float dx = x - c.x, dz = z - c.z, rr = c.r + r; if (dx > rr || dx < -rr || dz > rr || dz < -rr) continue; float m = Math.Max(Len(dx, dz), .01f); if (m < rr) { x = c.x + dx / m * rr; z = c.z + dz / m * rr; } } float a = Len(x, z); if (a > Arena - .5f) { x *= (Arena - .5f) / a; z *= (Arena - .5f) / a; } }
         public void Dash()
@@ -319,7 +337,7 @@ namespace Spellgrave
         {
             magT -= dt; Seat mag = null; foreach (var g in gems)
             {
-                me = NearSeat(g.x, g.z); float mr = Pull + S.magnet; g.a += dt * 3; g.vy -= 14 * dt; g.y += g.vy * dt; if (g.y < .45f) { g.y = .45f; g.vy = 0; } float dx = H.x - g.x, dz = H.z - g.z, d = Len(dx, dz); if (g.kind == 3) { if (d < 1.6f) { g.gone = true; Each(OpenChest); } continue; } if (!(d < mr || g.pull > 0 || won > 0)) continue;
+                if (g.pull <= 0) Ashore(g); me = NearSeat(g.x, g.z); float mr = Pull + S.magnet; g.a += dt * 3; g.vy -= 14 * dt; g.y += g.vy * dt; if (g.y < .45f) { g.y = .45f; g.vy = 0; } float dx = H.x - g.x, dz = H.z - g.z, d = Len(dx, dz); if (g.kind == 3) { if (d < 1.6f) { g.gone = true; Each(OpenChest); } continue; } if (!(d < mr || g.pull > 0 || won > 0)) continue;
                 g.by = me.id; g.pull = (g.pull > 0 ? g.pull : 5) + dt * 34; float s = Math.Min(g.pull * dt, d); if (d > 0) { g.x += dx / d * s; g.z += dz / d * s; } if (d >= .8f) continue; g.gone = true;
                 if (g.kind == 1) { Heal(g.v); fx.Burst(H.x, 1.5f, H.z, 14, 0x8affa0, 0xd0ffd8, 4, .5f, .3f, 1.5f); fx.Snd("heal", .6f); } else if (g.kind == 4) mag = me; else if (g.kind == 2) { Each(() => Souls(g.v)); fx.Snd("gem", .3f); fx.Burst(H.x, 1.5f, H.z, 5, 0xf0e8ff, 0xb8a0ff, 3, .4f, .3f, 1.5f); } else { Gain(g.v); fx.Snd("gem", .22f); }
             }

@@ -15,6 +15,10 @@ HEARTH = [[(15,2),(12,2)], [(14,2),(10,2)], [(12,3),(14,1)], [(7,4)], [(8,2),(12
 IRON = [[(0,3),(1,1)], [(0,2),(-2,2)], [(3,3),(1,1)], [(0,4)], [(7,3),(8,1)], [(7,2),(5,2)], [(3,1),(5,1),(3,1),(1,1)], [(0,4)]]; IRON_C = [(0,'m'),(10,'m'),(8,'M'),(0,'m'),(0,'m'),(5,'m'),(1,'M'),(0,'m')]
 BOOKS = [[(12,2),(11,2)], [(10,2),(9,2)], [(8,1),(7,1),(8,1),(12,1)], [(11,4)], [(7,2),(6,2)], [(5,2),(8,2)], [(7,1),(5,1),(3,1),(2,1)], [(2,2),(-1,2)]]; BOOKS_C = [(0,'m'),(0,'m'),(8,'M'),(7,'M'),(0,'m'),(5,'m'),(2,'d'),(7,'M')]
 
+FERRY = [[(0,2),(7,1)], [(8,2),(7,1)], [(5,2),(3,1)], [(2,3)], [(3,2),(5,1)], [(7,2),(3,1)], [(2,1),(3,1),(-1,1)], [(0,3)], [(12,2),(10,1)], [(8,2),(7,1)], [(5,1),(7,1),(8,1)], [(10,3)], [(8,2),(5,1)], [(7,2),(3,1)], [(2,1),(5,1),(2,1)], [(0,3)]]   # rowing: the oar goes in on the long note
+FERRY_C = [(0,'m'),(8,'M'),(5,'m'),(7,'M'),(8,'M'),(3,'M'),(7,'M'),(0,'m'),(0,'m'),(8,'M'),(5,'m'),(3,'M'),(5,'m'),(0,'m'),(7,'M'),(0,'m')]
+LULL = [[(7,1),(12,1),(14,1)], [(15,3)], [(14,1),(12,1),(10,1)], [(12,3)], [(8,1),(12,1),(15,1)], [(14,2),(10,1)], [(12,1),(10,1),(8,1)], [(7,3)]]; LULL_C = [(3,'M'),(8,'M'),(10,'M'),(5,'m'),(8,'M'),(3,'M'),(5,'m'),(7,'M')]   # the girl's song
+
 class Piece(Score):
     def __init__(s, key, bpm, beats, bars): super().__init__(bpm, beats, bars); s.key = key
     def sing(s, who, bar, tune, octave=0, vel=.8, legato=.98, add=0):
@@ -109,6 +113,18 @@ def tower():
     p.run('harp', 36, c, 59, clock, .5, .5); p.sing('cl', 36, BOOKS, 0, .6); p.sing('fl', 36, BOOKS, 1, .45); p.pad('vla', 36, c, 54, .3, 2); p.bass('vcpizz', 36, c, 36, .6, [(0, 0, 1), (2, 7, 1)]); tick(36, 8)
     return p, 3, 3400, .085
 
+def harbour():
+    p = Piece(57, 126, 3, 80); wave = [0, 2, 4, 3, 2, 1]; v = [(0, 'm'), (0, 'm'), (8, 'M'), (7, 'M')]
+    def sea(b, ch, k=1): p.run('harp', b, ch, 50, wave, .5, .46 * k); p.bass('cb', b, ch, 28, .5 * k); p.hit('shaker', b, len(ch), [(0, .7), (1, .35), (2, .5)], .32 * k)
+    def horn(b): p.put(get('tuba'), b, 0, p.key - 24, 5, .5); p.put(get('horn'), b, 0, p.key - 12, 5, .32)
+    sea(0, v * 2, .9); p.pad('vtrem', 2, (v * 2)[2:], 74, .2, 2); horn(0); horn(4); p.hit('tri', 2, 1, [1], .35); p.hit('tri', 6, 1, [1], .35)
+    c = FERRY_C; sea(8, c); p.pad('vla', 8, c, 54, .28, 2); p.sing('cl', 8, FERRY, 0, .8, 1); p.hit('wood', 8, 16, [0], .22, 2)
+    sea(24, c); p.pad('vc', 24, c, 45, .36, 2); p.pad('vla', 24, c, 57, .3, 2); p.sing('solo', 24, FERRY, 1, .75, 1.02); p.sing('bn', 24, FERRY, -1, .5); p.hit('tapd', 24, 16, [(0, .8), (1.5, .35), (2, .5)], .42); p.bass('vcpizz', 24, c, 36, .5, [(0, 0, 1), (2, 7, 1)])
+    l = LULL_C; p.run('glock', 40, l, 81, [0, None, 1, None, 2, None], .5, .3); p.run('harp', 40, l, 57, wave, .5, .42); p.pad('vtrem', 40, l, 72, .22, 2); p.bass('cb', 40, l, 28, .4); p.sing('fl', 40, LULL, 1, .8); p.sing('fl', 48, LULL, 1, .7); p.sing('ob', 48, LULL, 0, .55); p.run('harp', 48, l, 57, wave, .5, .46); p.pad('vla', 48, l, 57, .34, 2); p.bass('vc', 48, l, 40, .45); p.hit('tree', 47, 1, [1], .4)
+    sea(56, c, 1.1); p.sing('vln', 56, FERRY, 1, .75); p.sing('horn', 56, FERRY, 0, .5); p.pad('vla', 56, c, 54, .42, 2); p.bass('vc', 56, c, 40, .6, [(0, 0, 1.9), (2, 7, .95)]); p.hit('tapd', 56, 16, [0, (1.5, .45), (2, .6)], .5); p.hit('bd', 56, 16, [0], .45, 2); p.drum(56, c, [(0, .8)], .4); p.hit('swell', 55, 1, [0], .4)
+    sea(72, v * 2, .85); p.sing('cl', 72, [[(7, 2), (3, 1)], [(2, 1), (3, 1), (0, 1)], [(-4, 2), (0, 1)], [(-1, 3)]] * 2, 0, .5); horn(74); p.pad('vtrem', 72, v * 2, 74, .2, 2)
+    return p, 3.2, 3600, .085
+
 def battle(key, bpm, tune, chords, bridge, bridge_c, colour, beats=4, grand=False):
     """All fights share the drums and the running strings. Each boss brings the melody of his map and his own colour."""
     n = len(tune); vamp = [(0, 'm'), (0, 'm'), (8, 'M'), (7, 'M')]; lead = 4 if beats == 4 else 8; V = vamp * (lead // 4); p = Piece(key, bpm, beats, lead + 2 * n + len(bridge) + n); e = beats * 2
@@ -118,6 +134,7 @@ def battle(key, bpm, tune, chords, bridge, bridge_c, colour, beats=4, grand=Fals
         if colour == 'bones': p.run('xylo', b, c, 79, [0, 1, 2, 3, 2, 1], .5, .42 * v)
         if colour == 'ice': p.run('glock', b, c, 88, [0, 2, 1, 2] * 2, .5, .3 * v); p.pad('vtremf', b, c, 76, .28 * v, 2); p.hit('shaker', b, len(c), [0, 1, 2, 3], .4)
         if colour == 'iron': p.hit('anvil', b, len(c), [1, (2.5, .6), 3], .65 * v); p.hit('brake', b, len(c), [(1.5, .7), (3.5, .6)], .5)
+        if colour == 'tide': p.run('harp', b, c, 62, [0, 1, 2, 3, 4, 3], .5, .5 * v); p.run('pnof', b, c, 45, [0, None, 1, None, 2, None], .5, .4 * v); p.hit('gong', b, len(c), [0], .3 * v, 8)
         if colour == 'paper': p.run('pnof', b, c, 59, [4, 2, 3, 1, 2, 0, 1, 2], .5, .42 * v); p.run('harp', b, c, 71, [0, 1, 2, 3, 4, 3, 2, 1], .5, .4 * v)
     drive(0, V, .85); own(lead // 2, V[lead // 2:], .8); p.pad('vctrem', 0, V, 43, .3, 2); p.hit('swell', lead - 1, 1, [max(0, beats - 3)], .5)
     a = lead; drive(a, chords); p.hit('cymf', a, 1, [0], .6); p.sing('hornf', a, tune, -1 if key > 58 else 0, .8); p.sing('tbn', a, tune, -1, .6); p.bass('tuba', a, chords, 34, .6); own(a, chords, .7)
@@ -126,8 +143,8 @@ def battle(key, bpm, tune, chords, bridge, bridge_c, colour, beats=4, grand=Fals
     a += q; drive(a, chords, 1.1); own(a, chords); p.sing('vlnf', a, tune, 1, .8); p.sing('tpt', a, tune, 1 if grand else 0, .5); p.sing('hornf', a, tune, 0 if grand else -1, .75); p.sing('tbnf', a, tune, -1, .75); p.bass('tuba', a, chords, 34, .7); p.pad('vtremf', a, chords, 74, .26, 2); p.hit('cymf', a, n, [0], .6, 4 if beats == 4 else 8); p.hit('bdf', a, n, back[:2], .6); p.hit('snaref', a, n, [(1, 1), (beats - 1, 1)], .35)
     if grand: p.sing('glock', a, tune, 2, .3); p.run('harp', a, chords, 59, [0, 1, 2, 3, 4, 3, 2, 1], .5, .4)
     return p, 2.2, 3800, .175
-boss0 = lambda: battle(62, 186, DANCE, DANCE_C, MOON, MOON_C, 'bones', 3); boss1 = lambda: battle(64, 144, SNOW, SNOW_C, HEARTH, HEARTH_C, 'ice'); boss2 = lambda: battle(60, 138, IRON, IRON_C, MAGE, MAGE_C, 'iron'); boss3 = lambda: battle(59, 150, BOOKS, BOOKS_C, MAGE, MAGE_C, 'paper'); last = lambda: battle(62, 132, MAGE, MAGE_C, LIGHT, LIGHT_C, 'ice', grand=True)
-ALL = dict(ambient=ambient, map0=graveyard, map1=village, map2=forge, map3=tower, boss0=boss0, boss1=boss1, boss2=boss2, boss3=boss3, last=last)
+boss0 = lambda: battle(62, 186, DANCE, DANCE_C, MOON, MOON_C, 'bones', 3); boss1 = lambda: battle(64, 144, SNOW, SNOW_C, HEARTH, HEARTH_C, 'ice'); boss2 = lambda: battle(60, 138, IRON, IRON_C, MAGE, MAGE_C, 'iron'); boss3 = lambda: battle(59, 150, BOOKS, BOOKS_C, MAGE, MAGE_C, 'paper'); boss4 = lambda: battle(57, 178, FERRY, FERRY_C, LULL, LULL_C, 'tide', 3); last = lambda: battle(62, 132, MAGE, MAGE_C, LIGHT, LIGHT_C, 'ice', grand=True)
+ALL = dict(ambient=ambient, map0=graveyard, map1=village, map2=forge, map3=tower, map4=harbour, boss0=boss0, boss1=boss1, boss2=boss2, boss3=boss3, boss4=boss4, last=last)
 def one(n, out):
     p, sec, dark, loud = ALL[n](); y = p.render(sec, dark, loud); w = os.path.join('/tmp', 'm_' + n + '.wav'); wavfile.write(w, SR, (np.clip(y.T, -1, 1) * 32000).astype(np.int16)); f = os.path.join(out, 'music_%s_1.ogg' % n); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-c:a', 'libvorbis', '-q:a', '2', f], check=True)
     return '%s %.0f s, %d notes, loudest %.2f, %d KB' % (n, y.shape[1] / SR, p.count, np.abs(y).max(), os.path.getsize(f) // 1024)
