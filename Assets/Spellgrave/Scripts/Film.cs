@@ -75,12 +75,12 @@ namespace Spellgrave
             if (cut) Stage(0, p => p.x * p.x + p.z * p.z < 90 || p.z < 2 && p.z > -26 && Mathf.Abs(p.x) < 13); Air(0x34265a, 0x1a1440, 0xc8b0ff, .8f, 0x6a68b8, 0x504a88, 0x3a2a40); lampAt = new Vector3(0, 0, 2.2f);
             for (int i = 0; i < 3; i++) { float x = (i - 1) * 2.1f; W.Prop("gravestone", new Vector3(x, 0, 3 + (i == 1 ? .5f : 0)), Pi + (i - 1) * -.12f, 1.75f); W.Prop("candle_triple", new Vector3(x + .75f, 0, 2.2f), i, 1.5f, true); fx.Mark(3, x + .7f, 2.2f, 2.4f, Art.Hex(0xff9a3c), .5f); }
             P("mage").Act(s, new Vector3(0, 0, -.1f), 0, 1.12f, (0, "2H_Melee_Idle", true)); Leaves(5); Dust(5, new Vector3(0, .2f, 2), 5, 2, 0xffc070); fx.Mark(6, 0, -.1f, .9f, Color.black, .5f);
-            Cam(new Vector3(3.4f, 2.3f, -8.2f), new Vector3(1.5f, 1.7f, -5.2f), new Vector3(0, .5f, 1), new Vector3(0, .55f, 1.6f), 0, 8, 38); Night(new Vector3(-.32f, .42f, 1), 9, 0xe8ecff);
+            Cam(new Vector3(4.6f, 2.2f, -10.4f), new Vector3(2.9f, 2, -8.2f), new Vector3(.4f, .7f, 1), new Vector3(.5f, .7f, 1.4f), 0, 8, 38); Night(new Vector3(-.36f, .235f, 1), 8, 0xe8ecff);
         }
         void Casting(bool cut, float s)
         {
             if (cut) Stage(3, p => p.x * p.x + p.z * p.z < 40 || p.z < 0 && p.z > -22 && Mathf.Abs(p.x) < 6); Air(0x1c1a4c, 0x100e2e, 0xa8b0ff, .8f, 0x6a68c8, 0x504a98, 0x46305a); float k = S(.8f, 4, s); lampAt = new Vector3(0, 0, -.4f);
-            P("mage").Act(s, Vector3.zero, Pi, 1.12f, (0, "2H_Melee_Idle", true), (.9f, "Spellcast_Raise", false), (2, "Spellcasting", true)); fx.Mark(4, 0, 0, 3.4f, Art.Hex(0xb06aff, 1.5f), k, .001f); fx.Mark(3, 0, 0, 6, Art.Hex(0x8a4aff), .8f * k); if (k > 0) { Lamp(.3f, -.6f, 0xa870ff, 1.3f * k); Script(new Vector3(0, .9f, 0), 2.3f, t * .5f, 0xc890ff, 2.6f, k); Script(new Vector3(0, 2.3f, 0), 3, -t * .38f, 0xffd890, 2.4f, S(2.5f, 6, s), 9); Script(new Vector3(0, 3.7f, 0), 2.1f, t * .6f, 0xc890ff, 2.6f, S(4.5f, 8, s), -7); }
+            P("mage").Act(s, Vector3.zero, Pi, 1.12f, (0, "2H_Melee_Idle", true), (.9f, "Spellcast_Raise", false), (2, "Spellcasting", true)); fx.Mark(4, 0, 0, 3.4f, Art.Hex(0xb06aff, 1.5f), k, .001f); fx.Mark(3, 0, 0, 6, Art.Hex(0x8a4aff), .8f * k); if (k > 0) { Lamp(.6f, -1.6f, 0xa870ff, .55f * k); Script(new Vector3(0, .9f, 0), 2.3f, t * .5f, 0xc890ff, 2.6f, k); Script(new Vector3(0, 2.3f, 0), 3, -t * .38f, 0xffd890, 2.4f, S(2.5f, 6, s), 9); Script(new Vector3(0, 3.7f, 0), 2.1f, t * .6f, 0xc890ff, 2.6f, S(4.5f, 8, s), -7); }
             Dust(40 * k, new Vector3(0, .1f, 0), 3.2f, .6f, 0xb07aff, 2.6f, .2f); Sheets(5, new Vector3(0, 2, 2), 8, 5); if (Hit(9) || Hit(11.2f) || Hit(14) || Hit(17)) fx.Ring(0, 0, .5f, 12, 1.6f, 0xb06aff, 2, false);
             Cam(new Vector3(3.6f, 1.2f, -6.4f), new Vector3(-3, 5.2f, -9.6f), new Vector3(0, .8f, 0), new Vector3(0, .9f, 0), 0, 11, 40);
         }
@@ -89,41 +89,41 @@ namespace Spellgrave
         {
             if (cut) Stage(3, p => p.x * p.x + p.z * p.z < 40 || p.z < 0 && p.z > -22 && Mathf.Abs(p.x) < 6); Air(0x1c1a4c, 0x100e2e, 0xa8b0ff, .7f, 0x6a68c8, 0x504a98, 0x46305a); lampAt = new Vector3(0, 0, -.4f); float bad = S(1.9f, 4.5f, s);
             P("mage").Act(s, Vector3.zero, Pi, 1.12f, (0, "Spellcasting", true), (1.7f, "Death_A", false)); if (Hit(1.7f)) { fx.Ring(0, 0, .5f, 9, .9f, 0xffffff, 2, false); fx.Burst(0, 1.6f, 0, 40, 0xc890ff, 0xffffff, 6, 1, .3f, 1.6f, 0, 0, false); }
-            int c = bad < .5f ? 0xc890ff : 0x7dffb0; fx.Mark(4, 0, 0, 3.4f + bad, Art.Hex(c, 1.5f), 1, .001f); fx.Mark(3, 0, 0, 6 + 3 * bad, Art.Hex(bad < .5f ? 0x8a4aff : 0x2aa070), .8f); Lamp(.3f, -.6f, c, 1.1f); float w = t * (.5f + bad * 1.2f); Script(new Vector3(0, .9f, 0), 2.3f + bad * .8f, w, c, 2.6f); Script(new Vector3(0, 2.3f, 0), 3 + bad * 1.4f, -w * .8f, bad < .5f ? 0xffd890 : 0xa8ffd0, 2.4f, 1, 9); Script(new Vector3(0, 3.7f, 0), 2.1f + bad * 2, w * 1.1f, c, 2.6f, 1, -7); Dust(40, new Vector3(0, .1f, 0), 3.6f, .6f, c, 2.6f, .2f); Sheets(8, new Vector3(0, 2, 2), 8, 5);
+            int c = bad < .5f ? 0xc890ff : 0x7dffb0; fx.Mark(4, 0, 0, 3.4f + bad, Art.Hex(c, 1.5f), 1, .001f); fx.Mark(3, 0, 0, 6 + 3 * bad, Art.Hex(bad < .5f ? 0x8a4aff : 0x2aa070), .8f); Lamp(.6f, -1.6f, c, .5f); float w = t * (.5f + bad * 1.2f); Script(new Vector3(0, .9f, 0), 2.3f + bad * .8f, w, c, 2.6f); Script(new Vector3(0, 2.3f, 0), 3 + bad * 1.4f, -w * .8f, bad < .5f ? 0xffd890 : 0xa8ffd0, 2.4f, 1, 9); Script(new Vector3(0, 3.7f, 0), 2.1f + bad * 2, w * 1.1f, c, 2.6f, 1, -7); Dust(40, new Vector3(0, .1f, 0), 3.6f, .6f, c, 2.6f, .2f); Sheets(8, new Vector3(0, 2, 2), 8, 5);
             Cam(new Vector3(-3, 3.4f, -8.4f), new Vector3(1.4f, 1.5f, -6), new Vector3(0, .7f, 0), new Vector3(0, .2f, 0), 0, 6.5f, 40);
         }
         void Rising(bool cut, float s)
         {
-            if (cut) Stage(0, p => p.x * p.x + p.z * p.z < 100 || p.z < 4 && p.z > -28 && Mathf.Abs(p.x) < 14); Air(0x2c2450, 0x161238, 0x9ab0ff, .8f, 0x6070b8, 0x4c4a88, 0x322a48); lampAt = new Vector3(0, 0, -20);
+            if (cut) Stage(0, p => p.x * p.x + p.z * p.z < 100 || p.z < 4 && p.z > -28 && Mathf.Abs(p.x) < 14); Air(0x2c2856, 0x161440, 0xa8bcff, 1.05f, 0x7484cc, 0x5a5898, 0x3a3050); lampAt = new Vector3(0, 0, -20);
             for (int i = 0; i < 15; i++)
             {
                 float x = (i % 5 - 2) * 3.3f + (i / 5 % 2) * 1.5f, z = i / 5 * 3.6f + .4f, at = .5f + Mathf.Repeat(i * .618f, 1) * 4.2f, q = s - at; W.Prop(i % 3 == 0 ? "grave_A" : i % 3 == 1 ? "gravestone" : "grave_B", new Vector3(x, 0, z + 1.4f), Pi + (i % 4 - 1.5f) * .08f, 1.35f); if (q < 0) { fx.Mark(3, x, z, 1.4f, Art.Hex(0x4affa0), .5f * S(-1, 0, q)); continue; }
                 float up = EnemyDef.Of(Ty.Minion).dur[(int)Cl.Rise]; fx.Mark(3, x, z, 2.2f, Art.Hex(0x4affa0), Mathf.Max(0, 1 - q * .3f)); float go = Mathf.Max(0, q - up - .5f) * 1.7f; var p = new Vector3(x * (1 + go * .02f), 0, z - go); if (p.z < -14) continue; var ty = i == 7 ? Ty.Warrior : i % 4 == 1 ? Ty.Rogue : Ty.Minion; float sc = i == 7 ? 1.6f : 1.02f; bool walk = q > up + .5f; W.Extra(ty, p, Pi + Mathf.Sin(i * 3f) * .12f, sc, q < up ? "Spawn_Ground_Skeletons" : walk ? "Running_" + (ty == Ty.Rogue ? "C" : "A") : "Idle_Combat", q < up ? q : walk ? (q - up) * .55f + i : q); if (q < up * .7f && R(0, 1) < .3f) fx.Smoke(x, z, 1, .6f, 0x5a4034, .4f);
             }
             for (int i = 0; i < 3; i++) W.Extra(Ty.Wraith, new Vector3(Mathf.Sin(s * .5f + i * 2.1f) * 6, 3 + i * .7f + Mathf.Sin(s + i) * .3f, 7 + i * 1.5f + Mathf.Cos(s * .5f + i * 2.1f) * 3), s * .5f + i * 2.1f + Pi / 2, .9f, "Fast_Flying", s + i); Dust(22, new Vector3(0, .1f, 3), 9, .5f, 0x5affa8, 1.4f, .16f); Leaves(3);
-            Cam(new Vector3(-3.4f, 1.5f, -8.6f), new Vector3(2.4f, 2.3f, -10.4f), new Vector3(0, .5f, 3), new Vector3(0, .4f, 3), 0, 10, 40); Night(new Vector3(.38f, .4f, 1), 11, 0xd8ffe8);
+            Cam(new Vector3(-3.4f, 1.5f, -8.6f), new Vector3(2.4f, 2.3f, -10.4f), new Vector3(0, .5f, 3), new Vector3(0, .4f, 3), 0, 10, 40); Night(new Vector3(.4f, .25f, 1), 9, 0xd8ffe8);
         }
         // ---------- 3: three seals, and the pupil who ran away with the first page ----------
         void Sealing(bool cut, bool fourth)
         {
             if (cut) Stage(0, p => p.x * p.x + p.z * p.z < 110 || p.z < 4 && p.z > -28 && Mathf.Abs(p.x) < 14); Air(0x2e2252, 0x17113a, 0xa8b0ff, .75f, 0x6468b8, 0x504888, 0x362a48); float s = t; lampAt = new Vector3(0, 0, 1.4f);
-            W.Prop("grave_A", new Vector3(0, 0, 2.4f), Pi, 2.6f); W.Prop("gravestone", new Vector3(0, 0, 4.2f), Pi, 3.1f); Hat(new Vector3(.15f, 3.02f, 4.1f), Pi + .3f, -9, 1.35f); for (int i = 0; i < 2; i++) W.Prop("candle_triple", new Vector3((i * 2 - 1) * 2.3f, 0, 3.8f), i, 1.7f, true);
-            (string who, Vector3 p, int c, string hold)[] q = { ("caller", new Vector3(-4.1f, 0, 1.2f), 0x5aff9a, "Spellcasting"), ("king", new Vector3(4.1f, 0, 1.2f), 0x6ac8ff, "Spellcasting"), ("forge", new Vector3(fourth ? 2.4f : 0, 0, -2.6f), 0xff8a3a, "Spellcasting") }; var grave = new Vector3(0, .5f, 2.2f);
+            W.Prop("grave_A", new Vector3(0, 0, 2.6f), Pi, 1.5f); Hat(new Vector3(.12f, 3.0f, 2.6f), Pi + .3f, -8, 1.25f); for (int i = 0; i < 2; i++) W.Prop("candle_triple", new Vector3((i * 2 - 1) * 1.9f, 0, 2.4f), i, 1.7f, true);
+            (string who, Vector3 p, int c, string hold)[] q = { ("caller", new Vector3(-4.1f, 0, 1.2f), 0x5aff9a, "Spellcasting"), ("king", new Vector3(4.1f, 0, 1.2f), 0x6ac8ff, "Spellcasting"), ("forge", new Vector3(2.5f, 0, -2.6f), 0xff8a3a, "Spellcasting") }; var grave = new Vector3(0, .5f, 2.2f);
             for (int i = 0; i < 3; i++) { float at = (fourth ? -3 : 1) + i * 1.4f, k = S(at + .4f, at + 1.4f, s); var d = grave - q[i].p; float yaw = Mathf.Atan2(d.x, d.z); P(q[i].who).Act(s, q[i].p, yaw, 1.3f, (-9, "Idle_Combat", true), (at, "Spellcast_Raise", false), (at + 1, q[i].hold, true)); fx.Mark(6, q[i].p.x, q[i].p.z, 1, Color.black, .5f); if (k <= 0) continue; if (Hit(at + 1.2f)) { fx.Ring(0, 2.2f, .5f, 6, .8f, q[i].c, 2, false); fx.Burst(0, .8f, 2.2f, 26, q[i].c, 0xffffff, 5, .9f, .3f, 1.6f, 0, 0, false); } fx.Mark(4, 0, 2.2f, 2 + i * .9f, Art.Hex(q[i].c, 1.4f), .95f * k, .001f); fx.Beam(P(q[i].who).Bone("handslotr", .3f), grave, q[i].c, t + i); fx.Mark(3, q[i].p.x, q[i].p.z, 2.4f, Art.Hex(q[i].c), .5f * k); if (i == (int)(s * 3) % 3) Lamp(q[i].p.x * .5f, 1.4f, q[i].c, .9f); }
             Dust(16, new Vector3(0, .1f, 2), 4, .5f, 0xb07aff, 1.6f, .16f); Leaves(3);
             if (fourth)
             {   // he begs, nobody listens, and he runs past us with the page in his hand
                 float run = Mathf.Max(0, s - 5.6f), turn = S(5.1f, 5.7f, s); var p = new Vector3(-1.6f - run * 1.1f, 0, -2.4f - run * 4.6f); P("runaway").Act(s, p, turn * (Pi + .24f) + (1 - turn) * .3f, 1.05f, (0, "Idle", true), (1.2f, "Hit_A", false), (1.9f, "Spellcast_Raise", false), (3.1f, "Idle", true), (3.6f, "Throw", false), (5.1f, "Running_B", true)); fx.Mark(6, p.x, p.z, .9f, Color.black, .5f); if (s > 4.2f) { var h = P("runaway").Bone("handslotr", .35f); W.Sheet(h, turn * Pi + Mathf.Sin(t * 3) * .3f, .75f); fx.Mark(3, h.x, h.z, 2.6f, Art.Hex(Sim.PageCol), .8f); Lamp(h.x, h.z, Sim.PageCol, .9f); Dust(26, h, .3f, .3f, Sim.PageCol, .3f, .14f); }
-                Cam(new Vector3(2.6f, 2.2f, -10.4f), new Vector3(1.2f, 1.9f, -11.6f), new Vector3(-.2f, .6f, 0), new Vector3(-.6f, .5f, -1), 1, 8, 40);
+                Cam(new Vector3(1.6f, 2.2f, -11.2f), new Vector3(.2f, 2, -12.4f), new Vector3(-.2f, .9f, 0), new Vector3(-.6f, .8f, -1), 1, 8, 40);
             }
-            else Cam(new Vector3(-3.2f, 1.9f, -9.4f), new Vector3(2.6f, 5, -11.4f), new Vector3(0, .8f, 1), new Vector3(0, .6f, .6f), 0, 9, 40); Night(new Vector3(fourth ? .4f : -.36f, .5f, 1), 9, 0xe8e4ff);
+            else Cam(new Vector3(-3.6f, 1.9f, -10.6f), new Vector3(1.6f, 4, -12.4f), new Vector3(0, 1, 1), new Vector3(0, .9f, .6f), 0, 9, 40); Night(new Vector3(fourth ? .42f : -.34f, .24f, 1), 8, 0xe8e4ff);
         }
         void Heroes(bool cut, float s)
         {
             if (cut) { Stage(0, p => Mathf.Abs(p.x) < 7.5f && p.z < 27 || p.z < 4 && p.z > -32 && Mathf.Abs(p.x) < 13); foreach (var r in W.rigs) { r.Play("idle", 0); r.Play("run", 0); } } Air(0x3a2a58, 0x1c1640, 0xffb880, .95f, 0x7478b8, 0x585488, 0x40304a); const float V = 5, stop = 6.6f; bool on = s < stop; float z0 = 22 - Mathf.Min(s, stop) * V; lampAt = new Vector3(0, 0, z0 - 2);
             for (int i = 0; i < 8; i++) { int c = Game.Order[i]; if (!Game.Unlocked((Cls)c)) continue; float k = i - 3.5f, x = k * 1.75f, z = z0 + Mathf.Abs(k) * 1.15f; var r = W.rigs[c]; if (!on) r.Play("idle", .3f); r.Tick(dt, on ? V / (4.45f * 1.12f) : 1); r.Draw(WorldView.HeroAt(x, 0, z, Pi - (on ? 0 : x * .04f)), Vector4.zero); fx.Mark(6, x, z, .85f, Color.black, .5f); fx.Mark(3, x, z, 2.2f, Art.Hex(ClassDef.All[c].color), on ? .25f : .5f); if (on && R(0, 1) < dt * 7) fx.Part(x + R(-.3f, .3f), .1f, z, R(-.5f, .5f), .7f, .8f, .6f, .8f, 0x6a5444, 1, 1, 0, .3f, true); }
             if (Hit(9 + stop)) { fx.Shake(.4f); fx.Ring(0, z0, 1, 9, .7f, 0xffd890, 1.5f, false); } Leaves(9); for (int i = 0; i < 6; i++) W.Extra(Ty.Wraith, new Vector3(Mathf.Sin(s * .4f + i * 1.05f) * 11, 4.5f + (i % 3), z0 + 14 + Mathf.Cos(s * .4f + i * 1.05f) * 4), s * .4f + i * 1.05f + Pi / 2, .9f, "Fast_Flying", s + i);
-            var o = new Vector3(0, 0, z0); Cam(o + new Vector3(2.6f, 1.5f, -7.6f), o + new Vector3(-1.8f, 2.7f, -11), o + new Vector3(0, .8f, 0), o + new Vector3(0, .5f, 0), 0, 8.5f, 42); Night(new Vector3(-.3f, .42f, 1), 13, 0xffe0b0);
+            var o = new Vector3(0, 0, z0); Cam(o + new Vector3(2.6f, 1.5f, -7.6f), o + new Vector3(-1.8f, 2.7f, -11), o + new Vector3(0, .8f, 0), o + new Vector3(0, .5f, 0), 0, 8.5f, 42); Night(new Vector3(-.34f, .22f, 1), 11, 0xffe0b0);
         }
 
         // ---------- the tower ----------
@@ -132,9 +132,9 @@ namespace Spellgrave
         void Guards(float s, float down) { foreach (int k in new[] { -1, 1 }) W.Extra(Ty.Armour, new Vector3(k * 5.6f, 0, 1.4f), Pi + k * .5f, 1.5f, s > down ? "Death_A" : "Idle_Combat", s > down ? s - down : s + k); }
         void Reading(bool cut)
         {
-            Hall(cut); float s = t; lampAt = new Vector3(0, 0, .4f); W.Prop("lectern", new Vector3(0, 0, .5f), 0, 1.15f); P("runaway").Act(s, new Vector3(0, 0, 1.7f), Pi, 1.12f, (0, "Idle", true), (2.2f, "Spellcast_Raise", false), (3.4f, "Spellcasting", true)); var h = new Vector3(0, 2.25f + Mathf.Sin(s * 1.8f) * .06f, .55f); W.Sheet(h, 0, 1.05f); fx.Mark(3, 0, .4f, 4, Art.Hex(Sim.PageCol), .7f); Lamp(0, -.4f, Sim.PageCol, .8f + .12f * Mathf.Sin(s * 9));
-            float k = S(2.6f, 6, s); fx.Mark(4, 0, 1.2f, 3.2f, Art.Hex(Sim.PageCol, 1.2f), .8f * k, .001f); Script(new Vector3(0, 1.2f, 1.2f), 2.6f, s * .45f, Sim.PageCol, 2.3f, k); Script(new Vector3(0, 3.1f, 1.2f), 3.3f, -s * .32f, Sim.PageCol, 2.1f, S(4.5f, 9, s), 8); Class(s, 1e6f, true); Guards(s, 1e6f); Sheets(5, new Vector3(0, 2, 0), 8, 5); Dust(16, new Vector3(0, .3f, 0), 5, 2.5f, 0xffd890);
-            Cam(new Vector3(-4.4f, 2.5f, -10.6f), new Vector3(2.8f, 3.7f, -9.6f), new Vector3(0, .8f, 0), new Vector3(0, .7f, .4f), 0, 11, 40);
+            Hall(cut); float s = t; lampAt = new Vector3(0, 0, .4f); W.Prop("lectern", new Vector3(-1.5f, 0, .9f), .5f, 1.15f); W.Prop("book_open", new Vector3(-1.5f, 1.62f, .9f), .5f, .8f); P("runaway").Act(s, new Vector3(0, .5f + Mathf.Sin(s * 1.3f) * .08f, 1.2f), Pi, 1.5f, (0, "Idle", true), (2.2f, "Spellcast_Raise", false), (3.4f, "Spellcasting", true)); var h = new Vector3(1.75f, 3 + Mathf.Sin(s * 1.8f) * .08f, .6f); W.Sheet(h, -.25f, 1.35f); fx.Mark(3, 0, .4f, 4, Art.Hex(Sim.PageCol), .7f); Lamp(1.6f, -.8f, Sim.PageCol, .55f + .08f * Mathf.Sin(s * 9));
+            float k = S(2.6f, 6, s); fx.Mark(4, 0, 1.2f, 3.2f, Art.Hex(Sim.PageCol, 1.2f), .8f * k, .001f); Script(new Vector3(0, .9f, 1.2f), 2.6f, s * .45f, Sim.PageCol, 2.3f, k); Script(new Vector3(0, 4.2f, 1.2f), 2.4f, -s * .32f, Sim.PageCol, 2.1f, S(4.5f, 9, s), 8); Class(s, 1e6f, true); Guards(s, 1e6f); Sheets(5, new Vector3(0, 2, 0), 8, 5); Dust(16, new Vector3(0, .3f, 0), 5, 2.5f, 0xffd890);
+            Cam(new Vector3(-4.6f, 3.4f, -11.6f), new Vector3(2.8f, 5, -11), new Vector3(0, 1.1f, 0), new Vector3(0, 1, .4f), 0, 11, 40);
         }
         void Escape(bool cut)
         {
@@ -146,18 +146,18 @@ namespace Spellgrave
         // ---------- after the ending: the sun is up, but not over the tower ----------
         void Dawn(bool cut)
         {
-            if (cut) Stage(0, p => p.x * p.x + p.z * p.z < 50 || p.z < 4 && p.z > -28 && Mathf.Abs(p.x) < 14 || p.z > 0 && Mathf.Abs(p.x - p.z * .16f) < 7 + p.z * .06f); Air(0xe0a48a, 0xf0b890, 0xffd098, 1.35f, 0xa8a0c8, 0xc09890, 0x6a5040); lampAt = new Vector3(0, -9, 0); float s = t; var o = new Vector3(8, 0, 46);
-            W.Prop("building_tower_A_blue", o, Pi, 13); for (int i = 0; i < 26; i++) { float a = i * 2.4f + s * .12f, r = 5 + (i % 5) * 1.7f; W.Puff(o + new Vector3(Mathf.Sin(a) * r, 19 + (i % 4) * 1.6f + Mathf.Sin(s * .4f + i) * .5f, Mathf.Cos(a) * r - 4), 3.6f + (i % 3), 0x2a2050); } for (int i = 0; i < 14; i++) W.Ball(o + new Vector3(Mathf.Sin(i * 2.4f) * 11, 21 + i % 5 * 1.3f, -9), .1f + .05f * (i % 3), 0xe0e8ff, 2.4f * (.7f + .3f * Mathf.Sin(s * 3 + i))); W.Ball(o + new Vector3(0, 13, -6), .8f + .1f * Mathf.Sin(s * 5), Sim.PageCol, 2.6f);
+            if (cut) Stage(0, p => p.x * p.x + p.z * p.z < 50 || p.z < 4 && p.z > -28 && Mathf.Abs(p.x) < 14 || p.z > 0 && Mathf.Abs(p.x - p.z * .16f) < 7 + p.z * .06f); Air(0xd08c80, 0xe8a088, 0xffc890, 1.25f, 0x9890c0, 0xa88088, 0x5a4438); lampAt = new Vector3(0, -9, 0); float s = t; var o = new Vector3(9, 0, 62);
+            W.Prop("building_tower_A_blue", o, Pi, 13); for (int i = 0; i < 44; i++) { float a = i * 2.4f + s * .12f, r = 5 + (i % 5) * 1.7f; W.Puff(o + new Vector3(Mathf.Sin(a) * r * 1.5f, 27 + (i % 4) * 1.1f + Mathf.Sin(s * .4f + i) * .4f, Mathf.Cos(a) * r - 4), 1.7f + (i % 3) * .6f, new[] { 0x4a3c78, 0x3a2e66, 0x5c4c8a }[i % 3]); } for (int i = 0; i < 14; i++) W.Ball(o + new Vector3(Mathf.Sin(i * 2.4f) * 12, 24 + i % 5 * 1.4f, -15), .14f + .06f * (i % 3), 0xe0e8ff, 2.4f * (.7f + .3f * Mathf.Sin(s * 3 + i))); W.Ball(o + new Vector3(0, 13, -6), .8f + .1f * Mathf.Sin(s * 5), Sim.PageCol, 2.6f);
             for (int i = 0; i < 7; i++) { float a = s * .5f + i * .6f; W.Bird(new Vector3(-10 + s * 1.5f + i % 3 * 1.6f - i * .8f, 6.5f + Mathf.Sin(a) * .5f + i * .35f, 14 + i), .35f, s * 9 + i); } Leaves(4); Dust(8, new Vector3(0, .3f, 4), 9, 3, 0xffe8b0);
-            int c = Pref.Class; var rig = W.rigs[c]; if (cut) rig.Play("idle", 0); rig.Tick(dt, 1); rig.Draw(WorldView.HeroAt(-1.6f, 0, -1, .3f), Vector4.zero); fx.Mark(6, -1.6f, -1, .9f, Color.black, .4f);
-            Cam(new Vector3(-4.2f, 2.2f, -9.4f), new Vector3(-3, 2.5f, -7.4f), new Vector3(-3, 1.6f, 6), new Vector3(1.4f, 2.6f, 14), 0, 9, 42);
+            int c = Pref.Class; var rig = W.rigs[c]; if (cut) rig.Play("idle", 0); rig.Tick(dt, 1); rig.Draw(WorldView.HeroAt(-4.4f, 0, 0, .35f), Vector4.zero); fx.Mark(6, -4.4f, 0, .9f, Color.black, .4f);
+            Cam(new Vector3(-3.6f, 2.4f, -10.4f), new Vector3(-1.6f, 2.6f, -9.4f), new Vector3(-2.6f, 2.4f, 6), new Vector3(1.6f, 4.4f, 14), 0, 9, 42);
         }
         void Pair(float s, float beat, float page) { int c = Pref.Class; var rig = W.rigs[c]; rig.Tick(dt, 1); rig.Draw(WorldView.HeroAt(-2.1f, 0, -.9f, 1.05f), Vector4.zero); fx.Mark(6, -2.1f, -.9f, .9f, Color.black, .5f); }
         void Told(bool cut)
         {
-            Hall(cut); float s = t; if (cut) W.rigs[Pref.Class].Play("idle", 0); Pair(s, 0, 0); var p = new Vector3(1.7f, 0, 1.3f); float low = S(3, 7, s); P("runaway").Act(s, p, Pi + 1.05f, 1.35f, (0, "Idle_Combat", true), (3.2f, "Hit_A", false), (4, "Idle", true)); W.Runaway(p, Pi + 1.05f, 1.35f, s * (1 - low * .6f), .5f - .5f * low); fx.Mark(3, 1, .4f, 4, Art.Hex(Sim.PageCol), .5f); Lamp(.4f, 0, Sim.PageCol, .8f - .3f * low); lampAt = new Vector3(-1, 0, -1.4f);
+            Hall(cut); float s = t; if (cut) W.rigs[Pref.Class].Play("idle", 0); Pair(s, 0, 0); var p = new Vector3(1.7f, 0, 1.3f); float low = S(3, 7, s); P("runaway").Act(s, p, Pi + 1.05f, 1.35f, (0, "Idle_Combat", true), (3.2f, "Hit_A", false), (4, "Idle", true)); W.Runaway(p, Pi + 1.05f, 1.35f, s * (1 - low * .6f), .5f - .5f * low); fx.Mark(3, 1, .4f, 4, Art.Hex(Sim.PageCol), .5f); Lamp(-.2f, -1, Sim.PageCol, .4f - .15f * low); lampAt = new Vector3(-1, 0, -1.4f);
             for (int i = 0; i < 6; i++) W.Extra(Ty.Ghost, new Vector3((i - 2.5f) * 2.3f, .34f + Mathf.Sin(s * 1.5f + i) * .1f, 4.4f + (i % 2) * .8f), Pi + Mathf.Sin(s * .6f + i) * .2f, .74f, "Flying_Idle", s + i * .4f, i % 4); Sheets(3, new Vector3(0, 2, 1), 7, 5); Dust(12, new Vector3(0, .3f, 1), 5, 2.5f, 0xffd890, .2f);
-            Cam(new Vector3(-1.4f, 1.9f, -8.6f), new Vector3(.6f, 1.7f, -7), new Vector3(0, .8f, .4f), new Vector3(.2f, .8f, .5f), 0, 10, 36);
+            Cam(new Vector3(-1.6f, 2.2f, -11.6f), new Vector3(.8f, 2, -10.2f), new Vector3(.2f, 1, .4f), new Vector3(.3f, 1.1f, .5f), 0, 10, 38);
         }
         void Asleep(bool cut)
         {
