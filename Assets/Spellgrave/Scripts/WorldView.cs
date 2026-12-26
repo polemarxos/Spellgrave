@@ -174,6 +174,8 @@ namespace Spellgrave
         public void Ball(Vector3 p, float r, int col, float bright) => glow.Add(At(p.x, p.y, p.z, 0, r), Hot(col, bright));
         public void Puff(Vector3 p, float r, int col) => glow.Add(At(p.x, p.y, p.z, 0, r), Flat(col));
         public void Stroke(Vector3 p, Quaternion q, Vector3 size, int col, float bright) => glow.Add(Matrix4x4.TRS(p, q, size), Hot(col, bright));
+        /// <summary>A thing in any position.</summary>
+        public void PropAt(string n, Matrix4x4 m) => Dyn(n).Add(m, Vector4.zero);
         public void Sheet(Vector3 p, float yaw, float s, float tilt = 0) => Dyn("first_page_lantern", true).Add(Matrix4x4.TRS(p, Quaternion.Euler(tilt, yaw * Mathf.Rad2Deg, 5), Vector3.one * s), Vector4.zero);
         public void Bird(Vector3 p, float s, float flap) { body.Add(Matrix4x4.TRS(p, Quaternion.Euler(0, 90, 0), new Vector3(.15f, .13f, .5f) * s), Flat(0x2a1c30)); for (int k = -1; k < 2; k += 2) wing.Add(Matrix4x4.TRS(p, Quaternion.Euler(0, k > 0 ? 90 : 270, 0) * Quaternion.Euler(0, 0, Mathf.Sin(flap) * 32), new Vector3(1.05f, 1.05f, k * 1.05f) * s), Flat(0x33243a)); }
         /// <summary>What the bosses of the tower carry with them. Returns how high they float.</summary>

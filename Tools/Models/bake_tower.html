@@ -45,7 +45,7 @@ const slotsOf=B=>Object.keys(B).map(n=>[n,M(-B[n][1],-B[n][2],-B[n][3])]);
 const T2=Math.PI*2;
 const GB={root:[null,0,0,0],body:['root',0,.75,0],sheet:['body',0,.75,0],tail:['sheet',0,.8,0],hat:['body',0,1.5,0],al:['sheet',-.5,1.0,.16],ar:['sheet',.5,1.0,.16]};
 const fly=(k,arm)=>(t,d)=>{const a=t/d*T2;return{body:{p:[0,.07*S(a),0],r:[.12+.2*k,0,.06*S(a)]},tail:{r:[.3*k+.12*S(a-1),0,.14*S(a-.8)]},hat:{r:[-.1*k+.05*S(a+1),0,.05*S(a+.6)]},al:{r:[-arm+.18*S(a),0,-.25]},ar:{r:[-arm+.18*S(a+2),0,.25]}}};
-const die=(t,d)=>{const u=smooth(0,.55*d,t),h=smooth(.1*d,.6*d,t);return{body:{p:[0,.25*u,0],r:[0,u*3,0]},sheet:{s:Math.max(.004,1-u)},hat:{p:[0,-2.15*h,.25*h],r:[-.25*h,0,.35*h]}}};
+const die=(t,d,drop=1.335)=>{const u=smooth(0,.55*d,t),h=smooth(.1*d,.6*d,t);return{body:{p:[0,.25*u,0],r:[0,u*3,0]},sheet:{s:Math.max(.004,1-u)},hat:{p:[0,-drop*h+(t>.6*d&&t<.98*d?.16*Math.sin(Math.PI*(t-.6*d)/(.38*d)):0),.25*h],r:[-.25*h,0,.35*h]}}};
 const hit=(t,d)=>{const u=S(Math.PI*Math.min(1,t/d));return{body:{r:[-.55*u,0,0],p:[0,.05*u,-.25*u]},tail:{r:[-.5*u,0,0]},al:{r:[-1.6*u,0,-.5]},ar:{r:[-1.6*u,0,.5]},hat:{p:[0,.18*u,0]}}};
 const punch=(t,d)=>{const a=smooth(0,.28*d,t),b=smooth(.3*d,.46*d,t),c=smooth(.62*d,d,t),k=a-b,f=b-c;return{body:{r:[.12-.4*k+.75*f,0,0],p:[0,0,-.2*k+.5*f]},tail:{r:[-.4*k-.5*f,0,0]},al:{r:[-1.2-1.5*k+.7*f,0,-.2]},ar:{r:[-1.2-1.5*k+.7*f,0,.2]}}};
 ghostSkel('ghost',GB,{Fast_Flying:[.9,fly(1,1.35)],Flying_Idle:[1.8,fly(0,.5)],Death:[.95,die],HitReact:[.45,hit],Punch:[.9,punch]});
@@ -62,7 +62,7 @@ const HAT=0x5a3a9a; // the hat's cell is repainted for the other colours
 const TB={root:[null,0,0,0],body:['root',0,1.1,0],sheet:['body',0,1.1,0],tail:['sheet',0,1.1,0],hat:['body',0,2.12,0],al:['sheet',-.42,1.5,.05],ar:['sheet',.42,1.5,.05]};
 const both=(a,z)=>({al:{r:[-a,0,-z]},ar:{r:[-a,0,z]}});
 const tfly=k=>(t,d)=>{const a=t/d*T2;return{body:{p:[0,.09*S(a),0],r:[.05+.2*k,0,.04*S(a)]},tail:{r:[.25*k+.1*S(a-1),0,.1*S(a-.8)]},hat:{r:[.03*S(a+1),0,.03*S(a)]},al:{r:[-.5-.35*k+.12*S(a),0,-.5]},ar:{r:[-.5-.35*k+.12*S(a+2),0,.5]}}};
-ghostSkel('teacher',TB,{Fast_Flying:[1.1,tfly(1)],Flying_Idle:[2,tfly(0)],Death:[1.6,(t,d)=>die(t,d)],HitReact:[.45,hit],
+ghostSkel('teacher',TB,{Fast_Flying:[1.1,tfly(1)],Flying_Idle:[2,tfly(0)],Death:[1.6,(t,d)=>die(t,d,1.985)],HitReact:[.45,hit],
  Punch:[1.35,(t,d)=>{const a=smooth(0,.4*d,t),b=smooth(.48*d,.6*d,t),c=smooth(.75*d,d,t),k=a-b,f=b-c;return{body:{r:[-.25*k+.65*f,.35*k-.35*f,0],p:[0,.1*k-.1*f,-.2*k+.55*f]},tail:{r:[-.4*f,0,0]},...both(.5+2.1*k+.75*f,.45-.55*f)}}],
  Cast:[1.6,(t,d)=>{const a=smooth(0,.35*d,t)-smooth(.7*d,d,t);return{body:{r:[-.12*a,0,0],p:[0,.18*a+.05*S(t*9),0]},...both(.5+1.9*a+.1*S(t*14)*a,.5+.35*a)}}],
  Point:[1.6,(t,d)=>{const a=smooth(0,.3*d,t)-smooth(.75*d,d,t);return{body:{r:[.15*a,-.3*a,0]},al:{r:[-.4,0,-.5]},ar:{r:[-.5-1.05*a,0,.5-.5*a]}}}],
