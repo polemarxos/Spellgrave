@@ -6,7 +6,8 @@ namespace Spellgrave
     public partial class Game
     {
         /// <summary>Seconds into the entrance, below zero when there is none.</summary>
-        public float intro = -1; public const float IntroLen = 4.6f; Enemy met; System.Collections.Generic.List<Gem> kept; float introWas, introYaw, baseX, baseZ; const float WalkV = 2, IceAt = 2.95f; bool introOut; public bool Entering => intro >= 0;
+        public float intro = -1; public const float IntroLen = 4.6f; Enemy met; System.Collections.Generic.List<Gem> kept; float introWas, introYaw, baseX, baseZ; const float WalkV = 2, IceAt = 2.95f; bool introOut; public bool Entering => intro >= 0; /// <summary>Self-test: he only stands there for his picture.</summary>
+        public static bool Pose;
         /// <summary>How black the screen is at the two cuts.</summary>
         public float IntroDark => intro < .3f ? 1 - intro / .3f : Mathf.Clamp01((intro - IntroLen + .3f) / .3f); public Enemy Guest => met;
         /// <summary>What stands under the boss's name.</summary>
@@ -19,7 +20,7 @@ namespace Spellgrave
             if (Co || mode != Mode.Play) return false; if (sim.boss != null && sim.boss != met && sim.won <= 0 && !sim.boss.Dead) { met = sim.boss; intro = 0; introWas = -.01f; introOut = false; introYaw = Angle(met); baseX = met.x; baseZ = met.z; sim.en.RemoveAll(q => q.Dead && q != met); kept = new System.Collections.Generic.List<Gem>(sim.gems); sim.gems.Clear(); sim.warns.Clear(); fx.Clear(); sound.Music(Fight); if (settings) settings = false; }
             if (intro < 0) return false; if (settings) return true; introWas = intro; intro += dt; if (introOut && intro < IntroLen - .3f) intro = IntroLen - .3f; var e = met; if (intro >= IntroLen) { EndIntro(); e.y = 0; e.x = baseX; e.z = baseZ; e.vx = e.vz = 0; e.tm = Mathf.Max(e.tm, 1.45f); e.Play(Cl.Idle, .2f); fx.shake = 0; return false; }
             foreach (var q in sim.en) if (q.Dead && q != e) { q.tm += dt; q.ct += dt; q.mix = Mathf.Min(1, q.mix + dt / .16f); } var H = sim.H; H.vx = H.vz = 0; e.ct += dt * e.rate; e.pt += dt; e.mix = Mathf.Min(1, e.mix + dt / Mathf.Max(.01f, e.fade)); e.rate = 1; float t = intro; bool At(float s) => introWas < s && t >= s; float R(float a, float b) => Random.Range(a, b); float S(float a, float b) { float x = Mathf.Clamp01((t - a) / (b - a)); return x * x * (3 - 2 * x); }
-            e.rot = Mathf.Atan2(H.x - e.x, H.z - e.z) * 0 + introYaw; if (e.ty == Ty.First)
+            e.rot = Mathf.Atan2(H.x - e.x, H.z - e.z) * 0 + introYaw; if (Pose) { e.y = 0; return true; } if (e.ty == Ty.First)
             {
                 e.y = -5.2f * (1 - S(.2f, 2.2f)) + .02f; if (At(.02f)) e.Play(Cl.Idle, .01f); if (At(2.1f)) e.Play(Cl.Summon, .25f); for (int i = 0; i < 2; i++) if (R(0, 1) < .8f) { float a = R(0, 6.28f), r = R(1, 5); fx.Part(e.x + Mathf.Sin(a) * r, .1f, e.z + Mathf.Cos(a) * r, 0, R(3, 7), 0, R(.6f, 1.3f), .4f, R(0, 1) < .6f ? 0xb06aff : 0xffffff, 1.7f, -.6f, 0, 1, false); } if (At(.3f) || At(1.2f) || At(2.4f)) { fx.Ring(e.x, e.z, 1, 14, 1.1f, 0xb06aff, 2, false); fx.Shake(.5f); fx.Snd("boom", .6f); } if (At(2.4f)) fx.Snd("roar", .9f);
             }
@@ -55,13 +56,13 @@ namespace Spellgrave
         /// <summary>The camera stands low in front of him.</summary>
         void IntroCam()
         {
-            var e = met; float k = intro / IntroLen, h = e.sc, side = .5f - .62f * k, d = (5 - .9f * k) * h; if (Phone.On) d *= .94f; float a = introYaw + side; var c = new Vector3(baseX + Mathf.Sin(a) * d, (.6f + .45f * k) * h, baseZ + Mathf.Cos(a) * d); float s = fx.shake * fx.shake * .35f, up = Mathf.Clamp(e.y, -1.4f * h, 3.4f * h); c += new Vector3(Random.Range(-s, s), Random.Range(-s, s), Random.Range(-s, s)); cam.transform.position = c; cam.transform.LookAt(new Vector3(baseX, .98f * h + up * .8f, baseZ)); cam.fieldOfView = 40;
+            var e = met; float k = intro / IntroLen, h = e.sc, side = .5f - .62f * k, d = (5 - .9f * k) * h; if (Phone.On) d *= .94f; if (Pose) { d *= 1.16f; side = -.42f; } float a = introYaw + side; var c = new Vector3(baseX + Mathf.Sin(a) * d, (.6f + .45f * k) * h, baseZ + Mathf.Cos(a) * d); float s = fx.shake * fx.shake * .35f, up = Mathf.Clamp(e.y, -1.4f * h, 3.4f * h); c += new Vector3(Random.Range(-s, s), Random.Range(-s, s), Random.Range(-s, s)); cam.transform.position = c; cam.transform.LookAt(new Vector3(baseX, .98f * h + up * .8f, baseZ)); cam.fieldOfView = 40;
         }
         void IntroThings()
         {
             var e = met; int m = e.ty == Ty.First ? 9 : sim.load.map; float t = intro; float G(float a, float b) { float x = Mathf.Clamp01((t - a) / (b - a)); return x * x * (3 - 2 * x); }
             int col = m == 9 ? 0xb06aff : m == 0 ? 0x5aff9a : m == 1 ? 0x6ac8ff : m == 2 ? 0xff7a2a : Sim.PageCol; fx.Mark(4, e.x, e.z, 1.7f * e.sc, Art.Hex(col, 1.4f), .9f * G(.1f, .8f), .001f); fx.Mark(3, e.x, e.z, 2.6f * e.sc, Art.Hex(col), (m == 1 ? .3f : .7f) * G(.1f, .8f)); fx.Light(e.x + Mathf.Sin(introYaw) * 3, e.z + Mathf.Cos(introYaw) * 3, col, m == 1 ? .4f : .8f); fx.Light(e.x + Mathf.Sin(introYaw + .8f) * 4, e.z + Mathf.Cos(introYaw + .8f) * 4, m == 1 ? 0xcfe6ff : 0xffe0c0, .6f);
-            if (m == 1 && t > IceAt) for (int i = 0; i < 14; i++) { float a = i * .449f + .2f, near = Mathf.Cos(a - introYaw), k = G(IceAt + i % 4 * .06f, IceAt + .25f + i % 4 * .06f), h = (near > .2f ? .8f : 1.8f + i % 3 * .8f) * k, r = 3.4f + i % 2 * .7f; world.Crystal(new Vector3(e.x + Mathf.Sin(a) * r, -.05f, e.z + Mathf.Cos(a) * r), Quaternion.Euler(Mathf.Cos(a) * 24, i * 25, -Mathf.Sin(a) * 24), .5f, h + .01f, i % 2 == 0 ? 0x5a9ad8 : 0x88c0ec); }
+            if (Pose) return; if (m == 1 && t > IceAt) for (int i = 0; i < 14; i++) { float a = i * .449f + .2f, near = Mathf.Cos(a - introYaw), k = G(IceAt + i % 4 * .06f, IceAt + .25f + i % 4 * .06f), h = (near > .2f ? .8f : 1.8f + i % 3 * .8f) * k, r = 3.4f + i % 2 * .7f; world.Crystal(new Vector3(e.x + Mathf.Sin(a) * r, -.05f, e.z + Mathf.Cos(a) * r), Quaternion.Euler(Mathf.Cos(a) * 24, i * 25, -Mathf.Sin(a) * 24), .5f, h + .01f, i % 2 == 0 ? 0x5a9ad8 : 0x88c0ec); }
             if (m == 0) for (int i = 0; i < 5; i++) { float a = introYaw + 2 + i * .56f, r = 4.6f; world.Extra(i == 2 ? Ty.Warrior : Ty.Minion, new Vector3(e.x + Mathf.Sin(a) * r, 0, e.z + Mathf.Cos(a) * r), introYaw, i == 2 ? 1.5f : 1.02f, "Spawn_Ground_Skeletons", Mathf.Max(0, t - 1.5f - i * .12f)); }
         }
     }
@@ -71,7 +72,7 @@ namespace Spellgrave
         /// <summary>Two black bars and the name.</summary>
         void IntroPage()
         {
-            bool ph = Phone.On; if (ph) Canvas(); float t = g.intro, w = ph ? W : 1920, h = ph ? 640 : 1080, bar = Screen.height * .1f * Mathf.Clamp01(t / .5f); Ink = new Color(.02f, .01f, .03f, 1); GUI.DrawTexture(new Rect(0, 0, Screen.width, bar), Texture2D.whiteTexture); GUI.DrawTexture(new Rect(0, Screen.height - bar, Screen.width, bar), Texture2D.whiteTexture); Ink = Color.white;
+            if (Game.Pose) return; bool ph = Phone.On; if (ph) Canvas(); float t = g.intro, w = ph ? W : 1920, h = ph ? 640 : 1080, bar = Screen.height * .1f * Mathf.Clamp01(t / .5f); Ink = new Color(.02f, .01f, .03f, 1); GUI.DrawTexture(new Rect(0, 0, Screen.width, bar), Texture2D.whiteTexture); GUI.DrawTexture(new Rect(0, Screen.height - bar, Screen.width, bar), Texture2D.whiteTexture); Ink = Color.white;
             float a = Mathf.Clamp01((t - 1.9f) / .5f); if (a > 0) { var c = Art.Ui(0xffd890); c.a = a; var d = Moon; d.a = Mathf.Clamp01((t - 2.4f) / .5f); float y = h * .69f; Txt(X(0, y, w, ph ? 70 : 120), g.Guest.T.name, (int)((ph ? 58 : 100) * (1.12f - .12f * a)), c, 2, TextAnchor.MiddleCenter); Txt(X(0, y + (ph ? 68 : 118), w, ph ? 34 : 50), Game.Title(g.Guest.ty, g.sim.load.map), ph ? 25 : 36, d, 0, TextAnchor.MiddleCenter); }
             if (t > .6f) { var c = Dim; c.a = .75f * Mathf.Clamp01((t - .6f) / .5f); Txt(X(0, h - (ph ? 48 : 78), w - (ph ? 26 : 50), 34), ph ? "Tap to skip" : g.pad ? "A: skip" : "Space: skip", ph ? 18 : 22, c, 0, TextAnchor.MiddleRight); }
             float k = g.IntroDark; if (k > 0) { Ink = new Color(.03f, .01f, .06f, k); GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture); Ink = Color.white; } if (Event.current.type == EventType.MouseDown) { Event.current.Use(); g.SkipIntro(); }

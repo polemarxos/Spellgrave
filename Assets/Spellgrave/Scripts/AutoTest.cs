@@ -107,14 +107,17 @@ namespace Spellgrave
             }
             if (rec == 0) { g.ToMenu(); for (int k = 0; k < 60; k++) Tick(1 / 30f); yield return null; yield return Shot("v_menu_after"); }
         }
-        /// <summary>A portrait of every mini-boss, seen by the camera of the entrances.</summary>
+        /// <summary>A portrait of every boss and mini-boss, in the open, seen by the camera of the entrances.</summary>
         IEnumerator FaceShots()
         {
-            PlayerPrefs.DeleteAll(); PlayerPrefs.SetInt("tips", 1023); for (int m = 0; m < MapDef.All.Length; m++) foreach (var ty in MapDef.All[m].minis)
+            PlayerPrefs.DeleteAll(); PlayerPrefs.SetInt("tips", 1023); Game.Pose = true; for (int i = 0; i < (int)Ty.Count; i++)
             {
-                g.Play((Cls)new[] { 0, 5, 1, 7 }[m], 60 + (int)ty, new Loadout { map = m }); var s = g.sim; s.god = true; s.Skip(200, 5); for (int k = 0; k < 20; k++) Play1(); s.en.Clear(); s.boss = s.Spawn(ty, s.H.x, s.H.z + 11); int lim = 0; while (!g.Entering && lim++ < 200) Play1(); if (!g.Entering) { errors++; Debug.Log("[Test] no portrait of " + ty); continue; } int n = 0; while (g.Entering && n++ < 300) { Play1(); if (n == 76 || n == 92 || n == 108 || n == 124) yield return Shot($"p_{m}_{ty}_{n:000}".ToLower()); }
+                var ty = (Ty)i; if (!EnemyDef.Of(ty).boss) continue; int m = ty == Ty.First ? 0 : Array.FindIndex(MapDef.All, x => x.boss == ty || Array.IndexOf(x.minis, ty) >= 0); g.Play((Cls)new[] { 0, 5, 1, 7 }[m], 60 + i, new Loadout { map = m }); var s = g.sim; s.god = true; s.Skip(200, 5); for (int k = 0; k < 20; k++) Play1(); s.en.Clear();
+                float bx = 0, bz = 11, best = -9; for (float x = -26; x <= 26; x += 1.5f) for (float z = -26; z <= 26; z += 1.5f) { float free = Mathf.Min(9, Mathf.Sqrt((x - s.H.x) * (x - s.H.x) + (z - s.H.z) * (z - s.H.z)) - 6); foreach (var c in s.cols) free = Mathf.Min(free, Mathf.Sqrt((c.x - x) * (c.x - x) + (c.z - z) * (c.z - z)) - c.r); if (free > best) { best = free; bx = x; bz = z; } }
+                var e = s.boss = s.Spawn(ty, bx, bz); e.st = St.Boss; e.tm = 9; int lim = 0; while (!g.Entering && lim++ < 200) Play1(); if (!g.Entering) { errors++; Debug.Log("[Test] no portrait of " + ty); continue; }
+                e.Play(Cl.Idle, .01f); for (int k = 0; k < 50; k++) Play1(); yield return Shot($"p_{i}_a"); e.Play(Cl.Atk, .1f); for (int k = 1; k <= 45; k++) { Play1(); if (k % 9 == 0) yield return Shot($"p_{i}_b{k / 9}"); } e.Play(Cl.Cast, .1f); for (int k = 1; k <= 45; k++) { Play1(); if (k % 15 == 0) yield return Shot($"p_{i}_c{k / 15}"); }
             }
-            PlayerPrefs.DeleteAll();
+            Game.Pose = false; PlayerPrefs.DeleteAll();
         }
         /// <summary>How every boss comes, that it can be skipped, and that every piece of music is there.</summary>
         IEnumerator EntryShots()
