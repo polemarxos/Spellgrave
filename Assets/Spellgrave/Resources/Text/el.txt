@@ -1506,7 +1506,7 @@ The last word	Η τελευταία λέξη
 A game by polemarxos	Ένα παιχνίδι του polemarxos
 Heroes, skeletons and scenery: KayKit by Kay Lousberg	Ήρωες, σκελετοί και σκηνικά: KayKit από την Kay Lousberg
 Monsters: Quaternius	Τέρατα: Quaternius
-Sounds and music: the artists of Freesound	Ήχοι και μουσική: οι καλλιτέχνες του Freesound
+Sounds: the artists of Freesound	Ήχοι: οι καλλιτέχνες του Freesound
 Lettering: Grenze Gotisch, Alegreya and Alegreya Sans	Γράμματα: Grenze Gotisch, Alegreya και Alegreya Sans
 Thank you for playing	Σε ευχαριστούμε που έπαιξες
 The Abyss stays open for those who want to go deeper.	Η Άβυσσος μένει ανοιχτή για όσους θέλουν να πάνε πιο βαθιά.
@@ -1585,6 +1585,12 @@ The Barbarian	Ο Βάρβαρος
 The Ranger	Ο Κυνηγός
 The Necromancer	Ο Νεκρομάντης
 The Paladin	Ο Παλαδίνος
+The first pupil	Η πρώτη μαθήτρια
+The second pupil	Ο δεύτερος μαθητής
+The third pupil	Ο τρίτος μαθητής
+Tap to skip	Πάτα για παράλειψη
+A: skip	A: παράλειψη
+Space: skip	Space: παράλειψη
 Every cursed enemy that dies explodes, even without Hellfire Plague	Κάθε καταραμένος εχθρός που πεθαίνει σκάει, ακόμα και χωρίς την Πανούκλα της Κόλασης
 Every minute you turn into a demon for # seconds: you hit #% harder and spells cost no health	Κάθε λεπτό γίνεσαι δαίμονας για # δευτερόλεπτα: χτυπάς #% πιο δυνατά και τα ξόρκια δεν κοστίζουν ζωή
 Every skill has a #% chance to come again at once	Κάθε ικανότητα έχει #% πιθανότητα να ξανάρθει αμέσως
@@ -1616,8 +1622,9 @@ Legendary gloves	Θρυλικά γάντια
 Legendary boots	Θρυλικές μπότες
 Legendary ring	Θρυλικό δαχτυλίδι
 Legendary amulet	Θρυλικό φυλαχτό
-Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, all CC#.	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, όλα CC#.
-Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, all CC#.   Version {a}	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, όλα CC#.   Έκδοση {a}
+Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, orchestra VSCO #, all CC#.	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, ορχήστρα: VSCO #, όλα CC#.
+Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, orchestra VSCO #, all CC#.   Version {a}	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, ορχήστρα: VSCO #, όλα CC#.   Έκδοση {a}
+Music: written for this game, played by the VSCO # orchestra	Μουσική: γραμμένη για αυτό το παιχνίδι, με την ορχήστρα VSCO #
 Every # seconds, your gear calls a meteor	Κάθε # δευτερόλεπτα: μετεωρίτης
 Every # critical hits call lightning	Κάθε # κρίσιμα χτυπήματα: κεραυνός
 Getting hit calls a meteor	Όταν σε χτυπούν: μετεωρίτης

@@ -26,7 +26,7 @@ namespace Spellgrave
         {
             Story.Close(); while (Story.On) Story.Close(); fx.Clear(); banked = false; news.Clear(); finds.Clear(); tips.Clear(); settings = false; page = Page.None; shown = null; coLost = false; sim = room.Build(seed, fx); world.Build(sim); Look(sim.load.map); Skins(); int n = sim.seats.Count; seatRig = new HeroRig[n]; seatCast = new int[n]; seatWeapon = new int[n]; seatLook = new int[n]; var used = new HashSet<int>(); int extra = 0;
             for (int k = 0; k < n; k++) { int i = (sim.mine.id + k) % n; var q = room.mates.Find(x => x.seat == i); int c = (int)q.cls; HeroRig r; if (used.Add(c)) r = world.rigs[c]; else { while (extra < guests.Count && guests[extra].cls != c) extra++; if (extra < guests.Count) r = guests[extra++]; else { r = new HeroRig(ClassDef.All[c]) { cls = c }; guests.Add(r); extra = guests.Count; } } var w = q.load.gear[0]; seatWeapon[i] = w == null ? 0 : w.kind; seatLook[i] = q.look; r.Weapon(seatWeapon[i], q.look > 0 ? Mastery.LookColor(q.look) : w == null ? 0x8a8494 : w.kind < 2 ? 0x5a9aff : w.Set.color, q.look > 0); r.Skin(Pref.SkinOf(q.skin)); r.Play("run", 0); r.Play("idle", 0); seatRig[i] = r; }
-            Pref.Class = (int)sim.H.cls; Pref.Save(); mode = Mode.Play; modeT = 0; hurt = 0; Cam(0, true); Say(sim.map.name, "Together until dawn"); sound.Music("dungeon"); Phone.Tick(40, 160);
+            Pref.Class = (int)sim.H.cls; Pref.Save(); mode = Mode.Play; modeT = 0; hurt = 0; Cam(0, true); Say(sim.map.name, "Together until dawn"); sound.Music("map" + sim.load.map); Phone.Tick(40, 160);
         }
         /// <summary>Once a frame, also in the menus.</summary>
         void CoUpdate(float dt)
@@ -38,7 +38,7 @@ namespace Spellgrave
         {
             if (mode == Mode.End) { if (room.host) room.HostStep(dt); return; } if (room.host) room.HostStep(dt); else room.GuestStep(dt); if (room == null || room.sim == null) return; var me = sim.mine; var H = me.H; if (sim.loot.Count > 0) Take(); foreach (var f in finds) f.t -= dt; tips.Step(sim, dt); if (H.flash > .9f) { if (hurt < .5f) Phone.Tick(24, 90); hurt = .8f; }
             foreach (var s in sim.seats) if (s.H.castN != seatCast[s.id]) { seatCast[s.id] = s.H.castN; if (s.H.dash <= 0 && !string.IsNullOrEmpty(s.H.cast)) seatRig[s.id].Cast(s.H.cast, Mathf.Max(.5f, s.H.castSpeed)); }
-            if (sim.boss != null && sim.won <= 0) sound.Music("boss"); if (sim.over) { CoEnd(""); return; } if (me.left && !room.host) { room.Close(); CoEnd("You were away for too long"); return; }
+            if (sim.boss != null && sim.won <= 0) sound.Music(Fight); if (sim.over) { CoEnd(""); return; } if (me.left && !room.host) { room.Close(); CoEnd("You were away for too long"); return; }
             if (me.cards != null) { if (shown != me.cards) { shown = cards = me.cards; blessed = me.blessed; if (mode != Mode.Pick) sound.Play("chime", .7f); mode = Mode.Pick; settings = false; modeT = 0; focus = -1; } } else if (mode == Mode.Pick) { mode = Mode.Play; shown = null; }
         }
         /// <summary>After the night: back to the room where everybody meets.</summary>

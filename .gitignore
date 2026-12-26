@@ -22,3 +22,4 @@ Tools/Balance/bin/
 Tools/Balance/obj/
 Tools/*/bin/
 Tools/*/obj/
+__pycache__

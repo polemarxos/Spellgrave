@@ -46,9 +46,6 @@ hit_metal_2.ogg | "clank.wav" by Empiremonkey | https://freesound.org/s/616492/ 
 ice_1.ogg | "Hard Glass Impact" by deleted_user_3656686 | https://freesound.org/s/418194/ | CC0
 ice_2.ogg | "Ice Crack 1" by j_p_higgins | https://freesound.org/s/262635/ | CC0
 loop_fire_1.ogg | "Ambiance_Fire_Bushes_Loop_Stereo.wav" by Nox_Sound | https://freesound.org/s/564621/ | CC0
-music_ambient_1.ogg | "Soft Tonal Wind_01" by janbezouska | https://freesound.org/s/397091/ | CC0
-music_boss_1.ogg | "Epic_Battle_Music_1.MP3" by Airwolf89 | https://freesound.org/s/346455/ | CC0
-music_dungeon_1.ogg | "Dungeon Air" by Flamiffer | https://freesound.org/s/530161/ | CC0
 pain_1.ogg | "Grunt2 - Death Pain.wav" by tonsil5 | https://freesound.org/s/416838/ | CC0
 pain_2.ogg | "Grunt1 - Death Pain.wav" by tonsil5 | https://freesound.org/s/416839/ | CC0
 pain_3.ogg | "Major punch" by janbezouska | https://freesound.org/s/399183/ | CC0
@@ -93,3 +90,5 @@ rattle_3.ogg | mixed from hit_bone and "Tap on Shoulder" by njjjjjjjjjjjjjjjjjjj
 rattle_4.ogg | mixed from hit_bone and "body_hit.wav" by insanity54 | https://freesound.org/s/276600/ | CC0
 
 Icons: painted for this game from its own 3D models and shapes (Tools/Icons)
+
+music_*.ogg | written for this game (Tools/Music/score.py), played with the recordings of Versilian Studios Chamber Orchestra 2, Community Edition | https://github.com/sgossner/VSCO-2-CE | CC0
