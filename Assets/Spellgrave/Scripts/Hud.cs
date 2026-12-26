@@ -49,7 +49,7 @@ namespace Spellgrave
         void Update() { if (g.pad) Txt(X(560, 1040, 800, 30), g.page != Page.None || g.settings ? "A: choose    B: back    LB and RB: other hero" : "A: choose    LB and RB: other hero", 22, Moon, 1, TextAnchor.UpperCenter); if (Cloud.Leaving) { Shade(.7f); Txt(X(360, 480, 1200, 100), "Saving your progress", 60, Moon, 2, TextAnchor.MiddleCenter); } if (!string.IsNullOrEmpty(Updater.Status)) Txt(X(60, 1035, 900, 30), Updater.Status, 22, Dim, 0); Txt(X(1560, 1040, 330, 30), (Pref.Beta ? "Beta " : "Version ") + Application.version, 20, new Color(Dim.r, Dim.g, Dim.b, .6f), 0, TextAnchor.UpperRight); }
 
         static string Clock(float t) => $"{(int)t / 60}:{(int)t % 60:00}";
-        void SoulsAt(float x, float y, int n, int size = 34) { Icon(X(x, y, size + 6, size + 6), "i_souls", Art.Ui(0xd8ccff)); Txt(X(x + size + 16, y - 3, 300, size + 12), n.ToString("N0", System.Globalization.CultureInfo.InvariantCulture), size, Moon, 1); }
+        void SoulsAt(float x, float y, int n, int size = 34) { Icon(X(x, y, size + 6, size + 6), "i_souls", Art.Ui(0xd8ccff)); Txt(X(x + size + 16, y - 3, 300, size + 12), n >= Pref.Endless && Pref.All ? "∞" : n.ToString("N0", System.Globalization.CultureInfo.InvariantCulture), size, Moon, 1); }
         void Row(float x, float y, float w, string label, string val, Color c, string sub, System.Action prev, System.Action next) { Txt(X(x, y - 26, w, 26), label, 19, Dim); if (Btn(X(x, y, 40, 44), "<", false, 24)) prev(); var r = X(x + 44, y, w - 88, 44); Fill(r, new Color(Plum.r, Plum.g, Plum.b, .95f)); Txt(r, val, 23, c, 1, TextAnchor.MiddleCenter); if (Btn(X(x + w - 40, y, 40, 44), ">", false, 24)) next(); if (sub != null) Txt(X(x, y + 47, w, 24), sub, 18, Dim, 0, TextAnchor.UpperCenter); }
 
         /// <summary>Self-test: show this skill's tooltip without a mouse.</summary>
@@ -79,12 +79,12 @@ namespace Spellgrave
             int miss = ClassDef.Price - Pref.Souls; if (miss <= 0) { if (Btn(r, $"Buy: {ClassDef.Price:N0}", true, size) && Pref.BuyHero(c)) { g.sound.Play("chime", .9f); g.Select(c); } Txt(below, "Yours from then on", small, Dim, 0, TextAnchor.UpperCenter, true); return; }
             Fill(r, new Color(0, 0, 0, .4f)); Edge(r, new Color(1, 1, 1, .18f)); float k = r.height * .42f; Icon(new Rect(r.center.x - k / 2, r.y + r.height * .06f, k, k), "i_lock", Pump); Txt(new Rect(r.x, r.y + r.height * .48f, r.width, r.height * .5f), $"{ClassDef.Price:N0} souls", size - 6, Moon, 1, TextAnchor.MiddleCenter); Txt(below, $"{miss:N0} souls to go", small, Dim, 0, TextAnchor.UpperCenter, true);
         }
-        void BetaLine(Rect r, int size) { if (Pref.Beta) Txt(r, "Beta", size, Art.Ui(0xffc46a), 1); }
+        void BetaLine(Rect r, int size) { if (Pref.Beta) Txt(r, Pref.All ? "Beta: everything is open" : "Beta", size, Art.Ui(0xffc46a), 1); }
         /// <summary>Shown once after an update that started everyone from zero.</summary>
         void FreshPage()
         {
             bool ph = Phone.On; float w = ph ? 760 : 1000, h = ph ? 400 : 470, x = ((ph ? W : 1920) - w) / 2, y = ph ? 110 : 270; Shade(.8f); var r = X(x, y, w, h); Fill(r, new Color(Deep.r, Deep.g, Deep.b, 1)); Edge(r, Art.Ui(0xffc46a)); Txt(X(x, y + 18, w, 80), "A fresh start", ph ? 50 : 66, Moon, 2, TextAnchor.UpperCenter);
-            Txt(X(x + 40, y + (ph ? 96 : 122), w - 80, 200), "Spellgrave is in beta. While we change prices, heroes and gear, every update starts everyone from zero. That way the game stays fair and we can test it properly.\n\nYour account and your settings are still here. When the beta ends, your progress stays for good.", ph ? 22 : 27, Moon, 0, TextAnchor.UpperCenter, true);
+            Txt(X(x + 40, y + (ph ? 96 : 122), w - 80, 200), "Spellgrave is in beta. While we change prices, heroes and gear, every update starts everyone from zero. " + (Pref.All ? "In the beta all heroes and all gear are yours and your souls never run out, so you can try everything." : "That way the game stays fair and we can test it properly.") + "\n\nYour account and your settings are still here. When the beta ends, your progress stays for good.", ph ? 22 : 27, Moon, 0, TextAnchor.UpperCenter, true);
             if (Btn(X(x + w / 2 - 170, y + h - (ph ? 82 : 96), 340, ph ? 62 : 70), "Start", true, ph ? 28 : 32)) Pref.Fresh = false;
         }
         /// <summary>What only this hero has: the next animal, the row of hits, the beat of the music.</summary>

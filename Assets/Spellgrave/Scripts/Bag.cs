@@ -9,10 +9,10 @@ namespace Spellgrave
     {
         static readonly Dictionary<int, Item[]> own = new Dictionary<int, Item[]>(); static readonly System.Random rng = new System.Random();
         /// <summary>Places: slot * Gear.Wide + kind.</summary>
-        public static Item[] Of(int c) { if (own.TryGetValue(c, out var a)) return a; a = new Item[7 * Gear.Wide]; foreach (var t in PlayerPrefs.GetString("gear" + c, "").Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)) { var i = Item.Load((Cls)c, t); if (i != null) a[(int)i.slot * Gear.Wide + i.kind] = i; } return own[c] = a; }
+        public static Item[] Of(int c) { if (own.TryGetValue(c, out var a)) return a; a = new Item[7 * Gear.Wide]; foreach (var t in PlayerPrefs.GetString("gear" + c, "").Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)) { var i = Item.Load((Cls)c, t); if (i != null) a[(int)i.slot * Gear.Wide + i.kind] = i; } if (Pref.All) for (int s = 0; s < 7; s++) for (int k = 0; k < Gear.Kinds; k++) if (a[s * Gear.Wide + k] == null) a[s * Gear.Wide + k] = Item.Make((Cls)c, (Slot)s, k, new System.Random(c * 1000 + s * Gear.Wide + k)); /* the same bonuses every time */ return own[c] = a; }
         public static void Forget() => own.Clear();
         static void Keep(int c) { var l = new List<string>(); foreach (var i in Of(c)) if (i != null) l.Add(i.Save()); PlayerPrefs.SetString("gear" + c, string.Join(";", l)); PlayerPrefs.Save(); }
-        public static int Dust(int c) => PlayerPrefs.GetInt("dust" + c, 0); static void Dust(int c, int v) => PlayerPrefs.SetInt("dust" + c, v);
+        public static int Dust(int c) => Pref.All ? Pref.Endless : PlayerPrefs.GetInt("dust" + c, 0); static void Dust(int c, int v) { if (!Pref.All) PlayerPrefs.SetInt("dust" + c, v); }
         /// <summary>Three saved gear setups per hero. What you wear always belongs to the one that is on; an empty one starts as a copy.</summary>
         public const int Outfits = 3; public static int Outfit(int c) => Mathf.Clamp(PlayerPrefs.GetInt("fit" + c, 0), 0, Outfits - 1); static string Key(int c, int fit, int slot) => "worn" + c + "_" + slot + (fit > 0 ? "_" + fit : "");
         public static void Change(int c, int fit) { bool empty = Empty(c, fit); if (empty) for (int s = 0; s < 7; s++) PlayerPrefs.SetInt(Key(c, fit, s), WornKind(c, s)); PlayerPrefs.SetInt("fit" + c, fit); PlayerPrefs.Save(); }
