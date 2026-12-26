@@ -1,6 +1,6 @@
 # Spellgrave
 
-A horde-survival game for Windows and Android. Survive fifteen minutes of the night, then face the boss. Break the three seals in the Abyss to reach the First Mage and the ending. Eight heroes, each with six skills (and two paths for every skill), three fusions, five talents and 63 pieces of gear of his own, three maps, champions, mini-bosses with relics, map events, permanent upgrades, hero mastery, five difficulties, the endless Abyss below them, 24 achievements, a daily run that is the same for everyone, and an optional account that keeps your progress on our server.
+A horde-survival game for Windows and Android. Survive fifteen minutes of the night, then face the boss. Break the three seals in the Abyss to reach the First Mage and the ending. Eight heroes, each with six skills (and two paths for every skill), three fusions, five talents and 112 pieces of gear of his own, four maps, champions, mini-bosses with relics, map events, permanent upgrades, hero mastery, five difficulties, the endless Abyss below them, 27 achievements, a daily run that is the same for everyone, and an optional account that keeps your progress on our server.
 
 **Heroes:** Mage, Knight, Rogue, Warlock, Barbarian, Ranger, Paladin, and the Necromancer (unlocked by beating the Grave Caller).
 
