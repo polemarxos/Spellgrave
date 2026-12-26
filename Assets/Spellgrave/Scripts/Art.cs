@@ -32,6 +32,12 @@ namespace Spellgrave
             var b = new Bounds(p[0], Vector3.zero); foreach (var v in p) b.Encapsulate(v); var s = b.size; float L = Mathf.Max(s.x, s.y, s.z); Quaternion q = s.y >= s.x && s.y >= s.z ? Quaternion.FromToRotation(Vector3.up, Vector3.forward) : s.x >= s.z ? Quaternion.FromToRotation(Vector3.right, Vector3.forward) : Quaternion.identity;
             for (int i = 0; i < p.Count; i++) { p[i] = q * (p[i] - b.center) * (length / L); n[i] = q * n[i]; } var m = new Mesh(); m.SetVertices(p); m.SetNormals(n); m.SetUVs(0, u); m.SetTriangles(t, 0); m.RecalculateBounds(); return m;
         }
+        /// <summary>One named piece as it is, standing on its lowest point, the middle at the origin.</summary>
+        public static Mesh Part(MeshData d, string part)
+        {
+            var map = new Dictionary<int, int>(); var p = new List<Vector3>(); var n = new List<Vector3>(); var u = new List<Vector2>(); var t = new List<int>(); for (int i = 0; i < d.tris.Length; i++) { int v = d.tris[i]; if (d.parts[(int)d.part[v]] != part) continue; if (!map.TryGetValue(v, out var k)) { map[v] = k = p.Count; p.Add(new Vector3(d.pos[v * 3], d.pos[v * 3 + 1], d.pos[v * 3 + 2])); n.Add(new Vector3(d.nor[v * 3], d.nor[v * 3 + 1], d.nor[v * 3 + 2])); u.Add(new Vector2(d.uv[v * 2], d.uv[v * 2 + 1])); } t.Add(k); }
+            var b = new Bounds(p[0], Vector3.zero); foreach (var v in p) b.Encapsulate(v); var o = new Vector3(b.center.x, b.min.y, b.center.z); for (int i = 0; i < p.Count; i++) p[i] -= o; var m = new Mesh(); m.SetVertices(p); m.SetNormals(n); m.SetUVs(0, u); m.SetTriangles(t, 0); m.RecalculateBounds(); return m;
+        }
         public static Dictionary<string, (Mesh m, int tex)> Props()
         {
             var o = new Dictionary<string, (Mesh, int)>(); var r = new BinaryReader(new MemoryStream(Resources.Load<TextAsset>("Models/props").bytes));

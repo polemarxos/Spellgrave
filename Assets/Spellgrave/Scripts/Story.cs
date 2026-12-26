@@ -9,9 +9,9 @@ namespace Spellgrave
     {
         public class Page { public string pic, title, text; public bool credits; }
         static Page P(string pic, string title, string text) => new Page { pic = pic, title = title, text = text };
-        public static readonly string[] Name = { "The unfinished spell", "The Grave Caller", "The Winter King", "The Forge Lord", "The seal of bones", "The seal of ice", "The seal of fire", "The open grave", "The first dawn" };
-        public static readonly string[] How = { "", "Win on The Old Graveyard", "Win on Frosthollow Village", "Win on The Ember Forge", "Win Abyss 10 on The Old Graveyard", "Win Abyss 10 in Frosthollow Village", "Win Abyss 10 in The Ember Forge", "Break all three seals", "Defeat the First Mage" };
-        public static readonly string[] Cover = { "grave", "boss0", "boss1", "boss2", "seal0", "seal1", "seal2", "open", "dawn" }; public const int Count = 9;
+        public static readonly string[] Name = { "The unfinished spell", "The Grave Caller", "The Winter King", "The Forge Lord", "The seal of bones", "The seal of ice", "The seal of fire", "The open grave", "The first dawn", "The fourth pupil", "The first page" };
+        public static readonly string[] How = { "", "Win on The Old Graveyard", "Win on Frosthollow Village", "Win on The Ember Forge", "Win Abyss 10 on The Old Graveyard", "Win Abyss 10 in Frosthollow Village", "Win Abyss 10 in The Ember Forge", "Break all three seals", "Defeat the First Mage", "Win on The First Mage's Tower", "Free the First Mage, then win on The First Mage's Tower" };
+        public static readonly string[] Cover = { "grave", "boss0", "boss1", "boss2", "seal0", "seal1", "seal2", "open", "dawn", "reads", "sleep" }; public const int Count = 11;
         static readonly Page[][] All =
         {
             new[] { P("spell", "The unfinished spell", "Long ago the First Mage lost everyone he loved. So he began one great spell that would end death itself."), P("grave", "The unfinished spell", "He died before he could say its last word. The spell never stopped, and now the dead rise from their graves every night."), P("pupils", "The unfinished spell", "His three pupils closed his grave with three seals. They guard them still, afraid of what would come out. Until somebody ends the spell, the sun will not rise.") },
@@ -22,6 +22,9 @@ namespace Spellgrave
             new[] { P("seal1", "The seal of ice breaks", "The ice under the village splits with a sound like thunder. For one moment every candle in Frosthollow burns violet.") },
             new[] { P("seal2", "The seal of fire breaks", "The oldest fire in the forge goes out. In the dark, a voice begins to speak the words of an old spell.") },
             new[] { P("open", "The grave is open", "All three seals are broken, and the hat is gone from the gravestone. Go back to The Old Graveyard, at Abyss 10 or deeper. Behind the Grave Caller, he is waiting.") },
+            null,
+            new[] { P("away", "The fourth pupil", "There was a fourth pupil, the youngest. He begged the others not to close the grave. Nobody listened, so he tore the first page out of the spell and ran."), P("reads", "The fourth pupil", "He hid in his master's tower. Every night he reads the page aloud to bring him home. It only wakes the dead."), P("escape", "The fourth pupil", "\"You will not take it from me,\" he says. He opens his paper wings, and the Runaway is gone, with the page in his hand.") },
+            new[] { P("still", "The first page", "The First Mage is at rest, and the sun has come up over the whole land. Only over his tower it is still night."), P("told", "The first page", "\"I found him,\" you say. \"His last word was goodbye.\" The Runaway says nothing for a long time."), P("sleep", "The first page", "Then he puts the page down. One after the other the ghosts close their books, and the morning comes to the tower too.") },
         };
         /// <summary>What each hero says at the end, in the order of Cls.</summary>
         static readonly string[] Last =
@@ -38,9 +41,9 @@ namespace Spellgrave
         static readonly string[] End = { "The First Mage looks at his hands, as if he had just woken up. \"I was so afraid of the end,\" he says. Then he speaks the last word, and lets go.", "All over the land the dead lie down and sleep. And then, for the first time in a hundred years, the sun comes up over the Spellgrave." };
         public static List<Page> Of(int chapter, int hero)
         {
-            var l = new List<Page>(); if (chapter < 8) { l.AddRange(All[chapter]); return l; } l.Add(P("free", "The last word", End[0])); l.Add(P("dawn", "The first dawn", End[1])); l.Add(P("rest", "The " + ClassDef.All[hero].name, Last[hero])); l.Add(new Page { pic = "rest", credits = true }); return l;
+            var l = new List<Page>(); if (chapter != 8) { l.AddRange(All[chapter]); if (chapter == 9 && Pref.Ended != 0) l.RemoveAt(2); /* he stays when the First Mage is free */ return l; } l.Add(P("free", "The last word", End[0])); l.Add(P("dawn", "The first dawn", End[1])); l.Add(P("rest", "The " + ClassDef.All[hero].name, Last[hero])); l.Add(new Page { pic = "rest", credits = true }); return l;
         }
-        public static bool Open(int chapter) => chapter == 0 || (chapter < 4 ? Pref.Open(chapter - 1) > 0 : chapter < 7 ? Pref.Broken(chapter - 4) : chapter == 7 ? Pref.Seals == 3 : Pref.Ended != 0);
+        public static bool Open(int chapter) => chapter == 0 || (chapter < 4 ? Pref.Open(chapter - 1) > 0 : chapter < 7 ? Pref.Broken(chapter - 4) : chapter == 7 ? Pref.Seals == 3 : chapter == 8 ? Pref.Ended != 0 : chapter == 9 ? Pref.Open(3) > 0 : Pref.Page);
         /// <summary>The heroes who have seen the end, for reading it again.</summary>
         public static int LastHero(int now) { if ((Pref.Ended & 1 << now) != 0) return now; for (int i = 0; i < 8; i++) if ((Pref.Ended & 1 << i) != 0) return i; return now; }
 
@@ -48,8 +51,8 @@ namespace Spellgrave
         public static List<Page> Book; public static int At; public static float T; static string shown; static Texture2D pic, was; public static Texture2D Pic => pic; public static Texture2D Was => was;
         public static bool On => Book != null; public static void Show(List<Page> l) { if (l.Count == 0) return; Book = l; At = 0; T = 0; Load(); }
         public static void Next() { if (T < .35f) return; if (++At >= Book.Count) { Close(); return; } T = 0; Load(); }
-        public static void Close() { Book = null; if (pic) UnityEngine.Object.Destroy(pic); if (was) UnityEngine.Object.Destroy(was); pic = was = null; shown = null; }
-        static void Load() { string n = Book[At].pic; if (n == shown) return; if (was) UnityEngine.Object.Destroy(was); was = pic; pic = Picture(n); shown = n; }
+        public static void Close() { Book = null; Film.Close(); if (pic) UnityEngine.Object.Destroy(pic); if (was) UnityEngine.Object.Destroy(was); pic = was = null; shown = null; }
+        static void Load() { string n = Book[At].pic; if (n == shown) return; Film.Open(Game.I, n); if (Film.On) { if (was) UnityEngine.Object.Destroy(was); if (pic) UnityEngine.Object.Destroy(pic); was = pic = null; shown = n; return; } if (was) UnityEngine.Object.Destroy(was); was = pic; pic = Picture(n); shown = n; }
         public static Texture2D Picture(string n) { var b = Resources.Load<TextAsset>("Story/" + n); var t = new Texture2D(2, 2, TextureFormat.RGB24, false) { wrapMode = TextureWrapMode.Clamp }; if (b == null) Debug.LogError("[Story] no picture " + n); else t.LoadImage(b.bytes, true); return t; }
     }
 
@@ -60,7 +63,7 @@ namespace Spellgrave
         static void Cover(Rect r, Texture2D t, float a, float zoom = 1, float up = .42f) { if (!t || Event.current.type != EventType.Repaint) return; float k = Mathf.Max(r.width / t.width, r.height / t.height) * zoom, w = r.width / (t.width * k), h = r.height / (t.height * k); Ink = new Color(1, 1, 1, a); GUI.DrawTextureWithTexCoords(r, t, new Rect((1 - w) / 2, (1 - h) * (1 - up), w, h)); Ink = Color.white; }
         void StoryPage()
         {
-            var full = new Rect(0, 0, Screen.width, Screen.height); var p = Story.Book[Story.At]; float t = Story.T, a = Mathf.Clamp01(t / .7f); Ink = new Color(.03f, .01f, .06f, 1); GUI.DrawTexture(full, Texture2D.whiteTexture); Ink = Color.white; if (a < 1 && Story.Was) Cover(full, Story.Was, 1); Cover(full, Story.Pic, a, 1.02f + .035f * Mathf.Clamp01(t / 14));
+            var full = new Rect(0, 0, Screen.width, Screen.height); var p = Story.Book[Story.At]; float t = Story.T, a = Mathf.Clamp01(t / .7f); bool film = Film.On; Ink = new Color(.03f, .01f, .06f, film ? Film.Dark : 1); GUI.DrawTexture(full, Texture2D.whiteTexture); Ink = Color.white; if (!film && a < 1 && Story.Was) Cover(full, Story.Was, 1); if (!film) Cover(full, Story.Pic, a, 1.02f + .035f * Mathf.Clamp01(t / 14));
             bool ph = Phone.On; float w = ph ? W : 1920, h = ph ? 640 : 1080, bottom = Screen.height, band = Screen.height * .5f; if (p.credits) { Ink = new Color(.03f, .01f, .06f, .72f); GUI.DrawTexture(full, Texture2D.whiteTexture); } else { Ink = Color.white; GUI.DrawTexture(new Rect(0, bottom - band, Screen.width, band), Fade()); } Ink = Color.white;
             if (p.credits)
             {
@@ -76,6 +79,6 @@ namespace Spellgrave
         /// <summary>One chapter in the Collection.</summary>
         void Chapter(Rect r, int i, int size) { bool on = Story.Open(i); Fill(r, Plum); var p = new Rect(r.x + 6 * S, r.y + 6 * S, r.width - 12 * S, r.height - (size + 24) * S); if (on) Cover(p, CoverOf(Story.Cover[i]), 1, 1, .35f); else { Ink = new Color(0, 0, 0, .35f); GUI.DrawTexture(p, Texture2D.whiteTexture); Ink = Color.white; float k = 48 * S; Icon(new Rect(p.center.x - k / 2, p.center.y - k / 2, k, k), "i_lock", Dim); } Edge(r, on ? Over(r) ? Moon : Art.Ui(0xffd890, .6f) : new Color(1, 1, 1, .1f)); Txt(new Rect(r.x, r.yMax - (size + 16) * S, r.width, (size + 10) * S), on ? Story.Name[i] : Story.How[i], on ? size : size - 3, on ? Moon : Dim, 1, TextAnchor.MiddleCenter); if (on && Hit(r)) { g.sound.Play("click", .7f); Story.Show(Story.Of(i, Story.LastHero(g.sel))); } }
         /// <summary>What the player has to do next in the story.</summary>
-        static string Goal { get { if (Pref.Seals == 3) return Pref.Ended != 0 ? "The night has ended once. The Abyss stays open." : "The grave is open. Win on The Old Graveyard, Abyss 10 or deeper, and face the First Mage."; bool deep = false; for (int m = 0; m < 3; m++) deep |= Pref.Open(m) > 4; return deep ? $"Seals broken: {Pref.Seals} of 3. Win Abyss 10 on a map to break its seal." : "Survive the night for fifteen minutes, then face what rules it."; } }
+        static string Goal { get { if (Pref.Seals == 3) return Pref.Ended != 0 ? !Pref.Page ? "Over the tower it is still night. Win on The First Mage's Tower." : "The sun is up over the whole land. The Abyss stays open." : "The grave is open. Win on The Old Graveyard, Abyss 10 or deeper, and face the First Mage."; bool deep = false; for (int m = 0; m < 3; m++) deep |= Pref.Open(m) > 4; return deep ? $"Seals broken: {Pref.Seals} of 3. Win Abyss 10 on a map to break its seal." : "Survive the night for fifteen minutes, then face what rules it."; } }
     }
 }

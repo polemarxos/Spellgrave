@@ -20,7 +20,7 @@ namespace Spellgrave
         // Whoever had won in the forge before 0.9 finds the tower open.
         public static int Open(int map) => G("open" + map, map == 0 || map == 3 && Open(2) > 0 ? 0 : -1); public static bool MapOpen(int map) => Open(map) >= 0; public static int Map { get => Mathf.Clamp(G("map", 0), 0, MapDef.All.Length - 1); set => S("map", value); } public static int Diff { get => Mathf.Max(0, G("diff", 0)); set => S("diff", value); }
         // ---- the three seals: a win on Abyss 10 breaks the one of that map ----
-        public const int Seal = 14, EndSouls = 10000; public static bool Broken(int map) => Open(map) > Seal; public static int Seals => (Broken(0) ? 1 : 0) + (Broken(1) ? 1 : 0) + (Broken(2) ? 1 : 0); public static int Ended { get => G("ended", 0); set => S("ended", value); } /// <summary>The Runaway has put the page down.</summary>
+        public const int Seal = 14, EndSouls = 10000, PageSouls = 5000; public static bool Broken(int map) => Open(map) > Seal; public static int Seals => (Broken(0) ? 1 : 0) + (Broken(1) ? 1 : 0) + (Broken(2) ? 1 : 0); public static int Ended { get => G("ended", 0); set => S("ended", value); } /// <summary>The Runaway has put the page down.</summary>
         public static bool Page { get => G("page", 0) == 1; set => S("page", value ? 1 : 0); }
         // ---- achievements, charms, hero colours ----
         public static bool Feat(int i) => G("feat" + i, 0) == 1; public static int Feats { get { int n = 0; for (int i = 0; i < FeatDef.All.Length; i++) if (Feat(i)) n++; return n; } }

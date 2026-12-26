@@ -16,6 +16,7 @@ namespace Spellgrave
             Debug.Log($"[Test] {SystemInfo.graphicsDeviceName} {SystemInfo.graphicsDeviceType} {Screen.width}x{Screen.height} scenario {sc}"); yield return null; yield return null;
             if (sc == "coop") { yield return CoopShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "sets") { if (Phone.On) { FillBags(40); g.page = Spellgrave.Page.Gear; foreach (var (c, s, k) in new[] { (0, 0, 9), (3, 2, 14), (6, 1, 5) }) { g.Select(c); g.hud.slot = s; g.hud.kind = k; for (int i = 0; i < 40; i++) Tick(1 / 30f); yield return null; yield return null; yield return Shot("s_gear" + c); Hud.PeekRollTo = 9999; Tick(.01f); yield return null; yield return null; yield return Shot("s_gear" + c + "b"); Hud.PeekRollTo = -1; } } else yield return GearShots(); FillBags(40); g.page = Spellgrave.Page.Collection; g.hud.tab = 2; Tick(.01f); yield return null; yield return Shot("s_sets"); g.page = Spellgrave.Page.None; var lo = new Loadout { map = 0, gear = new Item[7] }; var rr = new System.Random(2); for (int s = 0; s < 7; s++) lo.gear[s] = Item.Make(Cls.Mage, (Slot)s, 9, rr); g.Play(Cls.Mage, 5, lo); g.sim.god = true; g.sim.Skip(200, 0); yield return Run(203); g.sim.H.sk[0] = 4; for (int tries = 0; tries < 60 && g.sim.H.path[0] == 0; tries++) { if (g.mode != Mode.Pick) { g.sim.queue++; for (int k = 0; k < 4 && g.mode != Mode.Pick; k++) g.Step(.02f); } if (g.mode != Mode.Pick) continue; if (g.sim.picking == 3) { g.modeT = 1; Tick(.01f); yield return null; yield return Shot("s_choice"); g.Pick(0); break; } int fire = g.cards.FindIndex(q => q.name == "Firebolt"); g.Pick(fire < 0 ? 0 : fire); } yield return Run(212); yield return Shot("s_boosted"); g.mode = Mode.Pause; Tick(.01f); yield return null; yield return Shot("s_pause"); g.ToMenu(); PlayerPrefs.DeleteAll(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
+            if (sc == "tale") { yield return TaleShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "tower") { yield return TowerShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "magnet") { yield return MagnetShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "story") { yield return StoryShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
@@ -69,6 +70,16 @@ namespace Spellgrave
             int fx0() => g.fx.spikes.Count;
         }
         /// <summary>Champions, the open grave, the First Mage in all his moods, the ending and the pages of the story.</summary>
+        /// <summary>The moving story: every page at several moments. With -sec the whole page as pictures, 30 a second, for a video.</summary>
+        IEnumerator TaleShots()
+        {
+            PlayerPrefs.DeleteAll(); PlayerPrefs.SetInt("tips", 1023); PlayerPrefs.SetInt("necro", 1); string only = Arg("-page", ""); int rec = int.Parse(Arg("-sec", "0")), f = 0; g.Select(int.Parse(Arg("-hero", "0"))); foreach (int c in new[] { 0, 9, 10 })
+            {
+                Story.Show(Story.Of(c, 0)); int n = Story.Book.Count; for (int i = 0; i < n; i++) { string pic = Story.Book[i].pic; if (!Spellgrave.Film.On) { errors++; Debug.Log("[Test] page does not move: " + pic); } if (only == "" || only.Contains(pic)) { float end = rec > 0 ? rec : 15; int k = 0; for (float t = 0; t < end; t += 1 / 30f, k++) { Story.T = t; Art.Mute = rec == 0; g.Draw(1 / 30f); Art.Mute = false; if (rec > 0) { yield return new WaitForEndOfFrame(); var x = ScreenCapture.CaptureScreenshotAsTexture(); File.WriteAllBytes(Path.Combine(dir, $"f{f++:00000}.jpg"), x.EncodeToJPG(92)); Destroy(x); } else if (k == 60 || k == 120 || k == 180 || k == 250 || k == 330 || k == 430) yield return Shot($"v_{c}{i}_{pic}_{k / 30}"); } } Story.T = 1; Story.Next(); }
+                if (Story.On || Spellgrave.Film.On) { errors++; Debug.Log("[Test] the story does not close"); }
+            }
+            if (rec == 0) { g.ToMenu(); for (int k = 0; k < 60; k++) Tick(1 / 30f); yield return null; yield return Shot("v_menu_after"); }
+        }
         /// <summary>The fourth map: the hall, the crowd, both mini-bosses with every attack, and the Runaway.</summary>
         IEnumerator TowerShots()
         {

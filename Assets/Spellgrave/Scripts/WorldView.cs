@@ -130,10 +130,19 @@ namespace Spellgrave
                 for (int i = 0; i < H.shield; i++) for (int k = 0; k < 6; k++) { float a = time * 2.4f + k * Mathf.PI / 3 + i * .5f; gem.Add(Matrix4x4.TRS(new Vector3(H.x + Mathf.Sin(a) * (1.15f + i * .3f), 1.2f, H.z + Mathf.Cos(a) * (1.15f + i * .3f)), Quaternion.Euler(0, a * Mathf.Rad2Deg, 0), new Vector3(.2f, .3f, .05f)), Hot(0xffc84a, 1.8f)); } if (H.cry > 0) fx.Mark(0, H.x, H.z, 1.5f, Art.Hex(0xff5a2a, 1.5f), .8f);
             }
             } s.me = s.mine; H = s.H;
-            if (s.boss != null) Shader.SetGlobalVector("_BossPos", new Vector4(s.boss.x, 1, s.boss.z, s.won > 0 ? 0 : 1)); Event(s, fx, time); foreach (var c in crowd) c.batch.Flush(); foreach (var c in ghosts) c.batch.Flush(); foreach (var c in ally) c?.batch.Flush(); rider.batch.Flush(); foreach (var b in new[] { glow, gem, spike, knife, axe, bolt, shield, blade, hammer, star, wing, body, bow, magnet, tips, wind }) b.Flush(); foreach (var b in dyn.Values) b.Flush();
+            if (s.boss != null) Shader.SetGlobalVector("_BossPos", new Vector4(s.boss.x, 1, s.boss.z, s.won > 0 ? 0 : 1)); Event(s, fx, time); Flush();
             if (map == 3 && s.boss != null) foreach (var w in s.warns) Words(w); glow.Flush();
             foreach (var w in s.warns) { if (w.ball) { float k = w.P; glow.Add(Matrix4x4.TRS(new Vector3(Mathf.Lerp(w.sx, w.x, k), 1.6f + Mathf.Sin(k * Mathf.PI) * 4.5f - k * 1.2f, Mathf.Lerp(w.sz, w.z, k)), Quaternion.identity, Vector3.one * .55f), new Vector4(.62f, .75f, .95f, 1)); fx.Mark(1, w.x, w.z, w.r, Art.Hex(0xff5a50), .7f * Mathf.Min(1, k * 8 + .1f), k, .06f); } else fx.Mark(1, w.x, w.z, w.r, Art.Hex(0xff3a34), .85f * Mathf.Min(1, w.P * 8 + .1f), w.P, .06f); }
         }
+        public void Flush() { foreach (var c in crowd) c.batch.Flush(); foreach (var c in ghosts) c.batch.Flush(); foreach (var c in ally) c?.batch.Flush(); rider.batch.Flush(); foreach (var b in new[] { glow, gem, spike, knife, axe, bolt, shield, blade, hammer, star, wing, body, bow, magnet, tips, wind }) b.Flush(); foreach (var b in dyn.Values) b.Flush(); }
+        // ---------- for the moving story ----------
+        public void Prop(string n, Vector3 p, float yaw, float s, bool lamp = false) { var b = Dyn(n, lamp); var m = lamp ? lampMat : dynMat; b.Add(At(p.x, p.y, p.z, yaw, s), Vector4.zero); }
+        public void Extra(Ty ty, Vector3 p, float yaw, float s, string clip, float time, int hat = 0) { var C = ty == Ty.Ghost && hat > 0 ? ghosts[hat - 1] : crowd[(int)ty]; float r = C.Row(clip, time); C.batch.Add(At(p.x, p.y, p.z, yaw, s), Vector4.zero, new Vector4(r, r, 1, 0)); }
+        public void Ball(Vector3 p, float r, int col, float bright) => glow.Add(At(p.x, p.y, p.z, 0, r), Hot(col, bright));
+        public void Puff(Vector3 p, float r, int col) => glow.Add(At(p.x, p.y, p.z, 0, r), Flat(col));
+        public void Stroke(Vector3 p, Quaternion q, Vector3 size, int col, float bright) => glow.Add(Matrix4x4.TRS(p, q, size), Hot(col, bright));
+        public void Sheet(Vector3 p, float yaw, float s, float tilt = 0) => Dyn("first_page_lantern", true).Add(Matrix4x4.TRS(p, Quaternion.Euler(tilt, yaw * Mathf.Rad2Deg, 5), Vector3.one * s), Vector4.zero);
+        public void Bird(Vector3 p, float s, float flap) { body.Add(Matrix4x4.TRS(p, Quaternion.Euler(0, 90, 0), new Vector3(.15f, .13f, .5f) * s), Flat(0x2a1c30)); for (int k = -1; k < 2; k += 2) wing.Add(Matrix4x4.TRS(p, Quaternion.Euler(0, k > 0 ? 90 : 270, 0) * Quaternion.Euler(0, 0, Mathf.Sin(flap) * 32), new Vector3(1.05f, 1.05f, k * 1.05f) * s), Flat(0x33243a)); }
         /// <summary>What the bosses of the tower carry with them. Returns how high they float.</summary>
         float Guests(Enemy e, FxView fx, float time)
         {

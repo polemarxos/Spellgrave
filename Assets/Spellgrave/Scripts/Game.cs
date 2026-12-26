@@ -9,7 +9,7 @@ namespace Spellgrave
 
     public partial class Game : MonoBehaviour
     {
-        public static Game I; public Mode mode = Mode.Menu; public Sim sim; public FxView fx; public WorldView world; public Camera cam; public Post post; public Hud hud; public Sound sound; public int sel; public List<Card> cards; public bool blessed; public float clock, modeT; public bool held; Light sun; bool tellFirst;
+        public static Game I; public Mode mode = Mode.Menu; public Sim sim; public FxView fx; public WorldView world; public Camera cam; public Post post; public Hud hud; public Sound sound; public int sel; public List<Card> cards; public bool blessed; public float clock, modeT; public bool held; public Light sun; bool tellFirst;
         Vector3 cp, ct; float hurt; int castSeen; string msgA = "", msgB = ""; public float msgT; public string MsgA => msgA; public string MsgB => msgB; public List<(string icon, string a, string b, int col)> news = new List<(string, string, string, int)>(); public bool settings; public Page page; bool banked; public readonly Tips tips = new Tips(); public class Find { public Item item; public int dust; public float t; } public readonly List<Find> finds = new List<Find>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] static void Boot() { if (I) return; var g = new GameObject("Spellgrave"); DontDestroyOnLoad(g); g.AddComponent<Game>(); }
@@ -30,7 +30,7 @@ namespace Spellgrave
         public void PlayDaily(Daily d) { if (Pref.DailyDone) return; int own = Pref.Class; Pref.DailyStart(); Play(d.cls, d.day * 7919 + 13, d.load); Pref.Class = own; Say(d.rule.name, d.rule.text); }
         public void Say(string a, string b) { msgA = a; msgB = b; msgT = 2.8f; }
         /// <summary>Light, sky and mist of a map.</summary>
-        void Look(int map)
+        public void Look(int map)
         {
             fx.dim = map == 1 ? .6f : 1; // glow adds up quickly over snow
             int[] fog = { 0x3a2348, 0x3a5284, 0x2c1a22, 0x1a1a44 }, back = { 0x2b1b3d, 0x2c4270, 0x1c1016, 0x10102c }, light = { 0xffa862, 0xffd2a8, 0xffb27a, 0xb4c0ff }, sky = { 0x6f72b2, 0x6a80c0, 0x8a7084, 0x7078d0 }, side = { 0x565280, 0x50629a, 0x6c4c50, 0x5450a0 }, low = { 0x392939, 0x3c4668, 0x5a3428, 0x46305a };
@@ -44,11 +44,13 @@ namespace Spellgrave
         }
         /// <summary>The menu shows the chosen map behind the heroes.</summary>
         public void Scene() { fx.Clear(); var l = Pref.Load(); sim = new Sim(Cls.Knight, 77, new Loadout { map = l.map }) { fx = fx }; sim.allies.Clear(); sim.props.RemoveAll(p => Stage(p.x, p.z)); sim.lamps.RemoveAll(p => Stage(p.x, p.z)); world.Build(sim); Look(l.map); Skins(); foreach (var r in world.rigs) r.Play("idle", 0); }
+        /// <summary>After a moving story: the place and the light of the game again.</summary>
+        public void Restage() { fx.Clear(); cam.fieldOfView = 38; world.Build(sim); Look(sim.load.map); foreach (var r in world.rigs) { r.Play("run", 0); r.Play("idle", 0); } Cam(0, true); }
         /// <summary>Shows the weapons the heroes wear.</summary>
         public void Dress() { for (int i = 0; i < world.rigs.Length; i++) Arm(i, Bag.Worn(i)[0]); }
         readonly int[] armed = new int[8]; void Arm(int i, Item w) { armed[i] = w == null ? 0 : w.kind; int look = Mastery.Look(i); world.rigs[i].Weapon(armed[i], look > 0 ? Mastery.LookColor(look) : w == null ? 0x8a8494 : w.kind < 2 ? 0x5a9aff : w.Set.color, look > 0); }
         public void Skins() { Dress(); for (int i = 0; i < world.rigs.Length; i++) world.rigs[i].Skin(Pref.SkinVec(i)); }
-        void Bank() { if (banked) return; banked = true; var had = new bool[Story.Count]; for (int i = 0; i < Story.Count; i++) had[i] = Story.Open(i); bool first = sim.info.ended && (Pref.Ended & 1 << (int)sim.H.cls) == 0; PlayerPrefs.DeleteKey("lost"); Take(); news = Pref.Finish(sim); if (first) { Pref.Ended |= 1 << (int)sim.H.cls; Pref.Souls += Pref.EndSouls; news.Insert(0, ("n_22", "The First Mage is at rest", $"+{Pref.EndSouls:N0} souls for the {sim.H.D.name}", 0xffd890)); Pref.Save(); } if (mode == Mode.End) { var tell = new List<Story.Page>(); for (int i = 1; i < 8; i++) if (!had[i] && Story.Open(i)) tell.AddRange(Story.Of(i, (int)sim.H.cls)); if (first) tell.AddRange(Story.Of(8, (int)sim.H.cls)); if (tell.Count > 0) Story.Show(tell); } int at = 0; foreach (var f in finds) if (f.dust == 0) news.Insert(at++, ($"gear:{(int)f.item.hero}:{(int)f.item.slot}:{f.item.kind}", f.item.Name, "New " + f.item.q + " item", Gear.QCol[(int)f.item.q])); int d = 0; foreach (var f in finds) d += f.dust; if (d > 0) news.Insert(at, ("i_dust", $"+{d} Gravedust", "From items you owned already", 0x9fe0c0)); }
+        void Bank() { if (banked) return; banked = true; var had = new bool[Story.Count]; for (int i = 0; i < Story.Count; i++) had[i] = Story.Open(i); bool first = sim.info.ended && (Pref.Ended & 1 << (int)sim.H.cls) == 0; PlayerPrefs.DeleteKey("lost"); Take(); bool page = sim.info.win && !sim.info.daily && sim.load.map == 3 && Pref.Ended != 0 && !Pref.Page; news = Pref.Finish(sim); if (page) { Pref.Page = true; Pref.Souls += Pref.PageSouls; news.Insert(0, ("n_27", "The Runaway has put the page down", $"+{Pref.PageSouls:N0} souls", 0xffd890)); Pref.Save(); } if (first) { Pref.Ended |= 1 << (int)sim.H.cls; Pref.Souls += Pref.EndSouls; news.Insert(0, ("n_22", "The First Mage is at rest", $"+{Pref.EndSouls:N0} souls for the {sim.H.D.name}", 0xffd890)); Pref.Save(); } if (mode == Mode.End) { var tell = new List<Story.Page>(); for (int i = 1; i < 8; i++) if (!had[i] && Story.Open(i)) tell.AddRange(Story.Of(i, (int)sim.H.cls)); if (first) tell.AddRange(Story.Of(8, (int)sim.H.cls)); for (int i = 9; i < Story.Count; i++) if (!had[i] && Story.Open(i)) tell.AddRange(Story.Of(i, (int)sim.H.cls)); if (tell.Count > 0) Story.Show(tell); } int at = 0; foreach (var f in finds) if (f.dust == 0) news.Insert(at++, ($"gear:{(int)f.item.hero}:{(int)f.item.slot}:{f.item.kind}", f.item.Name, "New " + f.item.q + " item", Gear.QCol[(int)f.item.q])); int d = 0; foreach (var f in finds) d += f.dust; if (d > 0) news.Insert(at, ("i_dust", $"+{d} Gravedust", "From items you owned already", 0x9fe0c0)); }
         /// <summary>Hands out what bosses and chests have dropped. Saved at once.</summary>
         void Take() { bool boss = false; foreach (int s in sim.loot) { var (i, d) = Bag.Drop(sim.H.cls, s == 0 && boss ? 3 : s, sim.load.map, sim.load.diff); boss |= s == 0; finds.Add(new Find { item = i, dust = d, t = 7 }); sim.found = true; sound.Play("chime", .8f); } sim.loot.Clear(); }
         public void Play(Cls c, int seed = 0, Loadout lo = null) { fx.Clear(); banked = false; news.Clear(); finds.Clear(); tips.Clear(); CoLeave(); Pref.Class = (int)c; lo = lo ?? Pref.Load(); sim = new Sim(c, seed == 0 ? Environment.TickCount : seed, lo) { fx = fx }; world.Build(sim); Look(lo.map); Skins(); Arm((int)c, lo.gear[0]); var r = world.rigs[(int)c]; r.Play("run", 0); r.Play("idle", 0); castSeen = 0; mode = Mode.Play; modeT = 0; hurt = 0; settings = false; page = Page.None; Pref.Class = (int)c; Pref.Save(); Cam(0, true); Say(sim.map.name, sim.Abyss > 0 ? sim.level.name + ": survive fifteen minutes" : "Survive fifteen minutes"); sound.Music("dungeon"); }
@@ -99,6 +101,7 @@ namespace Spellgrave
         }
         public void Draw(float dt)
         {
+            if (Story.On && Film.On) { clock += dt; Shader.SetGlobalFloat("_SgTime", clock); Film.Now.Draw(dt); return; }
             bool live = Co ? !sim.frozen : mode != Mode.Pause && mode != Mode.Pick && !settings; if (!Pref.Shake) fx.shake = 0; float d = live ? (sim.stop > 0 ? dt * .2f : dt) : 0; clock += dt; Shader.SetGlobalFloat("_SgTime", clock); var H = sim.H; Vector3 at;
             if (mode == Mode.Menu) at = Lineup(d); else
             {
