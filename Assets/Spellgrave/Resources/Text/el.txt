@@ -1667,6 +1667,7 @@ Fusions	Ενώσεις
 Voices	Φωνές
 Charms: carry one into the night.	Γούρια: πάρε ένα μαζί σου στη νύχτα.
 Charm	Γούρι
+Fewer effects	Λιγότερα εφέ
 Druid	Δρυΐδης
 Thorns, roots and two wild shapes	Αγκάθια, ρίζες και δύο άγριες μορφές
 Thorny skin: whoever hits you gets hurt	Αγκαθωτό δέρμα: όποιος σε χτυπάει, πληγώνεται
