@@ -1,21 +1,27 @@
-# Spellgrave 0.17: everybody speaks
+# Spellgrave 0.19: every skill checked
 
-**Voices, in English and Greek**
-- The whole story is told aloud, and every character in it has a voice of his own
-- All twelve heroes speak: when you choose them, when a boss or a mini-boss comes, in the middle of a fight, when it hurts and when they fall. 60 lines for every hero
-- The volume of the voices has its own setting. At 0 they are silent
+**Skills**
+- All 72 skills were measured at every level, on both paths and with boosted sets. Upgrades that gave almost nothing are stronger now: Shield Toss, Hawk, Splitting Arrow, Iron Hooks, Seraph Feathers, Backstab, Ring of Blades, Arcane Orbs, Lullaby and more
+- Nobody can block without end any more. The Necromancer's bones grow back one after the other, a kill with Backstab gives back one dash, and The Empty Room saves you once every 5 seconds
+- Life steal heals a fixed amount per hit
+- The Necromancer, the Rogue, the Engineer and the Ranger are a little stronger
 
-**Practice (new)**
-- Try every skill, path and fusion against straw men, a crowd, a mini-boss or a boss. Nothing can go wrong there
+**What you see**
+- Skills look like what they do: arrows rain from above, hooks pull with real chains, curses fly, cuts cut
+- Skills that hurt a little at a time show their damage too
+- Colours and weapon looks can be seen on the clothes, the weapons and everything you throw
+- The Ferrywoman and the Harbour Master throw their chains for real
 
-**After the night**
-- See how much damage every skill did, what hurt you, who dealt the last blow, and one piece of advice for the next night
-- With friends you also see the damage of everyone
+**Voices**
+- Much louder. Blows and music step back while somebody speaks
+- The Engineer and the Ranger have new voices
 
-**Menu**
-- All twelve heroes are visible, nothing covers them any more
-- Fewer bright buttons. A small light shows where something new is waiting
-- In the beta all colours, weapon looks, enemies and relics are open too
+**Phones**
+- A smaller download
+- New setting: Fewer effects. When a phone cannot keep up, the game also does it by itself
+
+**Texts**
+- Gear and relics tell you how many meteors they call, and other small corrections
 
 **This update starts everyone from zero,** as every update does until the beta ends. Your account and your settings stay. Everything is still open: all heroes, items, maps and charms, with endless souls.
 
