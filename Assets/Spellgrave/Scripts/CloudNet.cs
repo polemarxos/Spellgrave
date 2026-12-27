@@ -12,7 +12,8 @@ namespace Spellgrave
     {
         public const string Root = "bg/spellgrave/v1/"; public static string Host = "boardgamesagk.duckdns.org"; public static int Port = 1884; readonly MiniMqtt m;
         public class Offline : Exception { public Offline() : base("Can't reach the server. Check your internet.") { } }
-        public CloudNet() { m = new MiniMqtt { Host = Host, Port = Port }; if (!m.Connect()) throw new Offline(); }
+        /// <summary>Knocks three times: one lost connection must not read as "no internet".</summary>
+        public CloudNet() { for (int i = 0; ; i++) { m = new MiniMqtt { Host = Host, Port = Port }; if (m.Connect()) return; m.Close(); if (i == 2) throw new Offline(); Thread.Sleep(700 * (i + 1)); } }
         public void Dispose() => m.Close();
         public static string Acct(string user) => Root + "acct/" + CloudCrypto.UserId(user); public static string Save(string user) => Root + "save/" + CloudCrypto.UserId(user);
         /// <summary>What the server keeps under this name, or null.</summary>
