@@ -19,7 +19,7 @@ namespace Spellgrave
         public static Color Ui(int h, float a = 1) => new Color(((h >> 16) & 255) / 255f, ((h >> 8) & 255) / 255f, (h & 255) / 255f, a);
 
         /// <summary>Which squares of the palette (16 across, 8 down) are the clothes of a hero, and how bright they are on average. The second group is a different cloth: plate, fur or leather.</summary>
-        static readonly Dictionary<string, (string a, float la, string b, float lb)> Cloth = new Dictionary<string, (string, float, string, float)> { ["mage"] = ("32 33 34 35 46 47 48 49 50 51 62 63", 0.071f, "", 0.000f), ["knight"] = ("32 33 48 49", 0.271f, "6 7 14 15 22 23 30 31", 0.225f), ["rogue"] = ("32 33 34 35 48 49 50 51", 0.114f, "", 0.000f), ["ranger"] = ("32 33 34 35 48 49 50 51", 0.125f, "", 0.000f), ["warlock"] = ("32 33 34 35 48 49 50 51", 0.025f, "", 0.000f), ["barbarian"] = ("32 33 34 35 48 49 50 51", 0.138f, "14 15 30 31 86 87", 0.102f), ["skelmage"] = ("68 69 84 85", 0.061f, "", 0.000f), ["paladin"] = ("32 33 48 49", 0.188f, "6 7 14 15 22 23 30 31", 0.555f), ["druid"] = ("32 33 34 35 48 49 50 51 97 98 99", 0.144f, "", 0.000f), ["monk"] = ("32 33 46 47 48 49 62 63 96", 0.216f, "", 0.000f), ["engineer"] = ("32 33 34 35 48 49 50 51", 0.253f, "96 100 101", 0.090f), ["bard"] = ("32 33 46 47 48 49 62 63 96", 0.118f, "", 0.000f) };
+        static readonly Dictionary<string, (string a, float la, string b, float lb)> Cloth = new Dictionary<string, (string, float, string, float)> { ["mage"] = ("32 33 34 35 46 47 48 49 50 51 62 63", 0.071f, "", 0.000f), ["knight"] = ("32 33 48 49", 0.271f, "6 7 14 15 22 23 30 31", 0.225f), ["rogue"] = ("32 33 34 35 48 49 50 51", 0.114f, "", 0.000f), ["ranger"] = ("32 33 34 35 48 49 50 51", 0.125f, "", 0.000f), ["warlock"] = ("32 33 34 35 48 49 50 51", 0.025f, "", 0.000f), ["barbarian"] = ("32 33 34 35 48 49 50 51", 0.138f, "14 15 30 31 86 87", 0.102f), ["skelmage"] = ("68 69 84 85", 0.061f, "", 0.000f), ["paladin"] = ("32 33 48 49", 0.188f, "6 7 14 15 22 23 30 31", 0.555f), ["druid"] = ("32 33 34 35 48 49 50 51 97 98 99", 0.144f, "", 0.000f), ["monk"] = ("32 33 46 47 48 49 62 63 96", 0.216f, "8 9 10 11 24 25 26 27", 0.136f), ["engineer"] = ("32 33 34 35 48 49 50 51", 0.253f, "96 100 101", 0.090f), ["bard"] = ("32 33 46 47 48 49 62 63 96", 0.118f, "", 0.000f) };
         /// <summary>For every corner: 0 = never changes colour, more = clothes, one over their brightness.</summary>
         static float[] Dyed(MeshData d, string hero)
         {
@@ -82,11 +82,10 @@ namespace Spellgrave
     {
         public static Mesh Make()
         {
-            var v = new System.Collections.Generic.List<Vector3>(); var t = new System.Collections.Generic.List<int>(); const int N = 26, K = 6;
-            for (int r = 0; r < 7; r++)
+            var v = new System.Collections.Generic.List<Vector3>(); var t = new System.Collections.Generic.List<int>(); const int N = 90, K = 6, Strands = 3; const float Turns = 2.3f; // three ribbons of dust that wind upwards
+            for (int r = 0; r < Strands; r++)
             {
-                float u = r / 6f, R = .1f + .2f * u + .42f * u * u, w = .035f + .035f * u, h = .075f; var q = Quaternion.Euler(Mathf.Sin(r * 2.1f) * 7, 0, Mathf.Cos(r * 2.1f) * 7); var c = new Vector3(Mathf.Sin(r * 1.7f) * .05f, .06f + u * .94f, Mathf.Cos(r * 1.7f) * .05f);
-                Vector3 P(int a, int b) { float x = a / (float)N * Mathf.PI * 2, y = b / (float)K * Mathf.PI * 2, thin = .35f + .65f * Mathf.Abs(Mathf.Sin(x * .5f + r)); return c + q * new Vector3(Mathf.Cos(x) * (R + Mathf.Cos(y) * w * thin), Mathf.Sin(y) * h * thin, Mathf.Sin(x) * (R + Mathf.Cos(y) * w * thin)); }
+                Vector3 P(int a, int b) { float u = a / (float)N, x = (u * Turns + r / (float)Strands) * Mathf.PI * 2, y = b / (float)K * Mathf.PI * 2, R = .09f + .2f * u + .42f * u * u, thin = Mathf.Min(1, Mathf.Min(u, 1 - u) * 7 + .02f), w = (.03f + .02f * u) * thin, h = (.07f + .045f * u) * thin; return new Vector3(Mathf.Cos(x) * (R + Mathf.Cos(y) * w), .05f + u * .95f + Mathf.Sin(y) * h, Mathf.Sin(x) * (R + Mathf.Cos(y) * w)); }
                 for (int i = 0; i < N; i++) for (int k = 0; k < K; k++) { int o = v.Count; v.Add(P(i, k)); v.Add(P(i, k + 1)); v.Add(P(i + 1, k + 1)); v.Add(P(i + 1, k)); t.AddRange(new[] { o, o + 1, o + 2, o, o + 2, o + 3 }); }
             }
             var m = new Mesh { name = "Funnel" }; m.SetVertices(v); m.SetTriangles(t, 0); m.RecalculateNormals(); m.RecalculateBounds(); return m;

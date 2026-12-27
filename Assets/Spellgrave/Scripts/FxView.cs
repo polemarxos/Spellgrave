@@ -57,7 +57,7 @@ namespace Spellgrave
                     case Go.Drop: if (u < 1) Streak(p - d * 1.1f, p, .012f, .05f, eye, c, 1.5f); else if (!f.down) { f.down = true; Ring(f.b.x, f.b.z, .05f, .42f, .3f, f.col, 1.1f, false); for (int i = 0; i < 2; i++) Part(f.b.x, .1f, f.b.z, R(-1.2f, 1.2f), R(1, 2.2f), R(-1.2f, 1.2f), .22f, .13f, f.col, 1.3f, 0, 9, 1, false); } break;
                     case Go.Curse: { var q = p + Vector3.up * Mathf.Sin(u * Mathf.PI) * .7f; for (int i = 0; i < 2; i++) Part(q.x + R(-.12f, .12f), q.y + R(-.1f, .15f), q.z + R(-.12f, .12f), 0, .5f, 0, .32f, R(.45f, .8f), i == 0 ? f.col : 0x8a2aff, 1.3f, -1, 0, 1, false); break; }
                     case Go.Step: { float k = left * left; var tail = Vector3.Lerp(f.a, f.b, Mathf.Clamp01(u * 1.3f - .3f)); Streak(tail, f.b, .05f * f.size, .62f * f.size * k, eye, c, 1.3f); Streak(tail, f.b, .02f, .2f * f.size * k, eye, Art.Hex(0xfff4f0), 1.4f * k); break; }
-                    case Go.Cut: { float go = Mathf.Clamp01(f.t / .09f), k = f.t < .09f ? 1 : left; var tip = Vector3.Lerp(f.a, f.b, go); var m = Vector3.Lerp(f.a, tip, .55f); foreach (var (w, col, br) in new[] { (.3f, c, 1.2f), (.1f, Art.Hex(0xfff0f0), 2f) }) { Streak(f.a, m, 0, w * k * f.size, eye, col, br); Streak(m, tip, w * k * f.size, 0, eye, col, br); } break; }
+                    case Go.Cut: { float go = Mathf.Clamp01(f.t / .09f), k = f.t < .09f ? 1 : left; var tip = Vector3.Lerp(f.a, f.b, go); var m = Vector3.Lerp(f.a, tip, .55f); foreach (var (w, col, br) in new[] { (.34f, c, 1.5f), (.07f, Art.Hex(0xffd0d0), 1.4f) }) { Streak(f.a, m, 0, w * k * f.size, eye, col, br); Streak(m, tip, w * k * f.size, 0, eye, col, br); } break; }
                 }
             }
             flies.RemoveAll(f => f.t >= f.life + f.stay);

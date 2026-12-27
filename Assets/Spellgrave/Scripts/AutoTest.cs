@@ -1,6 +1,7 @@
 using System.Linq;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
@@ -189,7 +190,7 @@ namespace Spellgrave
                 if (who >= 0 && c != who) continue; g.Select(c); for (int i = 0; i < 9; i++) for (int p = 0; p < (i < 6 ? 3 : 1); p++)
                 {
                     string name = i < 6 ? ((Sk)(c * 6 + i)).ToString() : ((Fu)(c * 3 + i - 6)).ToString(); if (only != "" && Array.IndexOf(only.Split(','), name) < 0) continue; g.Practice(); var s = g.sim; s.Against(0); s.yard.hurts = false; s.YardAll(false); if (i < 6) s.YardSet(c * 6 + i, p == 0 ? 4 : 4 + p); else s.YardFuse(c * 3 + i - 6); foreach (int q in new[] { 0 }) { for (int k = 0; k < 75; k++) { s.ix = s.iz = 0; Play1(); } }
-                    s.Again(); g.fx.shown = 0; int at = 0; for (int k = 0; k < 300; k++) { s.ix = s.iz = 0; Play1(); if (k == 40 || k == 77 || k == 119 || k == 163) yield return Shot($"{c:00}_{i}{name}_{p}_{at++}"); } float all = 0, best = 0; string by = ""; foreach (var d in s.dealt) { all += d.Value; if (d.Value > best) { best = d.Value; by = d.Key; } } table.AppendLine($"{ClassDef.All[c].name}\t{name}\t{p}\t{all / 10:0}\t{g.fx.shown}\t{by}");
+                    s.Again(); g.fx.shown = 0; int at = 0; var when = new HashSet<string>(Arg("-at", "40,77,119,163").Split(',')); for (int k = 0; k < 300; k++) { s.ix = s.iz = 0; Play1(); if (when.Contains(k.ToString())) yield return Shot($"{c:00}_{i}{name}_{p}_{at++}"); } float all = 0, best = 0; string by = ""; foreach (var d in s.dealt) { all += d.Value; if (d.Value > best) { best = d.Value; by = d.Key; } } table.AppendLine($"{ClassDef.All[c].name}\t{name}\t{p}\t{all / 10:0}\t{g.fx.shown}\t{by}");
                 }
             }
             File.WriteAllText(Path.Combine(dir, "damage.tsv"), table.ToString()); g.ToMenu(); PlayerPrefs.DeleteAll();
