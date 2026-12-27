@@ -1,0 +1,62 @@
+name: Setup for Windows
+
+# Makes Spellgrave-Setup-<version>.exe from the Windows zip of a release, installs it on a clean Windows,
+# starts the game, removes it again, and only then adds it to that release. Runs by itself after every release.
+on:
+  workflow_call:
+    inputs:
+      tag: { type: string, required: true }
+  workflow_dispatch:
+    inputs:
+      tag: { description: 'release, for example v1.0.45', type: string, required: true }
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The game of this release
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          curl -fsSL -o game.zip "https://github.com/${{ github.repository }}/releases/download/$TAG/Spellgrave-Windows.zip"
+          mkdir game && 7z x -y -ogame game.zip > /dev/null && test -f game/Spellgrave.exe
+      - name: Make the Setup
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          & $iscc /Q "/DVersion=$($env:TAG.TrimStart('v'))" "/DSource=$PWD\game" Tools\Setup\Spellgrave.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC $LASTEXITCODE" }
+          Get-ChildItem Tools\Setup\out
+      - name: Install, play, remove
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $setup = (Get-ChildItem Tools\Setup\out\*.exe)[0].FullName; $dir = "$env:LOCALAPPDATA\Programs\Spellgrave"; $exe = "$dir\Spellgrave.exe"
+          foreach ($lang in "en", "el") {
+            $p = Start-Process $setup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/LANG=$lang","/LOG=install.log" -Wait -PassThru
+            if ($p.ExitCode -ne 0) { Get-Content install.log -Tail 40; throw "Setup exit code $($p.ExitCode)" }
+          }
+          $a = (Get-ChildItem game -Recurse -File).Count; $b = (Get-ChildItem $dir -Recurse -File | Where-Object Name -notlike "unins*").Count
+          if ($a -ne $b) { throw "$a files in the zip, $b installed" }
+          foreach ($l in "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Spellgrave\Spellgrave.lnk", "$([Environment]::GetFolderPath('Desktop'))\Spellgrave.lnk") { if (!(Test-Path $l)) { throw "No shortcut: $l" } }
+          Set-Content "$dir\w.tmp" "x"; Remove-Item "$dir\w.tmp"
+          # no graphics card here, so the game runs without a picture
+          $g = Start-Process $exe -ArgumentList "-batchmode","-nographics","-noupdate","-logFile","$PWD\player.log" -PassThru; Start-Sleep 25
+          $out = $g.HasExited; if (!$out) { Stop-Process $g -Force; Start-Sleep 3 }
+          Get-Content player.log | Select-Object -First 25
+          if ($out) { throw "The game closed by itself ($($g.ExitCode))" }
+          Start-Process "$dir\unins000.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait; Start-Sleep 6
+          if (Test-Path $exe) { throw "The game is still there after removing it" }
+          Write-Host "Installed $b files, played, removed"
+      - name: Add it to the release
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release upload "$TAG" Tools/Setup/out/*.exe --clobber

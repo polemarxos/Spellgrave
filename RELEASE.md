@@ -17,5 +17,5 @@
 - Rogue: Backstab no longer gives dashes back. Whoever it kills throws six knives around him
 
 To play together, all players need the same version of the game.
-- **Windows:** download Spellgrave-Windows.zip, unzip it and run Spellgrave.exe. Older versions update by themselves.
+- **Windows:** download Spellgrave-Setup and run it. If you prefer no installation, unzip Spellgrave-Windows.zip and run Spellgrave.exe. Older versions update by themselves.
 - **Android 8 or newer:** download Spellgrave.apk and open it on your phone. If you have it already, press Update in the menu.

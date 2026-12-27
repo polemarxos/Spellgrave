@@ -144,3 +144,10 @@ jobs:
             Spellgrave.apk
           fail_on_unmatched_files: true
           make_latest: true
+
+  # the Setup is made from the zip that was just released
+  setup:
+    needs: [build, release]
+    uses: ./.github/workflows/setup.yml
+    with:
+      tag: v${{ needs.build.outputs.v }}
