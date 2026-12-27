@@ -26,6 +26,7 @@ namespace Spellgrave
             if (sc == "faces") { yield return FaceShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "entry") { yield return EntryShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "magnet") { yield return MagnetShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
+            if (sc == "fx") { yield return FxShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] fx done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "yard") { yield return YardShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] yard done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "meter") { yield return MeterShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "story") { yield return StoryShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
@@ -178,6 +179,25 @@ namespace Spellgrave
             foreach (var lang in new[] { "en", "el" }) { int none = 0, all = 0; for (int c = 0; c < ClassDef.All.Length; c++) foreach (var kind in new[] { "pick", "boss", "fall" }) for (int i = 0; i < Talk.Lines; i++) { all++; if (Resources.Load<AudioClip>($"Voice/{lang}/{ClassDef.All[c].name.ToLowerInvariant()}_{kind}_{i:00}") == null) none++; } Debug.Log($"[Voice] {lang}: {all - none} of {all} lines"); Is("lines in " + lang, none == 0); }
             Pref.Voice = 9; for (int i = 0; i < Story.Count; i++) { Story.Reading = i % 2 == 0; var pages = Story.Of(i, i % 12); Story.Reading = false; Story.Show(pages); for (int n = 0; Story.On && n < 9; n++) { yield return new WaitForSecondsRealtime(.9f); Story.T = 1; Story.Next(); } } for (int c = 0; c < ClassDef.All.Length; c++) { g.talk.Hush(); g.Select(c + 1); yield return new WaitForSecondsRealtime(.6f); } Debug.Log($"[Voice] said {g.talk.said}, missing {g.talk.missing}"); Is("voices", g.talk.missing == 0 && g.talk.said > 30);
             PlayerPrefs.DeleteAll();
+        }
+        /// <summary>Every skill alone, on both paths, and every fusion: pictures, the damage it does and how many numbers it shows. -who picks one hero, -only some skills, -mode looks for the colours.</summary>
+        IEnumerator FxShots()
+        {
+            PlayerPrefs.DeleteAll(); Bag.Forget(); PlayerPrefs.SetInt("tips", 1023); PlayerPrefs.SetInt("story", 2); Pref.Meter = 0; int.TryParse(Arg("-who", "-1"), out int who); string only = Arg("-only", ""); var table = new System.Text.StringBuilder(); if (Arg("-mode", "") == "looks") { yield return LookShots(who); PlayerPrefs.DeleteAll(); yield break; }
+            for (int c = 0; c < ClassDef.All.Length; c++)
+            {
+                if (who >= 0 && c != who) continue; g.Select(c); for (int i = 0; i < 9; i++) for (int p = 0; p < (i < 6 ? 3 : 1); p++)
+                {
+                    string name = i < 6 ? ((Sk)(c * 6 + i)).ToString() : ((Fu)(c * 3 + i - 6)).ToString(); if (only != "" && Array.IndexOf(only.Split(','), name) < 0) continue; g.Practice(); var s = g.sim; s.Against(0); s.yard.hurts = false; s.YardAll(false); if (i < 6) s.YardSet(c * 6 + i, p == 0 ? 4 : 4 + p); else s.YardFuse(c * 3 + i - 6); foreach (int q in new[] { 0 }) { for (int k = 0; k < 75; k++) { s.ix = s.iz = 0; Play1(); } }
+                    s.Again(); g.fx.shown = 0; int at = 0; for (int k = 0; k < 300; k++) { s.ix = s.iz = 0; Play1(); if (k == 40 || k == 77 || k == 119 || k == 163) yield return Shot($"{c:00}_{i}{name}_{p}_{at++}"); } float all = 0, best = 0; string by = ""; foreach (var d in s.dealt) { all += d.Value; if (d.Value > best) { best = d.Value; by = d.Key; } } table.AppendLine($"{ClassDef.All[c].name}\t{name}\t{p}\t{all / 10:0}\t{g.fx.shown}\t{by}");
+                }
+            }
+            File.WriteAllText(Path.Combine(dir, "damage.tsv"), table.ToString()); g.ToMenu(); PlayerPrefs.DeleteAll();
+        }
+        /// <summary>Every colour and every weapon look of every hero, alone on the page where they are chosen, and a few in the fight.</summary>
+        IEnumerator LookShots(int who)
+        {
+            for (int c = 0; c < ClassDef.All.Length; c++) { if (who >= 0 && c != who) continue; g.Select(c); g.page = Page.Mastery; for (int n = 0; n < 14; n++) { Pref.SetSkin(c, n < 8 ? n : 0); Mastery.SetLook(c, n < 8 ? 0 : n - 8); g.Skins(); for (int k = 0; k < (n == 0 ? 60 : 4); k++) Tick(1 / 30f); yield return Shot($"l_{c:00}_{n:00}"); } Pref.SetSkin(c, 0); Mastery.SetLook(c, 0); g.page = Page.None; }
         }
         /// <summary>The clocks over the skills, the row of buffs and the damage meter, for every hero.</summary>
         IEnumerator MeterShots()
