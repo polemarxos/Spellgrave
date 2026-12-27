@@ -42,7 +42,7 @@ namespace Spellgrave
             if (open) { if (Btn(X(px, 470, pw, 84), "Play", true, 42)) g.Play((Cls)se); if (Btn(X(px, 562, pw, 56), "With friends", false, 22)) g.page = Page.Coop; } else { BuyHero(X(px, 470, pw, 84), X(px - 20, 562, pw + 40, 56), se, 28, 19); }
             BetaLine(X(322, 40, 320, 26), 19); if (Pref.Fresh) { FreshPage(); return; }
             if (phoneSkill >= 0) { var q = SkillDef.All[se * 6 + phoneSkill]; var tip = X(sx, 210, 620, 248); Fill(tip, new Color(Deep.r, Deep.g, Deep.b, 1)); Edge(tip, Art.Ui(q.color)); Txt(X(sx + 18, 214, 480, 34), q.name, 25, Art.Ui(q.color), 1); Txt(X(sx + 18, 246, 588, 30), q.text[0], 19, Moon); Txt(X(sx + 18, 278, 400, 26), "At level 5 you choose a path", 17, Dim); int hv = se * 6 + phoneSkill; var pd = PathDef.All[hv]; for (int k = 0; k < 2; k++) { float py = 306 + k * 74; Icon(X(sx + 18, py, 62, 62), PathDef.Icon((Sk)hv, k + 1), Color.white); Txt(X(sx + 92, py - 2, 510, 30), pd.name[k], 22, Moon, 1); Txt(X(sx + 92, py + 26, 516, 44), pd.text[k], 17, Dim, 0, TextAnchor.UpperLeft, true); } }
-            if (Pref.BestTime((Cls)se) > 0) Txt(X(28, 312, 500, 28), $"Longest night {Clock(Pref.BestTime((Cls)se))}, wins {Pref.Wins(se)}" + (Pref.Best(se) > 4 ? $", Abyss {Pref.Best(se) - 4}" : ""), 18, Moon);
+            if (Pref.BestTime((Cls)se) > 0) { Fill(X(20, 310, Pref.Best(se) > 4 ? 400 : 300, 30), new Color(Deep.r, Deep.g, Deep.b, .72f)); } if (Pref.BestTime((Cls)se) > 0) Txt(X(28, 312, 500, 28), $"Longest night {Clock(Pref.BestTime((Cls)se))}, wins {Pref.Wins(se)}" + (Pref.Best(se) > 4 ? $", Abyss {Pref.Best(se) - 4}" : ""), 18, Moon);
         }
 
         void PUpgrades()
