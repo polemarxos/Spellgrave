@@ -235,7 +235,7 @@ skilltext	A line of spikes bursts from the ground
 skilltext	Bursts more often
 skilltext	+# line
 skill	Bone Shield
-skilltext	# bones circle you. Each can stop one hit, then regrows
+skilltext	# bones circle you. Each can stop one hit, at most one a second
 skilltext	+# bone
 skilltext	Regrow faster
 skilltext	+# bones
@@ -496,7 +496,7 @@ talent	Dash returns #% faster, +# health
 talent	Dark Bargain
 talent	+#% damage, but -# health
 talent	Blood Tithe
-talent	Heal for #% of damage dealt
+talent	Every # hits heal # health
 talent	Lasting Torment
 talent	Effects and zones last #% longer
 talent	Master of Demons
@@ -715,7 +715,7 @@ daily	+#% critical chance, but no healing over time
 daily	Wide Night
 daily	+#% area, but attacks come #% slower
 daily	Hungry Night
-daily	Heal for #% of damage dealt, but # less health
+daily	Every # hits heal # health, but # less health
 daily	Loud Night
 daily	Every # enemies defeated call lightning, but you take #% more damage
 daily	Scholar's Night

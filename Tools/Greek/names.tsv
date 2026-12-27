@@ -219,7 +219,7 @@ A line of spikes bursts from the ground	Μια σειρά από καρφιά π
 Bursts more often	Πετάγονται πιο συχνά
 +# line	+# σειρά
 Bone Shield	Ασπίδα από Κόκαλα
-# bones circle you. Each can stop one hit, then regrows	# κόκαλα γυρίζουν γύρω σου. Το καθένα σταματά ένα χτύπημα και μετά ξαναβγαίνει
+# bones circle you. Each can stop one hit, at most one a second	# κόκαλα γυρίζουν γύρω σου. Το καθένα σταματάει ένα χτύπημα, το πολύ ένα το δευτερόλεπτο
 +# bone	+# κόκαλο
 Regrow faster	Ξαναβγαίνουν πιο γρήγορα
 +# bones	+# κόκαλα
@@ -345,7 +345,7 @@ Dash returns #% faster, +# health	Ο ελιγμός επιστρέφει #% πι
 Dark Bargain	Σκοτεινή Συμφωνία
 +#% damage, but -# health	+#% ζημιά, αλλά -# ζωή
 Blood Tithe	Φόρος Αίματος
-Heal for #% of damage dealt	Γιατρεύει #% της ζημιάς που κάνεις
+Every # hits heal # health	Κάθε # χτυπήματα γιατρεύουν # ζωή
 Lasting Torment	Μακρύ Μαρτύριο
 Effects and zones last #% longer	Οι επιδράσεις και οι ζώνες κρατούν #% περισσότερο
 Master of Demons	Κύριος των Δαιμόνων
@@ -526,7 +526,7 @@ Lucky Night	Τυχερή Νύχτα
 Wide Night	Πλατιά Νύχτα
 +#% area, but attacks come #% slower	+#% εύρος, αλλά οι επιθέσεις έρχονται #% πιο αργά
 Hungry Night	Πεινασμένη Νύχτα
-Heal for #% of damage dealt, but # less health	Γιατρεύει #% της ζημιάς που κάνεις, αλλά # λιγότερη ζωή
+Every # hits heal # health, but # less health	Κάθε # χτυπήματα γιατρεύουν # ζωή, αλλά # λιγότερη ζωή
 Loud Night	Βροντερή Νύχτα
 Every # enemies defeated call lightning, but you take #% more damage	Κάθε # εχθροί που νικάς φέρνουν κεραυνό, αλλά δέχεσαι #% περισσότερη ζημιά
 Scholar's Night	Νύχτα της Μελέτης
