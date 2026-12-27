@@ -1,15 +1,21 @@
-# Spellgrave 0.16: cooldowns, buffs and a damage meter
+# Spellgrave 0.17: everybody speaks
 
-**See what your hero is doing**
-- A dark clock over every skill shows when it comes back. The icon lights up when it is ready
-- A row over your skills shows everything that helps you right now, with the seconds that are left
-- A damage meter with one line for every skill: how much damage it does per second, over the last ten seconds
-- With friends, the meter also shows the damage of every player, with you in the list
-- Click or tap the meter to make it small. You can turn it off in Settings
+**Voices, in English and Greek**
+- The whole story is told aloud, and every character in it has a voice of his own
+- All twelve heroes speak: when you choose them, when a boss or a mini-boss comes, in the middle of a fight, when it hurts and when they fall. 60 lines for every hero
+- The volume of the voices has its own setting. At 0 they are silent
 
-**Fixes**
-- The hats of the ghosts and the armour in the tower lie on the floor instead of falling through it
-- The Ferrywoman holds her oar at the end of the story, and the First Mage loses his hat when he falls
+**Practice (new)**
+- Try every skill, path and fusion against straw men, a crowd, a mini-boss or a boss. Nothing can go wrong there
+
+**After the night**
+- See how much damage every skill did, what hurt you, who dealt the last blow, and one piece of advice for the next night
+- With friends you also see the damage of everyone
+
+**Menu**
+- All twelve heroes are visible, nothing covers them any more
+- Fewer bright buttons. A small light shows where something new is waiting
+- In the beta all colours, weapon looks, enemies and relics are open too
 
 **This update starts everyone from zero,** as every update does until the beta ends. Your account and your settings stay. Everything is still open: all heroes, items, maps and charms, with endless souls.
 
