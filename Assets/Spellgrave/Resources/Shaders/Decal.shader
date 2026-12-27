@@ -34,7 +34,7 @@ Shader "Spellgrave/Decal"
                 else if (m < 5.5)
                 {
                     float d = atan2(u.x, u.y) - i.k.w; d -= 6.28318 * floor(d / 6.28318 + .5); float h = i.k.z; float front = lerp(-h, h, saturate(p * 2.2)); float tail = smoothstep(front - 1.6, front, d) * step(d, front) * step(abs(d), h);
-                    a = tail * smoothstep(.45, .92, r) * smoothstep(1, .96, r) * saturate((1 - p) * 1.8);
+                    a = tail * smoothstep(lerp(.92, .42, tail), .95, r) * smoothstep(1, .96, r) * smoothstep(h, h - .3, abs(d)) * saturate((1 - p) * 1.8);
                 }
                 else { a = (1 - r) * (1 - r * r); so = 1; }
                 return float4(i.c.rgb * i.c.a * a, saturate(i.c.a * a * so));

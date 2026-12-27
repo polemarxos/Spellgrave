@@ -341,6 +341,8 @@ namespace Spellgrave
         public bool last, yard; public Item[] gear = new Item[7]; public int map, diff; public int[] ups = new int[UpgradeDef.All.Length]; public int charm; }
 
     /// <summary>Everything the rules want shown or heard. The balance test uses NoFx.</summary>
+    /// <summary>What flies: an arrow that sticks in the ground, a rain drop, a hook on its chain, a cursed soul, a quick step from one place to the next, a cut through the air.</summary>
+    public enum Go : byte { Arrow, Drop, Chain, Curse, Step, Cut }
     public interface IFx
     {
         void Part(float x, float y, float z, float vx, float vy, float vz, float life, float size, int col, float bright = 1, float grow = 0, float grav = 0, float alpha = 1, bool solid = false);
@@ -354,6 +356,8 @@ namespace Spellgrave
         void Arc(float x, float z, float yaw, float r, float half, int col);
         void Light(float x, float z, int col, float power);
         void Spike(float x, float z, int col);
+        /// <summary>Something that goes from one place to another. See Go.</summary>
+        void Fly(Go k, float x0, float y0, float z0, float x1, float y1, float z1, float life, int col, float size = 1, float stay = 0);
         void Num(float x, float y, float z, float v, int col, bool big);
         void Shake(float v);
         void Snd(string name, float vol = 1);
@@ -366,7 +370,7 @@ namespace Spellgrave
         public void Smoke(float x, float z, int n, float r, int col, float a) { } public void Ring(float x, float z, float r0, float r1, float life, int col, float bright, bool even) { }
         public void Pool(float x, float z, float r, float life, int col, float a) { } public void Scorch(float x, float z, float r, float life, int col, float a) { }
         public void Bolt(float x0, float y0, float z0, float x1, float y1, float z1, int col, float w, float life) { } public void Ray(float x0, float z0, float x1, float z1, float w, int col, float life) { }
-        public void Arc(float x, float z, float yaw, float r, float half, int col) { } public void Light(float x, float z, int col, float power) { } public void Spike(float x, float z, int col) { }
+        public void Arc(float x, float z, float yaw, float r, float half, int col) { } public void Light(float x, float z, int col, float power) { } public void Spike(float x, float z, int col) { } public void Fly(Go k, float x0, float y0, float z0, float x1, float y1, float z1, float life, int col, float size, float stay) { }
         public void Num(float x, float y, float z, float v, int col, bool big) { } public void Shake(float v) { } public void Snd(string name, float vol) { } public void Say(string a, string b) { }
     }
 }

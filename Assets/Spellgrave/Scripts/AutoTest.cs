@@ -197,7 +197,7 @@ namespace Spellgrave
         /// <summary>Every colour and every weapon look of every hero, alone on the page where they are chosen, and a few in the fight.</summary>
         IEnumerator LookShots(int who)
         {
-            for (int c = 0; c < ClassDef.All.Length; c++) { if (who >= 0 && c != who) continue; g.Select(c); g.page = Page.Mastery; for (int n = 0; n < 14; n++) { Pref.SetSkin(c, n < 8 ? n : 0); Mastery.SetLook(c, n < 8 ? 0 : n - 8); g.Skins(); for (int k = 0; k < (n == 0 ? 60 : 4); k++) Tick(1 / 30f); yield return Shot($"l_{c:00}_{n:00}"); } Pref.SetSkin(c, 0); Mastery.SetLook(c, 0); g.page = Page.None; }
+            Pref.All = true; for (int c = 0; c < ClassDef.All.Length; c++) { if (who >= 0 && c != who) continue; g.Select(c); g.page = Page.Mastery; for (int n = 0; n < 14; n++) { Pref.SetSkin(c, n < 8 ? n : 0); Mastery.SetLook(c, n < 8 ? 0 : n - 8); g.Skins(); for (int k = 0; k < (n == 0 ? 60 : 4); k++) Tick(1 / 30f); yield return Shot($"l_{c:00}_{n:00}"); } Pref.SetSkin(c, 0); Mastery.SetLook(c, 0); g.page = Page.None; }
         }
         /// <summary>The clocks over the skills, the row of buffs and the damage meter, for every hero.</summary>
         IEnumerator MeterShots()

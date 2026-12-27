@@ -12,6 +12,7 @@ namespace Spellgrave
         class B { public List<Vector3> p = new List<Vector3>(); public float l, L, w; public Color c; }
         public class N { public Vector3 p; public string v; public float l, sum, age; public Color c; public bool big; }
         public class Sp { public float x, z, l = .9f, r, s; public Color c; }
+        public class Trip { public Go k; public Vector3 a, b; public float t, life, stay, size; public int col; public bool down; } public readonly List<Trip> flies = new List<Trip>();
         const int PN = 4200, DN = 260, BN = 1400; readonly P[] ps = new P[PN]; int pi; readonly List<D> ds = new List<D>(); readonly List<B> bs = new List<B>(); public readonly List<N> nums = new List<N>(); public readonly List<Sp> spikes = new List<Sp>();
         readonly Quads part, dec; public float shake, dim = 1; public System.Action<string, string> onSay; public System.Action<string, float> onSnd; readonly Vector4[] lp = new Vector4[4], lc = new Vector4[4]; readonly float[] li = new float[4]; int ln; public bool showNums = true;
         static float R(float a, float b) => Random.Range(a, b);
@@ -26,7 +27,7 @@ namespace Spellgrave
             public void Draw(int queue) { if (n > 0 && !Art.Mute) { m.SetVertices(v, 0, max * 4, MeshUpdateFlags.DontRecalculateBounds); m.SetUVs(0, u); m.SetUVs(1, c); if (k != null) m.SetUVs(2, k); m.SetSubMesh(0, new SubMeshDescriptor(0, n * 6), MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices); mat.renderQueue = queue; Graphics.DrawMesh(m, Matrix4x4.identity, mat, 0, null, 0, null, false, false); } n = 0; }
         }
         public FxView() { part = new Quads(PN + BN, "Fx", false); dec = new Quads(DN + 120, "Decal", true); }
-        public void Clear() { for (int i = 0; i < PN; i++) ps[i].l = 0; ds.Clear(); bs.Clear(); nums.Clear(); spikes.Clear(); shake = 0; for (int i = 0; i < 4; i++) li[i] = 0; }
+        public void Clear() { for (int i = 0; i < PN; i++) ps[i].l = 0; ds.Clear(); bs.Clear(); nums.Clear(); spikes.Clear(); flies.Clear(); shake = 0; for (int i = 0; i < 4; i++) li[i] = 0; }
 
         public void Part(float x, float y, float z, float vx, float vy, float vz, float life, float size, int col, float bright, float grow, float grav, float alpha, bool solid) { pi = (pi + 1) % PN; ps[pi] = new P { x = x, y = y, z = z, vx = vx, vy = vy, vz = vz, l = life, L = life, s = size * .5f, e = grow, g = grav, a = alpha, c = Art.Hex(col, solid ? bright : bright * dim), solid = solid }; }
         public void Burst(float x, float y, float z, int n, int col, int col2, float speed, float life, float size, float bright, float grow, float grav, bool solid) { for (int i = 0; i < n; i++) { float a = R(0, 6.283f), u = R(.25f, 1), v = speed * R(.35f, 1); Part(x, y, z, Mathf.Cos(a) * v * u, v * R(.1f, .9f), Mathf.Sin(a) * v * u, life * R(.5f, 1.15f), size * R(.5f, 1.2f), i % 2 == 0 ? col : col2, bright, grow, grav, 1, solid); } }
@@ -43,6 +44,24 @@ namespace Spellgrave
         public void Ray(float x0, float z0, float x1, float z1, float w, int col, float life) { for (int k = 0; k < 2; k++) { var b = new B { l = life, L = life, w = k == 0 ? w * .4f : w * .09f, c = Art.Hex(k == 0 ? col : 0xfff0c0, k == 0 ? .28f : .7f) }; for (int i = 0; i <= 6; i++) b.p.Add(Vector3.Lerp(new Vector3(x0, 1.1f, z0), new Vector3(x1, 1.1f, z1), i / 6f)); bs.Add(b); } for (int i = 0; i < 12; i++) { float u = i / 11f; Part(Mathf.Lerp(x0, x1, u), 1.1f, Mathf.Lerp(z0, z1, u), R(-1, 1), R(0, 2), R(-1, 1), .5f, R(.3f, .6f), col, 1.4f, -.8f, 0, 1, false); } Light(Mathf.Lerp(x0, x1, .4f), Mathf.Lerp(z0, z1, .4f), col, 1.1f); }
         public void Light(float x, float z, int col, float power) { ln = (ln + 1) % 3; lp[1 + ln] = new Vector4(x, 2.2f, z, 13); lc[1 + ln] = Art.Hex(col); li[1 + ln] = power * 1.1f * dim; }
         public void Spike(float x, float z, int col) { if (spikes.Count < 240) spikes.Add(new Sp { x = x, z = z, r = R(0, 6.283f), s = R(.8f, 1.25f), c = Art.Hex(col) }); }
+        public void Fly(Go k, float x0, float y0, float z0, float x1, float y1, float z1, float life, int col, float size, float stay) { if (flies.Count > 380) flies.RemoveAt(0); flies.Add(new Trip { k = k, a = new Vector3(x0, y0, z0), b = new Vector3(x1, y1, z1), life = Mathf.Max(.02f, life), stay = stay, col = col, size = size }); }
+        /// <summary>A straight, smooth streak: wa and wb are its widths at both ends.</summary>
+        void Streak(Vector3 a, Vector3 b, float wa, float wb, Vector3 eye, Color c, float br) { if (part.Full) return; var side = Vector3.Cross(b - a, eye - a).normalized; part.Add(a - side * wa, b - side * wb, b + side * wb, a + side * wa, 2, new Color(c.r * br, c.g * br, c.b * br, 1)); }
+        void Trips(float dt, Vector3 eye)
+        {
+            foreach (var f in flies)
+            {
+                f.t += dt; float u = Mathf.Clamp01(f.t / f.life), left = 1 - u; var p = Vector3.Lerp(f.a, f.b, u); var c = Art.Hex(f.col); var d = (f.b - f.a).normalized; switch (f.k)
+                {
+                    case Go.Arrow: if (u < 1) { Streak(p - d * 2.4f * Mathf.Min(1.6f, f.size), p, 0, .07f * f.size, eye, f.size > 2 ? c : Art.Hex(0xfff0d0), f.size > 2 ? 2.2f : .8f); break; } if (!f.down) { f.down = true; bool big = f.size > 2; for (int i = 0; i < (big ? 10 : 3); i++) Part(f.b.x, .15f, f.b.z, R(-2.4f, 2.4f), R(1.5f, 3.5f), R(-2.4f, 2.4f), .4f, big ? .34f : .2f, i % 2 == 0 ? 0xb08a5a : 0x7a5a3a, 1, 0, 11, 1, true); if (big) Ring(f.b.x, f.b.z, .3f, 2.2f, .3f, f.col, 1.6f, false); } break;
+                    case Go.Drop: if (u < 1) Streak(p - d * 1.1f, p, .012f, .05f, eye, c, 1.5f); else if (!f.down) { f.down = true; Ring(f.b.x, f.b.z, .05f, .42f, .3f, f.col, 1.1f, false); for (int i = 0; i < 2; i++) Part(f.b.x, .1f, f.b.z, R(-1.2f, 1.2f), R(1, 2.2f), R(-1.2f, 1.2f), .22f, .13f, f.col, 1.3f, 0, 9, 1, false); } break;
+                    case Go.Curse: { var q = p + Vector3.up * Mathf.Sin(u * Mathf.PI) * .7f; for (int i = 0; i < 2; i++) Part(q.x + R(-.12f, .12f), q.y + R(-.1f, .15f), q.z + R(-.12f, .12f), 0, .5f, 0, .32f, R(.45f, .8f), i == 0 ? f.col : 0x8a2aff, 1.3f, -1, 0, 1, false); break; }
+                    case Go.Step: { float k = left * left; var tail = Vector3.Lerp(f.a, f.b, Mathf.Clamp01(u * 1.3f - .3f)); Streak(tail, f.b, .05f * f.size, .62f * f.size * k, eye, c, 1.3f); Streak(tail, f.b, .02f, .2f * f.size * k, eye, Art.Hex(0xfff4f0), 1.4f * k); break; }
+                    case Go.Cut: { float go = Mathf.Clamp01(f.t / .09f), k = f.t < .09f ? 1 : left; var tip = Vector3.Lerp(f.a, f.b, go); var m = Vector3.Lerp(f.a, tip, .55f); foreach (var (w, col, br) in new[] { (.3f, c, 1.2f), (.1f, Art.Hex(0xfff0f0), 2f) }) { Streak(f.a, m, 0, w * k * f.size, eye, col, br); Streak(m, tip, w * k * f.size, 0, eye, col, br); } break; }
+                }
+            }
+            flies.RemoveAll(f => f.t >= f.life + f.stay);
+        }
         /// <summary>Self-test: damage numbers so far.</summary>
         public int shown; public void Num(float x, float y, float z, float v, int col, bool big) { if (v > 0) shown++; if (!showNums) return; if (v > 0) foreach (var n in nums) if (n.big == big && n.sum > 0 && n.age < (nums.Count > 24 ? .45f : .3f)) { float dx = n.p.x - x, dz = n.p.z - z, m = nums.Count > 24 ? 3.2f : 1.3f; if (dx * dx + dz * dz > m) continue; n.sum += v; n.v = Mathf.RoundToInt(n.sum).ToString(); n.l = Mathf.Max(n.l, .55f); return; } if (nums.Count > 42) { if (!big) return; nums.RemoveAt(0); } nums.Add(new N { p = new Vector3(x + R(-.4f, .4f), y, z), sum = v, v = v <= 0 ? "Blocked" : Mathf.Max(1, Mathf.RoundToInt(v)).ToString(), l = .7f, c = Art.Ui(col), big = big }); }
         public void Shake(float v) => shake = Mathf.Max(shake, v);
@@ -61,7 +80,7 @@ namespace Spellgrave
                 if (ps[i].l <= 0) continue; ref var p = ref ps[i]; p.l -= dt; if (p.l <= 0) continue; p.vx *= drag; p.vz *= drag; p.vy = p.vy * drag - p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (p.y < .05f && p.g > 0) { p.y = .05f; p.vy *= -.35f; }
                 float u = p.l / p.L, s = p.s * Mathf.Max(0, 1 + p.e * (1 - u) * .7f), a = p.a * (p.solid ? Mathf.Min(1, u * 1.8f) * Mathf.Min(1, (1 - u) * 8 + .2f) : u); if (part.Full) break; var o = new Vector3(p.x, p.y, p.z); part.Add(o - (rt + up) * s, o + (up - rt) * s, o + (rt + up) * s, o + (rt - up) * s, p.solid ? 1 : 0, new Color(p.c.r, p.c.g, p.c.b, a));
             }
-            foreach (var b in bs) { float k = Mathf.Max(0, b.l / b.L), w0 = b.w * k; for (int q = 0; q < 2; q++) { float w = q == 0 ? w0 * 4f : w0, br = q == 0 ? .4f : 2.2f; for (int i = 1; i < b.p.Count && !part.Full; i++) { Vector3 a = b.p[i - 1], c = b.p[i], side = Vector3.Cross(c - a, eye - a).normalized * w; part.Add(a - side, c - side, c + side, a + side, 2, new Color(b.c.r * br, b.c.g * br, b.c.b * br, 1)); } } b.l -= dt; }
+            Trips(dt, eye); foreach (var b in bs) { float k = Mathf.Max(0, b.l / b.L), w0 = b.w * k; for (int q = 0; q < 2; q++) { float w = q == 0 ? w0 * 4f : w0, br = q == 0 ? .4f : 2.2f; for (int i = 1; i < b.p.Count && !part.Full; i++) { Vector3 a = b.p[i - 1], c = b.p[i], side = Vector3.Cross(c - a, eye - a).normalized * w; part.Add(a - side, c - side, c + side, a + side, 2, new Color(b.c.r * br, b.c.g * br, b.c.b * br, 1)); } } b.l -= dt; }
             bs.RemoveAll(b => b.l <= 0);
             foreach (var d in ds) { d.l -= dt; float u = Mathf.Clamp01(1 - d.l / d.L), e = d.even ? u : 1 - Mathf.Pow(1 - u, 3), r = Mathf.Lerp(d.r0, d.r1, e), a = d.a * (d.kind == 2 ? Mathf.Min(1, (1 - u) * 2) : d.kind == 5 ? 1 : 1 - u); if (dec.Full) break; Quad(d.kind, d.x, d.y > 0 ? d.y : d.kind == 2 ? .03f : .05f, d.z, r, new Color(d.c.r, d.c.g, d.c.b, a), u, d.kind == 5 ? d.k : r, d.w); } ds.RemoveAll(d => d.l <= 0);
             for (int i = 1; i < 4; i++) { li[i] *= Mathf.Exp(-dt * 9); lc[i].w = 0; } for (int i = spikes.Count - 1; i >= 0; i--) if ((spikes[i].l -= dt) <= 0) spikes.RemoveAt(i);

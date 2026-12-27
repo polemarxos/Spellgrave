@@ -18,10 +18,19 @@ namespace Spellgrave
         public static Color Hex(int h, float b = 1, float a = 1) { var c = new Color(((h >> 16) & 255) / 255f, ((h >> 8) & 255) / 255f, (h & 255) / 255f).linear; return new Color(c.r * b, c.g * b, c.b * b, a); }
         public static Color Ui(int h, float a = 1) => new Color(((h >> 16) & 255) / 255f, ((h >> 8) & 255) / 255f, (h & 255) / 255f, a);
 
-        public static Mesh Build(MeshData d)
+        /// <summary>Which squares of the palette (16 across, 8 down) are the clothes of a hero, and how bright they are on average. The second group is a different cloth: plate, fur or leather.</summary>
+        static readonly Dictionary<string, (string a, float la, string b, float lb)> Cloth = new Dictionary<string, (string, float, string, float)> { ["mage"] = ("32 33 34 35 46 47 48 49 50 51 62 63", 0.071f, "", 0.000f), ["knight"] = ("32 33 48 49", 0.271f, "6 7 14 15 22 23 30 31", 0.225f), ["rogue"] = ("32 33 34 35 48 49 50 51", 0.114f, "", 0.000f), ["ranger"] = ("32 33 34 35 48 49 50 51", 0.125f, "", 0.000f), ["warlock"] = ("32 33 34 35 48 49 50 51", 0.025f, "", 0.000f), ["barbarian"] = ("32 33 34 35 48 49 50 51", 0.138f, "14 15 30 31 86 87", 0.102f), ["skelmage"] = ("68 69 84 85", 0.061f, "", 0.000f), ["paladin"] = ("32 33 48 49", 0.188f, "6 7 14 15 22 23 30 31", 0.555f), ["druid"] = ("32 33 34 35 48 49 50 51 97 98 99", 0.144f, "", 0.000f), ["monk"] = ("32 33 46 47 48 49 62 63 96", 0.216f, "", 0.000f), ["engineer"] = ("32 33 34 35 48 49 50 51", 0.253f, "96 100 101", 0.090f), ["bard"] = ("32 33 46 47 48 49 62 63 96", 0.118f, "", 0.000f) };
+        /// <summary>For every corner: 0 = never changes colour, more = clothes, one over their brightness.</summary>
+        static float[] Dyed(MeshData d, string hero)
         {
-            var m = new Mesh { name = "body" }; var p = new Vector3[d.verts]; var n = new Vector3[d.verts]; var u = new List<Vector3>(d.verts); var bi = new List<Vector4>(d.verts); var bw = new List<Vector4>(d.verts);
-            for (int i = 0; i < d.verts; i++) { p[i] = new Vector3(d.pos[i * 3], d.pos[i * 3 + 1], d.pos[i * 3 + 2]); n[i] = new Vector3(d.nor[i * 3], d.nor[i * 3 + 1], d.nor[i * 3 + 2]); u.Add(new Vector3(d.uv[i * 2], d.uv[i * 2 + 1], d.glow[i])); bi.Add(new Vector4(d.bi[i * 4], d.bi[i * 4 + 1], d.bi[i * 4 + 2], d.bi[i * 4 + 3])); bw.Add(new Vector4(d.bw[i * 4], d.bw[i * 4 + 1], d.bw[i * 4 + 2], d.bw[i * 4 + 3])); }
+            var o = new float[d.verts]; if (hero == null || !Cloth.TryGetValue(hero, out var q)) return o; var cell = new float[128]; foreach (var s in q.a.Split(' ')) cell[int.Parse(s)] = 1 / q.la; if (q.b != "") foreach (var s in q.b.Split(' ')) cell[int.Parse(s)] = 1 / q.lb;
+            for (int i = 0; i < d.tris.Length; i += 3) { float u = 0, v = 0; for (int k = 0; k < 3; k++) { int n = d.tris[i + k]; u += d.uv[n * 2] / 3; v += (1 - d.uv[n * 2 + 1]) / 3; } float g = cell[Mathf.Clamp((int)(v * 8), 0, 7) * 16 + Mathf.Clamp((int)(u * 16), 0, 15)]; if (g > 0) for (int k = 0; k < 3; k++) o[d.tris[i + k]] = g; } return o;
+        }
+        public static Mesh Build(MeshData d, string hero = null)
+        {
+            var dye = Dyed(d, hero);
+            var m = new Mesh { name = "body" }; var p = new Vector3[d.verts]; var n = new Vector3[d.verts]; var u = new List<Vector4>(d.verts); var bi = new List<Vector4>(d.verts); var bw = new List<Vector4>(d.verts);
+            for (int i = 0; i < d.verts; i++) { p[i] = new Vector3(d.pos[i * 3], d.pos[i * 3 + 1], d.pos[i * 3 + 2]); n[i] = new Vector3(d.nor[i * 3], d.nor[i * 3 + 1], d.nor[i * 3 + 2]); u.Add(new Vector4(d.uv[i * 2], d.uv[i * 2 + 1], d.glow[i], dye[i])); bi.Add(new Vector4(d.bi[i * 4], d.bi[i * 4 + 1], d.bi[i * 4 + 2], d.bi[i * 4 + 3])); bw.Add(new Vector4(d.bw[i * 4], d.bw[i * 4 + 1], d.bw[i * 4 + 2], d.bw[i * 4 + 3])); }
             m.vertices = p; m.normals = n; m.SetUVs(0, u); m.SetUVs(1, bi); m.SetUVs(2, bw); m.triangles = d.tris; m.bounds = new Bounds(Vector3.up, Vector3.one * 8); return m;
         }
         /// <summary>One named piece (a weapon) as a plain mesh, centred, longest side along +Z.</summary>
@@ -138,7 +147,7 @@ namespace Spellgrave
             if (name == "bear") return; string shape = kind < 4 || name == "ranger" ? "a" : "b", mesh = reader ? "warlockbook" : $"w_{name}_{shape}", tex = Newer ? name : reader ? "mage" : name == "ranger" ? "rogue" : name == "skelmage" ? (shape == "a" ? "skeleton" : "mage") : shape == "b" && (name == "barbarian" || name == "rogue" || name == "mage") ? "skeleton" : name;
             if (held != mesh) { if (parts.Count > 1) parts.RemoveAt(1); Add(mesh, tex, name == "druid" ? shape == "a" ? 0x8aff5a : 0xffd060 : name == "monk" ? 0xffc04a : name == "engineer" ? 0x6ae0ff : name == "bard" ? 0xfff4d0 : 0); held = mesh; } var c = Art.Hex(color); parts[1].mat.SetVector("_Dye", new Vector4(c.r, c.g, c.b, look ? .7f : kind < 1 ? 0 : kind < 2 ? .3f : .62f)); parts[1].mat.SetFloat("_DyeGlow", look ? .8f : kind < 2 ? 0 : kind != 6 && kind != 7 && kind < 14 ? .35f : .9f);
         }
-        void Add(string mesh, string tex, int glow) { var d = Art.Data(mesh, sk); var t = new Texture2D(d.slots * 3, 1, TextureFormat.RGBAFloat, false, true) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp }; var m = Art.Mat("Crowd"); m.enableInstancing = true; m.SetTexture("_MainTex", Art.Tex(tex)); m.SetTexture("_BoneTex", t); m.SetVector("_BoneSize", new Vector4(d.slots * 3, 1)); m.SetColor("_Glow", Art.Ui(glow)); m.SetColor("_Rim", new Color(.72f, .56f, .4f)); parts.Add((d, Art.Build(d), m, t, new float[d.slots * 12])); }
+        void Add(string mesh, string tex, int glow) { var d = Art.Data(mesh, sk); var t = new Texture2D(d.slots * 3, 1, TextureFormat.RGBAFloat, false, true) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp }; var m = Art.Mat("Crowd"); m.enableInstancing = true; m.SetTexture("_MainTex", Art.Tex(tex)); m.SetTexture("_BoneTex", t); m.SetVector("_BoneSize", new Vector4(d.slots * 3, 1)); m.SetColor("_Glow", Art.Ui(glow)); m.SetColor("_Rim", new Color(.72f, .56f, .4f)); parts.Add((d, Art.Build(d, parts.Count == 0 ? name : null), m, t, new float[d.slots * 12])); }
         public void Play(string n, float fade = .14f) { if (clip == n) return; clip = n; prev = cur; pt = ct; prevLoop = loop; string real = n == "idle" ? idle : n == "run" ? "Running_A" : n == "dash" ? "Dodge_Forward" : n == "leap" ? "1H_Melee_Attack_Jump_Chop" : n == "die" ? "Death_A" : n == "cheer" ? "Cheer" : n == "spin" ? "2H_Melee_Attack_Spin" : n; cur = sk.Get(real); loop = n == "idle" || n == "run" || n == "cheer" || n == "spin"; ct = 0; mix = prev == null || fade <= 0 ? 1 : 0; fadeT = fade; }
         float fadeT = .14f; public float Foot => cur.foot; public float Dur => cur.dur;
         public void Cast(string n, float speed) { cast = sk.Get(n); castT = 0; castSp = speed; }
@@ -151,7 +160,7 @@ namespace Spellgrave
         }
         /// <summary>The open book: page side up and towards the reader, spine away from him.</summary>
         void Open(float[] o) { const float a = .72f, b = .69f; float x = world[left * 12 + 3] + .05f, y = world[left * 12 + 7] + .12f, z = world[left * 12 + 11] + .05f; float[] m = { -1, 0, 0, x, 0, b, a, y, 0, a, -b, z }; System.Array.Copy(m, o, 12); }
-        /// <summary>Hero colours: hue shift, saturation, brightness.</summary>
+        /// <summary>Hero colours: the colour of the clothes; w = 0 leaves them as they were made.</summary>
         public void Skin(Vector4 v) { parts[0].mat.SetVector("_Skin", v); }
         public Vector3 Hand(Matrix4x4 m) => m.MultiplyPoint3x4(new Vector3(world[hand * 12 + 3], world[hand * 12 + 7], world[hand * 12 + 11]));
         readonly Matrix4x4[] one = new Matrix4x4[1]; readonly Vector4[] v1 = new Vector4[1], v2 = { new Vector4(0, 0, 1, 0) };

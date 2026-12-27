@@ -18,7 +18,7 @@ namespace Spellgrave
         public float freeze, stun, slow, slowK = 1, vuln, smoke, burn, burnD, poison, poisonD, curse, curseD, dotT, orbT = -9, bladeT = -9, marked, dmg; public bool hit, p2, still; /// <summary>A champion: 1 swift, 2 armoured, 3 splitting, 4 burning.</summary>
         public int champ; public float ct2; public Seat own; public ushort id; public Glide g; public int seen, sent = -1; public float wx, wz; public object tag;
         public string job, next, last; /// <summary>Seconds left of running faster.</summary>
-        public float rush, lift, dance, sleep, dream, beatT; public Seat dancer; public float jt, cd; public int jn; public float jx, jz;
+        public float rush, lift, dance, sleep, dream, beatT, softD, softT; public Seat dancer; public float jt, cd; public int jn; public float jx, jz;
         public bool Dead => st == St.Die; public bool Boss => T.boss; public bool Solid => !Dead && !(T.boss && st == St.Rise);
         public void Play(Cl k, float f = .16f) { if (c == k) return; p = c; pt = ct; pr = rate; c = k; ct = 0; mix = 0; fade = f; }
     }
@@ -205,9 +205,11 @@ namespace Spellgrave
             if (!e.Solid) return; e.own = me; if (H.cls == Cls.Monk) MonkHit(e, ref d, ref crit, quiet); if (e.sleep > 0 && !quiet && e.dancer != null) { var sg = e.dancer.H; d *= sg.path[(int)Sk.Lullaby] == 1 ? 5 : sg.sk[(int)Sk.Lullaby] > 3 ? 3 : 2; e.sleep = 0; e.dream = .4f; e.stun = Math.Min(e.stun, .4f); fx.Burst(e.x, 1.6f, e.z, 8, 0xa8d0ff, 0xffffff, 4, .4f, .35f, 1.6f); } if (e.champ == 2) d *= .5f; crit |= R() < S.crit || (e.smoke > 0 && Lv(Sk.Smoke) > 2); d *= Power() * (crit ? S.critD : 1) * (e.vuln > 0 ? 1.25f : 1) * (e.T.big || e.Boss ? 1 + S.big : 1) * R(.9f, 1.1f); if (e.ty == Ty.First) { if (e.ct2 > e.max * .03f) d *= .3f; e.ct2 += d; } if (crit && !quiet) { Trigger(Tr.Crit); if (On(Fl.CritPoison)) { e.poison = 3 * S.dur; e.poisonD = Math.Max(e.poisonD, 7 + H.lv * .4f); } } by = by ?? src; dealt[by] = (dealt.TryGetValue(by, out var o) ? o : 0) + Math.Min(d, e.hp); if (S.leech > 0 && !quiet) { hits++; stolen += Math.Min(S.leech, H.max - H.hp); Heal(S.leech); } e.hp -= d; e.fl = 1;
             if (kb != 0) Push(e, kb * S.knock, float.IsNaN(fromX) ? H.x : fromX, float.IsNaN(fromX) ? H.z : fromZ);
             if (freeze > 0 && !e.Boss) e.freeze = Math.Max(e.freeze, freeze * S.dur * (e.T.big ? .5f : 1)); if (burn > 0) { e.burn = 3 * S.dur; e.burnD = Math.Max(e.burn > 0 ? e.burnD : 0, burn); }
-            if (!quiet) { fx.Num(e.x, 2.3f * e.sc, e.z, d, crit ? 0xffe08a : col, crit); fx.Snd("hit_bone", .22f); }
+            if (!quiet) { fx.Num(e.x, 2.3f * e.sc, e.z, d, crit ? 0xffe08a : col, crit); fx.Snd("hit_bone", .22f); } else { e.softD += d; if (clock - e.softT >= .5f || e.hp <= 0) { fx.Num(e.x, 2.1f * e.sc, e.z, e.softD, col != 0xffffff ? col : SoftCol(by), false); e.softD = 0; e.softT = clock; } }
             if (e.hp <= 0) Kill(e); else if (kb > 3 && e.st == St.Move && !e.Boss && e.freeze <= 0) { e.st = St.Hit; e.tm = .28f; e.Play(Cl.Hit, .06f); }
         }
+        /// <summary>Damage that comes a little at a time is added up and shown twice a second, in the colour of what does it.</summary>
+        static int SoftCol(string by) { switch (by) { case "Flames": return 0xff9a50; case "Poison": case "Venom Garden": return 0xa8e060; case "Creeping Curse": case "Hex Circle": case "Life Drain": return 0xf070b0; case "Grave Mist": return 0x90e8b8; case "Hallowed Ground": case "Dawnfall": return 0xffe08a; case "Grasping Roots": return 0xc0e080; case "Warm Rain": return 0xa8dcff; case "War Banner": return 0xff9a8a; case "Smoke Bomb": return 0xc8dcd8; case "Wild Dance": return 0xf0b0ff; case "Lullaby": return 0xa8c8ff; case "Arrow Rain": return 0xf0e0b0; default: return 0xe8e4dc; } }
         float rattle; public void Kill(Enemy e)
         {
             if (e.Dead) return; bool fz = e.freeze > 0, cursed = e.curse > 0; e.st = St.Die; e.tm = 0; e.burn = e.poison = e.curse = 0; kills++; Each(() => info.by[(int)e.ty]++); e.Play(Cl.Die, .08f);
