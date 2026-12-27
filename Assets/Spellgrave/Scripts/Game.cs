@@ -55,6 +55,8 @@ namespace Spellgrave
         void Take() { bool boss = false; foreach (int s in sim.loot) { var (i, d) = Bag.Drop(sim.H.cls, s == 0 && boss ? 3 : s, sim.load.map, sim.load.diff); boss |= s == 0; finds.Add(new Find { item = i, dust = d, t = 7 }); sim.found = true; sound.Play("chime", .8f); } sim.loot.Clear(); }
         public void Play(Cls c, int seed = 0, Loadout lo = null) { fx.Clear(); banked = false; news.Clear(); finds.Clear(); tips.Clear(); CoLeave(); Pref.Class = (int)c; lo = lo ?? Pref.Load(); met = null; intro = -1; sim = new Sim(c, seed == 0 ? Environment.TickCount : seed, lo) { fx = fx }; world.Build(sim); Look(lo.map); Skins(); Arm((int)c, lo.gear[0]); var r = world.rigs[(int)c]; r.Play("run", 0); r.Play("idle", 0); castSeen = 0; mode = Mode.Play; modeT = 0; hurt = 0; settings = false; page = Page.None; Pref.Class = (int)c; Pref.Save(); Cam(0, true); Say(sim.map.name, sim.Abyss > 0 ? sim.level.name + ": survive fifteen minutes" : "Survive fifteen minutes"); sound.Music("map" + lo.map); }
 
+        /// <summary>The practice yard: nothing is saved and nothing is won.</summary>
+        public void Practice() { Play((Cls)sel); banked = true; sim.OpenYard(); int s = (int)sim.H.D.start; sim.YardSet(s, 5); Say("Practice", "Try your skills. Nothing can go wrong here"); }
         void Update()
         {
             CoUpdate(Time.unscaledDeltaTime);
