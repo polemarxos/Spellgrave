@@ -9,8 +9,10 @@
 - 2 to 4 players in the same night, computers and phones together
 - Press "With friends", open a room and send the code. Whoever falls can be helped up again
 - Everyone keeps his own souls, gear and mastery
+- More players no longer make the night easier: enemies grow tougher with every friend
 
 **Changed heroes**
+- Ranger: a little more health and damage
 - Necromancer: Bone Shield is now Bone Circle. The bones only deal damage, they stop no blows. New path: Three Skulls. He is tougher to make up for it
 - Rogue: Backstab no longer gives dashes back. Whoever it kills throws six knives around him
 
