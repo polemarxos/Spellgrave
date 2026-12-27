@@ -218,10 +218,9 @@ Bone Spikes	Καρφιά από Κόκαλο
 A line of spikes bursts from the ground	Μια σειρά από καρφιά πετάγεται από το έδαφος
 Bursts more often	Πετάγονται πιο συχνά
 +# line	+# σειρά
-Bone Shield	Ασπίδα από Κόκαλα
-# bones circle you. Each stops one hit, then they grow back one after the other	# κόκαλα γυρίζουν γύρω σου. Το καθένα σταματάει ένα χτύπημα και μετά ξαναβγαίνουν ένα ένα
+Bone Circle	Κύκλος από Κόκαλα
+# bones circle you and batter enemies	# κόκαλα γυρίζουν γύρω σου και χτυπούν τους εχθρούς
 +# bone	+# κόκαλο
-Regrow faster	Ξαναβγαίνουν πιο γρήγορα
 +# bones	+# κόκαλα
 Bursting Corpses	Εκρηκτικά Πτώματα
 Some enemies explode when they die	Μερικοί εχθροί σκάνε όταν πεθαίνουν

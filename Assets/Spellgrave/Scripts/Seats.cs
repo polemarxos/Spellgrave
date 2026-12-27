@@ -10,7 +10,7 @@ namespace Spellgrave
     public class Seat
     {
         public int id; public string name = ""; public Hero H; public Loadout load; public Stats S = new Stats(); public RunInfo info = new RunInfo(); public Dictionary<string, float> dealt = new Dictionary<string, float>(); public List<int> relics = new List<int>(), loot = new List<int>(); public readonly Queue<Sk> paths = new Queue<Sk>(); public readonly float[] every = new float[(int)Sk.Count]; public readonly List<float> count = new List<float>(), rest = new List<float>();
-        public float boneAt, slipAt; public int queue, bless, free, relic, picking, cuts; public float ix, iz, souls, mightT, hasteT, dashMight, ward, wardMax, demonT, demonIn = 60, contractIn, fearIn, demonBack, bx, bz; public bool banner, untouched = true;
+        public float slipAt; public int queue, bless, free, relic, picking, cuts; public float ix, iz, souls, mightT, hasteT, dashMight, ward, wardMax, demonT, demonIn = 60, contractIn, fearIn, demonBack, bx, bz; public bool banner, untouched = true;
         /// <summary>Moved by another device: this one only follows.</summary>
         public Glide g; public bool far, away, left, busy; public float help, nx, nz, nvx, nvz, nT, silent; public readonly List<int> given = new List<int>(); public int dashSeen, cardNo; public byte[] slow; public List<Card> cards; public float cardT; public bool blessed; public bool Down => H.dead > 0;
     }

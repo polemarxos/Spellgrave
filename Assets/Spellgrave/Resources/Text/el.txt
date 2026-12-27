@@ -218,10 +218,9 @@ Bone Spikes	Καρφιά από Κόκαλο
 A line of spikes bursts from the ground	Μια σειρά από καρφιά πετάγεται από το έδαφος
 Bursts more often	Πετάγονται πιο συχνά
 +# line	+# σειρά
-Bone Shield	Ασπίδα από Κόκαλα
-# bones circle you. Each stops one hit, then they grow back one after the other	# κόκαλα γυρίζουν γύρω σου. Το καθένα σταματάει ένα χτύπημα και μετά ξαναβγαίνουν ένα ένα
+Bone Circle	Κύκλος από Κόκαλα
+# bones circle you and batter enemies	# κόκαλα γυρίζουν γύρω σου και χτυπούν τους εχθρούς
 +# bone	+# κόκαλο
-Regrow faster	Ξαναβγαίνουν πιο γρήγορα
 +# bones	+# κόκαλα
 Bursting Corpses	Εκρηκτικά Πτώματα
 Some enemies explode when they die	Μερικοί εχθροί σκάνε όταν πεθαίνουν
@@ -743,9 +742,9 @@ Bone Tower	Πύργος από Κόκαλα
 Bone Garden	Κήπος από Κόκαλα
 A tower of bone breaks out under the crowd and stuns it	Ένας πύργος από κόκαλα ξεπετάγεται κάτω από το πλήθος και το ζαλίζει
 Spikes burst out all around you, in three rings	Καρφιά πετάγονται ολόγυρά σου, σε τρία δαχτυλίδια
-Skull Ward	Φύλακες-Κρανία
+Three Skulls	Τρία Κρανία
 Bone Whirl	Δίνη από Κόκαλα
-Every blow it stops strikes back with an explosion	Κάθε χτύπημα που σταματά το ανταποδίδει με έκρηξη
+Three giant skulls that hit much harder and throw enemies back	Τρία τεράστια κρανία που χτυπούν πολύ πιο δυνατά και πετάνε πίσω τους εχθρούς
 The bones fly much faster and wider, and hit harder	Τα κόκαλα γυρίζουν πολύ πιο γρήγορα και φαρδιά, και χτυπούν πιο δυνατά
 Grand Burst	Μεγάλη Έκρηξη
 Chain of Corpses	Αλυσίδα από Πτώματα
@@ -860,7 +859,7 @@ Two giant eagles	Δύο γιγάντιοι αετοί
 Ten hawks	Δέκα γεράκια
 A second tower	Δεύτερος πύργος
 A fourth ring of spikes	Τέταρτο δαχτυλίδι από καρφιά
-Two more bones that return sooner, and a blast twice as strong	Δύο ακόμα κόκαλα που επιστρέφουν πιο γρήγορα, και έκρηξη δύο φορές πιο δυνατή
+Five giant skulls, and every hit explodes	Πέντε τεράστια κρανία, και κάθε χτύπημα κάνει έκρηξη
 Five more bones	Πέντε ακόμα κόκαλα
 Many more enemies explode	Σκάνε πολύ περισσότεροι εχθροί
 Bigger explosions, and the chain hardly ever ends	Μεγαλύτερες εκρήξεις, και η αλυσίδα σχεδόν δεν τελειώνει

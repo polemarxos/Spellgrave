@@ -66,7 +66,7 @@ namespace Spellgrave
     {
         public Cls cls; public ClassDef D; public float x, z, vx, vz, rot = 2.6f, hp, max, xp, inv, dash, dcd, dx, dz = 1, flash, dead, block, orbA, chill, spin, spinT, cry, dropT, shieldT, kills12; public int need = 5, lv = 1, charges = 1, shield, rerolls, revive;
         public int[] path = new int[(int)Sk.Count], sk = new int[(int)Sk.Count], tal = new int[5]; public bool[] fu = new bool[(int)Fu.Count]; public float[] cd = new float[(int)Sk.Count];
-        public HashSet<Enemy> dashHit = new HashSet<Enemy>(); public List<Orb> orbs = new List<Orb>(); public List<Enemy> beams = new List<Enemy>(); public List<Hawk> hawks = new List<Hawk>(); public List<float> bones = new List<float>(); public Enemy hunted;
+        public HashSet<Enemy> dashHit = new HashSet<Enemy>(); public List<Orb> orbs = new List<Orb>(); public List<Enemy> beams = new List<Enemy>(); public List<Hawk> hawks = new List<Hawk>(); public Enemy hunted;
         public int form, next = 1, biteN, combo, focus, beat; public float formT, formAge = 9, formHit, comboT, ironT, songT, songK; public bool songSafe; public readonly bool[] loud = new bool[(int)Sk.Count]; public string cast; public float castSpeed; public int castN, dashN; public float hx, hy = 1.6f, hz; public bool leap;
     }
 
@@ -182,8 +182,7 @@ namespace Spellgrave
         void Pay(float v) { if (H.cls != Cls.Warlock || god || demonT > 0) return; if (On(Fl.CheapSpells)) v *= .5f; H.hp = Math.Max(Math.Min(H.hp, 20), H.hp - v * .55f); }
         void Cast(string clip, float speed) { H.cast = clip; H.castSpeed = speed; H.castN++; }
         /// <summary>For the balance tests. Life steal is a fixed amount for every hit (Stats.leech), so it does not grow with the damage; burning, poison and other lasting damage do not count as hits.</summary>
-        public const float SlipPause = 5; public float stolen, blocked, wounds, healed, tries, missed; public int hits; /// <summary>After one bone has stopped a blow, the next one needs this long.</summary>
-        public static float BonePause = 1;
+        public const float SlipPause = 5; public float stolen, wounds, healed, tries, missed; public int hits;
         void Heal(float v) { if (Abyss >= 20) v *= .5f; healed += v; float over = H.hp + v - H.max; H.hp = Math.Min(H.max, H.hp + v); if (over > 0 && (On(Fl.Overheal) || PB(Sk.Drain))) { ward = Math.Min(ward + over, H.max * .5f); wardMax = Math.Max(ward, 1); } }
         void Souls(float v) => souls += v * S.souls * level.souls * map.souls;
 

@@ -234,10 +234,9 @@ skill	Bone Spikes
 skilltext	A line of spikes bursts from the ground
 skilltext	Bursts more often
 skilltext	+# line
-skill	Bone Shield
-skilltext	# bones circle you. Each stops one hit, then they grow back one after the other
+skill	Bone Circle
+skilltext	# bones circle you and batter enemies
 skilltext	+# bone
-skilltext	Regrow faster
 skilltext	+# bones
 skill	Bursting Corpses
 skilltext	Some enemies explode when they die
@@ -908,9 +907,9 @@ path	Bone Tower
 path	Bone Garden
 pathtext	A tower of bone breaks out under the crowd and stuns it
 pathtext	Spikes burst out all around you, in three rings
-path	Skull Ward
+path	Three Skulls
 path	Bone Whirl
-pathtext	Every blow it stops strikes back with an explosion
+pathtext	Three giant skulls that hit much harder and throw enemies back
 pathtext	The bones fly much faster and wider, and hit harder
 path	Grand Burst
 path	Chain of Corpses
@@ -1121,7 +1120,7 @@ boost	Two giant eagles
 boost	Ten hawks
 boost	A second tower
 boost	A fourth ring of spikes
-boost	Two more bones that return sooner, and a blast twice as strong
+boost	Five giant skulls, and every hit explodes
 boost	Five more bones
 boost	Many more enemies explode
 boost	Bigger explosions, and the chain hardly ever ends
@@ -1581,7 +1580,7 @@ perk	Your dash drops # exploding traps
 perk	Start every run with Ballista
 perk	Every #th Crossbow Bolts heals # health
 perk	Bone Spikes deals #% more damage
-perk	Bone Shield deals #% more damage
+perk	Bone Circle deals #% more damage
 perk	Bone Prison works from the start of every run, and both its skills deal #% more damage
 perk	Wailing Spirits deals #% more damage
 perk	Grave Mist deals #% more damage
@@ -1598,7 +1597,7 @@ perk	Wailing Spirits has a #% chance to come again at once
 perk	Bursting Corpses deals #% more damage
 perk	Every # seconds, your gear slows everyone near you by half
 perk	Every #th Bone Spikes heals # health
-perk	Start every run with Bone Shield
+perk	Start every run with Bone Circle
 perk	Start every run with Bone Golem
 perk	Raised dead last #% longer
 perk	Bone Spikes comes #% faster
