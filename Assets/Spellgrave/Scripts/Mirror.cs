@@ -31,7 +31,7 @@ namespace Spellgrave
         public void Shake(float v) { own.Shake(Mine ? v : v * .3f); if (count < 200) { count++; w.Write((byte)12); w.Write((byte)(Who == All ? 7 : Who | (s.echo ? 8 : 0))); B(v, 100); } }
         public void Snd(string name, float vol) { own.Snd(name, Mine ? vol : vol * .5f); int i = Array.IndexOf(Names, name), wh = s.world ? 7 : s.me.id; if (count == 0) Array.Clear(heard, 0, 8); if (i >= 0 && count < 100 && (heard[wh] & 1ul << i) == 0) { heard[wh] |= 1ul << i; count++; w.Write((byte)13); w.Write((byte)(Who == All ? 7 : Who | (s.echo ? 8 : 0))); w.Write((byte)i); B(vol, 200); } }
         public void Say(string a, string b) { own.Say(a, b); Said(7, a, b); } public void Said(int who, string a, string b) { count++; w.Write((byte)14); w.Write((byte)who); w.Write(a ?? ""); w.Write(b ?? ""); }
-        public static readonly string[] Names = { "boom", "chain_creak", "chime", "clank", "death", "fire", "gem", "growl", "heal", "hit_blunt", "hit_bone", "hit_metal", "ice", "pain", "rattle", "roar", "spikes", "swing", "whoosh_heavy", "whoosh_light", "zap", "pluck", "strum", "bell", "drum", "holy", "twang", "arrows", "ghost", "dread", "screech", "buzz", "whip", "tree", "steam", "saw", "shot", "lull", "magic", "punch" };
+        public static readonly string[] Names = { "boom", "chain_creak", "chime", "clank", "death", "fire", "gem", "growl", "heal", "hit_blunt", "hit_bone", "hit_metal", "ice", "pain", "rattle", "roar", "spikes", "swing", "whoosh_heavy", "whoosh_light", "zap", "pluck", "strum", "bell", "drum" };
         /// <summary>The other side: plays what was written down. "me" hears and feels his own things fully.</summary>
         public static bool Play(byte k, BinaryReader r, IFx f, int me)
         {
