@@ -41,7 +41,7 @@ namespace Spellgrave
                 g.page = Page.Upgrades; Tick(.01f); yield return Shot("upgrades"); g.page = Page.Feats; Tick(.01f); yield return Shot("feats"); g.page = Page.None; yield return Pages(); yield return GearShots(); g.settings = true; Tick(.01f); yield return Shot("settings"); g.settings = false; PlayerPrefs.DeleteAll();
             } 
             if (sc == "all" || sc == "deep") yield return Deep(); if (sc == "deep") { }
-            else if (sc == "film") { yield return Film(); }
+            else if (sc == "film") { yield return Film(); } else if (sc == "promo") { yield return Promo(); }
             else if (sc != "menu") for (int i = 0; i < ClassDef.All.Length; i++)
             {
                 string n = ClassDef.All[i].name.ToLower(); if (sc != "all" && sc != n) continue; int map = int.Parse(Arg("-map", (i % 3).ToString())); Story.Close(); g.Play((Cls)i, 500 + i, new Loadout { map = map }); g.sim.god = true; if (sc == "all" && i == 0) { yield return Run(4); yield return Shot(n + "_start"); }
@@ -272,6 +272,19 @@ namespace Spellgrave
             g.Play(Cls.Paladin, 5, new Loadout { map = 1, diff = 20 }); g.sim.god = true; g.sim.Skip(899, 30); yield return Run(9999); g.sim.boss.hp = g.sim.boss.max * .2f; for (int k = 0; k < 150; k++) Play1(); yield return Shot("abyss_boss"); if (g.sim.boss != null) g.sim.boss.hp = 1; int t = 0; while (g.mode != Mode.End && t++ < 900) Play1(); Tick(.1f); yield return Shot("abyss_end"); PlayerPrefs.DeleteAll(); Bag.Forget();  g.PlayDaily(Daily.Of(Daily.Today)); g.sim.god = true; yield return Run(3); yield return Shot("daily_run"); Debug.Log($"[Test] daily: relics {g.sim.relics.Count}, fused {g.sim.H.fu.Length}, done {Pref.DailyDone}, streak {Pref.Streak}"); g.sim.god = false; g.sim.Skip(899, 40); g.sim.god = true; yield return Run(9999); g.sim.boss.hp = 1; t = 0; while (g.mode != Mode.End && t++ < 900) Play1(); Tick(.1f); yield return Shot("daily_end"); Debug.Log($"[Test] daily paid {Pref.DailyPaid}, open maps {Pref.MapOpen(1)}"); g.ToMenu(); g.page = Page.Daily; Tick(.1f); yield return Shot("daily_done"); g.page = Page.None; PlayerPrefs.DeleteAll(); Bag.Forget(); Debug.Log($"[Test] deep done, errors {errors}");
         }
         /// <summary>Real frames, 30 a second, a few seconds of every hero (made into a video outside).</summary>
+        /// <summary>One shot for a trailer: -hero 0, -with 7,3 (friends), -map 0, -time 600, -diff 3, -paths 121212, -near .8, -boss "The Ferrywoman" -do hook, -hide 1, -sec 4; -hero m is the row of heroes in the menu.</summary>
+        IEnumerator Promo()
+        {
+            float F(string n, string d) => float.Parse(Arg(n, d), System.Globalization.CultureInfo.InvariantCulture); int f = 0, frames = Mathf.RoundToInt(F("-sec", "4") * 30); PlayerPrefs.DeleteAll(); PlayerPrefs.SetInt("tips", 1023); Pref.Shake = true; Hud.Hide = int.Parse(Arg("-hide", "1")); Game.Near = F("-near", "1"); Game.Pose = true;
+            IEnumerator Frame() { yield return new WaitForEndOfFrame(); var t = ScreenCapture.CaptureScreenshotAsTexture(); File.WriteAllBytes(Path.Combine(dir, $"f{f++:00000}.jpg"), t.EncodeToJPG(93)); Destroy(t); }
+            string who = Arg("-hero", "0"); if (who == "m") { g.ToMenu(); g.Select(0); for (int i = 0; i < 40; i++) Tick(1 / 30f); for (int i = 0; i < frames; i++) { if (i % 11 == 10) g.Select(Game.Order[(i / 11 * 5 + 2) % 12]); yield return null; g.Step(1 / 30f); g.Draw(1 / 30f); yield return Frame(); } Hud.Hide = 0; yield break; }
+            int c = int.Parse(who), map = (int)F("-map", "0"); string paths = Arg("-paths", "121212"), bossName = Arg("-boss", ""), act = Arg("-do", ""); g.Play((Cls)c, (int)F("-seed", "900"), new Loadout { map = map, diff = (int)F("-diff", "3") }); g.sim.god = true; string with = Arg("-with", ""); if (with != "") g.Company(Array.ConvertAll(with.Split(','), x => (Cls)int.Parse(x)));
+            g.sim.Skip(F("-time", "600"), 0); foreach (var s in g.sim.seats) { s.H.lv = 30; for (int i = 0; i < 6; i++) { s.H.sk[(int)s.H.cls * 6 + i] = 5; s.H.path[(int)s.H.cls * 6 + i] = (byte)(paths[i] - '0'); } }
+            void Go(float dt) { if (g.Entering) for (int i = 0; i < 400 && g.Entering; i++) { g.Step(.05f); g.SkipIntro(); } foreach (var s in g.sim.seats) { s.queue = 0; s.free = 0; s.relic = 0; s.H.xp = 0; s.H.hp = s.H.max; } g.sim.BotAll(); g.Step(dt); if (g.Team) { foreach (var s in g.sim.seats) if (s != g.sim.mine) { float ax = g.sim.H.x - s.H.x, az = g.sim.H.z - s.H.z; if (ax * ax + az * az > 40) { s.H.x += ax * dt * .8f; s.H.z += az * dt * .8f; } } g.Casts(); } g.msgT = 0; }
+            for (int i = 0; i < (int)(F("-warm", "9") * 50); i++) { Go(1 / 50f); if (i % 200 == 0) yield return null; } Enemy b = null; if (bossName != "") { g.sim.en.Clear(); var ty = (Ty)Array.FindIndex(EnemyDef.All, x => x.name == bossName); b = g.sim.Spawn(ty, g.sim.H.x + 1, g.sim.H.z + 8); g.sim.boss = b; b.hp = b.max = 1e9f; for (int i = 0; i < 40; i++) Go(1 / 50f); }
+            for (int i = 0; i < 45; i++) { Go(1 / 50f); Tick(1 / 50f); } var acts = act == "" ? new string[0] : act.Split(',');
+            for (int k = 0; k < frames; k++) { yield return null; if (b != null && acts.Length > 0 && k % 66 == 0) { b.job = null; b.cd = 0; b.next = acts[k / 66 % acts.Length]; b.last = null; } for (int q = 0; q < 2; q++) Go(1 / 60f); g.Draw(1 / 30f); yield return Frame(); } Hud.Hide = 0; Game.Near = 1; g.Team = false;
+        }
         IEnumerator Film()
         {
             int f = 0; IEnumerator Frame() { yield return new WaitForEndOfFrame(); var t = ScreenCapture.CaptureScreenshotAsTexture(); File.WriteAllBytes(Path.Combine(dir, $"f{f++:00000}.jpg"), t.EncodeToJPG(92)); Destroy(t); }

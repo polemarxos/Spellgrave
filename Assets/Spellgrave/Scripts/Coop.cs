@@ -28,6 +28,13 @@ namespace Spellgrave
             for (int k = 0; k < n; k++) { int i = (sim.mine.id + k) % n; var q = room.mates.Find(x => x.seat == i); int c = (int)q.cls; HeroRig r; if (used.Add(c)) r = world.rigs[c]; else { while (extra < guests.Count && guests[extra].cls != c) extra++; if (extra < guests.Count) r = guests[extra++]; else { r = new HeroRig(ClassDef.All[c]) { cls = c }; guests.Add(r); extra = guests.Count; } } var w = q.load.gear[0]; seatWeapon[i] = w == null ? 0 : w.kind; seatLook[i] = q.look; world.Arms(i, q.look); r.Weapon(seatWeapon[i], q.look > 0 ? Mastery.LookColor(q.look) : w == null ? 0x8a8494 : w.kind < 2 ? 0x5a9aff : w.Set.color, q.look > 0); r.Skin(Pref.SkinOf(q.skin)); r.Play("run", 0); r.Play("idle", 0); seatRig[i] = r; }
             Pref.Class = (int)sim.H.cls; Pref.Save(); mode = Mode.Play; modeT = 0; hurt = 0; Cam(0, true); Say(sim.map.name, "Together until dawn"); sound.Music("map" + sim.load.map); Phone.Tick(40, 160);
         }
+        /// <summary>For films: friends join the night that is on the screen.</summary>
+        public void Company(Cls[] others)
+        {
+            foreach (var c in others) sim.Join(c, new Loadout(), c.ToString()); int n = sim.seats.Count; Team = true; seatRig = new HeroRig[n]; seatCast = new int[n]; seatWeapon = new int[n]; seatLook = new int[n];
+            for (int i = 0; i < n; i++) { var r = world.rigs[(int)sim.seats[i].H.cls]; world.Arms(i, 0); r.Play("run", 0); r.Play("idle", 0); seatRig[i] = r; }
+        }
+        public void Casts() { foreach (var s in sim.seats) if (s != sim.mine && s.H.castN != seatCast[s.id]) { seatCast[s.id] = s.H.castN; if (s.H.dash <= 0 && !string.IsNullOrEmpty(s.H.cast)) seatRig[s.id].Cast(s.H.cast, Mathf.Max(.5f, s.H.castSpeed)); } }
         /// <summary>Once a frame, also in the menus.</summary>
         void CoUpdate(float dt)
         {

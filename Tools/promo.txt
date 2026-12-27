@@ -1,0 +1,29 @@
+# name|size|arguments
+menu_w|1920x1080|promo -hero m -sec 4 -hide 2
+menu_t|1080x1920|promo -hero m -sec 4 -hide 2
+mage_w|1920x1080|promo -hero 0 -map 0 -paths 212121 -sec 4 -near .78
+mage_t|1080x1920|promo -hero 0 -map 0 -paths 212121 -sec 4 -near .78
+knight_w|1920x1080|promo -hero 1 -map 1 -paths 212112 -sec 4 -near .74
+knight_t|1080x1920|promo -hero 1 -map 1 -paths 212112 -sec 4 -near .74
+ranger_w|1920x1080|promo -hero 5 -map 3 -paths 221122 -sec 4 -near .78
+ranger_t|1080x1920|promo -hero 5 -map 3 -paths 221122 -sec 4 -near .78
+necro_w|1920x1080|promo -hero 6 -map 0 -paths 112112 -sec 4 -near .74
+necro_t|1080x1920|promo -hero 6 -map 0 -paths 112112 -sec 4 -near .74
+engineer_w|1920x1080|promo -hero 10 -map 2 -paths 122212 -sec 4 -near .78
+engineer_t|1080x1920|promo -hero 10 -map 2 -paths 122212 -sec 4 -near .78
+druid_w|1920x1080|promo -hero 8 -map 4 -paths 212122 -sec 4 -near .78
+druid_t|1080x1920|promo -hero 8 -map 4 -paths 212122 -sec 4 -near .78
+bard_w|1920x1080|promo -hero 11 -map 3 -paths 222212 -sec 4 -near .78
+bard_t|1080x1920|promo -hero 11 -map 3 -paths 222212 -sec 4 -near .78
+barb_w|1920x1080|promo -hero 4 -map 2 -paths 222212 -sec 4 -near .76
+barb_t|1080x1920|promo -hero 4 -map 2 -paths 222212 -sec 4 -near .76
+coop_w|1920x1080|promo -hero 7 -with 3,9,2 -map 1 -time 640 -paths 211221 -sec 6 -near .84
+coop_t|1080x1920|promo -hero 7 -with 3,9,2 -map 1 -time 640 -paths 211221 -sec 6 -near .84
+ferry_w|1920x1080|promo -hero 7 -map 4 -boss "The Ferrywoman" -do hook,hands,scythe -paths 212122 -sec 7 -near .8
+ferry_t|1080x1920|promo -hero 7 -map 4 -boss "The Ferrywoman" -do hook,hands,scythe -paths 212122 -sec 7 -near .8
+runaway_w|1920x1080|promo -hero 0 -map 3 -boss "The Runaway" -do pages,verse -paths 212121 -sec 5 -near .84
+runaway_t|1080x1920|promo -hero 0 -map 3 -boss "The Runaway" -do pages,verse -paths 212121 -sec 5 -near .84
+forge_w|1920x1080|promo -hero 1 -map 2 -boss "The Forge Lord" -do cross,wave -paths 212112 -sec 5 -near .8
+forge_t|1080x1920|promo -hero 1 -map 2 -boss "The Forge Lord" -do cross,wave -paths 212112 -sec 5 -near .8
+story_w|1920x1080|tale -chapters 0 -sec 7 -bare 1
+story_t|1080x1920|tale -chapters 0 -sec 7 -bare 1
