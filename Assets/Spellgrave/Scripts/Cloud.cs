@@ -64,7 +64,7 @@ namespace Spellgrave
             {
                 using (var net = new CloudNet())
                 {
-                    var c = Open(k, net.Get(topic)); if (c != null && c.t != at && Sign(c.text) != sig) { if (!dirty || Empty(Look(text, 0))) return () => { if (Sign(Pack()) != sig) { next = 0; return; } /* he earned or bought something in this second */ Take(c); status = "Loaded the newer progress of your account"; Updater.Note(status); started = true; }; return () => { found = c; step = Step.Choose; started = ask = true; status = null; }; }
+                    var c = Open(k, net.Get(topic)); if (c != null && c.t != at && Sign(c.text) != sig) { if (!dirty || Empty(Look(text, 0))) return () => { if (Sign(Pack()) != sig) { next = 0; status = null; return; } /* he earned or bought something in this second */ Take(c); status = "Loaded the newer progress of your account"; Updater.Note(status); started = true; }; return () => { found = c; step = Step.Choose; started = ask = true; status = null; }; }
                     if (c != null && Sign(c.text) == sig) return () => { Done(c.t, sig); if (say) status = null; }; long t = Now; net.Put(topic, Close(k, text, t)); return () => { Done(t, sig); status = null; };
                 }
             }, !say);
