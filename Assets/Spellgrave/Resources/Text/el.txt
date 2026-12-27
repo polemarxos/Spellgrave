@@ -1663,6 +1663,7 @@ The next one is on the way	Έρχεται ο επόμενος
 You train with your own gear and upgrades. Nothing here brings souls or items.	Προπονείσαι με τον δικό σου εξοπλισμό και τις αναβαθμίσεις σου. Εδώ δεν κερδίζεις ψυχές ή αντικείμενα.
 Nothing here brings souls or items.	Εδώ δεν κερδίζεις ψυχές ή αντικείμενα.
 Not taken	Δεν την έχεις
+Fusions	Ενώσεις
 Druid	Δρυΐδης
 Thorns, roots and two wild shapes	Αγκάθια, ρίζες και δύο άγριες μορφές
 Thorny skin: whoever hits you gets hurt	Αγκαθωτό δέρμα: όποιος σε χτυπάει, πληγώνεται

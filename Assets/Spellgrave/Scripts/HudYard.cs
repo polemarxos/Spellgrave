@@ -16,7 +16,7 @@ namespace Spellgrave
             for (int i = 0; i < 3; i++) { int q = c * 3 + i; float qs = 74 * k, qx = x + i * cell + (cell - qs) / 2; var r = X(qx, y, qs, qs); Icon(r, "f_" + ((Fu)q).ToString().ToLower(), H.fu[q] ? Color.white : Dim); Txt(X(qx - 22 * k, y + qs, qs + 44 * k, 26 * k), H.fu[q] ? "Fused" : "Not taken", Z(18), H.fu[q] ? Art.Ui(0xffc46a) : Dim, 1, TextAnchor.UpperCenter); if (Hit(r)) { s.YardFuse(q); g.sound.Play("click", .7f); } } y += 112 * k;
             if (Btn(X(x, y, half, 46 * k), "All at the top", false, Z(20))) s.YardAll(true); if (Btn(X(x + half + 10 * k, y, half, 46 * k), "All off", false, Z(20))) s.YardAll(false); y += 56 * k; if (Btn(X(x, y, half, 46 * k), "Reset meter", false, Z(20))) s.Again(); if (Btn(X(x + half + 10 * k, y, half, 46 * k), "Leave", false, Z(20))) g.ToMenu();
         }
-        void YardSide() { float x = 1920 + off.x / S - 372; Fill(X(x - 18, 26, 372, 830), new Color(Deep.r, Deep.g, Deep.b, .84f)); Edge(X(x - 18, 26, 372, 830), new Color(1, 1, 1, .16f)); Txt(X(x, 32, 340, 50), "Practice", 38, Moon, 2); YardPanel(x, 88, 336, 1); }
+        void YardSide() { float x = 1920 + off.x / S - 372; Fill(X(x - 18, 26, 372, 748), new Color(Deep.r, Deep.g, Deep.b, .84f)); Edge(X(x - 18, 26, 372, 748), new Color(1, 1, 1, .16f)); Txt(X(x, 32, 340, 50), "Practice", 38, Moon, 2); YardPanel(x, 88, 336, 1); }
         /// <summary>On a phone the panel is wide: enemies at the left, skills at the right.</summary>
         void YardPage()
         {

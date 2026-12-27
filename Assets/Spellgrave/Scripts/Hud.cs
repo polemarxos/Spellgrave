@@ -55,7 +55,7 @@ namespace Spellgrave
         /// <summary>Self-test: show this skill's tooltip without a mouse.</summary>
         public static int Peek = -1;
         /// <summary>A small light on the corner of a button: something new waits there.</summary>
-        void Glint(float x, float y, bool on) { if (!on || Event.current.type != EventType.Repaint) return; float q = 9 + Mathf.Sin(Time.unscaledTime * 3) * 1.2f; Fill(X(x - 6 - q, y + 6 - q, q * 2, q * 2), Pump); }
+        void Glint(float x, float y, bool on) { if (!on || Event.current.type != EventType.Repaint) return; float q = 9 + Mathf.Sin(Time.unscaledTime * 3) * 1.2f; var r = X(x - 6 - q, y + 6 - q, q * 2, q * 2); Disc(new Vector2(r.center.x, Screen.height - r.center.y), r.width / 2, Pump); }
         void Menu()
         {
             Txt(X(60, 10, 900, 150), "Spellgrave", 128, Moon, 2); Txt(X(68, 184, 620, 70), Goal, 25, Moon, 0, TextAnchor.UpperLeft, true);

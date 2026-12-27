@@ -116,7 +116,7 @@ namespace Spellgrave
         }
         /// <summary>Menu: all eight stand together, the chosen one steps forward.</summary>
         public static readonly int[] Order = { 6, 4, 0, 1, 7, 5, 2, 8, 9, 10, 11, 3 }; readonly float[] step = new float[ClassDef.All.Length]; /// <summary>Two rows of six; the second stands in the gaps of the first.</summary>
-        static float LineAt(int i) { int k = Array.IndexOf(Order, i); return (k % 6 - 2.5f) * 2.7f + (k < 6 ? -.55f : .8f); } static float RowAt(int i) => (Array.IndexOf(Order, i) < 6 ? 0 : 3.3f) + Mathf.Abs(LineAt(i)) * .1f; static float Front(int i) => Mathf.Abs(LineAt(i)) * .1f - 1.7f;
+        static float LineAt(int i) { int k = Array.IndexOf(Order, i); return k < 6 ? (k - 2.5f) * 2.7f - .55f : (k - 8.5f) * 3.15f + 1.05f; } static float RowAt(int i) => (Array.IndexOf(Order, i) < 6 ? 0 : 3.3f) + Mathf.Abs(LineAt(i)) * .1f; static float Front(int i) => Mathf.Abs(LineAt(i)) * .1f - 1.7f;
         /// <summary>Pages where one hero stands alone on the left.</summary>
         bool Alone => page == Page.Gear || page == Page.Mastery;
         Vector3 Lineup(float dt)
@@ -126,7 +126,7 @@ namespace Spellgrave
         }
         public void Cam(float dt, bool snap)
         {
-            Vector3 p, l; if (mode == Mode.Menu) { float x = LineAt(sel); p = new Vector3(x * .4f + Mathf.Sin(clock * .25f) * .3f, 5.3f, -16); l = new Vector3(x * .34f, .6f, 0); if (Phone.On && page == Page.None) { float far = Mathf.Clamp01((2.2f - cam.aspect) * 2.4f); p.x += 1.6f; l.x += 1.6f; p.y = 5.4f + far * .5f; l.y = -.15f; p.z -= far * 3.4f; } if (Alone) { float zz = Front(sel); float sx = Phone.On ? 2.95f * cam.aspect : 2.75f; p = new Vector3(x + sx, Phone.On ? 2.6f : 2.1f, zz - (Phone.On ? 10.6f : 8.6f)); l = new Vector3(x + sx, Phone.On ? 1.75f : 1.35f, zz); } }
+            Vector3 p, l; if (mode == Mode.Menu) { float x = LineAt(sel); p = new Vector3(x * .12f + .3f + Mathf.Sin(clock * .25f) * .3f, 5.3f, -16); l = new Vector3(x * .1f + .3f, .6f, 0); if (Phone.On && page == Page.None) { float far = Mathf.Clamp01((2.2f - cam.aspect) * 2.4f); p.x += 1.6f; l.x += 1.6f; p.y = 5.4f + far * .5f; l.y = -.15f; p.z -= far * 3.4f; } if (Alone) { float zz = Front(sel); float sx = Phone.On ? 2.95f * cam.aspect : 2.75f; p = new Vector3(x + sx, Phone.On ? 2.6f : 2.1f, zz - (Phone.On ? 10.6f : 8.6f)); l = new Vector3(x + sx, Phone.On ? 1.75f : 1.35f, zz); } }
             else { var H = Eye; float b = sim.boss != null && sim.won <= 0 ? .34f : 0, z = sim.boss != null ? 1.12f : 1, ax = H.x + H.vx * .1f, az = H.z + H.vz * .1f; if (b > 0) { ax += Mathf.Clamp((sim.boss.x - H.x) * b, -6, 6); az += Mathf.Clamp((sim.boss.z - H.z) * b, -4.5f, 4.5f); } if (Phone.On) z *= .87f; p = new Vector3(ax, 24.5f * z, az - 16.5f * z); l = new Vector3(ax, .8f, az + .6f); }
             float q = snap ? 1 : 1 - Mathf.Exp(-dt * (mode == Mode.Menu ? 3 : 7)); cp = Vector3.Lerp(cp, p, q); ct = Vector3.Lerp(ct, l, q); float s = fx.shake * fx.shake * .5f; cam.transform.position = cp + new Vector3(UnityEngine.Random.Range(-s, s), UnityEngine.Random.Range(-s, s), UnityEngine.Random.Range(-s, s)); cam.transform.LookAt(ct);
         }
