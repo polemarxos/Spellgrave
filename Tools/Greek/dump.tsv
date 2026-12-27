@@ -139,7 +139,7 @@ skill	Backstab
 skilltext	You strike the strongest enemy from the shadows: always critical
 skilltext	Strikes # enemies
 skilltext	Strikes more often
-skilltext	A kill resets one dash
+skilltext	Whoever it kills throws six knives around him
 skill	Creeping Curse
 skilltext	Curses # enemies. When one dies, the curse jumps on
 skilltext	+# enemies

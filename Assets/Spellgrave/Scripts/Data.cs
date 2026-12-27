@@ -72,7 +72,7 @@ namespace Spellgrave
             S("Shadow Twin", 0x8a7ab0, "A shadow of you fights along for a while", "Stays longer", "Attacks faster", "Two shadows", "They leave poison where they vanish"),
             S("Caltrops", 0xc8b870, "Drops spikes behind you as you run", "More spikes", "They poison", "More spikes", "They stay twice as long"),
             S("Bouncing Star", 0xd8e0e8, "A throwing star jumps between 5 enemies", "+2 jumps", "+1 star", "+3 jumps", "+1 star"),
-            S("Backstab", 0xff6a6a, "You strike the strongest enemy from the shadows: always critical", "Strikes 2 enemies", "Strikes more often", "Strikes 3 enemies", "A kill resets one dash"),
+            S("Backstab", 0xff6a6a, "You strike the strongest enemy from the shadows: always critical", "Strikes 2 enemies", "Strikes more often", "Strikes 3 enemies", "Whoever it kills throws six knives around him"),
             // Warlock
             S("Creeping Curse", 0xe0457a, "Curses 3 enemies. When one dies, the curse jumps on", "+2 enemies", "Longer jumps", "Jumps to one more enemy", "Cursed enemies are slowed"),
             S("Life Drain", 0xff6a8a, "A beam that turns damage into health", "Longer reach", "A second beam", "Drains faster", "Heals twice as much"),

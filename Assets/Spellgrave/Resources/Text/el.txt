@@ -123,7 +123,7 @@ Backstab	Πισώπλατα
 You strike the strongest enemy from the shadows: always critical	Χτυπάς τον πιο δυνατό εχθρό μέσα από τις σκιές: πάντα κρίσιμα
 Strikes # enemies	Χτυπάει # εχθρούς
 Strikes more often	Χτυπάει πιο συχνά
-A kill resets one dash	Όταν σκοτώνει, κερδίζεις έναν ελιγμό
+Whoever it kills throws six knives around him	Όποιος πέφτει νεκρός σκορπάει έξι μαχαίρια γύρω του
 Creeping Curse	Έρπουσα Κατάρα
 Curses # enemies. When one dies, the curse jumps on	Καταριέται # εχθρούς. Όταν πεθαίνει ένας, η κατάρα πηδάει αλλού
 +# enemies	+# εχθροί
