@@ -21,7 +21,7 @@ namespace Spellgrave
             var c = new GameObject("Camera"); cam = c.AddComponent<Camera>(); c.AddComponent<AudioListener>(); cam.fieldOfView = 38; cam.nearClipPlane = 1; cam.farClipPlane = 170; cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Art.Ui(0x2b1b3d); cam.allowHDR = true; cam.renderingPath = RenderingPath.Forward; post = c.AddComponent<Post>();
             var l = new GameObject("Sun"); sun = l.AddComponent<Light>(); sun.type = LightType.Directional; sun.color = Art.Ui(0xffa862); sun.intensity = .97f; sun.shadows = LightShadows.Soft; sun.shadowStrength = .88f; sun.shadowBias = .04f; sun.shadowNormalBias = .3f; l.transform.rotation = Quaternion.LookRotation(new Vector3(19, -24, 9));
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight; RenderSettings.ambientSkyColor = Art.Ui(0x6f72b2); RenderSettings.ambientEquatorColor = Art.Ui(0x565280); RenderSettings.ambientGroundColor = Art.Ui(0x392939); RenderSettings.fog = false; RenderSettings.skybox = null;
-            sound = gameObject.AddComponent<Sound>(); fx = new FxView(); fx.onSay = Say; fx.onSnd = sound.Play; world = new WorldView(); hud = new Hud(this); sel = Mathf.Clamp(Pref.Class, 0, ClassDef.All.Length - 1); if (!Unlocked((Cls)sel)) sel = 0; Pref.Apply(this); bool auto = Array.IndexOf(Environment.GetCommandLineArgs(), "-autotest") >= 0; Cloud.Off = auto; gameObject.AddComponent<Cloud>(); if (Phone.On) Phone.Setup(); Hud.Pale = PlayerPrefs.GetInt("pale", Application.isMobilePlatform && SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 ? 1 : 0) == 1; StartCoroutine(LookAtDot()); if (PlayerPrefs.GetInt("lost", 0) > 0) { Pref.Souls += PlayerPrefs.GetInt("lost"); PlayerPrefs.DeleteKey("lost"); Pref.Save(); } ToMenu(); tellFirst = !auto && PlayerPrefs.GetInt("story", 0) < 2; Updater.Begin(this);
+            sound = gameObject.AddComponent<Sound>(); talk = gameObject.AddComponent<Talk>(); fx = new FxView(); fx.onSay = Say; fx.onSnd = sound.Play; world = new WorldView(); hud = new Hud(this); sel = Mathf.Clamp(Pref.Class, 0, ClassDef.All.Length - 1); if (!Unlocked((Cls)sel)) sel = 0; Pref.Apply(this); bool auto = Array.IndexOf(Environment.GetCommandLineArgs(), "-autotest") >= 0; Cloud.Off = auto; gameObject.AddComponent<Cloud>(); if (Phone.On) Phone.Setup(); Hud.Pale = PlayerPrefs.GetInt("pale", Application.isMobilePlatform && SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 ? 1 : 0) == 1; StartCoroutine(LookAtDot()); if (PlayerPrefs.GetInt("lost", 0) > 0) { Pref.Souls += PlayerPrefs.GetInt("lost"); PlayerPrefs.DeleteKey("lost"); Pref.Save(); } ToMenu(); tellFirst = !auto && PlayerPrefs.GetInt("story", 0) < 2; Updater.Begin(this);
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-autotest") >= 0) gameObject.AddComponent<AutoTest>();
         }
         /// <summary>Other progress has been loaded from the account.</summary>
@@ -92,7 +92,7 @@ namespace Spellgrave
         void OnApplicationPause(bool p) { if (!p || held) return; if ((mode == Mode.Play || mode == Mode.Pick || mode == Mode.Pause) && !banked) PlayerPrefs.SetInt("lost", (int)sim.souls); if (mode == Mode.Play) mode = Mode.Pause; Pref.Save(); if (Cloud.I) Cloud.I.Away(); }
         void OnApplicationFocus(bool f) { if (!f && !Co && mode == Mode.Play && !held) mode = Mode.Pause; }
         static readonly string[] Show = { "Spellcast_Raise", "1H_Melee_Attack_Slice_Horizontal", "Dualwield_Melee_Attack_Slice", "Spellcast_Raise", "Dualwield_Melee_Attack_Chop", "2H_Ranged_Shoot", "Spellcast_Raise", "1H_Melee_Attack_Chop", "Spellcast_Raise", "Unarmed_Melee_Attack_Kick", "1H_Melee_Attack_Chop", "2H_Ranged_Shoot" };
-        public void Select(int i) { sel = (i % step.Length + step.Length) % step.Length; sound.Play("ui_hover", .5f); world.rigs[sel].Cast(Show[sel], 1.3f); }
+        public Talk talk; Enemy foretold; bool fell; public void Select(int i) { int old = sel; sel = (i % step.Length + step.Length) % step.Length; if (sel != old && mode == Mode.Menu && (page == Page.None || page == Page.Coop)) talk.Hero(sel, "pick", .22f); sound.Play("ui_hover", .5f); world.rigs[sel].Cast(Show[sel], 1.3f); }
         public void Pick(int i) { if (mode != Mode.Pick) return; if (Co) { room.Choose(i); mode = Mode.Play; sound.Play("click", .7f); return; } sim.Chosen(i >= 0 && i < cards.Count ? cards[i] : null); mode = Mode.Play; sound.Play("click", .7f); }
         public void Reroll() { if (mode != Mode.Pick || sim.H.rerolls <= 0 || sim.picking == 3) return; if (Co) { room.Reroll(); sound.Play("whoosh_light", .6f); return; } sim.H.rerolls--; cards = sim.picking == 2 ? sim.RelicCards() : sim.Options(blessed); focus = -1; modeT = 0; sound.Play("whoosh_light", .6f); }
 
@@ -106,6 +106,8 @@ namespace Spellgrave
         {
             if (Story.On && Film.On) { clock += dt; Shader.SetGlobalFloat("_SgTime", clock); Film.Now.Draw(dt); return; }
             bool live = Co ? !sim.frozen : mode != Mode.Pause && mode != Mode.Pick && !settings; if (!Pref.Shake) fx.shake = 0; float d = live ? (sim.stop > 0 ? dt * .2f : dt) : 0; clock += dt; Shader.SetGlobalFloat("_SgTime", clock); var H = sim.H; Vector3 at;
+            // the hero speaks when the boss has made his entrance, and when he falls
+            if (mode == Mode.Play && sim.yard == null) { var mine = sim.mine.H; bool down = mine.dead > 0; if (down && !fell) talk.Hero((int)mine.cls, "fall", .15f); fell = down; if (sim.boss == null) foretold = null; else if (sim.boss != foretold && !Entering && !sim.boss.Dead && !down) { foretold = sim.boss; talk.Hero((int)mine.cls, "boss", .7f); } }
             if (mode == Mode.Menu) at = Lineup(d); else
             {
                 var eye = Eye; at = new Vector3(eye.x, 0, eye.z); if (Co && seatRig.Length == sim.seats.Count) foreach (var s in sim.seats) DrawHero(s, seatRig[s.id], seatWeapon[s.id], seatLook[s.id], live, d, dt); else DrawHero(sim.mine, world.rigs[(int)H.cls], armed[(int)H.cls], Mastery.Look((int)H.cls), live, d, dt);
@@ -152,7 +154,7 @@ namespace Spellgrave
 
     public class Sound : MonoBehaviour
     {
-        readonly Dictionary<string, List<AudioClip>> clips = new Dictionary<string, List<AudioClip>>(); readonly Dictionary<string, float> last = new Dictionary<string, float>(); AudioSource[] pool; int pi; AudioSource a, b; string cur;
+        public static float Duck = 1; readonly Dictionary<string, List<AudioClip>> clips = new Dictionary<string, List<AudioClip>>(); readonly Dictionary<string, float> last = new Dictionary<string, float>(); AudioSource[] pool; int pi; AudioSource a, b; string cur;
         void Awake()
         {
             foreach (var c in Resources.LoadAll<AudioClip>("Audio")) { int k = c.name.LastIndexOf('_'); string n = c.name.Substring(0, k); if (!clips.TryGetValue(n, out var l)) clips[n] = l = new List<AudioClip>(); l.Add(c); } clips["gem"] = new List<AudioClip> { Tone(880, 1500, .08f), Tone(988, 1650, .08f), Tone(1174, 1900, .08f) };
@@ -161,6 +163,6 @@ namespace Spellgrave
         static AudioClip Tone(float f0, float f1, float d) { int n = (int)(44100 * d); var s = new float[n]; float p = 0; for (int i = 0; i < n; i++) { float u = i / (float)n; p += Mathf.Lerp(f0, f1, u) / 44100 * 6.283f; s[i] = Mathf.Sin(p) * (1 - u) * .5f * Mathf.Min(1, i / 60f); } var c = AudioClip.Create("gem", n, 1, 44100, false); c.SetData(s, 0); return c; }
         public void Play(string n, float vol = 1) { if (Pref.Sfx == 0) return; if (!clips.TryGetValue(n, out var l)) { Debug.LogWarning("[Sound] none: " + n); clips[n] = new List<AudioClip>(); return; } if (l.Count == 0) return; float t = Time.unscaledTime; if (last.TryGetValue(n, out var q) && t - q < (n == "hit_bone" ? .09f : .06f)) return; last[n] = t; var s = pool[pi = (pi + 1) % pool.Length]; s.clip = l[UnityEngine.Random.Range(0, l.Count)]; s.pitch = UnityEngine.Random.Range(.93f, 1.07f); s.volume = vol * Pref.Sfx / 10f; s.Play(); }
         public void Music(string n) { if (cur == n) return; cur = n; (a, b) = (b, a); if (clips.TryGetValue("music_" + n, out var l)) { a.clip = l[0]; a.Play(); } }
-        void Update() { float v = Pref.Music / 10f * .5f, d = Time.unscaledDeltaTime * .6f; a.volume = Mathf.MoveTowards(a.volume, v, d); b.volume = Mathf.MoveTowards(b.volume, 0, d); if (b.volume <= 0 && b.isPlaying) b.Stop(); }
+        void Update() { float v = Pref.Music / 10f * .5f * Duck, d = Time.unscaledDeltaTime * .6f; a.volume = Mathf.MoveTowards(a.volume, v, Duck < 1 ? d * 4 : d); b.volume = Mathf.MoveTowards(b.volume, 0, d); if (b.volume <= 0 && b.isPlaying) b.Stop(); }
     }
 }

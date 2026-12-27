@@ -1664,6 +1664,9 @@ You train with your own gear and upgrades. Nothing here brings souls or items.	�
 Nothing here brings souls or items.	Εδώ δεν κερδίζεις ψυχές ή αντικείμενα.
 Not taken	Δεν την έχεις
 Fusions	Ενώσεις
+Voices	Φωνές
+Charms: carry one into the night.	Γούρια: πάρε ένα μαζί σου στη νύχτα.
+Charm	Γούρι
 Druid	Δρυΐδης
 Thorns, roots and two wild shapes	Αγκάθια, ρίζες και δύο άγριες μορφές
 Thorny skin: whoever hits you gets hurt	Αγκαθωτό δέρμα: όποιος σε χτυπάει, πληγώνεται
@@ -2099,8 +2102,8 @@ Legendary gloves	Θρυλικά γάντια
 Legendary boots	Θρυλικές μπότες
 Legendary ring	Θρυλικό δαχτυλίδι
 Legendary amulet	Θρυλικό φυλαχτό
-Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, orchestra VSCO #, all CC#.	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, ορχήστρα: VSCO #, όλα CC#.
-Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, orchestra VSCO #, all CC#.   Version {a}	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, ορχήστρα: VSCO #, όλα CC#.   Έκδοση {a}
+Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, orchestra VSCO #, all CC#. Voices made with VoxCPM#.	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, ορχήστρα: VSCO #, όλα CC#. Φωνές: VoxCPM#.
+Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, orchestra VSCO #, all CC#. Voices: VoxCPM#.   Version {a}	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, ορχήστρα: VSCO #, όλα CC#. Φωνές: VoxCPM#.   Έκδοση {a}
 Music: written for this game, played by the VSCO # orchestra	Μουσική: γραμμένη για αυτό το παιχνίδι, με την ορχήστρα VSCO #
 Every # seconds, your gear calls a meteor	Κάθε # δευτερόλεπτα: μετεωρίτης
 Every # critical hits call lightning	Κάθε # κρίσιμα χτυπήματα: κεραυνός

@@ -49,6 +49,8 @@ namespace Spellgrave
         public static int Hero; /// <summary>Self-test: the pictures without words, for the covers in the Collection.</summary>
         public static bool Bare; /// <summary>Opened from the Collection: then nothing is left out in the beta.</summary>
         public static bool Reading;
+        /// <summary>Which hero says this last page, or -1 for the storyteller.</summary>
+        public static int Speaker(string text) => System.Array.IndexOf(Last, text);
         public static List<Page> Of(int chapter, int hero)
         {
             Hero = hero;             var l = new List<Page>(); if (chapter != 8) { l.AddRange(All[chapter]); bool all = Pref.All && Reading; if (chapter == 11 && !Pref.Page && !all) l[0] = P("wait", "The last ferry", "The dead walk down to the old harbour, to be taken to the other shore. But for a hundred years no ferry has come."); if (chapter == 12 && Pref.Ended == 0 && !all) { l.RemoveAt(2); l[1] = P("lantern", "The crossing", "But the little girl does not get on. \"I am waiting for my father,\" she says. \"He always wears a big hat.\""); } if (chapter == 9 && Pref.Ended != 0) l.RemoveAt(2); /* he stays when the First Mage is free */ return l; } l.Add(P("free", "The last word", End[0])); l.Add(P("dawn", "The first dawn", End[1])); l.Add(P("rest", "The " + ClassDef.All[hero].name, Last[hero])); l.Add(new Page { pic = "rest", credits = true }); return l;
@@ -63,8 +65,8 @@ namespace Spellgrave
         public static List<Page> Book; public static int At; public static float T; static string shown; static Texture2D pic, was; public static Texture2D Pic => pic; public static Texture2D Was => was;
         public static bool On => Book != null; public static void Show(List<Page> l) { if (l.Count == 0) return; Book = l; At = 0; T = 0; Load(); }
         public static void Next() { if (T < .35f) return; if (++At >= Book.Count) { Close(); return; } if (Film.On && Book[At].pic == shown) Film.Ahead += T; T = 0; Load(); }
-        public static void Close() { Book = null; Film.Close(); if (pic) UnityEngine.Object.Destroy(pic); if (was) UnityEngine.Object.Destroy(was); pic = was = null; shown = null; }
-        static void Load() { string n = Book[At].pic; if (n == shown) return; Film.Open(Game.I, n); if (Film.On) { if (was) UnityEngine.Object.Destroy(was); if (pic) UnityEngine.Object.Destroy(pic); was = pic = null; shown = n; return; } if (was) UnityEngine.Object.Destroy(was); was = pic; pic = Picture(n); shown = n; }
+        public static void Close() { Book = null; Game.I.talk.Hush(); Film.Close(); if (pic) UnityEngine.Object.Destroy(pic); if (was) UnityEngine.Object.Destroy(was); pic = was = null; shown = null; }
+        static void Load() { Game.I.talk.Page(Book[At]); string n = Book[At].pic; if (n == shown) return; Film.Open(Game.I, n); if (Film.On) { if (was) UnityEngine.Object.Destroy(was); if (pic) UnityEngine.Object.Destroy(pic); was = pic = null; shown = n; return; } if (was) UnityEngine.Object.Destroy(was); was = pic; pic = Picture(n); shown = n; }
         public static Texture2D Picture(string n) { var b = Resources.Load<TextAsset>("Story/" + n); var t = new Texture2D(2, 2, TextureFormat.RGB24, false) { wrapMode = TextureWrapMode.Clamp }; if (b == null) Debug.LogError("[Story] no picture " + n); else t.LoadImage(b.bytes, true); return t; }
     }
 

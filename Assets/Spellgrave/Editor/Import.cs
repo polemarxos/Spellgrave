@@ -15,7 +15,7 @@ namespace Spellgrave.EditorTools
         }
         void OnPreprocessAudio()
         {
-            var a = (AudioImporter)assetImporter; var s = a.defaultSampleSettings; bool music = assetPath.Contains("music_"); s.loadType = music ? AudioClipLoadType.Streaming : AudioClipLoadType.DecompressOnLoad; s.compressionFormat = AudioCompressionFormat.Vorbis; s.quality = .7f; a.defaultSampleSettings = s; if (!music) a.forceToMono = true;
+            var a = (AudioImporter)assetImporter; var s = a.defaultSampleSettings; bool music = assetPath.Contains("music_"); s.loadType = music ? AudioClipLoadType.Streaming : AudioClipLoadType.DecompressOnLoad; s.compressionFormat = AudioCompressionFormat.Vorbis; bool voice = assetPath.Contains("/Voice/"); s.quality = voice ? .34f : .7f; a.defaultSampleSettings = s; if (!music) a.forceToMono = true;
         }
     }
 }
