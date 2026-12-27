@@ -78,6 +78,6 @@ namespace Spellgrave
         {
             float y = 170; foreach (var l in g.finds) { if (l.t <= 0) continue; float a = Mathf.Clamp01(l.t / .6f); var q = l.item.q; var r = X(left + 26, y, 440, 84); Fill(r, new Color(Deep.r, Deep.g, Deep.b, .9f * a)); if (a > .5f) { Edge(r, QC(q)); GearIcon(X(left + 36, y + 9, 66, 66), (int)l.item.hero, (int)l.item.slot, l.item.kind); Txt(X(left + 116, y + 10, 340, 34), l.item.Name, 24, QC(q), 1); Txt(X(left + 116, y + 42, 340, 30), l.dust > 0 ? $"Owned already: +{l.dust} Gravedust" : "New " + q + " item", 20, Moon); } y += 94; }
         }
-        void Tip() { var t = g.tips; if (t.left <= 0) return; float a = Mathf.Clamp01(t.left / .5f) * Mathf.Clamp01((8 - t.left) / .3f); var r = X(560, 770, 800, 92); Fill(r, new Color(Deep.r, Deep.g, Deep.b, .92f * a)); if (a > .6f) { Edge(r, Art.Ui(0x7fc8ff)); Txt(X(590, 774, 740, 84), t.text, 27, Moon, 0, TextAnchor.MiddleCenter, true); } }
+        void Tip() { var t = g.tips; if (t.left <= 0) return; float a = Mathf.Clamp01(t.left / .5f) * Mathf.Clamp01((8 - t.left) / .3f); var r = X(560, 724, 800, 92); Fill(r, new Color(Deep.r, Deep.g, Deep.b, .92f * a)); if (a > .6f) { Edge(r, Art.Ui(0x7fc8ff)); Txt(X(590, 728, 740, 84), t.text, 27, Moon, 0, TextAnchor.MiddleCenter, true); } }
     }
 }

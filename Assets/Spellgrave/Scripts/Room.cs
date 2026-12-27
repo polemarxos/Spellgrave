@@ -33,7 +33,7 @@ namespace Spellgrave
     /// </summary>
     public class Room : IDisposable
     {
-        public const byte Proto = 4; const byte Lobby = 1, Begin = 2, Frame = 3, Bye = 4, Join = 11, Input = 12, Leave = 13, Again = 14, Pick = 15, Fresh = 16; public const int Max = 4; const string Letters = "ABCDEFGHJKLMNPQRSTUVWXYZ"; public const float CardTime = 20;
+        public const byte Proto = 5; const byte Lobby = 1, Begin = 2, Frame = 3, Bye = 4, Join = 11, Input = 12, Leave = 13, Again = 14, Pick = 15, Fresh = 16; public const int Max = 4; const string Letters = "ABCDEFGHJKLMNPQRSTUVWXYZ"; public const float CardTime = 20;
         public enum State { Opening, Looking, Lobby, Night, Closed } public State state; public readonly bool host; public string code, why = ""; public readonly List<Mate> mates = new List<Mate>(); public Mate me; public int map, diff; public bool last; public string version = ""; readonly string pid; Link link; float wait, beat, quiet; static readonly Random rnd = new Random();
         public Sim sim; public NetFx nfx; IFx plain; byte[] begin; int night; uint seq, seenSeq; float frameT, infoT, now; bool full; public Action<int> onBegin; public int Night => night; public bool Alone => mates.Count < 2;
         string T(string s) => CloudNet.Root + "r/" + code + "/" + s; public Link Line => link; public bool Playing => state == State.Night && sim != null;
@@ -94,7 +94,7 @@ namespace Spellgrave
         {
             bool busy = false; foreach (var q in mates) { var s = sim.seats[q.seat]; if (!q.me && !s.left) { bool a = q.quiet > 3; if (a != s.away) { s.away = a; nfx.Say(a ? q.name + " has lost the connection" : q.name + " is back", a ? "Nothing can hurt an absent hero" : ""); } if (q.quiet > 60) Gone(s); } if (sim.over) continue; if (s.cards == null && !s.left && sim.Wants(s)) { sim.Deal(s); if (s.cards.Count == 0) s.cards = null; else SendCards(s); } if (s.cards != null) { s.cardT += dt; if (s.cardT > (s.away ? 1 : CardTime + (s.far ? 1 : 0))) sim.Take(s, s.cards.IndexOf(Sim.BotPick(s.cards))); } busy |= s.cards != null; }
             sim.frozen = busy; if (!busy && !sim.over) sim.Step(dt); foreach (var s in sim.seats) if (s.far && s.loot.Count > 0) { s.given.AddRange(s.loot); s.loot.Clear(); infoT = 9; }
-            frameT += dt; infoT += dt; bool done = sim.over && !told; if (frameT < (busy ? .15f : sim.en.Count > 180 ? .1f : .08f) && !done) return; if (link.Backlog > 3 && !done) { if (nfx.log.Length > 60000) { full = true; } return; } bool infos = infoT > 6 || done; if (infos) infoT = 0; if (sim.over) told = true; frameT = 0; uint n = ++seq; bool all = full; full = false; if (all) foreach (var s in sim.seats) if (s.far && s.cards != null) SendCards(s, true); link.Send(T("d"), Msg(Frame, w => { w.Write(night); w.Write(n); w.Write(now); sim.Write(w, nfx, all, infos); })); if (!sim.over) told = false;
+            frameT += dt; infoT += dt; bool done = sim.over && !told; if (frameT < (busy ? .15f : sim.en.Count > 180 ? .1f : .08f) && !done) return; if (link.Backlog > 3 && !done) { if (nfx.log.Length > 60000) { full = true; } return; } bool infos = infoT > 1 || done; if (infos) infoT = 0; if (sim.over) told = true; frameT = 0; uint n = ++seq; bool all = full; full = false; if (all) foreach (var s in sim.seats) if (s.far && s.cards != null) SendCards(s, true); link.Send(T("d"), Msg(Frame, w => { w.Write(night); w.Write(n); w.Write(now); sim.Write(w, nfx, all, infos); })); if (!sim.over) told = false;
         }
         bool told;
 

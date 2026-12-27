@@ -26,6 +26,7 @@ namespace Spellgrave
             if (sc == "faces") { yield return FaceShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "entry") { yield return EntryShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "magnet") { yield return MagnetShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
+            if (sc == "meter") { yield return MeterShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "story") { yield return StoryShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "paths") { yield return PathShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
             if (sc == "phone") { yield return PhoneShots(); File.WriteAllText(Path.Combine(dir, "autotest.log"), $"done, {errors} errors\n"); Debug.Log($"[Test] done, {errors} errors"); Application.Quit(); yield break; }
@@ -167,6 +168,16 @@ namespace Spellgrave
             g.Play(Cls.Mage, 9, Pref.Load()); g.sim.god = true; g.sim.Skip(899, 24); yield return Run(9999); for (int k = 0; k < 2 && g.mode != Mode.End; k++) { int lim = 0; var b = g.sim.boss; b.hp = 1; while (g.mode != Mode.End && (g.sim.boss == b || g.sim.boss.st != St.Boss) && lim++ < 4000) Play1(); } Is("the second time there is no ending", !Story.On && g.mode == Mode.End);
         }
         /// <summary>The magnet: seen near, seen from afar with its arrow, and the moment it is picked up.</summary>
+        /// <summary>The clocks over the skills, the row of buffs and the damage meter, for every hero.</summary>
+        IEnumerator MeterShots()
+        {
+            PlayerPrefs.DeleteAll(); Bag.Forget(); PlayerPrefs.SetInt("tips", 1023); PlayerPrefs.SetInt("story", 2); for (int c = 0; c < ClassDef.All.Length; c++)
+            {
+                g.Play((Cls)c, 700 + c, new Loadout { map = c % 5 }); var s = g.sim; var H = s.H; s.god = true; s.Skip(330, 9); for (int i = c * 6; i < c * 6 + 6; i++) { H.sk[i] = 5; H.path[i] = 1 + i % 2; } H.fu[c * 3] = true; s.Calc(); int f = 0; for (int k = 0; k < 900; k++) { s.Bot(); Play1(); if (g.mode != Mode.Play) g.mode = Mode.Play; if (k % 30 == 0) yield return null; if (k == 560) { s.mightT = 9; s.hasteT = 6; s.dashMight = 3.2f; } if (k == 640 || k == 700 || k == 760) yield return Shot($"d_{c:00}_{f++}"); }
+                if (Pref.Meter != 1) { errors++; Debug.Log("[Test] the meter is not on"); } Pref.Meter = c % 3 == 2 ? 2 : 1; if (c % 3 == 2) { yield return Shot($"d_{c:00}_small"); Pref.Meter = 1; }
+            }
+            g.settings = true; yield return Shot("d_settings"); g.settings = false; PlayerPrefs.DeleteAll();
+        }
         IEnumerator MagnetShots()
         {
             PlayerPrefs.DeleteAll(); Bag.Forget(); PlayerPrefs.SetInt("tips", 255); g.Select(0); g.page = Page.Upgrades; for (int i = 0; i < 4; i++) { Tick(.01f); yield return null; } yield return Shot("m_upgrades"); g.page = Page.None;
