@@ -173,7 +173,7 @@ namespace Spellgrave
         {
             PlayerPrefs.DeleteAll(); Bag.Forget(); PlayerPrefs.SetInt("tips", 1023); PlayerPrefs.SetInt("story", 2); for (int c = 0; c < ClassDef.All.Length; c++)
             {
-                g.Play((Cls)c, 700 + c, new Loadout { map = c % 5 }); var s = g.sim; var H = s.H; s.god = true; s.Skip(330, 9); for (int i = c * 6; i < c * 6 + 6; i++) { H.sk[i] = 5; H.path[i] = 1 + i % 2; } H.fu[c * 3] = true; s.Calc(); int f = 0; for (int k = 0; k < 900; k++) { s.Bot(); Play1(); if (g.mode != Mode.Play) g.mode = Mode.Play; if (k % 30 == 0) yield return null; if (k == 560) { s.mightT = 9; s.hasteT = 6; s.dashMight = 3.2f; } if (k == 640 || k == 700 || k == 760) yield return Shot($"d_{c:00}_{f++}"); }
+                g.Play((Cls)c, 700 + c, new Loadout { map = c % 5 }); var s = g.sim; var H = s.H; s.god = true; s.Skip(330, 9); for (int i = c * 6; i < c * 6 + 6; i++) { H.sk[i] = 5; H.path[i] = 1 + i % 2; } H.fu[c * 3] = true; int f = 0; for (int k = 0; k < 900; k++) { s.Bot(); Play1(); if (g.mode != Mode.Play) g.mode = Mode.Play; if (k % 30 == 0) yield return null; if (k == 560) { s.mightT = 9; s.hasteT = 6; s.dashMight = 3.2f; } if (k == 640 || k == 700 || k == 760) yield return Shot($"d_{c:00}_{f++}"); }
                 if (Pref.Meter != 1) { errors++; Debug.Log("[Test] the meter is not on"); } Pref.Meter = c % 3 == 2 ? 2 : 1; if (c % 3 == 2) { yield return Shot($"d_{c:00}_small"); Pref.Meter = 1; }
             }
             g.settings = true; yield return Shot("d_settings"); g.settings = false; PlayerPrefs.DeleteAll();
