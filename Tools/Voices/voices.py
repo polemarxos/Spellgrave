@@ -15,7 +15,12 @@ def norm(s,lang):
 def tts(out,seed,text,ref):
     a=[BIN,'-m',f'{M}/VoxCPM2-Q8_0.gguf','-mm',f'{M}/mmproj-VoxCPM2-BF16.gguf','-p',text,'-c','1024','--seed',str(seed),'-t','4','--output',out]
     if ref: a+=['--tts-speaker-file',ref]
-    subprocess.run(a,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=600);return os.path.exists(out)
+    
+    for n in range(3):
+        r=subprocess.run(a,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,text=True)
+        if os.path.exists(out): return True
+        print('no sound, exit',r.returncode,r.stderr[-600:],flush=True)
+    return False
 def pitch(f):
     import parselmouth;p=parselmouth.Sound(f).to_pitch(None,60,500).selected_array['frequency'];p=p[p>0];return float(np.median(p)) if len(p)>8 else 0
 def make(out,lang,text,style,ref=None,seeds=(4,7,11,12,21),want=.93,near=0):

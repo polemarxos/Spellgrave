@@ -22,7 +22,8 @@ jobs:
         with: { sparse-checkout: Tools/Voices, fetch-depth: 1 }
       - uses: actions/download-artifact@v4
         with: { name: kit, path: kit }
-      - run: |
+      - shell: bash
+        run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper praat-parselmouth; chmod +x kit/llama-tts
           export TTS=$PWD/kit/llama-tts MODELS=$PWD/kit; if [ ${{ matrix.who }} = story ]; then python3 Tools/Voices/voices.py story - ${{ matrix.lang }} out/${{ matrix.lang }}; else python3 Tools/Voices/voices.py hero ${{ matrix.who }} ${{ matrix.lang }} out/${{ matrix.lang }}; fi | tee log.txt; mkdir -p out/logs; cp log.txt out/logs/${{ matrix.who }}_${{ matrix.lang }}.txt; ls out/* | wc -l
       - uses: actions/upload-artifact@v4

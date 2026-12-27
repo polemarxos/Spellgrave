@@ -102,12 +102,21 @@ namespace Spellgrave
             if (sim.boss != null && sim.won <= 0) sound.Music(Fight); if (sim.over) { mode = Mode.End; modeT = 0; Bank(); sound.Music("ambient"); }
             else if (sim.Waiting) { cards = sim.Next(out blessed); mode = Mode.Pick; modeT = 0; focus = -1; sound.Play("chime", .7f); }
         }
+        readonly HashSet<Enemy> met2 = new HashSet<Enemy>(); float nextWord = 40; bool sore;
+        /// <summary>A word now and then: for every mini-boss, for some champions, when it hurts, and sometimes just so. Never twice within a short time.</summary>
+        void Chatter(Hero H)
+        {
+            int c = (int)H.cls; var s = sim; if (s.t < 1) { met2.Clear(); nextWord = 40; sore = false; } foreach (var e in new[] { s.mini, s.mini2 }) if (e != null && !e.Dead && met2.Add(e)) { talk.Aside(c, 0, .9f); return; }
+            bool low = H.hp < H.max * .25f; if (low && !sore && talk.Quiet > 12) { sore = true; talk.Aside(c, 2, .1f); return; } if (H.hp > H.max * .6f) sore = false;
+            if (s.boss != null || s.won > 0 || s.t < nextWord || talk.Quiet < 25) return; foreach (var e in s.en) if (e.champ > 0 && !e.Dead && !met2.Contains(e)) { float dx = e.x - H.x, dz = e.z - H.z; if (dx * dx + dz * dz > 130) continue; met2.Add(e); nextWord = s.t + 45 + UnityEngine.Random.value * 30; talk.Aside(c, 0); return; }
+            int near = 0; foreach (var e in s.en) if (!e.Dead && (e.x - H.x) * (e.x - H.x) + (e.z - H.z) * (e.z - H.z) < 60) near++; if (near < 8) return; nextWord = s.t + 60 + UnityEngine.Random.value * 50; talk.Aside(c, 1);
+        }
         public void Draw(float dt)
         {
             if (Story.On && Film.On) { clock += dt; Shader.SetGlobalFloat("_SgTime", clock); Film.Now.Draw(dt); return; }
             bool live = Co ? !sim.frozen : mode != Mode.Pause && mode != Mode.Pick && !settings; if (!Pref.Shake) fx.shake = 0; float d = live ? (sim.stop > 0 ? dt * .2f : dt) : 0; clock += dt; Shader.SetGlobalFloat("_SgTime", clock); var H = sim.H; Vector3 at;
             // the hero speaks when the boss has made his entrance, and when he falls
-            if (mode == Mode.Play && sim.yard == null) { var mine = sim.mine.H; bool down = mine.dead > 0; if (down && !fell) talk.Hero((int)mine.cls, "fall", .15f); fell = down; if (sim.boss == null) foretold = null; else if (sim.boss != foretold && !Entering && !sim.boss.Dead && !down) { foretold = sim.boss; talk.Hero((int)mine.cls, "boss", .7f); } }
+            if (mode == Mode.Play && sim.yard == null) { var mine = sim.mine.H; bool down = mine.dead > 0; if (down && !fell) talk.Hero((int)mine.cls, "fall", .15f); fell = down; if (sim.boss == null) foretold = null; else if (sim.boss != foretold && !Entering && !sim.boss.Dead && !down) { foretold = sim.boss; talk.Hero((int)mine.cls, "boss", .7f); } if (!down && !Entering) Chatter(mine); }
             if (mode == Mode.Menu) at = Lineup(d); else
             {
                 var eye = Eye; at = new Vector3(eye.x, 0, eye.z); if (Co && seatRig.Length == sim.seats.Count) foreach (var s in sim.seats) DrawHero(s, seatRig[s.id], seatWeapon[s.id], seatLook[s.id], live, d, dt); else DrawHero(sim.mine, world.rigs[(int)H.cls], armed[(int)H.cls], Mastery.Look((int)H.cls), live, d, dt);
