@@ -38,7 +38,7 @@ namespace Spellgrave
             while (main.TryDequeue(out var a)) a(); if (Off || !In || busy || step == Step.Choose || step == Step.Key || Time.unscaledTime < next || Game.I.mode == Mode.Play || Game.I.mode == Mode.Pick) return; next = Time.unscaledTime + 10;
             if (!started || Sign(Pack()) != Sig) Sync();
         }
-        static Copy Open(byte[] k, string json) { if (json == null) return null; var b = JsonUtility.FromJson<Blob>(json); var t = CloudCrypto.OpenText(k, b.s); if (t == null) return null; int cut = t.IndexOf('\n'); if (Pref.Beta) { var h = t.Substring(0, cut).Split(' '); long by = h.Length > 2 ? Rank(h[2]) : 0, me = Rank(version); if (by > me) throw new Exception("Your account was used with a newer version. Update the game first."); if (by < me) return null; /* a save from before this update */ } return Look(t.Substring(cut + 1), b.t); }
+        static Copy Open(byte[] k, string json) { if (json == null) return null; var b = JsonUtility.FromJson<Blob>(json); var t = CloudCrypto.OpenText(k, b.s); if (t == null) return null; int cut = t.IndexOf('\n'); { var h = t.Substring(0, cut).Split(' '); long by = h.Length > 2 ? Rank(h[2]) : 0, me = Rank(version); if (by > me) throw new Exception("Your account was used with a newer version. Update the game first."); if (by < Rank("1.0.0") && me >= Rank("1.0.0")) return null; /* a save from the beta */ } return Look(t.Substring(cut + 1), b.t); }
         static string Close(byte[] k, string text, long t) => JsonUtility.ToJson(new Blob { t = t, s = CloudCrypto.SealText(k, "spellgrave 2 " + version + "\n" + text) }); static string version = "0"; /// <summary>Which version wrote it, as one number that can be compared.</summary>
         static long Rank(string v) { long n = 0; var p = v.Split('.'); for (int i = 0; i < 3; i++) n = n * 100000 + (i < p.Length && int.TryParse(p[i], out int k) ? k : 0); return n; }
 
@@ -49,7 +49,7 @@ namespace Spellgrave
             {
                 using (var net = new CloudNet())
                 {
-                    var c = Open(k, net.Get(topic)); if (c != null && c.t != at && Sign(c.text) != sig) { if (!dirty) return () => { Take(c); status = "Loaded the newer progress of your account"; started = true; }; return () => { found = c; step = Step.Choose; started = true; status = null; if (Game.I.mode == Mode.Menu) Game.I.page = Page.Account; }; }
+                    var c = Open(k, net.Get(topic)); if (c != null && c.t != at && Sign(c.text) != sig) { if (!dirty || Empty(Look(text, 0))) return () => { Take(c); status = "Loaded the newer progress of your account"; started = true; }; return () => { found = c; step = Step.Choose; started = true; status = null; if (Game.I.mode == Mode.Menu) Game.I.page = Page.Account; }; }
                     if (c != null && Sign(c.text) == sig) return () => { Done(c.t, sig); if (say) status = null; }; long t = Now; net.Put(topic, Close(k, text, t)); return () => { Done(t, sig); status = null; };
                 }
             }, !say);
