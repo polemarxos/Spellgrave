@@ -1,19 +1,15 @@
-# Spellgrave 0.15: The Last Ferry
+# Spellgrave 0.16: cooldowns, buffs and a damage meter
 
-**A fifth map**
-- The Last Ferry: an old harbour at night, where the dead wait for a boat that does not come. It is the hardest map in the game
-- Lantern Crabs that come in groups, Drowned Sailors and Fog Ghosts
-- Two mini-bosses: The Harbour Master and Old Lanternback
-- A new boss, The Ferrywoman, with six attacks and her own entrance
-- Two new animated story chapters, and new music for the map and its boss
-- Three new achievements
+**See what your hero is doing**
+- A dark clock over every skill shows when it comes back. The icon lights up when it is ready
+- A row over your skills shows everything that helps you right now, with the seconds that are left
+- A damage meter with one line for every skill: how much damage it does per second, over the last ten seconds
+- With friends, the meter also shows the damage of every player, with you in the list
+- Click or tap the meter to make it small. You can turn it off in Settings
 
-**Fairer heroes**
-- The Mage, the Rogue, the Monk and the Engineer are stronger
-- 17 weak skill paths do more
-
-**Story**
-- While the beta lasts, you can read every chapter in the Collection
+**Fixes**
+- The hats of the ghosts and the armour in the tower lie on the floor instead of falling through it
+- The Ferrywoman holds her oar at the end of the story, and the First Mage loses his hat when he falls
 
 **This update starts everyone from zero,** as every update does until the beta ends. Your account and your settings stay. Everything is still open: all heroes, items, maps and charms, with endless souls.
 
