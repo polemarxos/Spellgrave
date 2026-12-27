@@ -103,7 +103,7 @@ Double poison	Διπλό δηλητήριο
 Smoke Bomb	Καπνογόνο
 Enemies in the smoke slow down and miss half their blows	Μέσα στον καπνό οι εχθροί πάνε πιο αργά και αστοχούν στα μισά χτυπήματα
 Bigger cloud	Μεγαλύτερο σύννεφο
-You always hit critically from inside it	Μέσα από τον καπνό χτυπάς πάντα κρίσιμα
+Enemies in the smoke always take critical hits	Όσοι είναι μέσα στον καπνό δέχονται πάντα κρίσιμα χτυπήματα
 Throws two	Πετάει δύο
 Shadow Twin	Δίδυμη Σκιά
 A shadow of you fights along for a while	Μια σκιά σου πολεμά μαζί σου για λίγο
@@ -219,7 +219,7 @@ A line of spikes bursts from the ground	Μια σειρά από καρφιά π
 Bursts more often	Πετάγονται πιο συχνά
 +# line	+# σειρά
 Bone Shield	Ασπίδα από Κόκαλα
-# bones circle you. Each can stop one hit, at most one a second	# κόκαλα γυρίζουν γύρω σου. Το καθένα σταματάει ένα χτύπημα, το πολύ ένα το δευτερόλεπτο
+# bones circle you. Each stops one hit, then they grow back one after the other	# κόκαλα γυρίζουν γύρω σου. Το καθένα σταματάει ένα χτύπημα και μετά ξαναβγαίνουν ένα ένα
 +# bone	+# κόκαλο
 Regrow faster	Ξαναβγαίνουν πιο γρήγορα
 +# bones	+# κόκαλα

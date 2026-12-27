@@ -119,7 +119,7 @@ skilltext	Double poison
 skill	Smoke Bomb
 skilltext	Enemies in the smoke slow down and miss half their blows
 skilltext	Bigger cloud
-skilltext	You always hit critically from inside it
+skilltext	Enemies in the smoke always take critical hits
 skilltext	Throws two
 skill	Shadow Twin
 skilltext	A shadow of you fights along for a while
@@ -235,7 +235,7 @@ skilltext	A line of spikes bursts from the ground
 skilltext	Bursts more often
 skilltext	+# line
 skill	Bone Shield
-skilltext	# bones circle you. Each can stop one hit, at most one a second
+skilltext	# bones circle you. Each stops one hit, then they grow back one after the other
 skilltext	+# bone
 skilltext	Regrow faster
 skilltext	+# bones
@@ -385,7 +385,7 @@ skilltext	They dance longer
 skilltext	Dancers hit harder
 skilltext	Calls to dance more often
 skill	Lullaby
-skilltext	Enemies near you fall asleep. The first hit on a sleeper hurts double
+skilltext	Enemies near you fall asleep. The first hit on a sleeper hurts double, and his cry hurts those around him
 skilltext	They sleep longer
 skilltext	The first hit hurts three times as much
 skilltext	Sings more often
@@ -1368,7 +1368,7 @@ perk	Meteor has a #% chance to come again at once
 perk	Comet works from the start of every run, and both its skills deal #% more damage
 perk	Your spells fuse at level #
 perk	After your dash you deal double damage for # seconds
-perk	Every # seconds, your gear calls a meteor
+perk	Every # seconds, your gear calls # meteors
 perk	Every # critical hits call lightning
 perk	Getting hit calls a meteor
 perk	Meteor comes #% faster
@@ -1383,10 +1383,10 @@ perk	Your dash slows everyone near you by half
 perk	Every # enemies defeated give you a shield of #
 perk	Every second Frost Nova gives you a shield of #
 perk	Your dash makes Arcane Rift ready at once
-perk	Every Arcane Rift calls a meteor
+perk	Every Arcane Rift calls # meteors
 perk	Firebolt deals #% more damage
 perk	Every #th Firebolt leaves burning ground
-perk	Every # enemies defeated call a meteor
+perk	Every # enemies defeated call # meteors
 perk	Frost Nova deals #% more damage
 perk	Every Frost Nova gives you a shield of #
 perk	Every # critical hits freeze everyone near you
@@ -1457,7 +1457,7 @@ perk	Poison Daggers has a #% chance to come again at once
 perk	Bouncing Star has a #% chance to come again at once
 perk	Your dash makes Backstab ready at once
 perk	Backstab deals #% more damage
-perk	When a hit would hurt you, a ready dash is used up instead
+perk	When a hit would hurt you, a ready dash is used up instead. At most once every # seconds
 perk	Every #th Poison Daggers leaves a poison cloud
 perk	Start every run with Smoke Bomb
 perk	Getting hit leaves a poison cloud
@@ -1572,7 +1572,7 @@ perk	Every Ballista gives you a shield of #
 perk	Arrow Rain has a #% chance to come again at once
 perk	Every Arrow Rain drops # exploding traps
 perk	Arrow Rain deals #% more damage
-perk	Every second Arrow Rain calls a meteor
+perk	Every second Arrow Rain calls # meteors
 perk	Every # enemies defeated leave burning ground
 perk	Every Ballista drops # exploding traps
 perk	Every # enemies defeated send out # golden feathers
@@ -1718,7 +1718,7 @@ perk	Rolling Saw comes #% faster
 perk	Steam Blast deals #% more damage
 perk	Start every run with Jumping Mines at level #
 perk	Jumping Mines comes #% faster
-perk	Your dash calls a meteor
+perk	Your dash calls # meteors
 perk	Start every run with Rolling Saw at level #
 perk	Rolling Saw has a #% chance to come again at once
 perk	Flying Notes deals #% more damage

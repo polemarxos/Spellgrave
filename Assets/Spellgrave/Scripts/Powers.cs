@@ -21,7 +21,7 @@ namespace Spellgrave
         }
         void Aura(float dt)
         {
-            if (demonT > 0 && R() < dt * 40) fx.Part(H.x + R(-.6f, .6f), R(.2f, 2.2f), H.z + R(-.6f, .6f), 0, 2.4f, 0, .5f, .8f, R() < .6f ? 0xff2a1a : 0xa02aff, 1.4f, -1); if (dashMight > 0 && R() < dt * 26) fx.Part(H.x + R(-.5f, .5f), R(.3f, 2), H.z + R(-.5f, .5f), 0, 1.6f, 0, .4f, .5f, 0xc09aff, 1.4f, -1); if (mightT > 0 && R() < dt * 20) fx.Part(H.x + R(-.5f, .5f), R(.3f, 2), H.z + R(-.5f, .5f), 0, 1.6f, 0, .4f, .5f, 0xffa040, 1.3f, -1);
+            if (demonT > 0 && R() < dt * 40) fx.Part(H.x + R(-.6f, .6f), R(.2f, 2.2f), H.z + R(-.6f, .6f), 0, 2.4f, 0, .5f, .8f, R() < .6f ? 0xff2a1a : 0xa02aff, 1.4f, -1); if (dashMight > 0 && R() < dt * 26) fx.Part(H.x + R(-.5f, .5f), R(.3f, 2), H.z + R(-.5f, .5f), 0, 1.6f, 0, .4f, .5f, 0xc09aff, 1.4f, -1); if (hasteT > 0 && R() < dt * 18) fx.Part(H.x + R(-.7f, .7f), R(.1f, 1.3f), H.z + R(-.7f, .7f), -H.vx * .15f, .5f, -H.vz * .15f, .35f, .3f, 0x7af0d0, 1.4f, -1); if (mightT > 0 && R() < dt * 20) fx.Part(H.x + R(-.5f, .5f), R(.3f, 2), H.z + R(-.5f, .5f), 0, 1.6f, 0, .4f, .5f, 0xffa040, 1.3f, -1);
         }
         /// <summary>Damage of a gear power: grows with the hero's level.</summary>
         float Pd(float d) => d * .6f * (1 + H.lv * .055f);

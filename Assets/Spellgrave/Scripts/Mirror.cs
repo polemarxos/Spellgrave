@@ -10,7 +10,7 @@ namespace Spellgrave
     {
         readonly IFx own; readonly Sim s; public readonly MemoryStream log = new MemoryStream(); readonly BinaryWriter w; public int count; public const byte All = 255;
         public NetFx(IFx own, Sim s) { this.own = own; this.s = s; w = new BinaryWriter(log); }
-        readonly int[] heard = new int[8]; public BinaryWriter Out => w; byte Who => s.world ? All : (byte)s.me.id; bool Mine => s.world || s.me == s.mine;
+        readonly ulong[] heard = new ulong[8]; public BinaryWriter Out => w; byte Who => s.world ? All : (byte)s.me.id; bool Mine => s.world || s.me == s.mine;
         /// <summary>Too much at once is left out, and so is what no guest can see.</summary>
         bool Go(int k, float x, float z, int cap) { if (count >= cap) return false; bool see = false; foreach (var q in s.seats) if (q.far && Math.Abs(q.H.x - x) < 27 && Math.Abs(q.H.z - z) < 24) { see = true; break; } if (!see) return false; count++; w.Write((byte)k); w.Write((byte)(Who == All ? 7 : Who | (s.echo ? 8 : 0))); Pack.At(w, x); Pack.At(w, z); return true; }
         void Col(int c) { w.Write((byte)(c >> 16)); w.Write((byte)(c >> 8)); w.Write((byte)c); } void B(float v, float k) => w.Write((byte)Math.Max(0, Math.Min(255, v * k)));
@@ -29,9 +29,9 @@ namespace Spellgrave
         public void Fly(Go k, float x0, float y0, float z0, float x1, float y1, float z1, float life, int col, float size, float stay) { own.Fly(k, x0, y0, z0, x1, y1, z1, life, col, size, stay); if (k == Spellgrave.Go.Drop || k == Spellgrave.Go.Arrow && size < 2) return; if (Go(15, x0, z0, 130)) { w.Write((byte)k); B(y0, 20); Pack.At(w, x1); B(y1, 20); Pack.At(w, z1); B(life, 100); Col(col); B(size, 40); B(stay, 50); } }
         public void Num(float x, float y, float z, float v, int col, bool big) { if (Mine) { own.Num(x, y, z, v, col, big); return; } if (s.me.far && Go(11, x, z, 80)) { B(y, 25); w.Write((ushort)Math.Max(0, Math.Min(65000, v <= 0 ? 0 : Math.Max(1, v)))); Col(col); w.Write(big); } }
         public void Shake(float v) { own.Shake(Mine ? v : v * .3f); if (count < 200) { count++; w.Write((byte)12); w.Write((byte)(Who == All ? 7 : Who | (s.echo ? 8 : 0))); B(v, 100); } }
-        public void Snd(string name, float vol) { own.Snd(name, Mine ? vol : vol * .5f); int i = Array.IndexOf(Names, name), wh = s.world ? 7 : s.me.id; if (count == 0) Array.Clear(heard, 0, 8); if (i >= 0 && count < 100 && (heard[wh] & 1 << i) == 0) { heard[wh] |= 1 << i; count++; w.Write((byte)13); w.Write((byte)(Who == All ? 7 : Who | (s.echo ? 8 : 0))); w.Write((byte)i); B(vol, 200); } }
+        public void Snd(string name, float vol) { own.Snd(name, Mine ? vol : vol * .5f); int i = Array.IndexOf(Names, name), wh = s.world ? 7 : s.me.id; if (count == 0) Array.Clear(heard, 0, 8); if (i >= 0 && count < 100 && (heard[wh] & 1ul << i) == 0) { heard[wh] |= 1ul << i; count++; w.Write((byte)13); w.Write((byte)(Who == All ? 7 : Who | (s.echo ? 8 : 0))); w.Write((byte)i); B(vol, 200); } }
         public void Say(string a, string b) { own.Say(a, b); Said(7, a, b); } public void Said(int who, string a, string b) { count++; w.Write((byte)14); w.Write((byte)who); w.Write(a ?? ""); w.Write(b ?? ""); }
-        public static readonly string[] Names = { "boom", "chain_creak", "chime", "clank", "death", "fire", "gem", "growl", "heal", "hit_blunt", "hit_bone", "hit_metal", "ice", "pain", "rattle", "roar", "spikes", "swing", "whoosh_heavy", "whoosh_light", "zap", "pluck", "strum", "bell", "drum" };
+        public static readonly string[] Names = { "boom", "chain_creak", "chime", "clank", "death", "fire", "gem", "growl", "heal", "hit_blunt", "hit_bone", "hit_metal", "ice", "pain", "rattle", "roar", "spikes", "swing", "whoosh_heavy", "whoosh_light", "zap", "pluck", "strum", "bell", "drum", "holy", "twang", "arrows", "ghost", "dread", "screech", "buzz", "whip", "tree", "steam", "saw", "shot", "lull", "magic", "punch" };
         /// <summary>The other side: plays what was written down. "me" hears and feels his own things fully.</summary>
         public static bool Play(byte k, BinaryReader r, IFx f, int me)
         {

@@ -563,7 +563,7 @@ Your spells fuse at level #	Τα ξόρκια σου ενώνονται στο �
 After your dash you deal double damage for # seconds	Μετά τον ελιγμό κάνεις διπλή ζημιά για # δευτερόλεπτα
 You block a hit every # seconds instead of #	Αποκρούεις ένα χτύπημα κάθε # δευτερόλεπτα αντί για #
 Critical hits poison	Τα κρίσιμα χτυπήματα δηλητηριάζουν
-When a hit would hurt you, a ready dash is used up instead	Όταν ένα χτύπημα πάει να σε πληγώσει, ξοδεύεται ένας έτοιμος ελιγμός
+When a hit would hurt you, a ready dash is used up instead. At most once every # seconds	Όταν ένα χτύπημα πάει να σε πληγώσει, ξοδεύεται ένας έτοιμος ελιγμός. Το πολύ μία φορά κάθε # δευτερόλεπτα
 +# dash	+# ελιγμός
 Curses last #% longer	Οι κατάρες κρατούν #% περισσότερο
 Curses jump to # more enemy	Οι κατάρες πηδούν σε # εχθρό ακόμα

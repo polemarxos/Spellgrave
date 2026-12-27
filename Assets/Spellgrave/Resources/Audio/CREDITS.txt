@@ -92,3 +92,5 @@ rattle_4.ogg | mixed from hit_bone and "body_hit.wav" by insanity54 | https://fr
 Icons: painted for this game from its own 3D models and shapes (Tools/Icons)
 
 music_*.ogg | written for this game (Tools/Music/score.py), played with the recordings of Versilian Studios Chamber Orchestra 2, Community Edition | https://github.com/sgossner/VSCO-2-CE | CC0
+
+holy, twang, arrows, ghost, dread, screech, buzz, whip, tree, steam, saw, shot, lull, magic, punch: made for this game (Tools/Sounds/make.py)

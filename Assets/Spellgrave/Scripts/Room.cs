@@ -33,7 +33,7 @@ namespace Spellgrave
     /// </summary>
     public class Room : IDisposable
     {
-        public const byte Proto = 7; const byte Lobby = 1, Begin = 2, Frame = 3, Bye = 4, Join = 11, Input = 12, Leave = 13, Again = 14, Pick = 15, Fresh = 16; public const int Max = 4; const string Letters = "ABCDEFGHJKLMNPQRSTUVWXYZ"; public const float CardTime = 20;
+        public const byte Proto = 8; const byte Lobby = 1, Begin = 2, Frame = 3, Bye = 4, Join = 11, Input = 12, Leave = 13, Again = 14, Pick = 15, Fresh = 16; public const int Max = 4; const string Letters = "ABCDEFGHJKLMNPQRSTUVWXYZ"; public const float CardTime = 20;
         public enum State { Opening, Looking, Lobby, Night, Closed } public State state; public readonly bool host; public string code, why = ""; public readonly List<Mate> mates = new List<Mate>(); public Mate me; public int map, diff; public bool last; public string version = ""; readonly string pid; Link link; float wait, beat, quiet; static readonly Random rnd = new Random();
         public Sim sim; public NetFx nfx; IFx plain; byte[] begin; int night; uint seq, seenSeq; float frameT, infoT, now; bool full; public Action<int> onBegin; public int Night => night; public bool Alone => mates.Count < 2;
         string T(string s) => CloudNet.Root + "r/" + code + "/" + s; public Link Line => link; public bool Playing => state == State.Night && sim != null;

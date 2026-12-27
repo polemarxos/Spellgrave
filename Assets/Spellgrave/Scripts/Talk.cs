@@ -40,7 +40,7 @@ namespace Spellgrave
         void Update()
         {
             quiet = Busy ? 0 : quiet + Time.deltaTime; src.volume = Pref.Voice / 10f; if (want != null) { wait -= Time.unscaledDeltaTime; if (wait <= 0 && load != null && load.isDone) { var c = load.asset as AudioClip; if (c == null) { missing++; Debug.LogWarning("[Voice] none: " + want); } else { src.clip = c; src.Play(); said++; } want = null; load = null; } }
-            Sound.Duck = Mathf.MoveTowards(Sound.Duck, src.isPlaying ? .45f : 1, Time.unscaledDeltaTime * 2.2f);
+            Sound.Duck = Mathf.MoveTowards(Sound.Duck, src.isPlaying ? Sound.Down : 1, Time.unscaledDeltaTime * (src.isPlaying ? 5 : 1.6f));
         }
     }
 }

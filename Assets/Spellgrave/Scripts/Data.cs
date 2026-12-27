@@ -20,7 +20,7 @@ namespace Spellgrave
 
     public class Stats
     {
-        public float power = 1, haste = 1, speed = 1, hp, taken = 1, crit, critD = 2, area = 1, magnet, regen, dash = 1, leech, summon = 1, dur = 1, xp = 1, souls = 1, knock = 1, echo, big, hpK = 1, eventK, strength = 1, form = 1; public int revive, rerolls, startLevel, dashes;
+        public float power = 1, haste = 1, speed = 1, hp, taken = 1, crit, critD = 2, area = 1, magnet, regen, dash = 1, leech, summon = 1, dur = 1, xp = 1, souls = 1, knock = 1, echo, big, hpK = 1, eventK, strength = 1, form = 1, dead = 1; public int revive, rerolls, startLevel, dashes;
         // per skill: extra damage, cooldown factor, chance to come again at once
         public float[] skD = new float[(int)Sk.Count], skC = new float[(int)Sk.Count], skE = new float[(int)Sk.Count]; public byte[] boost = new byte[(int)Sk.Count]; public bool[] fl = new bool[(int)Fl.Count]; public List<Power> powers = new List<Power>(); public List<Fu> freeFu = new List<Fu>(); public List<(Sk, int)> known = new List<(Sk, int)>();
         public Stats() { for (int i = 0; i < skC.Length; i++) skC[i] = 1; }
@@ -68,7 +68,7 @@ namespace Spellgrave
             S("Ghost Charge", 0xb0d8ff, "2 ghostly knights charge across the field", "+1 knight", "They hit wider", "+1 knight", "Two charges, one after the other"),
             // Rogue
             S("Poison Daggers", 0x7fe070, "A fan of 3 daggers that poison", "+1 dagger", "Daggers pass through an enemy", "+2 daggers", "Double poison"),
-            S("Smoke Bomb", 0x9ab0a8, "Enemies in the smoke slow down and miss half their blows", "Bigger cloud", "You always hit critically from inside it", "Lasts longer", "Throws two"),
+            S("Smoke Bomb", 0x9ab0a8, "Enemies in the smoke slow down and miss half their blows", "Bigger cloud", "Enemies in the smoke always take critical hits", "Lasts longer", "Throws two"),
             S("Shadow Twin", 0x8a7ab0, "A shadow of you fights along for a while", "Stays longer", "Attacks faster", "Two shadows", "They leave poison where they vanish"),
             S("Caltrops", 0xc8b870, "Drops spikes behind you as you run", "More spikes", "They poison", "More spikes", "They stay twice as long"),
             S("Bouncing Star", 0xd8e0e8, "A throwing star jumps between 5 enemies", "+2 jumps", "+1 star", "+3 jumps", "+1 star"),
@@ -96,7 +96,7 @@ namespace Spellgrave
             S("Hawk", 0xf0c070, "A hawk dives at enemies near you", "Dives faster", "Hits everyone around its target", "A second hawk", "Marked enemies take 25% more damage"),
             // Necromancer
             S("Bone Spikes", 0xe6dcc0, "A line of spikes bursts from the ground", "Longer line", "Bursts more often", "+1 line", "+1 line"),
-            S("Bone Shield", 0xf0ead0, "3 bones circle you. Each can stop one hit, at most one a second", "+1 bone", "Regrow faster", "+1 bone", "+2 bones"),
+            S("Bone Shield", 0xf0ead0, "3 bones circle you. Each stops one hit, then they grow back one after the other", "+1 bone", "Regrow faster", "+1 bone", "+2 bones"),
             S("Bursting Corpses", 0xff8a7a, "Some enemies explode when they die", "More often", "Bigger explosions", "More often", "Every explosion heals you a little"),
             S("Wailing Spirits", 0x8af0e0, "2 spirits fly out and hunt enemies", "+1 spirit", "They pass through more enemies", "+1 spirit", "+2 spirits"),
             S("Grave Mist", 0x7ab890, "Poison mist surrounds you", "Wider mist", "Slows enemies", "Wider mist", "Poison bites twice as fast"),
@@ -134,7 +134,7 @@ namespace Spellgrave
             S("Power Chord", 0xff7ab8, "A wide wave of sound that hurts and pushes", "Wider wave", "Stuns for a moment", "A second wave behind you", "Plays faster"),
             S("Drum Roll", 0xd88a4a, "3 great drums fall one after the other on the crowd", "Bigger drums", "+1 drum", "They stun", "+1 drum"),
             S("Wild Dance", 0xc08aff, "Enemies must dance and hit each other", "Infects a wider crowd", "They dance longer", "Dancers hit harder", "Calls to dance more often"),
-            S("Lullaby", 0x8ab8ff, "Enemies near you fall asleep. The first hit on a sleeper hurts double", "Reaches further", "They sleep longer", "The first hit hurts three times as much", "Sings more often"),
+            S("Lullaby", 0x8ab8ff, "Enemies near you fall asleep. The first hit on a sleeper hurts double, and his cry hurts those around him", "Reaches further", "They sleep longer", "The first hit hurts three times as much", "Sings more often"),
             S("Heroes' Song", 0x8af0b0, "You and your friends run and attack faster for 5 seconds, and heal a little", "Lasts longer", "Heals more", "Everyone also hits 20% harder", "Sings more often"),
         };
         static SkillDef() { for (int i = 0; i < All.Length; i++) All[i].owner = (Cls)(i / 6); }

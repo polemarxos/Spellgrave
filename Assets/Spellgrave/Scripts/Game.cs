@@ -163,15 +163,16 @@ namespace Spellgrave
 
     public class Sound : MonoBehaviour
     {
-        public static float Duck = 1; readonly Dictionary<string, List<AudioClip>> clips = new Dictionary<string, List<AudioClip>>(); readonly Dictionary<string, float> last = new Dictionary<string, float>(); AudioSource[] pool; int pi; AudioSource a, b; string cur;
+        public static float Duck = 1; readonly Dictionary<string, List<AudioClip>> clips = new Dictionary<string, List<AudioClip>>(); readonly Dictionary<string, float> last = new Dictionary<string, float>(); AudioSource[] pool; float[] full; int pi; /// <summary>While somebody speaks, blows and spells step back, so that every word is heard.</summary>
+        static float Low => Mathf.Lerp(.42f, 1, (Duck - Down) / (1 - Down)); public const float Down = .3f; AudioSource a, b; string cur;
         void Awake()
         {
             foreach (var c in Resources.LoadAll<AudioClip>("Audio")) { int k = c.name.LastIndexOf('_'); string n = c.name.Substring(0, k); if (!clips.TryGetValue(n, out var l)) clips[n] = l = new List<AudioClip>(); l.Add(c); } clips["gem"] = new List<AudioClip> { Tone(880, 1500, .08f), Tone(988, 1650, .08f), Tone(1174, 1900, .08f) };
-            pool = new AudioSource[20]; for (int i = 0; i < pool.Length; i++) { pool[i] = gameObject.AddComponent<AudioSource>(); pool[i].playOnAwake = false; } a = gameObject.AddComponent<AudioSource>(); b = gameObject.AddComponent<AudioSource>(); a.loop = b.loop = true; a.volume = b.volume = 0;
+            pool = new AudioSource[20]; full = new float[20]; for (int i = 0; i < pool.Length; i++) { pool[i] = gameObject.AddComponent<AudioSource>(); pool[i].playOnAwake = false; } a = gameObject.AddComponent<AudioSource>(); b = gameObject.AddComponent<AudioSource>(); a.loop = b.loop = true; a.volume = b.volume = 0;
         }
         static AudioClip Tone(float f0, float f1, float d) { int n = (int)(44100 * d); var s = new float[n]; float p = 0; for (int i = 0; i < n; i++) { float u = i / (float)n; p += Mathf.Lerp(f0, f1, u) / 44100 * 6.283f; s[i] = Mathf.Sin(p) * (1 - u) * .5f * Mathf.Min(1, i / 60f); } var c = AudioClip.Create("gem", n, 1, 44100, false); c.SetData(s, 0); return c; }
-        public void Play(string n, float vol = 1) { if (Pref.Sfx == 0) return; if (!clips.TryGetValue(n, out var l)) { Debug.LogWarning("[Sound] none: " + n); clips[n] = new List<AudioClip>(); return; } if (l.Count == 0) return; float t = Time.unscaledTime; if (last.TryGetValue(n, out var q) && t - q < (n == "hit_bone" ? .09f : .06f)) return; last[n] = t; var s = pool[pi = (pi + 1) % pool.Length]; s.clip = l[UnityEngine.Random.Range(0, l.Count)]; s.pitch = UnityEngine.Random.Range(.93f, 1.07f); s.volume = vol * Pref.Sfx / 10f; s.Play(); }
+        public void Play(string n, float vol = 1) { if (Pref.Sfx == 0) return; if (!clips.TryGetValue(n, out var l)) { Debug.LogWarning("[Sound] none: " + n); clips[n] = new List<AudioClip>(); return; } if (l.Count == 0) return; float t = Time.unscaledTime; if (last.TryGetValue(n, out var q) && t - q < (n == "hit_bone" ? .09f : .06f)) return; last[n] = t; var s = pool[pi = (pi + 1) % pool.Length]; s.clip = l[UnityEngine.Random.Range(0, l.Count)]; s.pitch = UnityEngine.Random.Range(.93f, 1.07f); full[pi] = vol * Pref.Sfx / 10f; s.volume = full[pi] * (n.StartsWith("ui") || n == "click" ? 1 : Low); s.Play(); }
         public void Music(string n) { if (cur == n) return; cur = n; (a, b) = (b, a); if (clips.TryGetValue("music_" + n, out var l)) { a.clip = l[0]; a.Play(); } }
-        void Update() { float v = Pref.Music / 10f * .5f * Duck, d = Time.unscaledDeltaTime * .6f; a.volume = Mathf.MoveTowards(a.volume, v, Duck < 1 ? d * 4 : d); b.volume = Mathf.MoveTowards(b.volume, 0, d); if (b.volume <= 0 && b.isPlaying) b.Stop(); }
+        void Update() { if (Duck < 1) for (int i = 0; i < pool.Length; i++) if (pool[i].isPlaying) pool[i].volume = full[i] * Low; float v = Pref.Music / 10f * .5f * Duck, d = Time.unscaledDeltaTime * .6f; a.volume = Mathf.MoveTowards(a.volume, v, Duck < 1 ? d * 4 : d); b.volume = Mathf.MoveTowards(b.volume, 0, d); if (b.volume <= 0 && b.isPlaying) b.Stop(); }
     }
 }

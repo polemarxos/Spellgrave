@@ -103,7 +103,7 @@ Double poison	Διπλό δηλητήριο
 Smoke Bomb	Καπνογόνο
 Enemies in the smoke slow down and miss half their blows	Μέσα στον καπνό οι εχθροί πάνε πιο αργά και αστοχούν στα μισά χτυπήματα
 Bigger cloud	Μεγαλύτερο σύννεφο
-You always hit critically from inside it	Μέσα από τον καπνό χτυπάς πάντα κρίσιμα
+Enemies in the smoke always take critical hits	Όσοι είναι μέσα στον καπνό δέχονται πάντα κρίσιμα χτυπήματα
 Throws two	Πετάει δύο
 Shadow Twin	Δίδυμη Σκιά
 A shadow of you fights along for a while	Μια σκιά σου πολεμά μαζί σου για λίγο
@@ -219,7 +219,7 @@ A line of spikes bursts from the ground	Μια σειρά από καρφιά π
 Bursts more often	Πετάγονται πιο συχνά
 +# line	+# σειρά
 Bone Shield	Ασπίδα από Κόκαλα
-# bones circle you. Each can stop one hit, at most one a second	# κόκαλα γυρίζουν γύρω σου. Το καθένα σταματάει ένα χτύπημα, το πολύ ένα το δευτερόλεπτο
+# bones circle you. Each stops one hit, then they grow back one after the other	# κόκαλα γυρίζουν γύρω σου. Το καθένα σταματάει ένα χτύπημα και μετά ξαναβγαίνουν ένα ένα
 +# bone	+# κόκαλο
 Regrow faster	Ξαναβγαίνουν πιο γρήγορα
 +# bones	+# κόκαλα
@@ -1555,7 +1555,7 @@ Your spells fuse at level #	Τα ξόρκια σου ενώνονται στο �
 After your dash you deal double damage for # seconds	Μετά τον ελιγμό κάνεις διπλή ζημιά για # δευτερόλεπτα
 You block a hit every # seconds instead of #	Αποκρούεις ένα χτύπημα κάθε # δευτερόλεπτα αντί για #
 Critical hits poison	Τα κρίσιμα χτυπήματα δηλητηριάζουν
-When a hit would hurt you, a ready dash is used up instead	Όταν ένα χτύπημα πάει να σε πληγώσει, ξοδεύεται ένας έτοιμος ελιγμός
+When a hit would hurt you, a ready dash is used up instead. At most once every # seconds	Όταν ένα χτύπημα πάει να σε πληγώσει, ξοδεύεται ένας έτοιμος ελιγμός. Το πολύ μία φορά κάθε # δευτερόλεπτα
 +# dash	+# ελιγμός
 Curses last #% longer	Οι κατάρες κρατούν #% περισσότερο
 Curses jump to # more enemy	Οι κατάρες πηδούν σε # εχθρό ακόμα
@@ -1787,7 +1787,7 @@ They dance longer	Χορεύουν περισσότερη ώρα
 Dancers hit harder	Όσοι χορεύουν χτυπούν πιο δυνατά
 Calls to dance more often	Καλεί σε χορό πιο συχνά
 Lullaby	Νανούρισμα
-Enemies near you fall asleep. The first hit on a sleeper hurts double	Οι εχθροί κοντά σου αποκοιμιούνται. Το πρώτο χτύπημα σε όποιον κοιμάται κάνει διπλή ζημιά
+Enemies near you fall asleep. The first hit on a sleeper hurts double, and his cry hurts those around him	Οι εχθροί κοντά σου αποκοιμιούνται. Το πρώτο χτύπημα σε όποιον κοιμάται κάνει διπλή ζημιά, και η κραυγή του πληγώνει τους γύρω του
 They sleep longer	Κοιμούνται περισσότερο
 The first hit hurts three times as much	Το πρώτο χτύπημα κάνει τριπλή ζημιά
 Sings more often	Τραγουδάει πιο συχνά
@@ -2105,7 +2105,7 @@ Legendary amulet	Θρυλικό φυλαχτό
 Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, orchestra VSCO #, all CC#. Voices made with VoxCPM#.	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, ορχήστρα: VSCO #, όλα CC#. Φωνές: VoxCPM#.
 Models by KayKit (Kay Lousberg) and Quaternius, sounds from Freesound, orchestra VSCO #, all CC#. Voices: VoxCPM#.   Version {a}	Μοντέλα: KayKit (Kay Lousberg) και Quaternius, ήχοι: Freesound, ορχήστρα: VSCO #, όλα CC#. Φωνές: VoxCPM#.   Έκδοση {a}
 Music: written for this game, played by the VSCO # orchestra	Μουσική: γραμμένη για αυτό το παιχνίδι, με την ορχήστρα VSCO #
-Every # seconds, your gear calls a meteor	Κάθε # δευτερόλεπτα: μετεωρίτης
+Every # seconds, your gear calls # meteors	Κάθε # δευτερόλεπτα: # μετεωρίτες
 Every # critical hits call lightning	Κάθε # κρίσιμα χτυπήματα: κεραυνός
 Getting hit calls a meteor	Όταν σε χτυπούν: μετεωρίτης
 Your dash leaves burning ground	Ο ελιγμός σου φέρνει: φλεγόμενο έδαφος
@@ -2117,9 +2117,9 @@ Your dash slows everyone near you by half	Ο ελιγμός σου φέρνει:
 Every # enemies defeated give you a shield of #	Κάθε # εχθρούς που νικάς: ασπίδα που αντέχει # ζημιά
 Every second Frost Nova gives you a shield of #	Παγωμένο Κύμα, κάθε 2η φορά: ασπίδα που αντέχει # ζημιά
 Your dash makes Arcane Rift ready at once	Ο ελιγμός σου φέρνει: αμέσως έτοιμη ικανότητα: Μαγικό Ρήγμα
-Every Arcane Rift calls a meteor	Μαγικό Ρήγμα, κάθε φορά: μετεωρίτης
+Every Arcane Rift calls # meteors	Μαγικό Ρήγμα, κάθε φορά: # μετεωρίτες
 Every #th Firebolt leaves burning ground	Πύρινη Βολή, κάθε #η φορά: φλεγόμενο έδαφος
-Every # enemies defeated call a meteor	Κάθε # εχθρούς που νικάς: μετεωρίτης
+Every # enemies defeated call # meteors	Κάθε # εχθρούς που νικάς: # μετεωρίτες
 Every Frost Nova gives you a shield of #	Παγωμένο Κύμα, κάθε φορά: ασπίδα που αντέχει # ζημιά
 Every # critical hits freeze everyone near you	Κάθε # κρίσιμα χτυπήματα: όλοι κοντά σου παγώνουν
 Every # seconds, your gear bursts around you	Κάθε # δευτερόλεπτα: έκρηξη γύρω σου
@@ -2192,7 +2192,7 @@ Every # seconds, your gear drops # exploding traps	Κάθε # δευτερόλε
 Every #th Crossbow Bolts slows everyone near you by half	Βέλη Βαλλίστρας, κάθε #η φορά: όλοι κοντά σου πάνε στη μισή ταχύτητα
 Every Ballista gives you a shield of #	Βαλλίστρα Πολιορκίας, κάθε φορά: ασπίδα που αντέχει # ζημιά
 Every Arrow Rain drops # exploding traps	Βροχή από Βέλη, κάθε φορά: # εκρηκτικές παγίδες
-Every second Arrow Rain calls a meteor	Βροχή από Βέλη, κάθε 2η φορά: μετεωρίτης
+Every second Arrow Rain calls # meteors	Βροχή από Βέλη, κάθε 2η φορά: # μετεωρίτες
 Every # enemies defeated leave burning ground	Κάθε # εχθρούς που νικάς: φλεγόμενο έδαφος
 Every Ballista drops # exploding traps	Βαλλίστρα Πολιορκίας, κάθε φορά: # εκρηκτικές παγίδες
 Every # enemies defeated send out # golden feathers	Κάθε # εχθρούς που νικάς: # χρυσά φτερά
@@ -2242,7 +2242,7 @@ Every #th Rivet Gun leaves burning ground	Πιστόλι Πριτσινιών, �
 Every Gun Tower makes you hit #% harder for # seconds	Πύργος με Κανόνια, κάθε φορά: #% πιο δυνατά χτυπήματα για # δευτερόλεπτα
 Every # enemies defeated drop # exploding traps	Κάθε # εχθρούς που νικάς: # εκρηκτικές παγίδες
 Every second Jumping Mines splits the ground around you	Νάρκες που Πηδούν, κάθε 2η φορά: το έδαφος σκίζεται γύρω σου
-Your dash calls a meteor	Ο ελιγμός σου φέρνει: μετεωρίτης
+Your dash calls # meteors	Ο ελιγμός σου φέρνει: # μετεωρίτες
 Every # enemies defeated slow everyone near you by half	Κάθε # εχθρούς που νικάς: όλοι κοντά σου πάνε στη μισή ταχύτητα
 Every #th Flying Notes heals # health	Ιπτάμενες Νότες, κάθε #η φορά: +# ζωή
 Every Heroes' Song gives you a shield of #	Τραγούδι των Ηρώων, κάθε φορά: ασπίδα που αντέχει # ζημιά
