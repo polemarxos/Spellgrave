@@ -1,5 +1,11 @@
 # Spellgrave 1.0: the beta is over
 
+**New in this update: safer saves between computer and phone**
+- When you come back to the game or start a night, it looks at once whether you have played on your other device
+- If both devices have new progress you still choose one, but now the other one is kept and you can bring it back under Account
+- What you earn while the game is saving is never lost
+- Windows now has a Setup
+
 **From now on your progress stays**
 - Everyone starts from zero one last time, so that the beginning is fair for all. After that no update touches your progress again, on the computer or on the phone. Your account and your settings are still here
 - The Mage is free. The other eleven heroes cost 15,000 souls each
@@ -11,7 +17,7 @@
 - Everyone keeps his own souls, gear and mastery
 - More players no longer make the night easier: enemies grow tougher with every friend
 
-**Changed heroes**
+**Changed heroes in 1.0**
 - Ranger: a little more health and damage
 - Necromancer: Bone Shield is now Bone Circle. The bones only deal damage, they stop no blows. New path: Three Skulls. He is tougher to make up for it
 - Rogue: Backstab no longer gives dashes back. Whoever it kills throws six knives around him

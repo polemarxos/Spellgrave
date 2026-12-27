@@ -1303,8 +1303,8 @@ Copy the key	Αντιγραφή κλειδιού
 Copied. Paste it somewhere safe.	Αντιγράφηκε. Βάλ' το κάπου ασφαλώς.
 I have written it down	Το σημείωσα
 I wrote it down	Το σημείωσα
-Your account and this computer have different progress. Which one do you want to keep? The other one is replaced.	Ο λογαριασμός σου και αυτός ο υπολογιστής έχουν διαφορετική πρόοδο. Ποια θέλεις να κρατήσεις; Η άλλη θα αντικατασταθεί.
-Your account and this phone have different progress. Which one do you want to keep? The other one is replaced.	Ο λογαριασμός σου και αυτό το κινητό έχουν διαφορετική πρόοδο. Ποια θέλεις να κρατήσεις; Η άλλη θα αντικατασταθεί.
+Your account and this computer have different progress. Which one do you want to keep? The other one stays on this computer, so you can bring it back.	Ο λογαριασμός σου και αυτός ο υπολογιστής έχουν διαφορετική πρόοδο. Ποια θέλεις να κρατήσεις; Η άλλη μένει σε αυτόν τον υπολογιστή, για να μπορείς να τη φέρεις πίσω.
+Your account and this phone have different progress. Which one do you want to keep? The other one stays on this phone, so you can bring it back.	Ο λογαριασμός σου και αυτό το κινητό έχουν διαφορετική πρόοδο. Ποια θέλεις να κρατήσεις; Η άλλη μένει σε αυτό το κινητό, για να μπορείς να τη φέρεις πίσω.
 Your account	Ο λογαριασμός σου
 This computer	Αυτός ο υπολογιστής
 This phone	Αυτό το κινητό
@@ -1667,6 +1667,10 @@ Voices	Φωνές
 Charms: carry one into the night.	Γούρια: πάρε ένα μαζί σου στη νύχτα.
 Charm	Γούρι
 Fewer effects	Λιγότερα εφέ
+Not chosen last time: # souls, # items found, # wins	Αυτή που δεν διάλεξες: # ψυχές, # αντικείμενα, # νίκες
+Bring that progress back	Φέρε πίσω αυτή την πρόοδο
+The other progress is back. The one you had is kept in its place.	Η άλλη πρόοδος επέστρεψε. Αυτή που είχες φυλάχτηκε στη θέση της.
+The save of this account can't be opened. Sign out and sign in again.	Η αποθήκευση αυτού του λογαριασμού δεν ανοίγει. Αποσυνδέσου και συνδέσου ξανά.
 Druid	Δρυΐδης
 Thorns, roots and two wild shapes	Αγκάθια, ρίζες και δύο άγριες μορφές
 Thorny skin: whoever hits you gets hurt	Αγκαθωτό δέρμα: όποιος σε χτυπάει, πληγώνεται
