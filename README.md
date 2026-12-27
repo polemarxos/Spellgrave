@@ -15,4 +15,5 @@ A horde-survival game for Windows and Android. Survive fifteen minutes of the ni
 ## Credits
 - Heroes, skeletons and graveyard: KayKit packs by Kay Lousberg (CC0). Wraith and demon: Quaternius (CC0).
 - Sounds and music: Freesound, all CC0, listed in `Assets/Spellgrave/Resources/Audio/CREDITS.txt`.
+- Voices: invented with VoxCPM2 (Apache 2.0) from the texts in `Tools/Voices`; no real person was copied.
 - Fonts: Grenze Gotisch and Alegreya Sans (SIL Open Font License).
