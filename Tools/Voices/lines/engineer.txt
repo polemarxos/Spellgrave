@@ -1,0 +1,64 @@
+@ A cheerful clever young woman, fast and excited
+# pick
+Robot, wake up! We have work!|Ρομπότ, ξύπνα! Έχουμε δουλειά!
+I fixed it! I think!|Το έφτιαξα! Νομίζω!
+More steam! Always more steam!|Κι άλλο ατμό! Πάντα κι άλλο ατμό!
+Goggles on!|Γυαλιά στη θέση τους!
+It only exploded twice today!|Σήμερα εξερράγη μόνο δύο φορές!
+Do not press the red button!|Μην πατήσεις το κόκκινο κουμπί!
+I have a tool for that!|Έχω εργαλείο για αυτό!
+Every problem needs a bigger spring!|Κάθε πρόβλημα θέλει ένα μεγαλύτερο ελατήριο!
+Who needs sleep? I have oil!|Ποιος θέλει ύπνο; Έχω λάδι!
+Tested it at home! My home is gone!|Το δοκίμασα στο σπίτι! Δεν έχω πια σπίτι!
+Rivets loaded!|Τα καρφιά φορτώθηκαν!
+Let us see if this works!|Για να δούμε αν δουλεύει!
+Robot says hello! He is shy!|Το ρομπότ λέει γεια! Ντρέπεται!
+Skeletons? Just bad engineering!|Σκελετοί; Κακή κατασκευή!
+Plan A! I also have B to Z!|Σχέδιο Α! Έχω και μέχρι το Ω!
+My boots are hot and ready!|Οι μπότες μου πήραν μπροστά!
+Everything turns! Beautiful!|Όλα γυρίζουν! Τέλεια!
+I need more screws!|Θέλω κι άλλες βίδες!
+Three, two, one, go!|Τρία, δύο, ένα, πάμε!
+Safety first! Just kidding!|Πρώτα η ασφάλεια! Πλάκα κάνω!
+# boss
+Oh, that one is big! Robot, plan B!|Ωχ, αυτό είναι μεγάλο! Ρομπότ, σχέδιο Β!
+I did not build enough towers!|Δεν έφτιαξα αρκετούς πύργους!
+How does that thing even stand?|Πώς στέκεται όρθιο αυτό το πράγμα;
+Can I keep the parts?|Μπορώ να κρατήσω τα κομμάτια;
+Robot, do not hug it!|Ρομπότ, μην το αγκαλιάσεις!
+Full power! No, more than full!|Τέρμα δύναμη! Όχι, πιο τέρμα!
+I will take you apart!|Θα σε κάνω κομματάκια!
+Somebody forgot the brakes!|Κάποιος ξέχασε τα φρένα!
+That needs a bigger wrench!|Αυτό θέλει μεγαλύτερο κλειδί!
+Finally, a real test!|Επιτέλους, αληθινή δοκιμή!
+Mines! Mines everywhere!|Νάρκες! Παντού νάρκες!
+Loose screw at the left knee! I see it!|Λάσκα βίδα στο αριστερό γόνατο! Τη βλέπω!
+Keep the coil spinning!|Μη σταματάς το πηνίο!
+Do not worry! I have done this never!|Μην ανησυχείς! Δεν το έχω ξανακάνει ποτέ!
+Everything I have, now!|Ό,τι έχω και δεν έχω, τώρα!
+Robot, are you filming this?|Ρομπότ, το γράφεις αυτό;
+Big, but badly made!|Μεγάλο, αλλά κακοφτιαγμένο!
+Hold still while I measure!|Μην κουνιέσαι, σε μετράω!
+This will be so loud!|Αυτό θα κάνει πολύ θόρυβο!
+Boots, do your thing!|Μπότες, δείξτε τι μπορείτε!
+# fall
+Robot... switch off the lights.|Ρομπότ... σβήσε τα φώτα.
+It worked... on paper...|Στα χαρτιά... δούλευε...
+No more steam...|Τέλειωσε ο ατμός...
+I pressed the red button...|Πάτησα το κόκκινο κουμπί...
+Who has the spare parts?|Ποιος έχει τα ανταλλακτικά;
+Robot... finish the drawing...|Ρομπότ... τελείωσε το σχέδιο...
+One screw... was missing...|Μία βίδα... έλειπε...
+Note to self... thicker armour...|Σημείωση... πιο χοντρή πανοπλία...
+Ouch... that is not a feature...|Άουτς... αυτό δεν ήταν στο σχέδιο...
+I can fix this... I can...|Μπορώ να το φτιάξω... μπορώ...
+Do not let him rust...|Μην τον αφήσεις να σκουριάσει...
+My goggles... are cracked...|Τα γυαλιά μου... ράγισαν...
+Restart... please restart...|Επανεκκίνηση... σε παρακαλώ...
+The numbers were right...|Οι αριθμοί ήταν σωστοί...
+Plan Z... is lying down...|Σχέδιο Ω... ξαπλώνω...
+Wrong cable...|Λάθος καλώδιο...
+Robot, do not cry... you will rust...|Ρομπότ, μην κλαις... θα σκουριάσεις...
+The spring... broke...|Το ελατήριο... έσπασε...
+Low battery...|Χαμηλή μπαταρία...
+Next model... will be better...|Το επόμενο μοντέλο... θα είναι καλύτερο...

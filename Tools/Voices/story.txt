@@ -1,0 +1,36 @@
+01|s|Long ago the First Mage lost everyone he loved. So he began one great spell that would end death itself.|Πριν από πολλά χρόνια ο Πρώτος Μάγος έχασε όλους όσους αγαπούσε. Τότε άρχισε ένα μεγάλο ξόρκι που θα έβαζε τέλος στον ίδιο τον θάνατο.
+02|s|He died before he could say its last word. The spell never stopped, and now the dead rise from their graves every night.|Πέθανε πριν προλάβει να πει την τελευταία του λέξη. Το ξόρκι δεν σταμάτησε ποτέ, και τώρα οι νεκροί σηκώνονται από τους τάφους τους κάθε νύχτα.
+03|s|His three pupils closed his grave with three seals. They guard them still, afraid of what would come out. Until somebody ends the spell, the sun will not rise.|Οι τρεις μαθητές του έκλεισαν τον τάφο του με τρεις σφραγίδες. Τις φυλάνε ακόμα, γιατί φοβούνται αυτό που θα έβγαινε. Μέχρι να τελειώσει κάποιος το ξόρκι, ο ήλιος δεν θα ανατείλει.
+04|s|She was his first pupil.|Ήταν η πρώτη του μαθήτρια.
+04|caller|I only call them so that he is not alone.|Τους καλώ μόνο για να μην είναι μόνος.
+04|s|Then she points north, where the snow never melts.|Μετά δείχνει τον βορρά, εκεί που το χιόνι δεν λιώνει ποτέ.
+05|s|He froze a whole village so that nobody in it would ever grow old.|Πάγωσε ένα ολόκληρο χωριό για να μη γεράσει ποτέ κανείς εκεί.
+05|king|The seals must hold. He would not know us any more.|Οι σφραγίδες πρέπει να αντέξουν. Δεν θα μας γνώριζε πια.
+06|s|He made the seals with his own hammer.|Έφτιαξε τις σφραγίδες με το δικό του σφυρί.
+06|forge|They break only in the deepest night. If you go down that far, finish what he began.|Σπάνε μόνο στην πιο βαθιά νύχτα. Αν κατέβεις τόσο χαμηλά, τελείωσε αυτό που άρχισε.
+07|s|Under the old graveyard a stone cracks from edge to edge. Something below it takes a long, slow breath.|Κάτω από το παλιό νεκροταφείο μια πέτρα ραγίζει από άκρη σε άκρη. Κάτι από κάτω της παίρνει μια μεγάλη, αργή ανάσα.
+08|s|The ice under the village splits with a sound like thunder. For one moment every candle in Frosthollow burns violet.|Ο πάγος κάτω από το χωριό σκίζεται με ήχο σαν βροντή. Για μια στιγμή κάθε κερί του χωριού καίει με μωβ φλόγα.
+09|s|The oldest fire in the forge goes out. In the dark, a voice begins to speak the words of an old spell.|Η πιο παλιά φωτιά του σιδηρουργείου σβήνει. Μέσα στο σκοτάδι μια φωνή αρχίζει να λέει τα λόγια ενός παλιού ξορκιού.
+10|s|All three seals are broken, and the hat is gone from the gravestone. Go back to The Old Graveyard, at Abyss ten or deeper. Behind the Grave Caller, he is waiting.|Και οι τρεις σφραγίδες έσπασαν, και το καπέλο λείπει από την ταφόπλακα. Γύρνα στο Παλιό Νεκροταφείο, στην Άβυσσο δέκα ή πιο βαθιά. Πίσω από την Κράχτρα των Τάφων, εκείνος περιμένει.
+11|s|The First Mage looks at his hands, as if he had just woken up.|Ο Πρώτος Μάγος κοιτάζει τα χέρια του σαν να ξύπνησε μόλις τώρα.
+11|mage1|I was so afraid of the end.|Φοβόμουν τόσο πολύ το τέλος.
+11|s|Then he speaks the last word, and lets go.|Μετά λέει την τελευταία λέξη, και αφήνεται.
+12|s|All over the land the dead lie down and sleep. And then, for the first time in a hundred years, the sun comes up over the Spellgrave.|Σε όλη τη χώρα οι νεκροί ξαπλώνουν και κοιμούνται. Και τότε, για πρώτη φορά μετά από εκατό χρόνια, ο ήλιος ανατέλλει πάνω από τον τάφο του Μάγου.
+13|s|There was a fourth pupil, the youngest. He begged the others not to close the grave. Nobody listened, so he tore the first page out of the spell and ran.|Υπήρχε κι ένας τέταρτος μαθητής, ο πιο μικρός. Παρακάλεσε τους άλλους να μην κλείσουν τον τάφο. Κανείς δεν τον άκουσε. Τότε έσκισε την πρώτη σελίδα του ξορκιού και το έσκασε.
+14|s|He hid in his master's tower. Every night he reads the page aloud to bring him home. It only wakes the dead.|Κρύφτηκε στον πύργο του δασκάλου του. Κάθε νύχτα διαβάζει δυνατά τη σελίδα, για να τον φέρει πίσω. Μόνο τους νεκρούς ξυπνά.
+15|runaway|You will not take it from me!|Δεν θα μου την πάρεις!
+15|s|He opens his paper wings, and the Runaway is gone, with the page in his hand.|Ανοίγει τις χάρτινες φτερούγες του, και ο Φυγάς χάνεται με τη σελίδα στο χέρι.
+16|s|The First Mage is at rest, and the sun has come up over the whole land. Only over his tower it is still night.|Ο Πρώτος Μάγος αναπαύτηκε, και ο ήλιος ανέτειλε σε όλη τη χώρα. Μόνο πάνω από τον πύργο του είναι ακόμα νύχτα.
+17|s|I found him, you say. His last word was goodbye. The Runaway says nothing for a long time.|Τον βρήκα, του λες. Η τελευταία του λέξη ήταν αντίο. Ο Φυγάς δεν μιλά για πολλή ώρα.
+18|s|Then he puts the page down. One after the other the ghosts close their books, and the morning comes to the tower too.|Μετά αφήνει κάτω τη σελίδα. Ένα ένα τα φαντάσματα κλείνουν τα βιβλία τους, και το πρωί έρχεται και στον πύργο.
+19|s|The spell is over. So the dead walk down to the old harbour, to be taken to the other shore. But no ferry comes.|Το ξόρκι τελείωσε. Έτσι οι νεκροί κατεβαίνουν στο παλιό λιμάνι, για να περάσουν στην άλλη όχθη. Όμως καμία βάρκα δεν έρχεται.
+20|s|At the end of the pier stands a little girl with a lantern. Her father promised to come for her. That was a hundred years ago.|Στην άκρη της προβλήτας στέκεται ένα κοριτσάκι με ένα φανάρι. Ο πατέρας της υποσχέθηκε ότι θα έρθει να την πάρει. Πάνε εκατό χρόνια από τότε.
+21|s|The Ferrywoman has waited too, for so long that she forgot what for. Now she lets nobody on her boat, and nobody off it.|Περίμενε και η Βαρκάρισσα, τόσο πολύ που ξέχασε τι περιμένει. Τώρα δεν αφήνει κανέναν να ανέβει στη βάρκα της και κανέναν να κατέβει.
+22|s|The mask and the crown fall into the water. Under them there is only the spirit of an old, tired woman. She looks at her hands, and picks up her oar.|Η μάσκα και το στέμμα πέφτουν στο νερό. Από κάτω υπάρχει μόνο το πνεύμα μιας γριάς, κουρασμένης γυναίκας. Κοιτάζει τα χέρια της και πιάνει ξανά το κουπί.
+23|s|The girl sees the hat before she sees the man.|Το κορίτσι βλέπει πρώτα το καπέλο και μετά τον άνθρωπο.
+23|girl|You are late.|Άργησες.
+23|mage1|I know. I am here now.|Το ξέρω. Τώρα είμαι εδώ.
+24|s|All morning the boats go over, one after the other. And when the sun is high, the old harbour is empty for the first time.|Όλο το πρωί οι βάρκες περνούν απέναντι, η μία μετά την άλλη. Και όταν ο ήλιος ανεβαίνει ψηλά, το παλιό λιμάνι είναι άδειο για πρώτη φορά.
+37|s|The dead walk down to the old harbour, to be taken to the other shore. But for a hundred years no ferry has come.|Οι νεκροί κατεβαίνουν στο παλιό λιμάνι, για να περάσουν στην άλλη όχθη. Όμως εδώ και εκατό χρόνια δεν έχει έρθει καμία βάρκα.
+38|s|But the little girl does not get on.|Όμως το κοριτσάκι δεν ανεβαίνει.
+38|girl|I am waiting for my father. He always wears a big hat.|Περιμένω τον πατέρα μου. Φοράει πάντα ένα μεγάλο καπέλο.

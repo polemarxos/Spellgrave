@@ -1,0 +1,30 @@
+name: Voices
+on: { push: { branches: [voices] } }
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          git clone -q --depth 1 https://github.com/ggml-org/llama.cpp && cd llama.cpp
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=OFF -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON >/dev/null && cmake --build build -j4 --target llama-tts | tail -2
+          mkdir ../kit && cp build/bin/llama-tts ../kit/
+          cd ../kit && for f in VoxCPM2-Q8_0.gguf mmproj-VoxCPM2-BF16.gguf; do curl -sSfL --retry 3 -o $f https://huggingface.co/ggml-org/VoxCPM2-GGUF/resolve/main/$f; done
+          pip install -q faster-whisper && python3 -c "from faster_whisper import WhisperModel; WhisperModel('small',device='cpu',compute_type='int8',download_root='.')"; du -sh .
+      - uses: actions/upload-artifact@v4
+        with: { name: kit, path: kit, retention-days: 1, compression-level: 0, include-hidden-files: true }
+  speak:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: false, matrix: { lang: [en, el], who: [story, mage, knight, rogue, warlock, barbarian, ranger, necromancer, paladin, druid, monk, engineer, bard] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: Tools/Voices, fetch-depth: 1 }
+      - uses: actions/download-artifact@v4
+        with: { name: kit, path: kit }
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper praat-parselmouth; chmod +x kit/llama-tts
+          export TTS=$PWD/kit/llama-tts MODELS=$PWD/kit; if [ ${{ matrix.who }} = story ]; then python3 Tools/Voices/voices.py story - ${{ matrix.lang }} out/${{ matrix.lang }}; else python3 Tools/Voices/voices.py hero ${{ matrix.who }} ${{ matrix.lang }} out/${{ matrix.lang }}; fi | tee log.txt; mkdir -p out/logs; cp log.txt out/logs/${{ matrix.who }}_${{ matrix.lang }}.txt; ls out/* | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "v-${{ matrix.who }}-${{ matrix.lang }}", path: out }

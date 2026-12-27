@@ -1,0 +1,64 @@
+@ A sly young man, quiet teasing voice
+# pick
+They will never hear me coming.|Δεν θα με ακούσουν να έρχομαι.
+Eyes open, pockets open.|Μάτια ανοιχτά, τσέπες ανοιχτές.
+I was already here. You did not notice.|Ήμουν ήδη εδώ. Δεν με πρόσεξες.
+Quick hands, quicker feet.|Γρήγορα χέρια, πιο γρήγορα πόδια.
+Do the dead carry purses? Let us see.|Έχουν πορτοφόλια οι νεκροί; Για να δούμε.
+I never knock.|Εγώ δεν χτυπάω πόρτες.
+Shadows are free. I take plenty.|Οι σκιές είναι δωρεάν. Παίρνω πολλές.
+I work best at night.|Τη νύχτα δουλεύω καλύτερα.
+A little poison goes a long way.|Λίγο δηλητήριο φτάνει για πολλούς.
+Trust me. Or do not. Same price.|Εμπιστέψου με. Ή μην το κάνεις. Το ίδιο κάνει.
+In, out, and nobody saw a thing.|Μέσα, έξω, και κανείς δεν είδε τίποτα.
+My knives are bored.|Τα μαχαίρια μου βαριούνται.
+Is that a grave or a treasure chest?|Τάφος είναι αυτό ή σεντούκι;
+I will be behind them.|Θα είμαι πίσω τους.
+Keep them busy. I do the rest.|Απασχόλησέ τους. Τα υπόλοιπα δικά μου.
+Smile. They hate that.|Χαμογέλα. Το μισούν αυτό.
+I do not fight fair. I fight well.|Δεν παλεύω τίμια. Παλεύω καλά.
+Dark, foggy, full of bones. Lovely.|Σκοτάδι, ομίχλη, κόκαλα. Υπέροχα.
+Hush. It begins.|Σσσ. Αρχίζει.
+Finders keepers.|Ό,τι βρω, δικό μου.
+# boss
+The bigger they are, the more they carry.|Όσο πιο μεγάλο το θηρίο, τόσο πιο γεμάτες οι τσέπες του.
+Nice crown. Is it real gold?|Ωραίο στέμμα. Χρυσό είναι;
+Big target. I cannot miss.|Μεγάλος στόχος. Δεν αστοχώ.
+I only need your back.|Μόνο την πλάτη σου θέλω.
+You look slow.|Μου φαίνεσαι κάπως βαρύς.
+Try to catch me.|Πιάσε με, αν μπορείς.
+I was hoping you were asleep.|Έλεγα μήπως κοιμόσουν.
+This one goes on my wall.|Αυτό θα το κρεμάσω στον τοίχο μου.
+Where do you keep the good stuff?|Πού φυλάς τα καλά πράγματα;
+One knife for every eye.|Ένα μαχαίρι για κάθε μάτι.
+Over here. No, over here.|Εδώ είμαι. Όχι, εδώ.
+Everybody has a weak spot.|Όλοι έχουν ένα αδύνατο σημείο.
+I should have asked for more money.|Έπρεπε να ζητήσω περισσότερα λεφτά.
+Loud, big, and angry. My favourite.|Φασαρία, όγκος, νεύρα. Ό,τι μου αρέσει.
+You hit like you walk. Slowly.|Χτυπάς όπως περπατάς. Αργά.
+Let us dance, big one.|Πάμε έναν χορό, θηρίο.
+Your shadow looks nervous.|Η σκιά σου φαίνεται νευρική.
+I steal nights like this one.|Κάτι τέτοιες νύχτες τις κλέβω.
+Now you see me.|Τώρα με βλέπεις.
+Last job of the night.|Η τελευταία δουλειά της βραδιάς.
+# fall
+Too slow... me, of all people.|Άργησα... εγώ, για φαντάσου.
+Somebody finally caught me...|Κάποιος με έπιασε επιτέλους...
+Do not touch my pockets...|Μην αγγίξεις τις τσέπες μου...
+That was a dirty trick... I like it...|Βρώμικο κόλπο... μου άρεσε...
+I had a way out... I always do...|Είχα διέξοδο... πάντα έχω...
+I left the window open...|Άφησα το παράθυρο ανοιχτό...
+Hide my share...|Κρύψε το μερίδιό μου...
+Nobody saw that, right?|Κανείς δεν το είδε αυτό, έτσι;
+The shadows... are full...|Οι σκιές... γέμισαν...
+I should have stolen a shield...|Έπρεπε να είχα κλέψει μια ασπίδα...
+Bad luck... for once...|Ατυχία... για μία φορά...
+Not my face...|Όχι στο πρόσωπο...
+One step too many...|Ένα βήμα παραπάνω...
+Tell them I escaped...|Πες τους ότι το έσκασα...
+It was worth the gold...|Άξιζε το χρυσάφι...
+Greedy... I was greedy...|Απληστία... αυτό με έφαγε...
+Behind me... of course...|Από πίσω... φυσικά...
+I will just play dead...|Θα κάνω τον πεθαμένο...
+My knives... I want them back...|Τα μαχαίρια μου... τα θέλω πίσω...
+Quiet... at last...|Ησυχία... επιτέλους...

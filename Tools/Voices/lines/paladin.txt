@@ -1,0 +1,64 @@
+@ A bright confident man, noble warm voice
+# pick
+The light goes with us.|Το φως έρχεται μαζί μας.
+Stand tall. We are not alone.|Ψηλά το κεφάλι. Δεν είμαστε μόνοι.
+My hammer is blessed and heavy.|Το σφυρί μου είναι ευλογημένο και βαρύ.
+Even here the sun will find us.|Ακόμα κι εδώ θα μας βρει ο ήλιος.
+I bring the morning with me.|Φέρνω μαζί μου το πρωί.
+Have faith, and a good shield.|Πίστη, και μια καλή ασπίδα.
+Let them see us coming.|Ας μας δουν να ερχόμαστε.
+The dead deserve their rest.|Οι νεκροί αξίζουν την ανάπαυσή τους.
+No soul will be left in the dark.|Καμία ψυχή δεν θα μείνει στο σκοτάδι.
+I will carry the light.|Εγώ θα κρατάω το φως.
+Courage. It is only a night.|Κουράγιο. Μια νύχτα είναι μόνο.
+Hope is a good weapon.|Η ελπίδα είναι καλό όπλο.
+My oath shines brighter than my armour.|Ο όρκος μου λάμπει πιο πολύ από την πανοπλία μου.
+Walk behind me and stay warm.|Περπάτα πίσω μου και μείνε στη ζεστασιά.
+A bell rings somewhere. It is time.|Κάπου χτυπάει μια καμπάνα. Ήρθε η ώρα.
+For every candle that went out.|Για κάθε κερί που έσβησε.
+Light the way!|Φωτίστε τον δρόμο!
+I am ready to serve.|Είμαι έτοιμος να υπηρετήσω.
+Good will win. I will help it.|Το καλό θα νικήσει. Θα το βοηθήσω κι εγώ.
+Dawn starts here.|Η αυγή αρχίζει από εδώ.
+# boss
+No darkness is that big.|Κανένα σκοτάδι δεν είναι τόσο μεγάλο.
+In the name of the morning, stop!|Στο όνομα της αυγής, σταμάτα!
+I will bring you peace. With a hammer.|Θα σου φέρω γαλήνη. Με το σφυρί.
+The sun has a message for you.|Ο ήλιος σου στέλνει ένα μήνυμα.
+Look into the light!|Κοίτα το φως!
+You were good once. I can see it.|Κάποτε είχες καλοσύνη. Το βλέπω.
+Be healed, or be beaten.|Διάλεξε. Γιατρειά ή σφυρί.
+Shine, and do not be afraid!|Λάμψε, και μη φοβάσαι!
+This night has lasted long enough.|Αρκετά κράτησε αυτή η νύχτα.
+Justice is late, but it is here.|Η δικαιοσύνη άργησε, αλλά ήρθε.
+I will not hate you. I will stop you.|Δεν θα σε μισήσω. Θα σε σταματήσω.
+Hold on to the light!|Κρατηθείτε από το φως!
+Every shadow ends somewhere.|Κάθε σκιά κάπου τελειώνει.
+My hammer knows the way.|Το σφυρί μου ξέρει τον δρόμο.
+Stand down. This is your last chance.|Κάνε πίσω. Τελευταία ευκαιρία.
+For all who are still waiting!|Για όλους όσοι περιμένουν ακόμα!
+I am not afraid of you.|Δεν σε φοβάμαι.
+Kneel before the dawn!|Γονάτισε μπροστά στην αυγή!
+Light above, strength below!|Φως από πάνω, δύναμη από κάτω!
+Let us end this with grace.|Ας το τελειώσουμε με αξιοπρέπεια.
+# fall
+Light... do not leave me.|Φως μου... μη με αφήνεις.
+The candle... is out...|Το κερί... έσβησε...
+Keep walking to the light...|Συνεχίστε προς το φως...
+I still believe...|Ακόμα πιστεύω...
+Is it morning already?|Ξημέρωσε κιόλας;
+Forgive them... all of them...|Συγχωρέστε τους... όλους...
+My strength... I gave it all...|Τη δύναμή μου... την έδωσα όλη...
+Someone else must carry it now...|Άλλος πρέπει να το κρατήσει τώρα...
+I see the sun... I think...|Βλέπω τον ήλιο... νομίζω...
+The hammer... is so heavy...|Το σφυρί... βάρυνε τόσο...
+Do not cry. Fight...|Μην κλαίτε. Πολεμήστε...
+Hope... stays standing...|Η ελπίδα... μένει όρθια...
+I was not strong enough...|Δεν ήμουν αρκετά δυνατός...
+Heal the others first...|Γιατρέψτε πρώτα τους άλλους...
+A little dark... that is all...|Λίγο σκοτάδι είναι... τίποτα άλλο...
+Ring the bell for me...|Χτυπήστε την καμπάνα για μένα...
+Warm... it is warm...|Ζέστη... έχει ζέστη...
+My prayer... was not finished...|Η προσευχή μου... δεν τελείωσε...
+Even the sun goes down...|Και ο ήλιος δύει...
+I will rise again...|Θα ξανασηκωθώ...

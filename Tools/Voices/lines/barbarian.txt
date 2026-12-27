@@ -1,0 +1,64 @@
+@ A big loud barbarian warrior, deep rough male voice, excited
+# pick
+Finally! A good fight!|Επιτέλους! Ένας καλός καβγάς!
+My axe is thirsty!|Το τσεκούρι μου διψάει!
+Who is first?|Ποιος πάει πρώτος;
+Ha! So many skulls!|Χα! Πόσα κρανία!
+I ate two breakfasts. Let us go!|Έφαγα δύο πρωινά. Πάμε!
+No plan! Just axes!|Σχέδιο; Τσεκούρια!
+I hit things. Things fall.|Χτυπάω. Πέφτουν. Απλό.
+The louder, the better!|Όσο πιο δυνατά, τόσο το καλύτερο!
+Wake up, bones! I am here!|Ξυπνήστε, κόκαλα! Ήρθα!
+My mother hits harder than they do!|Η μάνα μου χτυπάει πιο δυνατά από αυτούς!
+Come and get it!|Ελάτε να φάτε ξύλο!
+Fists, axes, rocks. All good!|Γροθιές, τσεκούρια, βράχια. Όλα καλά!
+I was getting bored!|Είχα αρχίσει να βαριέμαι!
+Less talking, more smashing!|Λιγότερα λόγια, πιο πολύ ξύλο!
+A night like at home!|Σαν στο σπίτι μου απόψε!
+Do not hold me back!|Μη με κρατάτε!
+I smell a fight!|Μυρίζομαι καβγά!
+Bring more! That is not enough!|Φέρτε κι άλλους! Λίγοι είναι!
+Blood is warm. Night is cold. Good!|Ζεστό το αίμα, κρύα η νύχτα. Ωραία!
+Smash first! Eat later!|Πρώτα ξύλο! Μετά φαΐ!
+# boss
+Ha! You are big enough!|Χα! Εσύ είσαι στα μέτρα μου!
+Now we are talking!|Τώρα μάλιστα!
+I will climb you like a tree!|Θα σε σκαρφαλώσω σαν δέντρο!
+Big head! Easy to hit!|Μεγάλο κεφάλι! Εύκολος στόχος!
+Is that all of you? Good!|Μόνο αυτό είσαι; Ωραία!
+Roar louder! I cannot hear you!|Φώναξε πιο δυνατά! Δεν σε ακούω!
+This one is mine! Only mine!|Αυτό είναι δικό μου! Μόνο δικό μου!
+I want that hat!|Θέλω αυτό το καπέλο!
+Fall down! It is quicker!|Πέσε κάτω! Να τελειώνουμε!
+My axe says hello!|Χαιρετίσματα από το τσεκούρι μου!
+Hit me again! I liked it!|Χτύπα με πάλι! Μου άρεσε!
+Come here, big bones!|Έλα εδώ, κοκαλιάρη!
+They will sing about this!|Θα το λένε στα τραγούδια αυτό!
+Bigger than the bear! Better than the bear!|Πιο μεγάλο από την αρκούδα! Πιο καλό από την αρκούδα!
+Now I am angry! Good angry!|Τώρα θύμωσα! Καλός θυμός!
+One of us will need a doctor!|Κάποιος θα χρειαστεί γιατρό!
+Yes! Yes! Yes!|Ναι! Ναι! Ναι!
+Your legs look tired! Let me help!|Κουράστηκαν τα πόδια σου! Να βοηθήσω!
+Finally someone who hits back!|Επιτέλους, κάποιος που τα ανταποδίδει!
+Ground, get ready! A big one is coming down!|Έδαφος, ετοιμάσου! Πέφτει βαρύ φορτίο!
+# fall
+Good... fight...|Καλός... καβγάς...
+I am not... tired... only lying down...|Δεν κουράστηκα... απλώς ξάπλωσα...
+Who... turned the night around?|Ποιος... γύρισε τη νύχτα ανάποδα;
+Hungry... still hungry...|Πεινάω... ακόμα πεινάω...
+That one... hit hard...|Αυτός... χτύπησε δυνατά...
+My axe... bring my axe...|Το τσεκούρι μου... φέρτε το...
+Ha... that tickled...|Χα... με γαργάλησε...
+Again... tomorrow...|Πάλι... αύριο...
+Do not tell my mother...|Μην το πείτε στη μάνα μου...
+Too many... even for me...|Πολλοί... ακόμα και για μένα...
+I was winning...|Κέρδιζα...
+The ground hits hard too...|Κι αυτό το έδαφος χτυπάει δυνατά...
+One more... just one more...|Έναν ακόμα... μόνο έναν...
+Remember me... loudly...|Να με θυμάστε... φωναχτά...
+My legs... said no...|Τα πόδια μου... είπαν όχι...
+Best night... ever...|Η καλύτερη... νύχτα...
+Leave some... for me...|Αφήστε μερικούς... για μένα...
+The bear... laughs at me...|Η αρκούδα... γελάει μαζί μου...
+Sleep now... smash later...|Τώρα ύπνο... μετά ξύλο...
+Not... my best... hat...|Όχι... το καλό μου... καπέλο...

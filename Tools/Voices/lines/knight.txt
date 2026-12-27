@@ -1,0 +1,64 @@
+@ A strong man in his forties, deep heroic male voice, calm
+# pick
+I will hold the line.|Δεν θα περάσει κανείς.
+My shield has seen worse.|Η ασπίδα μου έχει δει και χειρότερα.
+I gave my word. That is enough.|Έδωσα τον λόγο μου. Αυτό φτάνει.
+Stay close to me.|Μείνε κοντά μου.
+The watch begins.|Η σκοπιά αρχίζει.
+Steel first. Fear later.|Πρώτα το ατσάλι. Μετά ο φόβος.
+I do not run. I advance.|Δεν τρέχω. Προχωράω.
+Let them come to me.|Ας έρθουν σε μένα.
+My armour is heavy. My heart is not.|Βαριά η πανοπλία μου. Ελαφριά η καρδιά μου.
+Someone must stand here. I will.|Κάποιος πρέπει να σταθεί εδώ. Θα σταθώ εγώ.
+Until morning, then.|Μέχρι το πρωί, λοιπόν.
+My sword is sharp and I am awake.|Το σπαθί μου κόβει κι εγώ είμαι ξύπνιος.
+No one falls behind.|Κανείς δεν μένει πίσω.
+I have guarded worse places.|Έχω φυλάξει και χειρότερα μέρη.
+For those who sleep tonight.|Για όσους κοιμούνται απόψε.
+Raise the banner.|Σηκώστε τη σημαία.
+A quiet night? Never heard of one.|Ήσυχη νύχτα; Δεν ξέρω τι είναι αυτό.
+My feet are planted.|Από εδώ δεν με κουνάει κανείς.
+Duty does not sleep.|Το καθήκον δεν κοιμάται.
+Lead on. I will be in front.|Πάμε. Εγώ μπροστά.
+# boss
+Stand behind my shield.|Μείνετε πίσω από την ασπίδα μου.
+You will not pass me.|Από μένα δεν περνάς.
+At last, the one who gives the orders.|Επιτέλους, αυτός που δίνει τις διαταγές.
+Bigger walls have fallen.|Έχουν πέσει και μεγαλύτερα τείχη.
+Hit me. I dare you.|Χτύπα με, αν τολμάς.
+I have waited all night for you.|Σε περίμενα όλη τη νύχτα.
+My shield against your rage.|Η ασπίδα μου κόντρα στην οργή σου.
+Shields up!|Ψηλά τις ασπίδες!
+This is where I stand.|Εδώ στέκομαι εγώ.
+Your night is over.|Η νύχτα σου τελείωσε.
+I swore an oath about things like you.|Για κάτι τέτοια έχω δώσει όρκο.
+One last charge.|Μία τελευταία έφοδος.
+Look at me. Only at me.|Κοίτα εμένα. Μόνο εμένα.
+Fight me with honour, or without.|Πολέμα με τιμή, ή και χωρίς.
+The higher they stand, the harder they fall.|Όσο πιο ψηλά στέκεσαι, τόσο πιο βαριά πέφτεις.
+I have broken stronger blades than yours.|Έχω σπάσει και πιο γερά σπαθιά.
+No more hiding behind the dead.|Τέρμα το κρυφτό πίσω από νεκρούς.
+For the village!|Για το χωριό!
+Come. Let us finish this.|Έλα. Να τελειώνουμε.
+Steel, do not fail me now.|Ατσάλι μου, μη με αφήσεις τώρα.
+# fall
+The line... is broken.|Δεν άντεξα άλλο...
+I held... as long as I could.|Κράτησα... όσο μπορούσα.
+Someone... take my shield...|Κάποιος... να πάρει την ασπίδα μου...
+My watch is over...|Η σκοπιά μου τελείωσε...
+I am still... standing... am I not?|Στέκομαι ακόμα... έτσι δεν είναι;
+Do not let them pass...|Μην τους αφήσετε να περάσουν...
+The armour... is too heavy now...|Η πανοπλία... βάρυνε πολύ...
+Forgive me. I tried.|Συγχωρέστε με. Προσπάθησα.
+Morning... was so close...|Το πρωί... ήταν τόσο κοντά...
+Keep the banner up...|Κρατήστε ψηλά τη σημαία...
+A knight falls only once...|Ένας ιππότης πέφτει μόνο μία φορά...
+My oath... is not finished...|Ο όρκος μου... δεν τελείωσε...
+So this is the ground...|Αυτό λοιπόν είναι το χώμα...
+They came from behind...|Ήρθαν από πίσω...
+Tell them I did not run...|Πείτε τους ότι δεν έτρεξα...
+Just let me rest a moment...|Άσε με να ξαποστάσω λίγο...
+My sword... where is my sword...|Το σπαθί μου... πού είναι το σπαθί μου...
+Not like this...|Όχι έτσι...
+Stand up, old man. Stand up...|Σήκω, γέρο μου. Σήκω...
+Another must stand here now...|Άλλος πρέπει να σταθεί εδώ τώρα...

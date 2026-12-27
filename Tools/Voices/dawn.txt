@@ -1,0 +1,12 @@
+mage|I found his last word in my own book. It was goodbye. I have written it down, so that nobody has to look for it again.|Βρήκα την τελευταία του λέξη στο δικό μου βιβλίο. Ήταν αντίο. Την έγραψα, για να μη χρειαστεί να την ψάξει ποτέ ξανά κανείς.
+knight|I swore to stand guard until morning. I had stopped believing in it. Now I will sit down for a while and watch it come.|Ορκίστηκα να φυλάω σκοπιά μέχρι το πρωί. Είχα πάψει να το πιστεύω. Τώρα θα καθίσω λίγο και θα το δω να έρχεται.
+rogue|I could have taken the hat. It would sell for more than a castle. I left it there. Do not tell anyone.|Μπορούσα να πάρω το καπέλο. Αξίζει όσο ένα κάστρο. Το άφησα εκεί. Μην το πεις πουθενά.
+warlock|My demons asked what that light is. I told them it is called morning, and that they will have to get used to it.|Οι δαίμονές μου ρώτησαν τι είναι αυτό το φως. Τους είπα πως το λένε πρωί, και πως θα πρέπει να το συνηθίσουν.
+barbarian|Good fight. The best one. Now I am hungry, and somebody here must know how to make breakfast.|Καλή μάχη. Η καλύτερη. Τώρα πεινάω, και κάποιος εδώ θα ξέρει να φτιάχνει πρωινό.
+ranger|The birds came back an hour before the sun did. My hawk heard them first. I just stood there and listened.|Τα πουλιά γύρισαν μία ώρα πριν από τον ήλιο. Τα άκουσε πρώτα το γεράκι μου. Εγώ απλώς στάθηκα εκεί και άκουγα.
+necromancer|I let them all lie down, every bone I ever woke. They were tired. I think I was too.|Τα άφησα όλα να ξαπλώσουν, κάθε κόκαλο που ξύπνησα ποτέ. Ήταν κουρασμένα. Νομίζω πως ήμουν κι εγώ.
+paladin|I prayed for this light for so many years. When it came, I forgot every word, and just laughed.|Τόσα χρόνια προσευχόμουν για αυτό το φως. Όταν ήρθε, ξέχασα κάθε λέξη και απλώς γέλασα.
+druid|The trees knew it first. By noon there will be flowers on every grave here. I only had to ask them once.|Τα δέντρα το κατάλαβαν πρώτα. Ως το μεσημέρι θα έχει λουλούδια σε κάθε τάφο. Μία φορά χρειάστηκε να τους το ζητήσω.
+monk|I counted my breaths until morning. Then I lost count, and it did not matter any more.|Μετρούσα τις ανάσες μου ως το πρωί. Μετά έχασα το μέτρημα, και δεν πείραζε πια.
+engineer|My robot has never seen the sun. He has a hundred questions. I have time for all of them now.|Το ρομπότ μου δεν έχει ξαναδεί τον ήλιο. Έχει εκατό ερωτήσεις. Τώρα έχω χρόνο για όλες.
+bard|I had a sad song ready for this night. I will not need it. So I wrote a new one, and it starts with the sun.|Είχα έτοιμο ένα λυπημένο τραγούδι για αυτή τη νύχτα. Δεν θα το χρειαστώ. Έγραψα λοιπόν ένα καινούργιο, και αρχίζει με τον ήλιο.

@@ -1,0 +1,64 @@
+@ A lively young woman, bright musical voice, playful
+# pick
+This night needs a song!|Αυτή η νύχτα θέλει τραγούδι!
+Is this thing in tune? Perfect!|Κουρδισμένο είναι; Τέλεια!
+Ladies, gentlemen, skeletons!|Κυρίες, κύριοι, σκελετοί!
+Everybody dances tonight!|Απόψε χορεύουν όλοι!
+I know a tune that wakes the dead!|Ξέρω έναν σκοπό που ξυπνάει και νεκρούς!
+One, two, three, four!|Ένα, δύο, τρία, τέσσερα!
+My lute is louder than your sword!|Το λαούτο μου ακούγεται πιο δυνατά από το σπαθί σου!
+Hat straight, strings tight!|Καπέλο ίσιο, χορδές σφιχτές!
+A full house! How lovely!|Γεμάτη η αίθουσα! Τι ωραία!
+Sing with me!|Τραγουδήστε μαζί μου!
+I take requests! And heads!|Παίζω παραγγελιές! Και ξύλο!
+Every hero needs a good song!|Κάθε ήρωας θέλει ένα καλό τραγούδι!
+The show begins!|Η παράσταση αρχίζει!
+No tomatoes tonight, please!|Όχι ντομάτες απόψε, παρακαλώ!
+Let us make some noise!|Ας κάνουμε λίγη φασαρία!
+I feel a chorus coming!|Μου έρχεται ένα ρεφρέν!
+They have rhythm in their bones!|Έχουν τον ρυθμό στα κόκαλά τους!
+Clap your hands! If you have some!|Χτυπήστε παλαμάκια! Όσοι έχετε χέρια!
+A sad place! Let us fix that!|Θλιβερό μέρος! Ας το φτιάξουμε!
+My feather is ready! So am I!|Το φτερό μου είναι έτοιμο! Κι εγώ!
+# boss
+Now comes the big finale!|Και τώρα, το μεγάλο φινάλε!
+A solo! Just for you!|Ένα σόλο! Μόνο για σένα!
+Oh, a tough audience!|Ωχ, δύσκολο κοινό!
+You are out of tune!|Είσαι εκτός τόνου!
+This one gets its own song!|Αυτό θα αποκτήσει δικό του τραγούδι!
+Louder! They must hear it in the hills!|Πιο δυνατά! Να ακουστεί ως τα βουνά!
+Try to dance to this!|Χόρεψε αυτόν τον ρυθμό!
+Every villain hates my music!|Κανένας κακός δεν αντέχει τη μουσική μου!
+Drums, please!|Τύμπανα, παρακαλώ!
+What rhymes with giant?|Τι κάνει ρίμα με το «γίγαντας»;
+I saved my high note!|Φύλαξα την ψηλή μου νότα!
+Big entrance! Mine was better!|Εντυπωσιακή είσοδος! Η δική μου ήταν καλύτερη!
+Together now, with feeling!|Όλοι μαζί, με αίσθημα!
+No encore for you!|Για σένα δεν έχει ανκόρ!
+Watch your feet, keep the beat!|Τα μάτια στα πόδια, τα πόδια στον ρυθμό!
+Here comes the loud part!|Τώρα έρχεται το δυνατό μέρος!
+You will hum this all night!|Θα το σιγοτραγουδάς όλη νύχτα!
+Do not touch the hat!|Μην αγγίξεις το καπέλο!
+Last song of the evening!|Τελευταίο τραγούδι της βραδιάς!
+Strings, do not break now!|Χορδές μου, μη σπάσετε τώρα!
+# fall
+The last note...|Η τελευταία νότα...
+A string... broke...|Έσπασε... μια χορδή...
+No applause?|Ούτε ένα χειροκρότημα;
+I forgot the words...|Ξέχασα τα λόγια...
+Sing it... without me...|Πείτε το... χωρίς εμένα...
+Curtain... please...|Αυλαία... παρακαλώ...
+That was... too low...|Αυτό ήταν... πολύ χαμηλό...
+Mind the lute...|Προσέξτε το λαούτο...
+A sad ending... they sell well...|Θλιβερό τέλος... αυτά πουλάνε...
+Hold that note...|Κράτα αυτή τη νότα...
+My feather... is it bent?|Το φτερό μου... στράβωσε;
+And... pause...|Και... παύση...
+I only missed one beat...|Έναν χτύπο έχασα μόνο...
+Put it in a song...|Κάντε το τραγούδι...
+The music... stopped...|Η μουσική... σταμάτησε...
+Bad review...|Κακή κριτική...
+Softly now... softly...|Σιγά τώρα... σιγά...
+I wanted... one more verse...|Ήθελα... άλλη μία στροφή...
+Good night... you were lovely...|Καληνύχτα... ήσασταν υπέροχοι...
+Encore... tomorrow...|Ανκόρ... αύριο...

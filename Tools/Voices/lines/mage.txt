@@ -1,0 +1,64 @@
+@ A clever young man, warm curious voice
+# pick
+My spells are ready.|Τα ξόρκια μου είναι έτοιμα.
+Let me find the right page.|Στάσου να βρω τη σωστή σελίδα.
+I read about this night in a book.|Έχω διαβάσει για αυτή τη νύχτα.
+Fire first, questions later.|Πρώτα φωτιά, μετά ερωτήσεις.
+My hat is straight. We can go.|Το καπέλο μου είναι ίσιο. Πάμε.
+Magic is just homework that explodes.|Η μαγεία είναι διάβασμα που εκρήγνυται.
+Stand back a little. A little more.|Κάνε λίγο πίσω. Λίγο ακόμα.
+I have been waiting to try this one.|Περίμενα καιρό να δοκιμάσω αυτό το ξόρκι.
+Tonight I learn something new.|Απόψε θα μάθω κάτι καινούργιο.
+Did somebody ask for a meteor?|Ζήτησε κανείς έναν μετεωρίτη;
+I know a word for every monster.|Ξέρω μία λέξη για κάθε τέρας.
+The stars are on our side.|Τα αστέρια είναι με το μέρος μας.
+Cold hands, warm fireball.|Κρύα χέρια, ζεστή φωτιά.
+I only need a moment to think.|Μια στιγμή μόνο να σκεφτώ.
+My staff is awake.|Το ραβδί μου ξύπνησε.
+Somebody has to finish this spell.|Κάποιος πρέπει να τελειώσει αυτό το ξόρκι.
+I brought three books and a snack.|Έφερα τρία βιβλία και ένα κουλούρι.
+Let us give them some light.|Ας τους δώσουμε λίγο φως.
+I never burn the same grave twice.|Δεν καίω ποτέ τον ίδιο τάφο δύο φορές.
+Ready when you are.|Έτοιμος, όποτε θέλεις.
+# boss
+So this is what rules the night.|Αυτό λοιπόν κυβερνά τη νύχτα.
+Now that is worth a big spell.|Αυτό αξίζει ένα μεγάλο ξόρκι.
+The books said nothing about the size.|Τα βιβλία δεν έλεγαν τίποτα για το μέγεθος.
+Watch the marks on the ground!|Πρόσεχε τα σημάδια στο έδαφος!
+I saved my best spell for this.|Φύλαξα το καλύτερο ξόρκι μου για τώρα.
+Big, angry, and it burns. Good.|Μεγάλο, θυμωμένο, και καίγεται. Ωραία.
+Every spell has an end. This one too.|Κάθε ξόρκι έχει ένα τέλος. Και αυτό.
+I will write a chapter about you.|Θα γράψω ένα κεφάλαιο για σένα.
+Let us see what you are made of.|Για να δούμε από τι είσαι φτιαγμένος.
+Fifteen minutes of practice. Now the exam.|Δεκαπέντε λεπτά εξάσκηση. Τώρα οι εξετάσεις.
+Do not blink. I do that.|Μην ανοιγοκλείνεις τα μάτια. Χάνομαι εύκολα.
+There is the heart of it.|Να η καρδιά του κακού.
+My teacher warned me about you.|Ο δάσκαλός μου με είχε προειδοποιήσει.
+Stay calm. Aim. Burn.|Ψυχραιμία. Στόχος. Φωτιά.
+Oh, this will be loud.|Ωχ, αυτό θα κάνει θόρυβο.
+You are standing in my light.|Μου κρύβεις το φως.
+One of us goes home tonight.|Ένας από τους δυο μας θα γυρίσει σπίτι.
+I have a word for you too.|Έχω μία λέξη και για σένα.
+The night ends here.|Η νύχτα τελειώνει εδώ.
+Good. Something that can take a meteor.|Επιτέλους, κάτι που αντέχει έναν μετεωρίτη.
+# fall
+I had one more spell...|Είχα ακόμα ένα ξόρκι...
+Wrong page...|Λάθος σελίδα...
+I did not read that far...|Δεν είχα φτάσει ως εκεί στο βιβλίο...
+Keep my place in the book...|Κράτα μου τη σελίδα...
+That was not in the plan...|Αυτό δεν ήταν στο σχέδιο...
+My hat... where is my hat?|Το καπέλο μου... πού είναι το καπέλο μου;
+The light is going out...|Το φως σβήνει...
+I forgot the last word...|Ξέχασα την τελευταία λέξη...
+Next time, more fire...|Την άλλη φορά, πιο πολλή φωτιά...
+So many books left to read...|Έχω τόσα βιβλία ακόμα να διαβάσω...
+It was a good idea on paper...|Στο χαρτί ήταν καλή ιδέα...
+My hands are so cold...|Τα χέρια μου πάγωσαν...
+Write down what I did wrong...|Σημείωσε τι έκανα λάθος...
+Out of magic...|Μου τέλειωσε η μαγεία...
+I should have stayed at my desk...|Έπρεπε να μείνω στο γραφείο μου...
+The stars... are closer now...|Τα αστέρια... ήρθαν πιο κοντά...
+I almost had it...|Παραλίγο να τα καταφέρω...
+Tell them it was a meteor...|Πες τους ότι ήταν μετεωρίτης...
+Just five minutes of sleep...|Πέντε λεπτά ύπνο μόνο...
+The spell goes on without me...|Το ξόρκι συνεχίζει χωρίς εμένα...

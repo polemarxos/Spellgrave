@@ -1,0 +1,64 @@
+@ A calm young woman, clear focused voice
+# pick
+I see every one of them.|Τους βλέπω όλους.
+The wind is right.|Ο αέρας είναι καλός.
+My arrows are counted. So are they.|Έχω μετρήσει τα βέλη μου. Και αυτούς.
+Quiet feet, steady hands.|Ήσυχα βήματα, σταθερά χέρια.
+My hawk is already up there.|Το γεράκι μου πέταξε ήδη.
+Keep moving. Never stand still.|Συνέχεια σε κίνηση. Ποτέ ακίνητοι.
+I know these woods.|Τα ξέρω αυτά τα δάση.
+They leave tracks. Even the dead.|Αφήνουν ίχνη. Ακόμα και οι νεκροί.
+Far away is where I like them.|Μακριά, εκεί τους θέλω.
+The bow is ready.|Το τόξο είναι έτοιμο.
+Watch where you step. I set traps.|Πρόσεχε πού πατάς. Έβαλα παγίδες.
+I heard them an hour ago.|Τους άκουσα εδώ και μία ώρα.
+One arrow, one answer.|Ένα βέλος, μία απάντηση.
+The hunt begins.|Το κυνήγι αρχίζει.
+Even the owls are nervous.|Ακόμα και οι κουκουβάγιες ανησυχούν.
+Breathe in. Aim. Breathe out.|Ανάσα. Στόχος. Εκπνοή.
+Stay out of my line.|Μην μπαίνεις στη μέση.
+I do not miss much.|Σπάνια αστοχώ.
+The night has eyes. So do I.|Η νύχτα έχει μάτια. Έχω κι εγώ.
+Follow the hawk.|Ακολούθα το γεράκι.
+# boss
+One clean shot. That is all I need.|Μία καθαρή βολή. Μόνο αυτό χρειάζομαι.
+There you are.|Να σε, λοιπόν.
+I followed your tracks all night.|Όλη τη νύχτα ακολουθούσα τα ίχνη σου.
+A big animal. Same rules.|Μεγάλο θηρίο. Ίδιοι κανόνες.
+Do not run. It is no use.|Μην τρέχεις. Δεν ωφελεί.
+I aim for the eyes.|Σημαδεύω στα μάτια.
+The hunt ends here.|Το κυνήγι τελειώνει εδώ.
+Keep your distance from this one!|Κρατήστε απόσταση από αυτό!
+My last arrow is for you.|Το τελευταίο βέλος είναι για σένα.
+Hawk, stay high.|Γεράκι μου, μείνε ψηλά.
+You are louder than the rest.|Κάνεις πιο πολλή φασαρία από όλους.
+Nowhere left to hide.|Δεν έχεις πού να κρυφτείς.
+Steady. Steady. Now.|Σταθερά. Σταθερά. Τώρα.
+I have hunted patient things before.|Έχω κυνηγήσει και πιο υπομονετικά θηρία.
+Look up.|Κοίτα ψηλά.
+Every trail has an end.|Κάθε μονοπάτι έχει ένα τέλος.
+It bleeds. So it falls.|Πληγώνεται. Άρα πέφτει.
+You should have stayed in the dark.|Έπρεπε να μείνεις στο σκοτάδι.
+I need more arrows.|Θα χρειαστώ κι άλλα βέλη.
+Mind the ground, it moves first.|Τα μάτια στο έδαφος. Εκείνο κουνιέται πρώτο.
+# fall
+I missed...|Αστόχησα...
+I stood still... too long...|Έμεινα ακίνητη... πολλή ώρα...
+Fly home, hawk...|Γύρνα σπίτι, γεράκι μου...
+No more arrows...|Τέλειωσαν τα βέλη...
+They came through the trees...|Βγήκαν μέσα από τα δέντρα...
+I did not hear that one...|Αυτόν δεν τον άκουσα...
+The trail... ends here...|Το μονοπάτι... τελειώνει εδώ...
+So many eyes...|Τόσα μάτια...
+I can still see the stars...|Βλέπω ακόμα τα αστέρια...
+My bow... it is broken...|Το τόξο μου... έσπασε...
+Who feeds the hawk now?|Ποιος θα ταΐζει τώρα το γεράκι;
+The wind changed...|Άλλαξε ο αέρας...
+Too close... they were too close...|Κοντά... ήρθαν πολύ κοντά...
+The hunter... hunted...|Η κυνηγός... έγινε θήραμα...
+Let me listen... one more time...|Άσε με να ακούσω... άλλη μία φορά...
+The forest is so quiet...|Τι ησυχία έχει το δάσος...
+I should have climbed higher...|Έπρεπε να ανέβω πιο ψηλά...
+My hands... are not steady...|Τα χέρια μου... τρέμουν...
+Leave the traps for them...|Άσε τις παγίδες για αυτούς...
+Just a scratch... just a...|Μια γρατζουνιά είναι... μια...

@@ -1,0 +1,64 @@
+@ An old thin man, dry whispery voice, kind but creepy
+# pick
+Rise again, old friends.|Σηκωθείτε ξανά, παλιοί μου φίλοι.
+Ah, home sweet graveyard.|Αχ, νεκροταφείο μου γλυκό.
+Nobody is ever alone here.|Εδώ κανείς δεν είναι ποτέ μόνος.
+I know most of them by name.|Τους πιο πολλούς τους ξέρω με το όνομά τους.
+Good bones. Very good bones.|Καλά κόκαλα. Πολύ καλά κόκαλα.
+Be polite. They can hear you.|Μίλα ευγενικά. Σε ακούνε.
+Why dig, when they can climb?|Γιατί να σκάψω, αφού ανεβαίνουν μόνοι τους;
+My family is a little thin.|Η οικογένειά μου είναι λίγο αδύνατη.
+Another cold night. Lovely.|Άλλη μια κρύα νύχτα. Υπέροχα.
+We need a few more hands.|Χρειαζόμαστε μερικά χέρια ακόμα.
+Do not be afraid. They only look hungry.|Μη φοβάσαι. Απλώς φαίνονται πεινασμένοι.
+Everyone gets a second chance.|Όλοι έχουν δεύτερη ευκαιρία.
+Listen. The ground is talking.|Άκου. Το χώμα μιλάει.
+I brought a spare skull.|Έφερα κι ένα κρανίο για ώρα ανάγκης.
+Let us wake the neighbours.|Ας ξυπνήσουμε τους γείτονες.
+Death is only a long nap.|Ο θάνατος είναι ένας μακρύς υπνάκος.
+Come, my dears. Work to do.|Ελάτε, αγαπημένα μου. Έχουμε δουλειά.
+Old, yes. Finished, no.|Γέρος, ναι. Τελειωμένος, όχι.
+Which one of you is missing an arm?|Σε ποιον από εσάς λείπει ένα χέρι;
+Shall we take a walk?|Πάμε μια βόλτα;
+# boss
+You will look good among my friends.|Θα ταιριάξεις ωραία με τους φίλους μου.
+Oh, what fine big bones.|Ω, τι ωραία μεγάλα κόκαλα.
+You called them badly. I ask nicely.|Εσύ τους διατάζεις. Εγώ τους παρακαλώ.
+Those are not your dead. Let them go.|Δεν είναι δικοί σου αυτοί οι νεκροί. Άφησέ τους.
+Everybody lies down in the end.|Όλοι ξαπλώνουν στο τέλος.
+I have a very large grave ready.|Έχω έτοιμο έναν πολύ μεγάλο τάφο.
+Children, surround our guest.|Παιδιά μου, κυκλώστε τον καλεσμένο μας.
+You look tired. Lie down.|Θέλεις ξεκούραση. Ξάπλωσε.
+I will take good care of your bones.|Θα τα προσέχω τα κόκαλά σου.
+Shh. It will not take long.|Σσσ. Δεν θα αργήσει.
+There is a place for you at my table.|Στο τραπέζι μου υπάρχει θέση για σένα.
+So much noise for one grave.|Τόση φασαρία για έναν τάφο.
+My friends do not like you.|Οι φίλοι μου δεν σε συμπαθούν.
+I am older than I look. And meaner.|Είμαι πιο γέρος απ' όσο δείχνω. Και πιο κακός.
+Even kings become dust.|Και οι βασιλιάδες σκόνη γίνονται.
+We will finish this quietly.|Θα το τελειώσουμε ήσυχα.
+Give them back their sleep.|Δώσε τους πίσω τον ύπνο τους.
+I can already hear you rattle.|Σε ακούω ήδη να τρίζεις.
+A golem's worth of bones. Splendid.|Κόκαλα για ολόκληρο γκόλεμ. Θαυμάσια.
+Come down here with the rest of us.|Έλα εδώ κάτω, μαζί μας.
+# fall
+Now I lie down with them...|Τώρα ξαπλώνω κι εγώ μαζί τους...
+Move over a little, please...|Κάντε λίγο πιο πέρα, παρακαλώ...
+Ah... so this is how it feels...|Α... έτσι είναι λοιπόν...
+Do not wake me too early...|Μη με ξυπνήσετε πολύ νωρίς...
+It is warm down here...|Έχει ζέστη εδώ κάτω...
+My turn... I suppose...|Σειρά μου... μάλλον...
+Someone, call my name later...|Φωνάξτε με αργότερα...
+Old bones... break easily...|Τα γέρικα κόκαλα... σπάνε εύκολα...
+Who will talk to them now?|Ποιος θα τους μιλάει τώρα;
+I kept a place for myself...|Είχα κρατήσει μια θέση για μένα...
+Good night, my dears...|Καληνύχτα, αγαπημένα μου...
+Just a long nap...|Ένας μακρύς υπνάκος...
+Leave the lantern on...|Αφήστε το φανάρι αναμμένο...
+So quiet... and so many friends...|Τι ησυχία... και πόσοι φίλοι...
+I left the kettle on...|Άφησα το τσάι στη φωτιά...
+Do not bury my hat...|Μη θάψετε το καπέλο μου...
+Finally... I can sit...|Επιτέλους... κάθομαι...
+You will need me again...|Θα με ξαναχρειαστείτε...
+The ground... remembers me...|Το χώμα... με θυμάται...
+What a lovely... funeral...|Τι όμορφη... κηδεία...

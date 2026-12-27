@@ -1,0 +1,64 @@
+@ A calm middle-aged man, soft and very steady voice
+# pick
+One breath. One strike.|Μία ανάσα. Ένα χτύπημα.
+My mind is quiet.|Το μυαλό μου είναι ήσυχο.
+Empty hands are enough.|Τα άδεια χέρια φτάνουν.
+The night is only a night.|Η νύχτα είναι απλώς νύχτα.
+First I bow. Then I kick.|Πρώτα υποκλίνομαι. Μετά κλοτσάω.
+Balance in all things.|Ισορροπία σε όλα.
+Do not count them. Breathe.|Μην τους μετράς. Ανάπνεε.
+A calm fist hits harder.|Η ήρεμη γροθιά χτυπάει πιο δυνατά.
+I had my tea. I am ready.|Ήπια το τσάι μου. Είμαι έτοιμος.
+Water does not fear the stone.|Το νερό δεν φοβάται την πέτρα.
+Every step has a purpose.|Κάθε βήμα έχει τον σκοπό του.
+I walked a thousand steps to get here.|Έκανα χίλια βήματα για να έρθω εδώ.
+Anger is heavy. I left mine at home.|Ο θυμός είναι βαρύς. Τον άφησα στο σπίτι.
+Listen to the bell.|Άκου την καμπάνα.
+The body is awake.|Το σώμα ξύπνησε.
+Slow is smooth. Smooth is fast.|Το αργό είναι σωστό. Το σωστό είναι γρήγορο.
+I am where I should be.|Είμαι εκεί που πρέπει να είμαι.
+Less thinking. More breathing.|Λιγότερη σκέψη. Περισσότερη ανάσα.
+Peace first. Fists second.|Πρώτα η ειρήνη. Μετά οι γροθιές.
+Let us begin the lesson.|Ας αρχίσει το μάθημα.
+# boss
+A big mountain. One step at a time.|Μεγάλο βουνό. Ένα βήμα τη φορά.
+You are strong. You are not calm.|Έχεις δύναμη. Δεν έχεις ηρεμία.
+Every giant has a balance to lose.|Κάθε γίγαντας χάνει κάποτε την ισορροπία του.
+Thank you for the lesson.|Σε ευχαριστώ για το μάθημα.
+A thousand small hits.|Χίλια μικρά χτυπήματα.
+Your anger tells me where you strike.|Ο θυμός σου μου δείχνει πού θα χτυπήσεις.
+I bow to you. Now defend yourself.|Υποκλίνομαι. Τώρα άμυνα.
+Breathe. It is only a bigger shadow.|Ανάπνεε. Μια μεγαλύτερη σκιά είναι μόνο.
+The storm is loud. The centre is quiet.|Η καταιγίδα φωνάζει. Το κέντρο της σωπαίνει.
+Come. I will not move.|Έλα. Δεν θα κουνηθώ.
+Even stone gives way to water.|Ακόμα και η πέτρα υποχωρεί στο νερό.
+Do you hear the bell? It rings for you.|Ακούς την καμπάνα; Για σένα χτυπάει.
+You fight with your arms. I fight with everything.|Εσύ παλεύεις με τα χέρια. Εγώ με τα πάντα.
+Let go of the night.|Άφησε τη νύχτα να φύγει.
+No fear. No hurry.|Χωρίς φόβο. Χωρίς βιασύνη.
+Now the hard part of the lesson.|Τώρα το δύσκολο μέρος του μαθήματος.
+Stand still. This will be quick.|Μην κουνιέσαι. Θα είναι γρήγορο.
+All that weight. No roots.|Τόσο βάρος. Καμία ρίζα.
+Find the one open place.|Βρες το ένα ανοιχτό σημείο.
+Rest is waiting for you.|Σε περιμένει η ανάπαυση.
+# fall
+I lost... my breath.|Έχασα... την ανάσα μου.
+The bell... has stopped...|Η καμπάνα... σταμάτησε...
+Fall seven times... stand up eight...|Πέσε εφτά φορές... σήκω οχτώ...
+I was thinking... of tea...|Σκεφτόμουν... το τσάι μου...
+Balance... lost...|Ισορροπία... χάθηκε...
+A good lesson...|Καλό μάθημα...
+The mind is calm... the body is not...|Το μυαλό ήρεμο... το σώμα όχι...
+Even water dries...|Και το νερό στερεύει...
+Out... and in... and out...|Έξω... και μέσα... και έξω...
+I will sit here for a while...|Θα καθίσω λίγο εδώ...
+So. This is the floor...|Λοιπόν. Αυτό είναι το πάτωμα...
+One step... too far...|Ένα βήμα... παραπάνω...
+Do not be angry for me...|Μη θυμώσεις για μένα...
+I counted wrong...|Μέτρησα λάθος...
+My hands... are open...|Τα χέρια μου... είναι ανοιχτά...
+The road goes on...|Ο δρόμος συνεχίζεται...
+Silence... that is nice...|Σιωπή... τι ωραία...
+I let go...|Αφήνομαι...
+Tomorrow... I train more...|Αύριο... κι άλλη προπόνηση...
+The candle bends in the wind...|Το κερί λυγίζει στον αέρα...
