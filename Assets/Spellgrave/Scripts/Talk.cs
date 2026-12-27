@@ -26,16 +26,16 @@ namespace Spellgrave
         };
         static readonly string[] From = { "boss", "pick", "fall" }; float quiet;
         /// <summary>0 an elite or mini-boss shows up, 1 in the middle of a fight, 2 badly hurt.</summary>
-        public void Aside(int cls, int kind, float after = 0) { if (Pref.Voice == 0 || Busy) return; string h = ClassDef.All[cls].name.ToLowerInvariant(), key = h + "+" + kind; var l = Also[cls][kind]; if (!bags.TryGetValue(key, out var b) || b.Count == 0) { b = new List<int>(l); for (int i = b.Count - 1; i > 0; i--) { int k = Random.Range(0, i + 1); (b[i], b[k]) = (b[k], b[i]); } bags[key] = b; } int n = b[b.Count - 1]; b.RemoveAt(b.Count - 1); Start($"{h}_{From[kind]}_{n:00}", after); }
+        public void Aside(int cls, int kind, float after = 0) { if (Pref.Voice == 0 || Busy) return; string h = ClassDef.All[cls].name.ToLowerInvariant(), key = h + "+" + kind; var l = Also[cls][kind]; if (!bags.TryGetValue(key, out var b) || b.Count == 0) { b = new List<int>(l); for (int i = b.Count - 1; i > 0; i--) { int k = Random.Range(0, i + 1); (b[i], b[k]) = (b[k], b[i]); } bags[key] = b; } int n = b[b.Count - 1]; b.RemoveAt(b.Count - 1); Speak($"{h}_{From[kind]}_{n:00}", after); }
         /// <summary>How long nobody has spoken.</summary>
         public float Quiet => quiet;
         void Awake() { src = gameObject.AddComponent<AudioSource>(); src.playOnAwake = false; }
         static string Folder => Lang.Greek ? "Voice/el/" : "Voice/en/";
         /// <summary>Another line every time: a line comes back only after all twenty were heard.</summary>
         int Draw(string key) { if (!bags.TryGetValue(key, out var b) || b.Count == 0) { int before = b == null ? -1 : bags[key + "!"][0]; b = new List<int>(); for (int i = 0; i < Lines; i++) b.Add(i); for (int i = Lines - 1; i > 0; i--) { int k = Random.Range(0, i + 1); (b[i], b[k]) = (b[k], b[i]); } if (b[Lines - 1] == before) (b[0], b[Lines - 1]) = (b[Lines - 1], b[0]); bags[key] = b; } int n = b[b.Count - 1]; b.RemoveAt(b.Count - 1); bags[key + "!"] = new List<int> { n }; return n; }
-        public void Hero(int cls, string kind, float after = 0) { if (Pref.Voice == 0) return; string h = ClassDef.All[cls].name.ToLowerInvariant(); Start($"{h}_{kind}_{Draw(h + kind):00}", after); }
-        public void Page(Story.Page p) { if (Pref.Voice == 0 || p.credits) { Hush(); return; } string n = p.pic; int who = Story.Speaker(p.text); if (who >= 0) n = "dawn_" + ClassDef.All[who].name.ToLowerInvariant(); else { if (n == "wait" && p.text.StartsWith("The dead walk")) n = "wait_early"; if (n == "lantern" && p.text.StartsWith("But the")) n = "lantern_early"; n = "story_" + n; } Start(n, .5f); }
-        void Start(string name, float after) { Hush(); want = name; wait = after; load = Resources.LoadAsync<AudioClip>(Folder + name); last = name; }
+        public void Hero(int cls, string kind, float after = 0) { if (Pref.Voice == 0) return; string h = ClassDef.All[cls].name.ToLowerInvariant(); Speak($"{h}_{kind}_{Draw(h + kind):00}", after); }
+        public void Page(Story.Page p) { if (Pref.Voice == 0 || p.credits) { Hush(); return; } string n = p.pic; int who = Story.Speaker(p.text); if (who >= 0) n = "dawn_" + ClassDef.All[who].name.ToLowerInvariant(); else { if (n == "wait" && p.text.StartsWith("The dead walk")) n = "wait_early"; if (n == "lantern" && p.text.StartsWith("But the")) n = "lantern_early"; n = "story_" + n; } Speak(n, .5f); }
+        void Speak(string name, float after) { Hush(); want = name; wait = after; load = Resources.LoadAsync<AudioClip>(Folder + name); last = name; }
         public void Hush() { want = null; load = null; if (src.isPlaying) src.Stop(); if (src.clip) { var c = src.clip; src.clip = null; Resources.UnloadAsset(c); } }
         void Update()
         {
