@@ -104,6 +104,19 @@ namespace Spellgrave
         }
     }
 
+    /// <summary>A round heart, about two units high, for the drops that heal.</summary>
+    public static class Heart
+    {
+        public static Mesh Make()
+        {
+            var v = new List<Vector3>(); var n = new List<Vector3>(); var t = new List<int>(); const int K = 28; var c = new Vector3(0, .1f, 0);
+            Vector3 P(int i, float s, float z) { float a = i * Mathf.PI * 2 / K, x = Mathf.Pow(Mathf.Sin(a), 3), y = (13 * Mathf.Cos(a) - 5 * Mathf.Cos(2 * a) - 2 * Mathf.Cos(3 * a) - Mathf.Cos(4 * a)) / 16; return new Vector3(x * s, c.y + (y - c.y) * s, z); }
+            void Tri(Vector3 a, Vector3 b, Vector3 d) { var q = Vector3.Cross(b - a, d - a); if (q.sqrMagnitude < 1e-9f) return; q.Normalize(); if (Vector3.Dot(q, (a + b + d) / 3 - c) < 0) { q = -q; (b, d) = (d, b); } int i = v.Count; v.Add(a); v.Add(b); v.Add(d); for (int k = 0; k < 3; k++) n.Add(q); t.Add(i); t.Add(i + 1); t.Add(i + 2); }
+            foreach (float s in new[] { -1f, 1f }) for (int i = 0; i < K; i++) { var o0 = P(i, 1, 0); var o1 = P(i + 1, 1, 0); var m0 = P(i, .8f, s * .3f); var m1 = P(i + 1, .8f, s * .3f); Tri(o0, o1, m0); Tri(o1, m1, m0); Tri(m0, m1, c + new Vector3(0, 0, s * .42f)); }
+            var m = new Mesh { name = "Heart" }; m.SetVertices(v); m.SetNormals(n); m.SetTriangles(t, 0); m.RecalculateBounds(); return m;
+        }
+    }
+
     public class Batch
     {
         const int N = 500; public readonly Mesh mesh; public readonly Material mat; readonly Matrix4x4[] m = new Matrix4x4[N]; readonly Vector4[] tint = new Vector4[N], anim; readonly MaterialPropertyBlock b = new MaterialPropertyBlock(); int n; readonly bool shadow;
