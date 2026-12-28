@@ -1,10 +1,14 @@
 # Spellgrave 1.0: the beta is over
 
-**New in this update: safer saves between computer and phone**
+**New in this update**
+- Twin Gates look like gates now: enemies fall into the blue one and are thrown out of the orange one
+- What heals you is a red heart now. It was a green gem and looked too much like experience
+- The page of a Legendary set shows the power of each of its seven pieces
+
+**New in 1.0.47**
 - When you come back to the game or start a night, it looks at once whether you have played on your other device
-- If both devices have new progress you still choose one, but now the other one is kept and you can bring it back under Account
-- What you earn while the game is saving is never lost
-- Windows now has a Setup
+- If both devices have new progress you still choose one, but the other one is kept and you can bring it back under Account
+- Windows has a Setup
 
 **From now on your progress stays**
 - Everyone starts from zero one last time, so that the beginning is fair for all. After that no update touches your progress again, on the computer or on the phone. Your account and your settings are still here
