@@ -58,7 +58,7 @@ namespace Spellgrave
                 int fs = 20; float All(int f, bool draw)
                 {
                     float ly = 606; if (draw) Txt(X(1420, ly, 424, 28), "Each piece has a power of its own", 21, QC(Q.Legendary), 1); ly += 29; for (int s = 0; s < 7; s++) { bool lit = Bag.WornKind(c, s) == kind; if (draw) { Txt(X(1420, ly, 100, 28), Gear.SlotName[s], f - 1, lit ? gr : Dim, 1); Para(1522, ly, 322, st.own[s].text, f, lit ? Moon : Dim); } ly += Tall(322, st.own[s].text, f) + 4; }
-                    ly += 8; bool full = on2 >= 7; if (draw) Txt(X(1420, ly, 424, 28), "All 7 pieces", 21, full ? gr : Dim, 1); ly += 28; if (draw) Para(1420, ly, 424, st.perks[0].text, f, full ? Moon : Dim); ly += Tall(424, st.perks[0].text, f) + 7;
+                    ly += 8; bool full = on2 >= 7; if (draw) Txt(X(1420, ly, 424, 28), "All 7 pieces", 21, full ? gr : Dim, 1); ly += 28; if (draw) Para(1420, ly, 424, st.perks[0].text, f, full ? Moon : Dim); ly += Tall(424, st.perks[0].text, f) + 7; if (st.lift > 0) { if (draw) Para(1420, ly - 3, 424, Gear.Lift(st), f, full ? Moon : Dim); ly += Tall(424, Gear.Lift(st), f) + 5; }
                     foreach (var (bi, bn, bt) in st.Boosts()) { if (draw) { Icon(X(1420, ly + 2, 44, 44), bi, Color.white); if (!full) Fill(X(1420, ly + 2, 44, 44), new Color(Deep.r, Deep.g, Deep.b, .45f)); Txt(X(1474, ly, 370, 26), "Boosts " + bn, f, full ? Art.Ui(0xffc46a) : Dim, 1); Para(1474, ly + f + 5, 370, bt, f - 1, full ? Moon : Dim); } ly += Mathf.Max(50, f + 5 + Tall(370, bt, f - 1)) + 6; }
                     return ly;
                 }

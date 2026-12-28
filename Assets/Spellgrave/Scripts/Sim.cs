@@ -15,7 +15,7 @@ namespace Spellgrave
         public bool straw;
         public Ty ty; public EnemyDef T; public float x, y, z, vx, vz, kx, kz, hp, max, rot, sc, sp; public St st = St.Rise; public float tm, fl;
         public Cl c = Cl.Rise, p = Cl.Rise; public float ct, pt, mix = 1, fade = .16f, rate = 1, pr = 1; public int side = 1;
-        public float freeze, stun, slow, slowK = 1, vuln, smoke, burn, burnD, poison, poisonD, curse, curseD, dotT, bladeT = -9, marked, dmg; public float[] orbT; public bool hit, p2, still; /// <summary>A champion: 1 swift, 2 armoured, 3 splitting, 4 burning.</summary>
+        public float freeze, stun, slow, slowK = 1, vuln, smoke, burn, burnD, poison, poisonD, curse, curseD, dotT, bladeT = -9, marked, dmg; public float[] orbT; public float touch; public bool hit, p2, still; /// <summary>A champion: 1 swift, 2 armoured, 3 splitting, 4 burning.</summary>
         public int champ; public float ct2; public Seat own; public ushort id; public Glide g; public int seen, sent = -1; public float wx, wz; public object tag;
         public string job, next, last; /// <summary>Seconds left of running faster.</summary>
         public float rush, lift, dance, sleep, dream, beatT, softD, softT; public Seat dancer; public float jt, cd; public int jn; public float jx, jz;
@@ -194,7 +194,7 @@ namespace Spellgrave
         public Enemy Spawn(Ty ty, float x, float z)
         {
             var T = EnemyDef.Of(ty); if (en.Count >= MaxE && !T.boss && ty != Ty.Thief) return null; float k = (T.boss && !T.mini ? BossHp * CoBoss : (T.mini ? CoBoss : CoHp) * Grow * (1 + Late * Clamp((t - 240) / 420, 0, 1))) * level.hp * map.hp;
-            var e = new Enemy { ty = ty, T = T, x = x, z = z, hp = T.hp * k, max = T.hp * k, dmg = T.dmg * (ty == Ty.Caster ? Orb : 1) * (1 + (T.boss && !T.mini ? .6f : t / 900 * 1.1f)) * level.dmg * map.dmg * CoDmg, rot = Atan(H.x - x, H.z - z), sc = T.sc * R(.94f, 1.06f), sp = T.sp * R(.92f, 1.08f) * level.speed * (1 + t / 900 * .16f), side = R() < .5f ? -1 : 1, cd = R(.4f, 1.6f) }; en.Add(e);
+            var e = new Enemy { ty = ty, T = T, x = x, z = z, hp = T.hp * k, max = T.hp * k, dmg = T.dmg * (T.range > 0 && !T.boss ? Far : 1) * (1 + (T.boss && !T.mini ? .6f : t / 900 * 1.1f)) * level.dmg * map.dmg * CoDmg, rot = Atan(H.x - x, H.z - z), sc = T.sc * R(.94f, 1.06f), sp = T.sp * R(.92f, 1.08f) * level.speed * (1 + t / 900 * .16f), side = R() < .5f ? -1 : 1, cd = R(.4f, 1.6f) }; en.Add(e);
             if (!T.fly) fx.Smoke(x, z, T.boss ? 22 : 3, T.boss ? 3 : .6f, 0x5a4034, .3f); return e;
         }
         void Stun(Enemy e, float s) { if (e.Boss) return; e.stun = Math.Max(e.stun, s * (e.T.big ? .5f : 1)); }
@@ -233,8 +233,9 @@ namespace Spellgrave
         public Enemy Closest(float x, float z, float max, Func<Enemy, bool> ok = null) { Enemy b = null; foreach (var e in en) { if (!e.Solid) continue; float dx = e.x - x, dz = e.z - z, m = max + e.T.r; if (dx > m || dx < -m || dz > m || dz < -m) continue; float d = Len(dx, dz) - e.T.r; if (d < max && (ok == null || ok(e))) { max = d; b = e; } } return b; }
         /// <summary>The enemy standing in the thickest crowd.</summary>
         Enemy Dense(float range, float r) { Enemy best = null; int bn = 0; if (en.Count == 0) return null; for (int i = 0; i < 10; i++) { var q = en[rng.Next(en.Count)]; if (!q.Solid || Len(q.x - H.x, q.z - H.z) > range) continue; int n = 0; Near(q.x, q.z, r, _ => n++); if (q.Boss) n += 6; if (n > bn) { bn = n; best = q; } } if (best == null) best = Closest(H.x, H.z, range); return best; }
-        /// <summary>How soon a blow lands (1 = as slow as the numbers in EnemyDef), and the strength of the Bone Mage's orbs.</summary>
-        public static float Quick = 1, Orb = 1;
+        /// <summary>Enemies hurt whom they touch (share of their strength, 0 = only with a blow), and the strength of those who shoot.</summary>
+        public static float Touching = 1.15f, Far = .4f; /// <summary>Heroes who fight up close are used to being touched.</summary>
+        float Skin => H.cls == Cls.Knight || H.cls == Cls.Barbarian || H.cls == Cls.Paladin || H.cls == Cls.Monk ? .65f : H.cls == Cls.Ranger ? .75f : 1;
         int act = -1; public void HeroHit(float d, Enemy from = null, int by = -1)
         {
             if (god || me.away || H.inv > 0 || H.dash > 0 || H.dead > 0 || won > 0) return; tries++; if (from != null && from.smoke > 0 && R() < .5f) { H.inv = .1f; missed++; return; } if (Guard()) { missed++; return; } if (On(Fl.DashReset) && H.charges > 0 && clock >= me.slipAt) { me.slipAt = clock + SlipPause; missed++; H.charges--; if (H.dcd <= 0) H.dcd = DashMax; H.inv = .5f; fx.Burst(H.x, 1.2f, H.z, 24, 0x8a90a8, 0xffffff, 6, .5f, .5f, 1.2f); fx.Num(H.x, 3, H.z, 0, 0xc0c8e0, true); fx.Snd("whoosh_heavy", .4f); return; }
@@ -249,7 +250,12 @@ namespace Spellgrave
             {
                 var e = en[n]; var T = e.T; act = (int)e.ty; e.tm += dt; e.fl = Math.Max(0, e.fl - dt * 6); float rate = 1; bool fr = e.freeze > 0, st = e.stun > 0; if (fr) e.freeze -= dt; if (st) e.stun -= dt; if (e.slow > 0) e.slow -= dt; if (e.vuln > 0) e.vuln -= dt; if (e.smoke > 0) e.smoke -= dt; if (e.marked > 0) e.marked -= dt; e.cd -= dt; if (e.own != null) me = e.own; Dots(e, dt); Spellbound(e, dt); me = NearSeat(e.x, e.z);
                 float tx = H.x, tz = H.z, wx = 0, wz = 0; Ally ta = null; if (allies.Count > 0 && !e.Boss) { float bd = Len(H.x - e.x, H.z - e.z); foreach (var a in allies) { if (a.gone > 0 || a.k == Al.Tower || a.k == Al.Robot) continue; float q = Len(a.x - e.x, a.z - e.z) + (a.k == Al.Soul || a.k == Al.Echo ? -6 : a.k == Al.Demon || a.k == Al.Golem ? -1.5f : .5f); if (q < bd && q < 7) { bd = q; ta = a; tx = a.x; tz = a.z; } } }
-                float dx = tx - e.x, dz = tz - e.z, d = Math.Max(Len(dx, dz), .01f), aim = Atan(dx, dz), slow = e.slow > 0 ? e.slowK : 1;
+                float dx = tx - e.x, dz = tz - e.z, d = Math.Max(Len(dx, dz), .01f), aim = Atan(dx, dz), slow = e.slow > 0 ? e.slowK : 1; bool body = Touching > 0 && ta == null && T.range <= 0 && !T.boom && !e.Boss; e.touch -= dt;
+                if (Touching > 0 && e.touch <= 0 && !fr && !st && !e.Dead && !e.straw && !e.still && !T.boom && T.dmg > 0 && H.inv <= 0 && H.dash <= 0 && H.dead <= 0 && (e.st == St.Move || e.st == St.Atk || e.st == St.Boss) && Len(H.x - e.x, H.z - e.z) < T.r + .75f)
+                {
+                    e.touch = .8f; HeroHit(e.dmg * Touching * (load.diff > 0 ? 1.3f : 1) * Skin * (T.range > 0 && !T.boss ? 1 / Far : e.Boss ? .6f : 1), e); if (e.Dead) continue; // the Druid's thorns
+                    if (body) { e.st = St.Atk; e.hit = true; e.tm = Math.Min(T.dur[(int)Cl.Atk], 1.25f) - .45f; e.Play(Cl.Atk, .1f); }
+                }
                 if (e.st == St.Rise) { float rd = T.dur[(int)Cl.Rise]; if (e.tm > Math.Min(rd, T.fly ? .6f : 1.5f) - (e.Boss ? 0 : .1f)) { e.st = e.Boss ? St.Boss : St.Move; e.Play(Cl.Walk, .2f); } if (!e.Boss) rate = rd > 1.5f ? rd / 1.5f : 1; }
                 else if (e.Dead) { }
                 else if (e.straw) { rate = 0; if (e.st == St.Hit) { rate = 1; if (e.tm > .56f) { e.st = St.Move; e.Play(Cl.Walk, .1f); } } }
@@ -263,15 +269,15 @@ namespace Spellgrave
                     e.Play(Cl.Walk); float s = Sin(aim), c = Cos(aim), sx = 0, sz = 0, sp = e.sp * slow; if (e.rush > 0) { e.rush -= dt; sp *= 1.55f; if (R() < dt * 9) fx.Part(e.x + R(-.5f, .5f), R(.4f, 2.6f), e.z + R(-.5f, .5f), 0, 1.6f, 0, .5f, .6f, 0x4aa8ff, 1.5f, -1); }
                     Near(e.x, e.z, 1.7f, q => { if (q == e) return; float ax = e.x - q.x, az = e.z - q.z, m = Math.Max(Len(ax, az), .01f), w = (T.r + q.T.r) * 1.15f - m; if (w > -.4f) { float f = (w + .4f) / m; sx += ax * f; sz += az * f; } });
                     if (e.ty == Ty.Thief) { float hd = Len(H.x - e.x, H.z - e.z), out1 = Len(e.x, e.z), a = Atan(e.x - H.x, e.z - H.z); if (out1 > 34) { float tan = Atan(e.x, e.z) + e.side * 1.75f; a = tan; } sp *= hd < 9 ? 1.12f : hd > 16 ? .25f : .8f; wx = Sin(a) * sp; wz = Cos(a) * sp; if ((e.jt -= dt) <= 0) { e.jt = .8f; gems.Add(new Gem { x = e.x, z = e.z, v = 2 + (int)(t / 200), a = R(Tau) }); } goto moved; }
-                    float cr = Clamp(Len(sx, sz) * .9f, 0, 1.1f), go = 1; if (T.range > 0) { go = d > T.range * .85f ? 1 : d < T.range * .45f ? -.7f : 0; cr = Math.Max(cr, go == 0 ? .5f : 0); }
+                    float cr = Clamp(Len(sx, sz) * .9f, 0, 1.1f), go = body && d < T.r + .5f ? 0 : 1; if (T.range > 0) { go = d > T.range * .85f ? 1 : d < T.range * .45f ? -.7f : 0; cr = Math.Max(cr, go == 0 ? .5f : 0); }
                     // spread round the target instead of queueing behind the first row
                     wx = s * sp * go + (c * e.side * .9f * (T.range > 0 ? 2.4f : 1) + sx * 1.7f) * cr; wz = c * sp * go + (-s * e.side * .9f * (T.range > 0 ? 2.4f : 1) + sz * 1.7f) * cr; float v = Len(wx, wz); if (v > sp) { wx *= sp / v; wz *= sp / v; }
-                    if (H.dead <= 0 && (T.range > 0 ? d < T.range && e.cd <= 0 : d < T.reach)) { e.st = St.Atk; e.tm = 0; e.hit = false; e.Play(Cl.Atk, .12f); }
+                    if (H.dead <= 0 && (T.range > 0 ? d < T.range && e.cd <= 0 : !body && d < T.reach)) { e.st = St.Atk; e.tm = 0; e.hit = false; e.Play(Cl.Atk, .12f); }
                 }
                 else if (e.st == St.Atk)
                 {
                     if (e.tm < T.wind * .8f || T.range > 0) e.rot += Clamp(Turn(e.rot, aim), -6 * dt, 6 * dt);
-                    if (!e.hit && e.tm > T.wind * (T.range <= 0 && !T.boom ? Quick : 1)) { e.hit = true; if (T.range > 0) { bool orb = e.ty == Ty.Caster || e.ty == Ty.Fog; float a = aim, v = orb ? 5.2f : 11; if (T.lob) { float lt = .95f; warns.Add(new Warn { by = (int)e.ty, x = tx + H.vx * .35f, z = tz + H.vz * .35f, r = 1.9f, l = lt, L = lt, dmg = e.dmg, ball = true, sx = e.x, sz = e.z, col = 0xb8e4ff }); } else for (int sh = 0; sh < T.spread; sh++) foes.Add(new Foe { by = (int)e.ty, x = e.x + Sin(a = aim + (sh - (T.spread - 1) / 2f) * .3f), z = e.z + Cos(a), vx = Sin(a) * v, vz = Cos(a) * v, l = orb ? 4 : 1.4f, dmg = e.dmg, orb = orb || T.spread > 1, home = orb ? .9f : 0, col = T.spread > 1 ? 0xff7a2a : e.ty == Ty.Fog ? 0xa8ecff : orb ? 0xc86aff : 0xffb0a0 }); e.cd = orb || T.lob || T.spread > 1 ? 3.2f : 2.6f; fx.Snd(orb ? "whoosh_light" : "swing", .15f); } else if (T.boom) { Explode2(e); } else if (d < T.reach + .55f) { if (ta != null) { ta.hp -= e.dmg; ta.fl = 1; } else HeroHit(e.dmg, e); } if (T.big) { fx.Smoke(e.x + Sin(e.rot) * 2, e.z + Cos(e.rot) * 2, 5, .8f); fx.Shake(.12f); } }
+                    if (!e.hit && e.tm > T.wind) { e.hit = true; if (T.range > 0) { bool orb = e.ty == Ty.Caster || e.ty == Ty.Fog; float a = aim, v = orb ? 5.2f : 11; if (T.lob) { float lt = .95f; warns.Add(new Warn { by = (int)e.ty, x = tx + H.vx * .35f, z = tz + H.vz * .35f, r = 1.9f, l = lt, L = lt, dmg = e.dmg, ball = true, sx = e.x, sz = e.z, col = 0xb8e4ff }); } else for (int sh = 0; sh < T.spread; sh++) foes.Add(new Foe { by = (int)e.ty, x = e.x + Sin(a = aim + (sh - (T.spread - 1) / 2f) * .3f), z = e.z + Cos(a), vx = Sin(a) * v, vz = Cos(a) * v, l = orb ? 4 : 1.4f, dmg = e.dmg, orb = orb || T.spread > 1, home = orb ? .9f : 0, col = T.spread > 1 ? 0xff7a2a : e.ty == Ty.Fog ? 0xa8ecff : orb ? 0xc86aff : 0xffb0a0 }); e.cd = orb || T.lob || T.spread > 1 ? 3.2f : 2.6f; fx.Snd(orb ? "whoosh_light" : "swing", .15f); } else if (T.boom) { Explode2(e); } else if (d < T.reach + .55f) { if (ta != null) { ta.hp -= e.dmg; ta.fl = 1; } else HeroHit(e.dmg, e); } if (T.big) { fx.Smoke(e.x + Sin(e.rot) * 2, e.z + Cos(e.rot) * 2, 5, .8f); fx.Shake(.12f); } }
                     if (e.tm > Math.Min(T.dur[(int)Cl.Atk], 1.25f)) { e.st = St.Move; e.Play(Cl.Walk, .2f); }
                 }
                 moved: if (e.st == St.Boss) { wx = e.wx * slow; wz = e.wz * slow; }

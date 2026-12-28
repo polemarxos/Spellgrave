@@ -30,7 +30,7 @@ namespace Spellgrave
             if (H.dead > 0 || won > 0) return; src = "Gear and relics"; float v = p.v; Enemy e; switch (p.e)
             {
                 case Ef.Nova: Explode(H.x, H.z, 4.6f * Ar, Pd(30), kb: 7, c1: H.D.color, c2: 0x5a3a8a); fx.Snd("boom", .3f); break;
-                case Ef.Chain: e = Closest(H.x, H.z, 13); if (e != null) { Lightning(H.x, 2, H.z, e, 6, Pd(20)); fx.Snd("zap", .3f); } break;
+                case Ef.Chain: e = Closest(H.x, H.z, 13); if (e != null) { Lightning(H.x, 2, H.z, e, 9, Pd(32)); fx.Snd("zap", .3f); } break;
                 case Ef.Freeze: fx.Ring(H.x, H.z, .6f, 6.2f * Ar, .45f, 0x5fb8ff, 1.6f); fx.Snd("ice", .4f); Near(H.x, H.z, 5.6f * Ar, q => Hurt(q, Pd(9), 2, freeze: 1.6f, col: 0xa8e8ff)); break;
                 case Ef.Heal: Heal(v); fx.Burst(H.x, 1.4f, H.z, 10, 0x8affa0, 0xd0ffd8, 3, .5f, .3f, 1.4f); break;
                 case Ef.Ward: Ward(v * (1 + H.lv * .02f)); break; case Ef.Haste: hasteT = Math.Max(hasteT, v); break; case Ef.Might: mightT = Math.Max(mightT, v); break;
