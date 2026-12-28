@@ -52,7 +52,19 @@ namespace Spellgrave
             for (int s = 0; s < 7; s++) GearIcon(X(1420 + s * 60, 542, 54, 54), c, s, kind, own[s * Gear.Wide + kind] != null, Bag.WornKind(c, s) == kind);
             float yy = 612; void Line(string left, string icon, string head, string s, bool lit, Color c) { var q1 = lit ? Moon : Dim; if (icon != null) { Icon(X(1416, yy + 2, 50, 50), icon, Color.white); if (!lit) Fill(X(1416, yy + 2, 50, 50), new Color(Deep.r, Deep.g, Deep.b, .45f)); } else { Fill(X(1420, yy + 2, 40, 32), lit ? new Color(.2f, .42f, .22f, .9f) : new Color(1, 1, 1, .07f)); Txt(X(1420, yy + 2, 40, 32), left, 22, lit ? c : Dim, 1, TextAnchor.MiddleCenter); } float y0 = yy; if (head != null) { Txt(X(1476, yy, 372, 28), head, 22, lit ? c : Dim, 1); yy += 28; } yy = Mathf.Max(yy + Para(1476, yy, 370, s, st.legend ? 22 : 21, q1) + 12, y0 + (icon != null ? 64 : 44)); }
             var gr = Art.Ui(0x8ae08a); void Boosts() { bool lit = on2 >= st.BoostAt; foreach (var (bi, bn, bt) in st.Boosts()) Line(null, bi, $"{st.BoostAt} pieces: {bn}", bt, lit, Art.Ui(0xffc46a)); }
-            for (int i = 0; i < st.perks.Length; i++) { int need = Gear.Needs(st, i); Line(need.ToString(), null, null, st.perks[i].text, on2 >= need, gr); if (need == st.BoostAt) Boosts(); }
+            if (st.legend)
+            {
+                // the powers of the seven pieces first, because they work from the first piece on; the letters shrink until everything fits
+                int fs = 20; float All(int f, bool draw)
+                {
+                    float ly = 606; if (draw) Txt(X(1420, ly, 424, 28), "Each piece has a power of its own", 21, QC(Q.Legendary), 1); ly += 29; for (int s = 0; s < 7; s++) { bool lit = Bag.WornKind(c, s) == kind; if (draw) { Txt(X(1420, ly, 100, 28), Gear.SlotName[s], f - 1, lit ? gr : Dim, 1); Para(1522, ly, 322, st.own[s].text, f, lit ? Moon : Dim); } ly += Tall(322, st.own[s].text, f) + 4; }
+                    ly += 8; bool full = on2 >= 7; if (draw) Txt(X(1420, ly, 424, 28), "All 7 pieces", 21, full ? gr : Dim, 1); ly += 28; if (draw) Para(1420, ly, 424, st.perks[0].text, f, full ? Moon : Dim); ly += Tall(424, st.perks[0].text, f) + 7;
+                    foreach (var (bi, bn, bt) in st.Boosts()) { if (draw) { Icon(X(1420, ly + 2, 44, 44), bi, Color.white); if (!full) Fill(X(1420, ly + 2, 44, 44), new Color(Deep.r, Deep.g, Deep.b, .45f)); Txt(X(1474, ly, 370, 26), "Boosts " + bn, f, full ? Art.Ui(0xffc46a) : Dim, 1); Para(1474, ly + f + 5, 370, bt, f - 1, full ? Moon : Dim); } ly += Mathf.Max(50, f + 5 + Tall(370, bt, f - 1)) + 6; }
+                    return ly;
+                }
+                while (fs > 14 && All(fs, false) > 1050) fs--; All(fs, true);
+            }
+            else for (int i = 0; i < st.perks.Length; i++) { int need = Gear.Needs(st, i); Line(need.ToString(), null, null, st.perks[i].text, on2 >= need, gr); if (need == st.BoostAt) Boosts(); }
             if (!st.legend) { int legs = 0; foreach (var w in Bag.Worn(c)) if (w != null && w.q == Q.Legendary) legs++; Line("7", null, null, Gear.Full, on2 >= 7, gr); Line("6", null, "With one Legendary piece", Gear.Bond, on2 >= 6 && legs > 0, QC(Q.Legendary)); }
             Txt(X(1420, 1052, 424, 34), st.legend ? "Every map, better chances on higher difficulties" : st.map >= 0 ? "Drops more often in " + MapDef.All[st.map].name : "Drops on every map", 21, Art.Ui(0xffc46a), 0, TextAnchor.UpperLeft, true);
         }

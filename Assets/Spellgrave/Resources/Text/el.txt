@@ -1671,6 +1671,7 @@ Not chosen last time: # souls, # items found, # wins	Αυτή που δεν δι
 Bring that progress back	Φέρε πίσω αυτή την πρόοδο
 The other progress is back. The one you had is kept in its place.	Η άλλη πρόοδος επέστρεψε. Αυτή που είχες φυλάχτηκε στη θέση της.
 The save of this account can't be opened. Sign out and sign in again.	Η αποθήκευση αυτού του λογαριασμού δεν ανοίγει. Αποσυνδέσου και συνδέσου ξανά.
+Each piece has a power of its own	Κάθε κομμάτι έχει δική του δύναμη
 Druid	Δρυΐδης
 Thorns, roots and two wild shapes	Αγκάθια, ρίζες και δύο άγριες μορφές
 Thorny skin: whoever hits you gets hurt	Αγκαθωτό δέρμα: όποιος σε χτυπάει, πληγώνεται
