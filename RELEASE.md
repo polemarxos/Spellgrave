@@ -1,7 +1,13 @@
 # Spellgrave 1.0: the beta is over
 
 **New in this update**
-- Twin Gates look like gates now: enemies fall into the blue one and are thrown out of the orange one
+- Enemies hurt you as soon as they touch you. Don't let them get close!
+- Arrows, orbs and other shots hurt 60% less
+- Knight, Barbarian, Paladin and Monk are used to being touched and lose less health. The Warlock has more health, the Necromancer a little less
+- All 48 Legendary sets were measured, and the 23 weak ones are much stronger now
+
+**New in 1.0.49**
+- Twin Gates look like gates: enemies fall into the blue one and are thrown out of the orange one
 - What heals you is a red heart now. It was a green gem and looked too much like experience
 - The page of a Legendary set shows the power of each of its seven pieces
 

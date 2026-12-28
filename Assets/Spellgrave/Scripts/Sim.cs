@@ -235,7 +235,7 @@ namespace Spellgrave
         Enemy Dense(float range, float r) { Enemy best = null; int bn = 0; if (en.Count == 0) return null; for (int i = 0; i < 10; i++) { var q = en[rng.Next(en.Count)]; if (!q.Solid || Len(q.x - H.x, q.z - H.z) > range) continue; int n = 0; Near(q.x, q.z, r, _ => n++); if (q.Boss) n += 6; if (n > bn) { bn = n; best = q; } } if (best == null) best = Closest(H.x, H.z, range); return best; }
         /// <summary>Enemies hurt whom they touch (share of their strength, 0 = only with a blow), and the strength of those who shoot.</summary>
         public static float Touching = 1.15f, Far = .4f; /// <summary>Heroes who fight up close are used to being touched.</summary>
-        float Skin => H.cls == Cls.Knight || H.cls == Cls.Barbarian || H.cls == Cls.Paladin || H.cls == Cls.Monk ? .65f : H.cls == Cls.Ranger ? .75f : 1;
+        float Skin => H.cls == Cls.Knight || H.cls == Cls.Barbarian || H.cls == Cls.Paladin || H.cls == Cls.Monk ? .65f : H.cls == Cls.Ranger || H.cls == Cls.Warlock ? .75f : 1;
         int act = -1; public void HeroHit(float d, Enemy from = null, int by = -1)
         {
             if (god || me.away || H.inv > 0 || H.dash > 0 || H.dead > 0 || won > 0) return; tries++; if (from != null && from.smoke > 0 && R() < .5f) { H.inv = .1f; missed++; return; } if (Guard()) { missed++; return; } if (On(Fl.DashReset) && H.charges > 0 && clock >= me.slipAt) { me.slipAt = clock + SlipPause; missed++; H.charges--; if (H.dcd <= 0) H.dcd = DashMax; H.inv = .5f; fx.Burst(H.x, 1.2f, H.z, 24, 0x8a90a8, 0xffffff, 6, .5f, .5f, 1.2f); fx.Num(H.x, 3, H.z, 0, 0xc0c8e0, true); fx.Snd("whoosh_heavy", .4f); return; }
@@ -253,7 +253,7 @@ namespace Spellgrave
                 float dx = tx - e.x, dz = tz - e.z, d = Math.Max(Len(dx, dz), .01f), aim = Atan(dx, dz), slow = e.slow > 0 ? e.slowK : 1; bool body = Touching > 0 && ta == null && T.range <= 0 && !T.boom && !e.Boss; e.touch -= dt;
                 if (Touching > 0 && e.touch <= 0 && !fr && !st && !e.Dead && !e.straw && !e.still && !T.boom && T.dmg > 0 && H.inv <= 0 && H.dash <= 0 && H.dead <= 0 && (e.st == St.Move || e.st == St.Atk || e.st == St.Boss) && Len(H.x - e.x, H.z - e.z) < T.r + .75f)
                 {
-                    e.touch = .8f; HeroHit(e.dmg * Touching * (load.diff > 0 ? 1.3f : 1) * Skin * (T.range > 0 && !T.boss ? 1 / Far : e.Boss ? .6f : 1), e); if (e.Dead) continue; // the Druid's thorns
+                    e.touch = .8f; HeroHit(e.dmg * Touching * (load.diff > 0 ? 1.3f : 1) * (load.map == 4 ? 1.4f : 1) * Skin * (T.range > 0 && !T.boss ? 1 / Far : e.Boss ? .6f : 1), e); if (e.Dead) continue; // the Druid's thorns
                     if (body) { e.st = St.Atk; e.hit = true; e.tm = Math.Min(T.dur[(int)Cl.Atk], 1.25f) - .45f; e.Play(Cl.Atk, .1f); }
                 }
                 if (e.st == St.Rise) { float rd = T.dur[(int)Cl.Rise]; if (e.tm > Math.Min(rd, T.fly ? .6f : 1.5f) - (e.Boss ? 0 : .1f)) { e.st = e.Boss ? St.Boss : St.Move; e.Play(Cl.Walk, .2f); } if (!e.Boss) rate = rd > 1.5f ? rd / 1.5f : 1; }
