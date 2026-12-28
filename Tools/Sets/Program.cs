@@ -1,6 +1,6 @@
 // Wins of every set, all 7 pieces worn: [K=kinds C=heroes] dotnet run -c Release -- [runs] [difficulty] [gear level] [share of upgrades]
 using System; using System.IO; using System.Linq; using System.Collections.Generic; using System.Threading.Tasks; using Spellgrave;
-class P { static void Main(string[] a) {
+class P { static void Main(string[] a) { Sim.Drink = float.Parse(Environment.GetEnvironmentVariable("DRINK") ?? "0", System.Globalization.CultureInfo.InvariantCulture);
     int runs = int.Parse(a[0]), diff = int.Parse(a[1]), gl = int.Parse(a[2]); string dir = Path.Combine(AppContext.BaseDirectory, "../../../../../Assets/Spellgrave/Resources/Models/"); var sk = new Dictionary<string, Skel>();
     foreach (var T in EnemyDef.All) { if (!sk.ContainsKey(T.skel)) sk[T.skel] = new Skel(File.ReadAllBytes(dir + T.skel + "_skel.bytes")); new MeshData(File.ReadAllBytes(dir + T.mesh + "_mesh.bytes"), sk[T.skel]); for (int i = 0; i < T.clips.Length; i++) { var c = sk[T.skel].Get(T.clips[i]); T.dur[i] = c.dur; T.foot[i] = c.foot; } if (T.run > 0) T.foot[0] = T.run; }
     foreach (var c in ClassDef.All) if (File.Exists(dir + c.model + "_mesh.bytes")) new MeshData(File.ReadAllBytes(dir + c.model + "_mesh.bytes"), sk["kay"]);

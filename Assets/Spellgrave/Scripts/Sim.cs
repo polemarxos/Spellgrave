@@ -234,7 +234,7 @@ namespace Spellgrave
         /// <summary>The enemy standing in the thickest crowd.</summary>
         Enemy Dense(float range, float r) { Enemy best = null; int bn = 0; if (en.Count == 0) return null; for (int i = 0; i < 10; i++) { var q = en[rng.Next(en.Count)]; if (!q.Solid || Len(q.x - H.x, q.z - H.z) > range) continue; int n = 0; Near(q.x, q.z, r, _ => n++); if (q.Boss) n += 6; if (n > bn) { bn = n; best = q; } } if (best == null) best = Closest(H.x, H.z, range); return best; }
         /// <summary>Enemies hurt whom they touch (share of their strength, 0 = only with a blow), and the strength of those who shoot.</summary>
-        public static float Touching = 1.15f, Far = .4f; /// <summary>Heroes who fight up close are used to being touched.</summary>
+        public static float Drink = 0; public static float Touching = 1.15f, Far = .4f; /// <summary>Heroes who fight up close are used to being touched.</summary>
         float Skin => H.cls == Cls.Knight || H.cls == Cls.Barbarian || H.cls == Cls.Paladin || H.cls == Cls.Monk ? .65f : H.cls == Cls.Ranger || H.cls == Cls.Warlock ? .75f : 1;
         int act = -1; public void HeroHit(float d, Enemy from = null, int by = -1)
         {
