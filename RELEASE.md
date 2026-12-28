@@ -1,6 +1,10 @@
 # Spellgrave 1.0: the beta is over
 
 **New in this update**
+- Warlock: Life Drain gives back a share of your whole health, so it stays useful when you grow stronger
+- Paladin: hits big enemies twice as hard, and the rest a little less
+
+**New in 1.0.51**
 - Enemies hurt you as soon as they touch you. Don't let them get close!
 - Arrows, orbs and other shots hurt 60% less
 - Knight, Barbarian, Paladin and Monk are used to being touched and lose less health. The Warlock has more health, the Necromancer a little less

@@ -28,7 +28,7 @@ hero	Some enemies you kill rise and fight for you
 hero	Grave Swap: trade places with a skeleton
 hero	Paladin
 hero	Holy light, hammer and shield
-hero	Heals a little with every # enemies defeated
+hero	Hits big enemies twice as hard, and heals with every # defeated
 hero	Radiant Step: burns enemies and heals you
 hero	Druid
 hero	Thorns, roots and two wild shapes
@@ -146,7 +146,7 @@ skilltext	+# enemies
 skilltext	Jumps to one more enemy
 skilltext	Cursed enemies are slowed
 skill	Life Drain
-skilltext	A beam that turns damage into health
+skilltext	While the beam holds an enemy you regain #% of your health a second
 skilltext	A second beam
 skilltext	Drains faster
 skilltext	Heals twice as much

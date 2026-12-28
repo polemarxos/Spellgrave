@@ -130,7 +130,7 @@ Curses # enemies. When one dies, the curse jumps on	Καταριέται # εχ�
 Jumps to one more enemy	Πηδάει σε έναν εχθρό ακόμα
 Cursed enemies are slowed	Οι καταραμένοι πάνε πιο αργά
 Life Drain	Ρούφηγμα Ζωής
-A beam that turns damage into health	Μια ακτίνα που κάνει τη ζημιά ζωή
+While the beam holds an enemy you regain #% of your health a second	Όσο η ακτίνα πιάνει εχθρό, παίρνεις πίσω #% της ζωής σου το δευτερόλεπτο
 A second beam	Δεύτερη ακτίνα
 Drains faster	Ρουφάει πιο γρήγορα
 Heals twice as much	Γιατρεύει διπλάσια
