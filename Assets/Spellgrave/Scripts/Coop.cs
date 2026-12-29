@@ -12,7 +12,12 @@ namespace Spellgrave
         Mate Me() { var m = new Mate(); Fill(m); return m; }
         void Fill(Mate m) { int own = Pref.Class; Pref.Class = sel; m.name = Nick == "" ? "Player" : Nick; m.cls = (Cls)sel; m.load = Pref.Load(); m.skin = (byte)Pref.Skin(sel); m.look = (byte)Mastery.Look(sel); Pref.Class = own; }
         public void CoOpen() { coopWhy = ""; Pref.Save(); room = new Room(true, "", Me(), Application.version); room.onBegin = Begin; CoRules(); Application.runInBackground = true; }
-        public void CoJoin(string code) { code = Room.Clean(code); if (code.Length < 4) { coopWhy = "The code has four letters"; return; } coopWhy = ""; Pref.Save(); room = new Room(false, code, Me(), Application.version); room.onBegin = Begin; Application.runInBackground = true; }
+        public void CoJoin(string code) { code = Room.Clean(code); if (code.Length < Room.CodeLen) { coopWhy = "The code has five digits"; return; } coopWhy = ""; Pref.Save(); room = new Room(false, code, Me(), Application.version); room.onBegin = Begin; Application.runInBackground = true; }
+        /// <summary>The big button of the menu: a night alone, or back to the group I am in.</summary>
+        public void Go(Cls c) { if (room != null) page = Page.Coop; else Play(c); }
+        /// <summary>From the group's page to my gear or my upgrades, and "Back" leads to the group again.</summary>
+        public void CoVisit(Page p) { page = p; viaGroup = p != Page.None; }
+        void CoMoved() { var m = room.me; m.where = (byte)(page_ == Page.Coop ? 0 : page_ == Page.Gear ? 1 : page_ == Page.Upgrades ? 2 : 3); m.ready = false; if (m.where == 0) { if (!Unlocked((Cls)sel)) sel = (int)m.cls; Fill(m); CoRules(); } room.Changed(); }
         /// <summary>The host's map and difficulty hold for everyone.</summary>
         public void CoRules() { if (room == null || !room.host) return; room.map = Pref.Map; room.diff = Mathf.Min(Pref.Diff, Mathf.Max(0, Pref.Top(Pref.Map))); room.last = room.map == 0 && room.diff >= Pref.Seal && Pref.Seals == 3; room.Changed(); }
         public void CoHero(int d) { int i = Array.IndexOf(Order, sel); do i = (i + d + Order.Length) % Order.Length; while (!Unlocked((Cls)Order[i])); Select(Order[i]); Fill(room.me); room.me.ready = false; room.Changed(); }
@@ -24,7 +29,7 @@ namespace Spellgrave
         /// <summary>Everybody's device gets here with the same seed.</summary>
         void Begin(int seed)
         {
-            Story.Close(); while (Story.On) Story.Close(); fx.Clear(); banked = false; news.Clear(); finds.Clear(); tips.Clear(); settings = false; page = Page.None; shown = null; coLost = false; sim = room.Build(seed, fx); world.Build(sim); Look(sim.load.map); Skins(); int n = sim.seats.Count; seatRig = new HeroRig[n]; seatCast = new int[n]; seatWeapon = new int[n]; seatLook = new int[n]; var used = new HashSet<int>(); int extra = 0;
+            Story.Close(); while (Story.On) Story.Close(); fx.Clear(); banked = false; news.Clear(); finds.Clear(); tips.Clear(); settings = false; viaGroup = false; mode = Mode.Play; page = Page.None; shown = null; coLost = false; sim = room.Build(seed, fx); world.Build(sim); Look(sim.load.map); Skins(); int n = sim.seats.Count; seatRig = new HeroRig[n]; seatCast = new int[n]; seatWeapon = new int[n]; seatLook = new int[n]; var used = new HashSet<int>(); int extra = 0;
             for (int k = 0; k < n; k++) { int i = (sim.mine.id + k) % n; var q = room.mates.Find(x => x.seat == i); int c = (int)q.cls; HeroRig r; if (used.Add(c)) r = world.rigs[c]; else { while (extra < guests.Count && guests[extra].cls != c) extra++; if (extra < guests.Count) r = guests[extra++]; else { r = new HeroRig(ClassDef.All[c]) { cls = c }; guests.Add(r); extra = guests.Count; } } var w = q.load.gear[0]; seatWeapon[i] = w == null ? 0 : w.kind; seatLook[i] = q.look; world.Arms(i, q.look); r.Weapon(seatWeapon[i], q.look > 0 ? Mastery.LookColor(q.look) : w == null ? 0x8a8494 : w.kind < 2 ? 0x5a9aff : w.Set.color, q.look > 0); r.Skin(Pref.SkinOf(q.skin)); r.Play("run", 0); r.Play("idle", 0); seatRig[i] = r; }
             Pref.Class = (int)sim.H.cls; Pref.Save(); mode = Mode.Play; modeT = 0; hurt = 0; Cam(0, true); Say(sim.map.name, "Together until dawn"); sound.Music("map" + sim.load.map); Phone.Tick(40, 160);
         }

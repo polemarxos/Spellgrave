@@ -1026,7 +1026,7 @@ Loaded the progress of your account	Φορτώθηκε η πρόοδος του 
 Deleting your account	Διαγραφή του λογαριασμού σου
 Your account and its cloud save are deleted. The progress on this {a} stays.	Ο λογαριασμός σου και η αποθήκευσή του διαγράφηκαν. Η πρόοδος σε αυτή τη συσκευή μένει.
 Player	Παίκτης
-The code has four letters	Ο κωδικός έχει τέσσερα γράμματα
+The code has five digits	Ο κωδικός έχει πέντε νούμερα
 Together until dawn	Μαζί μέχρι την αυγή
 You were away for too long	Έλειψες πάρα πολλή ώρα
 They come from all sides	Έρχονται από παντού
@@ -1176,7 +1176,7 @@ What you bring home	Τι φέρνεις πίσω
 # defeated, # event	# νικημένοι, # αποστολή
 and # more	και # ακόμα
 Spend your souls on upgrades in the menu. Each one makes the next night a little easier.	Ξόδεψε τις ψυχές σου σε αναβαθμίσεις στο μενού. Κάθε μία κάνει την επόμενη νύχτα λίγο πιο εύκολη.
-Back to your friends	Πίσω στους φίλους σου
+Back to the group	Πίσω στην ομάδα
 Play with friends	Παίξε με φίλους
 Main menu	Αρχικό μενού
 Play again	Παίξε ξανά
@@ -1192,17 +1192,17 @@ Off	Όχι
 Damage numbers	Αριθμοί ζημιάς
 Screen shake	Τράνταγμα οθόνης
 Tips for new players	Συμβουλές για νέους παίκτες
-Two to four players share one night, on computers and phones together.	Δύο έως τέσσερις παίκτες στην ίδια νύχτα, από υπολογιστές και κινητά μαζί.
+Two to four players, on computers and phones together. The group stays together night after night.	Δύο έως τέσσερις παίκτες, από υπολογιστή και κινητό μαζί. Η ομάδα μένει ίδια από νύχτα σε νύχτα.
 Your name	Το όνομά σου
-Open a game	Άνοιξε παιχνίδι
-You choose the map and the difficulty. Your friends join with a code of four letters.	Εσύ διαλέγεις χάρτη και δυσκολία. Οι φίλοι σου μπαίνουν με κωδικό τεσσάρων γραμμάτων.
+Open a group	Φτιάξε ομάδα
+You choose the map and the difficulty. Your friends join with a code of five digits.	Εσύ διαλέγεις χάρτη και δυσκολία. Οι φίλοι σου μπαίνουν με κωδικό πέντε αριθμών.
 Type your name first	Γράψε πρώτα το όνομά σου
-Join a friend	Μπες σε παιχνίδι φίλου
+Join a friend	Μπες σε ομάδα φίλου
 Type the code that your friend sees.	Γράψε τον κωδικό που βλέπει ο φίλος σου.
 Join	Μπες
 You keep the souls, items and mastery you earn. A new map or difficulty opens only for players who had come that far.	Κρατάς τις ψυχές, τα αντικείμενα και τη μαεστρία που κερδίζεις. Νέος χάρτης ή δυσκολία ανοίγει μόνο σε όποιον είχε φτάσει ως εκεί.
-Opening a game	Ανοίγει παιχνίδι
-Looking for the game {a}	Ψάχνω το παιχνίδι {a}
+Opening a group	Φτιάχνεται η ομάδα
+Looking for the group #	Ψάχνω την ομάδα #
 The code for your friends	Ο κωδικός για τους φίλους σου
 Free place	Ελεύθερη θέση
 Host	Οικοδεσπότης
@@ -1436,19 +1436,18 @@ They come in pairs down here	Εδώ κάτω έρχονται ανά δύο
 He carries a relic	Κουβαλά ένα κειμήλιο
 {a} is down	Έπεσε: {a}
 Take the chest	Πάρε το σεντούκι
-The game was closed	Το παιχνίδι έκλεισε
+The group was closed	Η ομάδα έκλεισε
 Can't reach the server. Check your internet.	Δεν βρίσκω τον διακομιστή. Έλεγξε το ίντερνετ.
-There is no game with the code {a}	Δεν υπάρχει παιχνίδι με κωδικό {a}
+There is no group with the code #	Δεν υπάρχει ομάδα με κωδικό #
 The other player doesn't answer	Ο άλλος παίκτης δεν απαντά
 The connection to the other player is lost	Χάθηκε η σύνδεση με τον άλλον παίκτη
 You both need the same version of the game. Yours is {a}, his is {b}.	Χρειάζεστε την ίδια έκδοση του παιχνιδιού. Η δική σου είναι {a}, η δική του {b}.
-That night has already begun	Αυτή η νύχτα έχει ήδη αρχίσει
-That game is full	Αυτό το παιχνίδι είναι γεμάτο
+That group is full	Αυτή η ομάδα είναι γεμάτη
 {a} has left	{a}: αποχώρησε
 {a} has lost the connection	{a}: έχασε τη σύνδεση
 {a} is back	{a}: επέστρεψε
 Nothing can hurt an absent hero	Τίποτα δεν πληγώνει έναν ήρωα που λείπει
-The host has closed the game	Ο οικοδεσπότης έκλεισε το παιχνίδι
+The host has closed the group	Ο οικοδεσπότης έκλεισε την ομάδα
 Exploding cultists	Πιστοί που σκάνε
 A friend can bring you back	Ένας φίλος μπορεί να σε σηκώσει
 Poison	Δηλητήριο
@@ -1673,6 +1672,16 @@ The other progress is back. The one you had is kept in its place.	Η άλλη π
 The save of this account can't be opened. Sign out and sign in again.	Η αποθήκευση αυτού του λογαριασμού δεν ανοίγει. Αποσυνδέσου και συνδέσου ξανά.
 Each piece has a power of its own	Κάθε κομμάτι έχει δική του δύναμη
 Hits big enemies twice as hard, and heals with every # defeated	Χτυπάει τους μεγάλους εχθρούς με διπλή δύναμη και γιατρεύεται με κάθε # που νικάει
+Your friends are in the middle of a night	Οι φίλοι σου είναι στη μέση μιας νύχτας
+You come in by yourself as soon as it ends	Θα μπεις μόνος σου μόλις τελειώσει
+At the gear	Στον εξοπλισμό
+At the upgrades	Στις αναβαθμίσεις
+In the menu	Στο μενού
+After the night	Στα αποτελέσματα
+The others are still in the night	Οι άλλοι είναι ακόμα στη νύχτα
+Group	Ομάδα
+# in the group	# στην ομάδα
+Mastery #, gear level #	Μαεστρία #, εξοπλισμός #
 Druid	Δρυΐδης
 Thorns, roots and two wild shapes	Αγκάθια, ρίζες και δύο άγριες μορφές
 Thorny skin: whoever hits you gets hurt	Αγκαθωτό δέρμα: όποιος σε χτυπάει, πληγώνεται

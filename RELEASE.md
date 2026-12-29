@@ -1,6 +1,11 @@
 # Spellgrave 1.0: the beta is over
 
 **New in this update**
+- Friends now form a group that stays together: after every night everybody can see to his gear and spend his souls, and then you play on together. Everybody sees who is ready and who is still at the gear
+- The code of a group has five digits, no letters
+- Whoever types the code while the group is in a night comes in as soon as it ends
+
+**New in 1.0.55**
 - Every night is much harder: enemies have 60% more health and hurt 50% more, and bosses last much longer. Upgrades and gear matter now. The harbour gets less of it, and Abyss 10 and deeper stay as they were
 - The Bard and the Rogue are stronger
 
@@ -32,7 +37,7 @@
 
 **Play online with friends**
 - 2 to 4 players in the same night, computers and phones together
-- Press "With friends", open a room and send the code. Whoever falls can be helped up again
+- Press "With friends", open a group and send the code. Whoever falls can be helped up again
 - Everyone keeps his own souls, gear and mastery
 - More players no longer make the night easier: enemies grow tougher with every friend
 
