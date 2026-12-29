@@ -191,10 +191,12 @@ namespace Spellgrave
         float Grow { get { float m = Math.Min(t, BossAt) / 60; return 1 + m * .34f + m * m * .06f; } }
         /// <summary>From minute four on the night catches up with the skill paths.</summary>
         public static float Late = 1.4f, BossHp = 45000;
+        /// <summary>Since 1.0.54 every night is harder: more health and damage for all enemies, longer boss fights. It fades out until Abyss 10, and the harbour gets less of it (Shore), because both were hard enough.</summary>
+        public static float Tough = 1.6f, Sharp = 1.5f, BossTough = 3; public static float Shore = .25f; float Fade => Clamp((14 - load.diff) / 10f, 0, 1) * (load.map == 4 ? Shore : 1); float Harder => 1 + (Tough - 1) * Fade; float Sharper => 1 + (Sharp - 1) * Fade; float Longer => 1 + (BossTough - 1) * Fade;
         public Enemy Spawn(Ty ty, float x, float z)
         {
-            var T = EnemyDef.Of(ty); if (en.Count >= MaxE && !T.boss && ty != Ty.Thief) return null; float k = (T.boss && !T.mini ? BossHp * CoBoss : (T.mini ? CoBoss : CoHp) * Grow * (1 + Late * Clamp((t - 240) / 420, 0, 1))) * level.hp * map.hp;
-            var e = new Enemy { ty = ty, T = T, x = x, z = z, hp = T.hp * k, max = T.hp * k, dmg = T.dmg * (T.range > 0 && !T.boss ? Far : 1) * (1 + (T.boss && !T.mini ? .6f : t / 900 * 1.1f)) * level.dmg * map.dmg * CoDmg, rot = Atan(H.x - x, H.z - z), sc = T.sc * R(.94f, 1.06f), sp = T.sp * R(.92f, 1.08f) * level.speed * (1 + t / 900 * .16f), side = R() < .5f ? -1 : 1, cd = R(.4f, 1.6f) }; en.Add(e);
+            var T = EnemyDef.Of(ty); if (en.Count >= MaxE && !T.boss && ty != Ty.Thief) return null; float k = (T.boss && !T.mini ? BossHp * Longer * CoBoss : (T.mini ? CoBoss : CoHp) * Grow * (1 + Late * Clamp((t - 240) / 420, 0, 1))) * level.hp * Harder * map.hp;
+            var e = new Enemy { ty = ty, T = T, x = x, z = z, hp = T.hp * k, max = T.hp * k, dmg = T.dmg * (T.range > 0 && !T.boss ? Far : 1) * (1 + (T.boss && !T.mini ? .6f : t / 900 * 1.1f)) * level.dmg * Sharper * map.dmg * CoDmg, rot = Atan(H.x - x, H.z - z), sc = T.sc * R(.94f, 1.06f), sp = T.sp * R(.92f, 1.08f) * level.speed * (1 + t / 900 * .16f), side = R() < .5f ? -1 : 1, cd = R(.4f, 1.6f) }; en.Add(e);
             if (!T.fly) fx.Smoke(x, z, T.boss ? 22 : 3, T.boss ? 3 : .6f, 0x5a4034, .3f); return e;
         }
         void Stun(Enemy e, float s) { if (e.Boss) return; e.stun = Math.Max(e.stun, s * (e.T.big ? .5f : 1)); }

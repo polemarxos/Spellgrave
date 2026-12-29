@@ -1,6 +1,10 @@
 # Spellgrave 1.0: the beta is over
 
 **New in this update**
+- Every night is much harder: enemies have 60% more health and hurt 50% more, and bosses last much longer. Upgrades and gear matter now. The harbour gets less of it, and Abyss 10 and deeper stay as they were
+- The Bard and the Rogue are stronger
+
+**New in 1.0.53**
 - Warlock: Life Drain gives back a share of your whole health, so it stays useful when you grow stronger
 - Paladin: hits big enemies twice as hard
 - All texts were checked for grammar and spelling, in Greek and in English, and 14 spoken lines were recorded again
