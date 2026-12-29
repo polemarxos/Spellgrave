@@ -5,6 +5,7 @@
 - The code of a group has five digits, no letters
 - Gamepads: PlayStation as well as Xbox, on the computer and on the phone. The pad shakes when you are hurt, types the code of a group, slides the lists on the phone and pauses the night when it is unplugged
 - Better items on harder nights: Legendary items drop only from Oblivion on (8% from a boss, 18% in Abyss 10), and Epic items are rare on the first difficulty (5%). The gear page shows the chances. What you already own stays yours
+- Paladin: Sun Shield comes back after 6 seconds instead of 11 (4 instead of 7 from level 3), and its burst hurts twice as much
 - 21 skill levels that did next to nothing (only a stun, a little more reach) now also bring more damage
 - Whoever types the code while the group is in a night comes in as soon as it ends
 
