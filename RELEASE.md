@@ -3,6 +3,7 @@
 **New in this update**
 - Warlock: Life Drain gives back a share of your whole health, so it stays useful when you grow stronger
 - Paladin: hits big enemies twice as hard
+- All texts were checked for grammar and spelling, in Greek and in English, and 14 spoken lines were recorded again
 
 **New in 1.0.51**
 - Enemies hurt you as soon as they touch you. Don't let them get close!
