@@ -44,7 +44,7 @@ namespace Spellgrave
         /// <summary>High draws at up to 1080 lines, medium 900, low 720. Nobody sees more on a screen this small, and it keeps the phone cool.</summary>
         public static void Size() { if (!Application.isMobilePlatform || full.y == 0) return; int h = Mathf.Min(full.y, Pref.Quality == 2 ? 1080 : Pref.Quality == 1 ? 900 : 720); Screen.SetResolution(full.x * h / full.y, h, true); }
         public static void Home() { Java(a => a.Call<bool>("moveTaskToBack", true)); }
-        public static void Tick(int ms, int power) { if (!On || !Buzz) return; Java(a => { using (var v = a.Call<AndroidJavaObject>("getSystemService", "vibrator")) using (var c = new AndroidJavaClass("android.os.VibrationEffect")) using (var e = c.CallStatic<AndroidJavaObject>("createOneShot", (long)ms, power)) v.Call("vibrate", e); }); }
+        public static void Tick(int ms, int power) { if (Game.PadNow) { Pad.Rumble(ms * 4, power + 60); return; } if (!On || !Buzz) return; Java(a => { using (var v = a.Call<AndroidJavaObject>("getSystemService", "vibrator")) using (var c = new AndroidJavaClass("android.os.VibrationEffect")) using (var e = c.CallStatic<AndroidJavaObject>("createOneShot", (long)ms, power)) v.Call("vibrate", e); }); }
         public static void Java(Action<AndroidJavaObject> f)
         {
 #if UNITY_ANDROID && !UNITY_EDITOR

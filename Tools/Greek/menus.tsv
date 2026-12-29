@@ -99,8 +99,6 @@ New Legendary item	Νέο θρυλικό αντικείμενο
 From items you owned already	Από αντικείμενα που είχες ήδη
 {a}: survive fifteen minutes	{a}: άντεξε δεκαπέντε λεπτά
 Survive fifteen minutes	Άντεξε δεκαπέντε λεπτά
-A: choose    B: back    LB and RB: other hero	A: επιλογή    B: πίσω    LB και RB: άλλος ήρωας
-A: choose    LB and RB: other hero	A: επιλογή    LB και RB: άλλος ήρωας
 Saving your progress	Η πρόοδός σου αποθηκεύεται
 Version {a}	Έκδοση {a}
 Settings	Ρυθμίσεις
@@ -532,7 +530,6 @@ Thank you for playing	Σε ευχαριστούμε που έπαιξες
 The Abyss stays open for those who want to go deeper.	Η Άβυσσος μένει ανοιχτή για όσους θέλουν να πάνε πιο βαθιά.
 # of #    Tap to go on	# από #    Πάτα για συνέχεια
 # of #    Click to go on	# από #    Κάνε κλικ για συνέχεια
-# of #    A: go on    B: skip	# από #    A: συνέχεια    B: παράλειψη
 Skip	Παράλειψη
 Over the tower it is still night. Win on The First Mage's Tower.	Πάνω από τον πύργο είναι ακόμα νύχτα. Νίκησε στον Πύργο του Πρώτου Μάγου.
 The sun is up over the whole land. The Abyss stays open.	Ο ήλιος ανέτειλε σε όλη τη χώρα. Η Άβυσσος μένει ανοιχτή.
@@ -610,7 +607,6 @@ The first pupil	Η πρώτη μαθήτρια
 The second pupil	Ο δεύτερος μαθητής
 The third pupil	Ο τρίτος μαθητής
 Tap to skip	Πάτα για παράλειψη
-A: skip	A: παράλειψη
 Space: skip	Space: παράλειψη
 The last ferry	Η τελευταία βάρκα
 The crossing	Το πέρασμα
@@ -691,3 +687,18 @@ The others are still in the night	Οι άλλοι είναι ακόμα στη �
 Group	Ομάδα
 # in the group	# στην ομάδα
 Mastery #, gear level #	Μαεστρία #, εξοπλισμός #
+A: choose    B: back    LB and RB: other hero	A: επιλογή    B: πίσω    LB και RB: άλλος ήρωας
+A: choose    LB and RB: other hero	A: επιλογή    LB και RB: άλλος ήρωας
+# of #    A: go on    B: skip	# από #    A: συνέχεια    B: παράλειψη
+A: skip	A: παράλειψη
+Reroll (# left), Y	Άλλες κάρτες (μένουν #), Y
+X: choose    O: back    L1 and R1: other hero	X: επιλογή    O: πίσω    L1 και R1: άλλος ήρωας
+X: choose    L1 and R1: other hero	X: επιλογή    L1 και R1: άλλος ήρωας
+# of #    X: go on    O: skip	# από #    X: συνέχεια    O: παράλειψη
+X: skip	X: παράλειψη
+Reroll (# left), Triangle	Άλλες κάρτες (μένουν #), τρίγωνο
+Controller	Χειριστήριο
+Controller vibration	Δόνηση χειριστηρίου
+Automatic	Αυτόματα
+Xbox	Xbox
+PlayStation	PlayStation

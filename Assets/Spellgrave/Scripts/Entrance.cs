@@ -84,7 +84,7 @@ namespace Spellgrave
         {
             if (Game.Pose) return; bool ph = Phone.On; if (ph) Canvas(); float t = g.intro, w = ph ? W : 1920, h = ph ? 640 : 1080, bar = Screen.height * .1f * Mathf.Clamp01(t / .5f); Ink = new Color(.02f, .01f, .03f, 1); GUI.DrawTexture(new Rect(0, 0, Screen.width, bar), Texture2D.whiteTexture); GUI.DrawTexture(new Rect(0, Screen.height - bar, Screen.width, bar), Texture2D.whiteTexture); Ink = Color.white;
             float a = Mathf.Clamp01((t - 1.9f) / .5f); if (a > 0) { var c = Art.Ui(0xffd890); c.a = a; var d = Moon; d.a = Mathf.Clamp01((t - 2.4f) / .5f); float y = h * .69f; Txt(X(0, y, w, ph ? 70 : 120), g.Guest.T.name, (int)((ph ? 58 : 100) * (1.12f - .12f * a)), c, 2, TextAnchor.MiddleCenter); Txt(X(0, y + (ph ? 68 : 118), w, ph ? 34 : 50), Game.Title(g.Guest.ty, g.sim.load.map), ph ? 25 : 36, d, 0, TextAnchor.MiddleCenter); }
-            if (t > .6f) { var c = Dim; c.a = .75f * Mathf.Clamp01((t - .6f) / .5f); Txt(X(0, h - (ph ? 48 : 78), w - (ph ? 26 : 50), 34), ph ? "Tap to skip" : g.pad ? "A: skip" : "Space: skip", ph ? 18 : 22, c, 0, TextAnchor.MiddleRight); }
+            if (t > .6f) { var c = Dim; c.a = .75f * Mathf.Clamp01((t - .6f) / .5f); Txt(X(0, h - (ph ? 48 : 78), w - (ph ? 26 : 50), 34), ph && !g.pad ? "Tap to skip" : g.pad ? Pad.Name(Pad.B.A) + ": skip" : "Space: skip", ph ? 18 : 22, c, 0, TextAnchor.MiddleRight); }
             float k = g.IntroDark; if (k > 0) { Ink = new Color(.03f, .01f, .06f, k); GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture); Ink = Color.white; } if (Event.current.type == EventType.MouseDown) { Event.current.Use(); g.SkipIntro(); }
         }
     }

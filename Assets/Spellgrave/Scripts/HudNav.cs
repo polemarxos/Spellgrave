@@ -17,7 +17,8 @@ namespace Spellgrave
         }
         Rect Start() { if (g.page == Page.Gear && !g.settings) return Near(Phone.On ? X(286, 66, 80, 80).center : X(740, 112, 150, 158).center); Rect b = default; float most = -1; foreach (var r in seenMain) { float a = r.width * r.height; if (a > most) { most = a; b = r; } } return most > 0 ? b : seen[0]; } Rect Near(Vector2 p) { Rect b = seen[0]; float d = 1e9f; foreach (var r in seen) { float q = (r.center - p).sqrMagnitude; if (q < d) { d = q; b = r; } } return b; }
         void NavRing() { if (Event.current.type != EventType.Repaint) return; fire = false; if (!g.pad || at.width < 1 || g.mode == Mode.Pick) return; float o = 5 * S; Edge(new Rect(at.x - o, at.y - o, at.width + o * 2, at.height + o * 2), Color.white); Edge(new Rect(at.x - o - 2 * S, at.y - o - 2 * S, at.width + o * 2 + 4 * S, at.height + o * 2 + 4 * S), Art.Ui(0xffc46a)); }
-        public void Press() => fire = true;
+        public void Press() => fire = true; /// <summary>Self-test.</summary>
+        public bool OnDigits => digitAt.Exists(r => Same(r, at)); readonly List<Rect> digitAt = new List<Rect>();
         public void Move(int dx, int dy)
         {
             if (seen.Count == 0) return; if (at.width < 1) { at = Start(); return; } Rect best = at; float low = 1e9f; foreach (var r in seen)

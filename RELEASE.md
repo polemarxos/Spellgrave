@@ -3,6 +3,7 @@
 **New in this update**
 - Friends now form a group that stays together: after every night everybody can see to his gear and spend his souls, and then you play on together. Everybody sees who is ready and who is still at the gear
 - The code of a group has five digits, no letters
+- Gamepads: PlayStation as well as Xbox, on the computer and on the phone. The pad shakes when you are hurt, types the code of a group, slides the lists on the phone and pauses the night when it is unplugged
 - Whoever types the code while the group is in a night comes in as soon as it ends
 
 **New in 1.0.55**

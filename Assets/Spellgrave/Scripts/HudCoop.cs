@@ -16,9 +16,15 @@ namespace Spellgrave
             if (r == null || r.state == Room.State.Closed)
             {
                 if (Btn(C(920, 14, 140, 54), "Back", false, CS(23))) { g.page = Page.None; g.coopWhy = ""; return; } Txt(C(0, 78, 1060, 34), "Two to four players, on computers and phones together. The group stays together night after night.", CS(21), Dim); Txt(C(0, 126, 400, 26), "Your name", CS(18), Dim); string n = Typed(C(0, 154, 400, 56), g.nickNow ?? (g.nickNow = Game.Nick), 12); g.nickNow = n;
-                void Box(float x, string h, string t) { var b = C(x, 232, 518, 270); Fill(b, Plum); Edge(b, new Color(1, 1, 1, .18f)); Txt(C(x + 22, 242, 470, 40), h, CS(29), Moon, 1); Txt(C(x + 22, 284, 470, 60), t, CS(19), Dim, 0, TextAnchor.UpperLeft, true); } bool named = Room.CleanName(n) != "";
+                void Box(float x, string h, string t) { var b = C(x, 232, 518, 270); Fill(b, Plum); Edge(b, new Color(1, 1, 1, .18f)); Txt(C(x + 22, 242, 470, 40), h, CS(29), Moon, 1); Txt(C(x + 22, 284, 470, 60), t, CS(19), Dim, 0, TextAnchor.UpperLeft, true); } if (g.pad && Room.CleanName(n) == "") n = g.nickNow = "Player"; bool named = Room.CleanName(n) != "";
                 Box(0, "Open a group", "You choose the map and the difficulty. Your friends join with a code of five digits."); if (Btn(C(22, 410, 474, 72), "Open a group", true, CS(27))) { if (!named) g.coopWhy = "Type your name first"; else { Game.Nick = n; g.CoOpen(); } }
                 Box(542, "Join a friend", "Type the code that your friend sees."); g.coopCode = Room.Clean(Typed(C(564, 330, 474, 64), g.coopCode, Room.CodeLen, true)); if (Btn(C(564, 410, 474, 72), "Join", g.coopCode.Length == Room.CodeLen, CS(27))) { if (!named) g.coopWhy = "Type your name first"; else { Game.Nick = n; g.CoJoin(g.coopCode); } }
+                if (g.pad) // the code can be typed with a gamepad too
+                {
+                    if (Event.current.type == EventType.Repaint) { digitAt.Clear(); for (int i = 0; i < 11; i++) digitAt.Add(C(i * 96.8f, 514, 92, 54)); }
+                    for (int i = 0; i < 11; i++) if (Btn(C(i * 96.8f, 514, 92, 54), i < 10 ? ((i + 1) % 10).ToString() : "<", false, CS(26))) { g.coopCode = i < 10 ? Room.Clean(g.coopCode + (i + 1) % 10) : g.coopCode.Length > 0 ? g.coopCode.Substring(0, g.coopCode.Length - 1) : ""; g.sound.Play("click", .5f); }
+                    Txt(C(0, 580, 1060, 34), g.coopWhy, CS(22), Art.Ui(0xffc46a), 1, TextAnchor.UpperCenter, true); return;
+                }
                 Txt(C(0, 522, 1060, 34), g.coopWhy, CS(22), Art.Ui(0xffc46a), 1, TextAnchor.UpperCenter, true); Txt(C(0, 562, 1060, 60), "You keep the souls, items and mastery you earn. A new map or difficulty opens only for players who had come that far.", CS(18), Dim, 0, TextAnchor.UpperCenter, true); return;
             }
             if (Btn(C(920, 14, 140, 54), "Leave", false, CS(23))) { g.CoLeave(); return; }
