@@ -1,6 +1,6 @@
 Mage	Μάγος
 Blasts crowds from a distance	Διαλύει πλήθη από μακριά
-Fuses spells at level # instead of #	Ενώνει ξόρκια στο επίπεδο # αντί στο #
+Fuses spells at level # instead of #	Ενώνει ξόρκια στο επίπεδο # αντί για το #
 Blink: jumps ahead and leaves fire behind	Άλμα Μαγείας: πηδάει μπροστά και αφήνει φωτιά πίσω του
 Knight	Ιππότης
 Stands his ground up close	Κρατάει τη θέση του από κοντά
@@ -13,7 +13,7 @@ Two dashes in a row	Δύο ελιγμοί στη σειρά
 Warlock	Δαιμονολόγος
 Spreads curses and drains life	Σκορπάει κατάρες και ρουφάει ζωή
 A demon fights for you. Spells hit #% harder but cost health	Ένας δαίμονας πολεμά για σένα. Τα ξόρκια χτυπούν #% πιο δυνατά, αλλά κοστίζουν ζωή
-Shadow Walk: curses everyone you pass through	Βήμα της Σκιάς: καταριέται όσους περνάς από μέσα τους
+Shadow Walk: curses everyone you pass through	Βήμα της Σκιάς: καταριέται κάθε εχθρό που διαπερνάς
 Barbarian	Βάρβαρος
 Throws axes and never backs off	Πετάει τσεκούρια και δεν κάνει ποτέ πίσω
 Up to #% more damage the lower your health is	Έως #% περισσότερη ζημιά όσο λιγότερη ζωή έχεις
@@ -525,7 +525,7 @@ Lucky Night	Τυχερή Νύχτα
 Wide Night	Πλατιά Νύχτα
 +#% area, but attacks come #% slower	+#% εύρος, αλλά οι επιθέσεις έρχονται #% πιο αργά
 Hungry Night	Πεινασμένη Νύχτα
-Every # hits heal # health, but # less health	Κάθε # χτυπήματα γιατρεύουν # ζωή, αλλά # λιγότερη ζωή
+Every # hits heal # health, but # less health	Κάθε # χτυπήματα γιατρεύουν # ζωή, αλλά έχεις # λιγότερη ζωή
 Loud Night	Βροντερή Νύχτα
 Every # enemies defeated call lightning, but you take #% more damage	Κάθε # εχθροί που νικάς φέρνουν κεραυνό, αλλά δέχεσαι #% περισσότερη ζημιά
 Scholar's Night	Νύχτα της Μελέτης

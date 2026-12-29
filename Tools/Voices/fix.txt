@@ -1,0 +1,13 @@
+mage|boss|08|el|Για να δούμε πόσο αντέχεις.
+knight|boss|02|el|Επιτέλους! Εσύ δίνεις τις διαταγές.
+rogue|boss|04|el|Από ταχύτητα δεν σε βλέπω καλά.
+barbarian|boss|11|el|Έλα εδώ, σακί με κόκαλα!
+barbarian|fall|04|el|Αυτό... ήταν γερό χτύπημα...
+ranger|pick|11|el|Τους άκουσα πριν από μία ώρα.
+necromancer|boss|06|el|Παιδιά μου, έχουμε επισκέψεις. Κάντε κύκλο.
+paladin|boss|15|el|Για όλους όσους περιμένουν ακόμα!
+warlock|fall|15|el|Το δίκιο... είναι δίκιο...
+monk|fall|04|el|Η ισορροπία... χάθηκε...
+engineer|fall|10|el|Μην το αφήσεις να σκουριάσει...
+engineer|boss|13|en|Do not worry! I have never done this before!
+bard|boss|06|el|Χόρεψε σε αυτόν τον ρυθμό!

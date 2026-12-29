@@ -1,6 +1,6 @@
 Mage	Μάγος
 Blasts crowds from a distance	Διαλύει πλήθη από μακριά
-Fuses spells at level # instead of #	Ενώνει ξόρκια στο επίπεδο # αντί στο #
+Fuses spells at level # instead of #	Ενώνει ξόρκια στο επίπεδο # αντί για το #
 Blink: jumps ahead and leaves fire behind	Άλμα Μαγείας: πηδάει μπροστά και αφήνει φωτιά πίσω του
 Knight	Ιππότης
 Stands his ground up close	Κρατάει τη θέση του από κοντά
@@ -13,7 +13,7 @@ Two dashes in a row	Δύο ελιγμοί στη σειρά
 Warlock	Δαιμονολόγος
 Spreads curses and drains life	Σκορπάει κατάρες και ρουφάει ζωή
 A demon fights for you. Spells hit #% harder but cost health	Ένας δαίμονας πολεμά για σένα. Τα ξόρκια χτυπούν #% πιο δυνατά, αλλά κοστίζουν ζωή
-Shadow Walk: curses everyone you pass through	Βήμα της Σκιάς: καταριέται όσους περνάς από μέσα τους
+Shadow Walk: curses everyone you pass through	Βήμα της Σκιάς: καταριέται κάθε εχθρό που διαπερνάς
 Barbarian	Βάρβαρος
 Throws axes and never backs off	Πετάει τσεκούρια και δεν κάνει ποτέ πίσω
 Up to #% more damage the lower your health is	Έως #% περισσότερη ζημιά όσο λιγότερη ζωή έχεις
@@ -525,7 +525,7 @@ Lucky Night	Τυχερή Νύχτα
 Wide Night	Πλατιά Νύχτα
 +#% area, but attacks come #% slower	+#% εύρος, αλλά οι επιθέσεις έρχονται #% πιο αργά
 Hungry Night	Πεινασμένη Νύχτα
-Every # hits heal # health, but # less health	Κάθε # χτυπήματα γιατρεύουν # ζωή, αλλά # λιγότερη ζωή
+Every # hits heal # health, but # less health	Κάθε # χτυπήματα γιατρεύουν # ζωή, αλλά έχεις # λιγότερη ζωή
 Loud Night	Βροντερή Νύχτα
 Every # enemies defeated call lightning, but you take #% more damage	Κάθε # εχθροί που νικάς φέρνουν κεραυνό, αλλά δέχεσαι #% περισσότερη ζημιά
 Scholar's Night	Νύχτα της Μελέτης
@@ -879,7 +879,7 @@ Holds six hits, and each one strikes back hard	Αντέχει έξι χτυπή�
 Sixteen beams, and it returns sooner	Δεκαέξι ακτίνες, και επιστρέφει πιο γρήγορα
 A second beam behind you	Δεύτερη ακτίνα πίσω σου
 Fourteen beams	Δεκατέσσερις ακτίνες
-Half as many feathers again, and a stronger shield	Μισά φτερά ακόμα, και πιο δυνατή ασπίδα
+Half as many feathers again, and a stronger shield	Μιάμιση φορά περισσότερα φτερά, και πιο δυνατή ασπίδα
 Three times as many feathers	Τριπλάσια φτερά
 Sunkeeper	Ηλιοφύλακας
 Stormglass	Γυαλί της Θύελλας
@@ -994,7 +994,7 @@ Whitewing	Λευκή Φτερούγα
 The First Dawn	Η Πρώτη Αυγή
 The Open Wings	Οι Ανοιχτές Φτερούγες
 Put your left thumb anywhere to move. Your skills attack by themselves.	Βάλε τον αριστερό αντίχειρα όπου θέλεις για να κινηθείς. Οι ικανότητές σου χτυπούν μόνες τους.
-Put your right thumb anywhere to move. Your skills attack by themselves.	Βάλε τον δεξή αντίχειρα όπου θέλεις για να κινηθείς. Οι ικανότητές σου χτυπούν μόνες τους.
+Put your right thumb anywhere to move. Your skills attack by themselves.	Βάλε τον δεξί αντίχειρα όπου θέλεις για να κινηθείς. Οι ικανότητές σου χτυπούν μόνες τους.
 Tap the right side to dash through danger. Nothing can hurt you while you dash.	Πάτα τη δεξιά πλευρά για ελιγμό μέσα από τον κίνδυνο. Όσο κάνεις ελιγμό, τίποτα δεν σε πληγώνει.
 Tap the left side to dash through danger. Nothing can hurt you while you dash.	Πάτα την αριστερή πλευρά για ελιγμό μέσα από τον κίνδυνο. Όσο κάνεις ελιγμό, τίποτα δεν σε πληγώνει.
 Raise both skills of a pair to level # and they fuse. The pause button shows the pairs.	Ανέβασε και τις δύο ικανότητες ενός ζευγαριού στο επίπεδο # και θα ενωθούν. Το κουμπί της παύσης δείχνει τα ζευγάρια.
@@ -1197,7 +1197,7 @@ Your name	Το όνομά σου
 Open a game	Άνοιξε παιχνίδι
 You choose the map and the difficulty. Your friends join with a code of four letters.	Εσύ διαλέγεις χάρτη και δυσκολία. Οι φίλοι σου μπαίνουν με κωδικό τεσσάρων γραμμάτων.
 Type your name first	Γράψε πρώτα το όνομά σου
-Join a friend	Μπες σε φίλο
+Join a friend	Μπες σε παιχνίδι φίλου
 Type the code that your friend sees.	Γράψε τον κωδικό που βλέπει ο φίλος σου.
 Join	Μπες
 You keep the souls, items and mastery you earn. A new map or difficulty opens only for players who had come that far.	Κρατάς τις ψυχές, τα αντικείμενα και τη μαεστρία που κερδίζεις. Νέος χάρτης ή δυσκολία ανοίγει μόνο σε όποιον είχε φτάσει ως εκεί.
@@ -1300,7 +1300,7 @@ The new password again	Ο νέος κωδικός ξανά
 Set the new password	Αλλαγή κωδικού
 Your account is ready and your progress is saved. Write down this recovery key. It is the only way back in if you forget your password, and it is not shown again.	Ο λογαριασμός σου είναι έτοιμος και η πρόοδός σου αποθηκεύτηκε. Σημείωσε αυτό το κλειδί ανάκτησης. Αν ξεχάσεις τον κωδικό σου, είναι ο μόνος τρόπος να ξαναμπείς, και δεν θα το ξαναδείς.
 Copy the key	Αντιγραφή κλειδιού
-Copied. Paste it somewhere safe.	Αντιγράφηκε. Βάλ' το κάπου ασφαλώς.
+Copied. Paste it somewhere safe.	Αντιγράφηκε. Φύλαξέ το κάπου με ασφάλεια.
 I have written it down	Το σημείωσα
 I wrote it down	Το σημείωσα
 Your account and this computer have different progress. Which one do you want to keep? The other one stays on this computer, so you can bring it back.	Ο λογαριασμός σου και αυτός ο υπολογιστής έχουν διαφορετική πρόοδο. Ποια θέλεις να κρατήσεις; Η άλλη μένει σε αυτόν τον υπολογιστή, για να μπορείς να τη φέρεις πίσω.

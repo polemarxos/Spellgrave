@@ -23,7 +23,7 @@ Lead on. I will be in front.|Πάμε. Εγώ μπροστά.
 # boss
 Stand behind my shield.|Μείνετε πίσω από την ασπίδα μου.
 You will not pass me.|Από μένα δεν περνάς.
-At last, the one who gives the orders.|Επιτέλους, αυτός που δίνει τις διαταγές.
+At last, the one who gives the orders.|Επιτέλους! Εσύ δίνεις τις διαταγές.
 Bigger walls have fallen.|Έχουν πέσει και μεγαλύτερα τείχη.
 Hit me. I dare you.|Χτύπα με, αν τολμάς.
 I have waited all night for you.|Σε περίμενα όλη τη νύχτα.
