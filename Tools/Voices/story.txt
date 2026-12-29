@@ -9,7 +9,7 @@
 06|s|He made the seals with his own hammer.|Έφτιαξε τις σφραγίδες με το δικό του σφυρί.
 06|forge|They break only in the deepest night. If you go down that far, finish what he began.|Σπάνε μόνο στην πιο βαθιά νύχτα. Αν κατέβεις τόσο χαμηλά, τελείωσε αυτό που άρχισε.
 07|s|Under the old graveyard a stone cracks from edge to edge. Something below it takes a long, slow breath.|Κάτω από το παλιό νεκροταφείο μια πέτρα ραγίζει από άκρη σε άκρη. Κάτι από κάτω της παίρνει μια μεγάλη, αργή ανάσα.
-08|s|The ice under the village splits with a sound like thunder. For one moment every candle in Frosthollow burns violet.|Ο πάγος κάτω από το χωριό σκίζεται με ήχο σαν βροντή. Για μια στιγμή κάθε κερί του χωριού καίει με μωβ φλόγα.
+08|s|The ice under the village splits with a sound like thunder. For one moment every candle in Frosthollow burns violet.|Ο πάγος κάτω από το χωριό σκίζεται με ήχο σαν βροντή. Για μια στιγμή κάθε κερί του χωριού καίει με μοβ φλόγα.
 09|s|The oldest fire in the forge goes out. In the dark, a voice begins to speak the words of an old spell.|Η πιο παλιά φωτιά του σιδηρουργείου σβήνει. Μέσα στο σκοτάδι μια φωνή αρχίζει να λέει τα λόγια ενός παλιού ξορκιού.
 10|s|All three seals are broken, and the hat is gone from the gravestone. Go back to The Old Graveyard, at Abyss ten or deeper. Behind the Grave Caller, he is waiting.|Και οι τρεις σφραγίδες έσπασαν, και το καπέλο λείπει από την ταφόπλακα. Γύρνα στο Παλιό Νεκροταφείο, στην Άβυσσο δέκα ή πιο βαθιά. Πίσω από την Κράχτρα των Τάφων, εκείνος περιμένει.
 11|s|The First Mage looks at his hands, as if he had just woken up.|Ο Πρώτος Μάγος κοιτάζει τα χέρια του σαν να ξύπνησε μόλις τώρα.
@@ -20,7 +20,7 @@
 14|s|He hid in his master's tower. Every night he reads the page aloud to bring him home. It only wakes the dead.|Κρύφτηκε στον πύργο του δασκάλου του. Κάθε νύχτα διαβάζει δυνατά τη σελίδα, για να τον φέρει πίσω. Μόνο τους νεκρούς ξυπνά.
 15|runaway|You will not take it from me!|Δεν θα μου την πάρεις!
 15|s|He opens his paper wings, and the Runaway is gone, with the page in his hand.|Ανοίγει τις χάρτινες φτερούγες του, και ο Φυγάς χάνεται με τη σελίδα στο χέρι.
-16|s|The First Mage is at rest, and the sun has come up over the whole land. Only over his tower it is still night.|Ο Πρώτος Μάγος αναπαύτηκε, και ο ήλιος ανέτειλε σε όλη τη χώρα. Μόνο πάνω από τον πύργο του είναι ακόμα νύχτα.
+16|s|The First Mage is at rest, and the sun has come up over the whole land. Only over his tower is it still night.|Ο Πρώτος Μάγος αναπαύτηκε, και ο ήλιος ανέτειλε σε όλη τη χώρα. Μόνο πάνω από τον πύργο του είναι ακόμα νύχτα.
 17|s|I found him, you say. His last word was goodbye. The Runaway says nothing for a long time.|Τον βρήκα, του λες. Η τελευταία του λέξη ήταν αντίο. Ο Φυγάς δεν μιλά για πολλή ώρα.
 18|s|Then he puts the page down. One after the other the ghosts close their books, and the morning comes to the tower too.|Μετά αφήνει κάτω τη σελίδα. Ένα ένα τα φαντάσματα κλείνουν τα βιβλία τους, και το πρωί έρχεται και στον πύργο.
 19|s|The spell is over. So the dead walk down to the old harbour, to be taken to the other shore. But no ferry comes.|Το ξόρκι τελείωσε. Έτσι οι νεκροί κατεβαίνουν στο παλιό λιμάνι, για να περάσουν στην άλλη όχθη. Όμως καμία βάρκα δεν έρχεται.
