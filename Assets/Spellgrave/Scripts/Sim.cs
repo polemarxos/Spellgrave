@@ -191,7 +191,7 @@ namespace Spellgrave
         float Grow { get { float m = Math.Min(t, BossAt) / 60; return 1 + m * .34f + m * m * .06f; } }
         /// <summary>From minute four on the night catches up with the skill paths.</summary>
         public static float Late = 1.4f, BossHp = 45000;
-        /// <summary>Since 1.0.54 every night is harder: more health and damage for all enemies, longer boss fights. It fades out until Abyss 10, and the harbour gets less of it (Shore), because both were hard enough.</summary>
+        /// <summary>Since 1.0.55 every night is harder: more health and damage for all enemies, longer boss fights. It fades out until Abyss 10, and the harbour gets less of it (Shore), because both were hard enough.</summary>
         public static float Tough = 1.6f, Sharp = 1.5f, BossTough = 3; public static float Shore = .25f; float Fade => Clamp((14 - load.diff) / 10f, 0, 1) * (load.map == 4 ? Shore : 1); float Harder => 1 + (Tough - 1) * Fade; float Sharper => 1 + (Sharp - 1) * Fade; float Longer => 1 + (BossTough - 1) * Fade;
         public Enemy Spawn(Ty ty, float x, float z)
         {
