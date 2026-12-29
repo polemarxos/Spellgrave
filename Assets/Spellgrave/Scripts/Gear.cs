@@ -263,7 +263,7 @@ namespace Spellgrave
         /// <summary>Legendary items drop from this difficulty on (Oblivion). Wins below it do not count for the certain one either.</summary>
         public const int Golden = 4; static readonly float[,] Odds = { { 0, 5, 38 }, { 0, 20, 41 }, { 0, 28, 43 }, { 0, 35, 43 }, { 8, 42, 34 }, { 13, 51, 26 }, { 18, 60, 18 } };
         /// <summary>The chances in percent for Legendary, Epic and Rare. The five difficulties, then Abyss 5 and Abyss 10, and a straight line between them. Mini-bosses and chests give about half as much.</summary>
-        public static (float leg, float ep, float ra) Chance(int src, int diff) { float d = Math.Max(0, Math.Min(diff, 14)), at = d <= 4 ? d : 4 + (d - 4) / 5; int i = Math.Min(5, (int)at); float k = at - i; float O(int c) => Odds[i, c] + (Odds[i + 1, c] - Odds[i, c]) * k; return src == 0 ? (O(0), O(1), O(2)) : (O(0) * .45f, O(1) * .6f, O(2)); }
+        public static (float leg, float ep, float ra) Chance(int src, int diff) { float d = Math.Max(0, Math.Min(diff, 14)), at = d <= 4 ? d : 4 + (d - 4) / 5; int i = Math.Min(5, (int)at); float k = at - i; float O(int c) => Odds[i, c] + (Odds[i + 1, c] - Odds[i, c]) * k; if (src == 0) return (O(0), O(1), O(2)); float leg = O(0) * .45f, ep = O(1) * .6f; return (leg, ep, 100 - leg - ep - Math.Min(62, (100 - O(0) - O(1) - O(2)) * 1.5f)); }
         /// <summary>Picks slot and kind: items not owned yet come more often, and so do the sets of this map.</summary>
         /// <summary>The first set of a hero that is found more often on this map.</summary>
         public static SetDef Local(int c, int map) { foreach (var s in Sets[c]) if (!s.legend && s.map == map) return s; return Sets[c][0]; }
