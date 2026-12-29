@@ -102,7 +102,7 @@ skilltext	A second shockwave
 skilltext	Slams more often
 skill	War Banner
 skilltext	Plants a banner: you hit #% harder near it and enemies slow down
-skilltext	Wider area
+skilltext	Wider area, and you hit #% harder
 skilltext	Burns enemies near it
 skilltext	You hit #% harder
 skilltext	Heals you while you stand near it
@@ -393,11 +393,12 @@ skill	Lullaby
 skilltext	Enemies near you fall asleep. The first hit on a sleeper hurts double, and his cry hurts those around him
 skilltext	Reaches further, +#% damage
 skilltext	They sleep longer, +#% damage
-skilltext	The first hit hurts three times as much
+skilltext	The first hit hurts four times as much
 skilltext	Sings more often, +#% damage
 skill	Heroes' Song
 skilltext	You and your friends run and attack faster for # seconds, and heal a little
-skilltext	Everyone also hits #% harder
+skilltext	Lasts longer, and everyone hits #% harder
+skilltext	Everyone hits #% harder
 skilltext	Sings more often
 fusion	Sunfire Orbs
 fusion	Your orbs burn. Every hit explodes in flame

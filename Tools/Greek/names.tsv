@@ -610,3 +610,7 @@ Stuns, +#% damage	Ζαλίζει, +#% ζημιά
 They dance longer, +#% damage	Χορεύουν περισσότερη ώρα, +#% ζημιά
 They sleep longer, +#% damage	Κοιμούνται περισσότερο, +#% ζημιά
 They stun, +#% damage	Ζαλίζουν, +#% ζημιά
+The first hit hurts four times as much	Το πρώτο χτύπημα πονάει τέσσερις φορές περισσότερο
+Lasts longer, and everyone hits #% harder	Κρατάει περισσότερο, και όλοι χτυπούν #% πιο δυνατά
+Everyone hits #% harder	Όλοι χτυπούν #% πιο δυνατά
+Wider area, and you hit #% harder	Μεγαλύτερη περιοχή, και χτυπάς #% πιο δυνατά

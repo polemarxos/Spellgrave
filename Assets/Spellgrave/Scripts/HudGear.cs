@@ -16,6 +16,8 @@ namespace Spellgrave
         /// <summary>"gear:hero:slot:kind" or the name of an icon.</summary>
         void NewsIcon(Rect r, string n, Color c) { if (n.StartsWith("gear:")) { var p = n.Split(':'); GearIcon(r, int.Parse(p[1]), int.Parse(p[2]), int.Parse(p[3])); } else Icon(r, n, c); }
 
+        /// <summary>What a boss drops on the difficulty that is chosen now.</summary>
+        static string Odds { get { int d = Mathf.Min(Pref.Diff, Mathf.Max(0, Pref.Top(Pref.Map))); var (l, e, r) = Gear.Chance(0, d); return $"Bosses on {Abyss.Level(d).name}: " + (l > 0 ? $"{l:0.#}% Legendary, " : "") + $"{e:0.#}% Epic, {r:0.#}% Rare"; } }
         void GearPage() { var o = off; GearAll(); off = o; }
         void GearAll()
         {
@@ -31,7 +33,7 @@ namespace Spellgrave
             float y = 590; if (sel == null)
             {
                 var ghost = new Item { hero = (Cls)c, slot = (Slot)slot, kind = kind }; Txt(X(766, y, 590, 60), "At level 50: " + ghost.MainText(50), 23, Moon, 0, TextAnchor.UpperLeft, true); y += 66; Txt(X(766, y, 590, 34), $"{(int)q + 1} random {(q == Q.Common ? "bonus" : "bonuses")}", 23, Dim); y += 44; if (ghost.Power != null) { Txt(X(766, y, 590, 60), ghost.Power.text, 23, QC(q), 1, TextAnchor.UpperLeft, true); y += 70; }
-                Txt(X(766, y, 590, 90), "Bosses drop two items, mini-bosses one, and cursed chests sometimes one, always for the hero you play." + (q == Q.Legendary ? $" A Legendary is certain after {Gear.Pity} boss wins without one." : ""), 21, Dim, 0, TextAnchor.UpperLeft, true);
+                Txt(X(766, y, 590, 90), "Bosses drop two items, mini-bosses one, and cursed chests sometimes one, always for the hero you play." + (q == Q.Legendary ? $" Legendary items drop from Oblivion on, and one is certain after {Gear.Pity} wins there without one." : "") + "\n" + Odds, 21, Dim, 0, TextAnchor.UpperLeft, true);
             }
             else
             {

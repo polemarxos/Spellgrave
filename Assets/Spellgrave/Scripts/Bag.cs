@@ -29,7 +29,7 @@ namespace Spellgrave
         /// <summary>A drop. src: 0 first item of a boss, 3 his second, 1 mini-boss, 2 chest. Items owned already become Gravedust.</summary>
         public static (Item item, int dust) Drop(Cls hero, int src, int map, int diff)
         {
-            int c = (int)hero; var a = Of(c); var q = Gear.Quality(rng, src == 3 ? 0 : src, diff); int pity = PlayerPrefs.GetInt("pity" + c, 0) + (src == 0 ? 1 : 0); if (src == 0 && pity >= Gear.Pity) q = Q.Legendary; PlayerPrefs.SetInt("pity" + c, q == Q.Legendary ? 0 : pity);
+            int c = (int)hero; var a = Of(c); var q = Gear.Quality(rng, src == 3 ? 0 : src, diff); int pity = PlayerPrefs.GetInt("pity" + c, 0) + (src == 0 && diff >= Gear.Golden ? 1 : 0); if (src == 0 && diff >= Gear.Golden && pity >= Gear.Pity) q = Q.Legendary; PlayerPrefs.SetInt("pity" + c, q == Q.Legendary ? 0 : pity);
             var (s, k) = Gear.Pick(rng, hero, q, map, i => a[i] != null); int at = (int)s * Gear.Wide + k; if (a[at] != null) { int d = (int)q + 1; Dust(c, Dust(c) + d); PlayerPrefs.Save(); return (a[at], d); }
             a[at] = Item.Make(hero, s, k, rng); PlayerPrefs.SetInt("gnew" + c, 1); Keep(c); if (WornKind(c, (int)s) < 0) Wear(c, (int)s, k); return (a[at], 0);
         }

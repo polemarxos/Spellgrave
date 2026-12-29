@@ -243,7 +243,7 @@ At level #: {a}	Στο επίπεδο #: {a}
 # random bonus	# τυχαίο μπόνους
 # random bonuses	# τυχαία μπόνους
 Bosses drop two items, mini-bosses one, and cursed chests sometimes one, always for the hero you play.	Τα boss αφήνουν δύο αντικείμενα, τα mini-boss ένα, και τα καταραμένα σεντούκια μερικές φορές ένα, πάντα για τον ήρωα που παίζεις.
-Bosses drop two items, mini-bosses one, and cursed chests sometimes one, always for the hero you play. A Legendary is certain after # boss wins without one.	Τα boss αφήνουν δύο αντικείμενα, τα mini-boss ένα, και τα καταραμένα σεντούκια μερικές φορές ένα, πάντα για τον ήρωα που παίζεις. Μετά από # νίκες χωρίς Θρυλικό, το επόμενο είναι σίγουρο.
+Bosses drop two items, mini-bosses one, and cursed chests sometimes one, always for the hero you play. Legendary items drop from Oblivion on, and one is certain after # wins there without one.	Τα boss αφήνουν δύο αντικείμενα, τα mini-boss ένα, και τα καταραμένα σεντούκια μερικές φορές ένα, πάντα για τον ήρωα που παίζεις. Τα Θρυλικά πέφτουν από τη Λήθη και πάνω, και μετά από # νίκες εκεί χωρίς Θρυλικό το επόμενο είναι σίγουρο.
 Take off	Βγάλ' το
 Wear	Φόρα το
 Now: {a}	Τώρα: {a}
@@ -702,3 +702,5 @@ Controller vibration	Δόνηση χειριστηρίου
 Automatic	Αυτόματα
 Xbox	Xbox
 PlayStation	PlayStation
+Bosses on {a}: #% Epic, #% Rare	Boss σε {a}: #% Επικό, #% Σπάνιο
+Bosses on {a}: #% Legendary, #% Epic, #% Rare	Boss σε {a}: #% Θρυλικό, #% Επικό, #% Σπάνιο

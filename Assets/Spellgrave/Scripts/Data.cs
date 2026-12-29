@@ -65,7 +65,7 @@ namespace Spellgrave
             S("Shield Toss", 0x9fc4ff, "Your shield bounces between 4 enemies", "+2 bounces", "Stuns for a moment", "+3 bounces", "Throws two shields"),
             S("Ring of Blades", 0xe8f0ff, "3 swords circle you", "+1 sword", "Wider circle", "+1 sword", "+2 swords"),
             S("Ground Slam", 0xffc890, "Slams the ground: stuns and throws enemies back", "Wider slam", "Longer stun", "A second shockwave", "Slams more often"),
-            S("War Banner", 0xff5a5a, "Plants a banner: you hit 25% harder near it and enemies slow down", "Wider area", "Burns enemies near it", "You hit 40% harder", "Heals you while you stand near it"),
+            S("War Banner", 0xff5a5a, "Plants a banner: you hit 25% harder near it and enemies slow down", "Wider area, and you hit 32% harder", "Burns enemies near it", "You hit 40% harder", "Heals you while you stand near it"),
             S("Ghost Charge", 0xb0d8ff, "2 ghostly knights charge across the field", "+1 knight", "They hit wider", "+1 knight", "Two charges, one after the other"),
             // Rogue
             S("Poison Daggers", 0x7fe070, "A fan of 3 daggers that poison", "+1 dagger", "Daggers pass through an enemy", "+2 daggers", "Double poison"),
@@ -135,8 +135,8 @@ namespace Spellgrave
             S("Power Chord", 0xff7ab8, "A wide wave of sound that hurts and pushes", "Wider wave", "Stuns for a moment, +35% damage", "A second wave behind you", "Plays faster"),
             S("Drum Roll", 0xd88a4a, "3 great drums fall one after the other on the crowd", "Bigger drums", "+1 drum", "They stun, +35% damage", "+1 drum"),
             S("Wild Dance", 0xc08aff, "Enemies must dance and hit each other", "Infects a wider crowd", "They dance longer, +25% damage", "Dancers hit harder, +25% damage", "Calls to dance more often"),
-            S("Lullaby", 0x8ab8ff, "Enemies near you fall asleep. The first hit on a sleeper hurts double, and his cry hurts those around him", "Reaches further, +35% damage", "They sleep longer, +35% damage", "The first hit hurts three times as much", "Sings more often, +35% damage"),
-            S("Heroes' Song", 0x8af0b0, "You and your friends run and attack faster for 5 seconds, and heal a little", "Lasts longer", "Heals more", "Everyone also hits 20% harder", "Sings more often"),
+            S("Lullaby", 0x8ab8ff, "Enemies near you fall asleep. The first hit on a sleeper hurts double, and his cry hurts those around him", "Reaches further, +35% damage", "They sleep longer, +35% damage", "The first hit hurts four times as much", "Sings more often, +35% damage"),
+            S("Heroes' Song", 0x8af0b0, "You and your friends run and attack faster for 5 seconds, and heal a little", "Lasts longer, and everyone hits 10% harder", "Heals more", "Everyone hits 25% harder", "Sings more often"),
         };
         static SkillDef() { for (int i = 0; i < All.Length; i++) All[i].owner = (Cls)(i / 6); }
         public static SkillDef Of(Sk s) => All[(int)s];
