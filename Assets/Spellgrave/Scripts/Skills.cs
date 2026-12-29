@@ -6,7 +6,7 @@ namespace Spellgrave
     public partial class Sim
     {
         // ---------- building blocks ----------
-        float hx, hy, hz; float Ar => S.area; float Dm(Sk s, float d) => d * (1 + .17f * Math.Max(0, Lv(s) - 1)) * (1 + S.skD[(int)s] + (Boosted(s) ? BoostD : 0)) * (H.loud[(int)s] ? 2 : 1); bool At(Sk s, int l) => Lv(s) >= l; int Up(Sk s, params int[] at) { int n = 0; foreach (int a in at) if (Lv(s) >= a) n++; return n; }
+        float hx, hy, hz; float Ar => S.area; float Dm(Sk s, float d) => d * (1 + .17f * Math.Max(0, Lv(s) - 1)) * (1 + SkillDef.All[(int)s].Extra(Lv(s))) * (1 + S.skD[(int)s] + (Boosted(s) ? BoostD : 0)) * (H.loud[(int)s] ? 2 : 1); bool At(Sk s, int l) => Lv(s) >= l; int Up(Sk s, params int[] at) { int n = 0; foreach (int a in at) if (Lv(s) >= a) n++; return n; }
         float Aim(Enemy e, float lead = .22f) => Atan(e.x + e.vx * lead - H.x, e.z + e.vz * lead - H.z);
         Shot Shoot(Look k, float a, float speed, float life, float d, string name, float x = float.NaN, float z = 0) { var s = new Shot { o = me, k = k, src = name, x = float.IsNaN(x) ? hx : x, z = float.IsNaN(x) ? hz : z, vx = Sin(a) * speed, vz = Cos(a) * speed, l = life, d = d }; shots.Add(s); return s; }
         Zone AddZone(Zk k, float x, float z, float r, float l, float d, string name, int lv = 1) { var q = new Zone { by = act, o = me, k = k, x = x, z = z, r = r, l = l * (k == Zk.Trap || k == Zk.Lava || k == Zk.Vine || k == Zk.Tree ? 1 : S.dur), d = d, src = name, lv = lv }; q.L = q.l; if (k == Zk.Lava && load.map == 3) q.p = 1; /* blue fire */ zones.Add(q); return q; }

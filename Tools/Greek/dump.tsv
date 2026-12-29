@@ -54,17 +54,18 @@ skilltext	Bigger bursts, faster casting
 skill	Frost Nova
 skilltext	A ring of ice that freezes everything near you
 skilltext	Wider ring
-skilltext	Freezes for longer
+skilltext	Freezes for longer, +#% damage
 skilltext	Casts much faster
 skill	Chain Lightning
 skilltext	Lightning jumps between # enemies
 skilltext	+# jumps
-skilltext	Longer jumps
+skilltext	Longer jumps, +#% damage
 skilltext	Strikes twice
 skill	Arcane Orbs
 skilltext	# orbs circle you and batter enemies
-skilltext	+# orb
+skilltext	+# orb, +#% damage
 skilltext	Wider circle, faster
+skilltext	+# orb
 skilltext	+# orbs
 skill	Meteor
 skilltext	A burning rock lands on the thickest crowd
@@ -143,10 +144,12 @@ skilltext	Whoever it kills throws six knives around him
 skill	Creeping Curse
 skilltext	Curses # enemies. When one dies, the curse jumps on
 skilltext	+# enemies
+skilltext	Longer jumps
 skilltext	Jumps to one more enemy
 skilltext	Cursed enemies are slowed
 skill	Life Drain
 skilltext	While the beam holds an enemy you regain #% of your health a second
+skilltext	Longer reach, +#% damage
 skilltext	A second beam
 skilltext	Drains faster
 skilltext	Heals twice as much
@@ -169,7 +172,7 @@ skill	Dread Mark
 skilltext	Marks the strongest enemy. After # seconds it erupts
 skilltext	Bigger eruption
 skilltext	Marks # enemies
-skilltext	Erupts sooner
+skilltext	Erupts sooner, +#% damage
 skill	Spinning Axes
 skilltext	An axe flies out and comes back
 skilltext	+# axe
@@ -199,7 +202,7 @@ skilltext	Enemies who hear it take #% more damage
 skill	Iron Hooks
 skilltext	Hooks drag # far enemies to you
 skilltext	+# hooks
-skilltext	Stuns them
+skilltext	Stuns them, +#% damage
 skilltext	Hooks explode on arrival
 skill	Crossbow Bolts
 skilltext	A long shot that goes through # enemies
@@ -266,6 +269,7 @@ skilltext	Heals you slowly
 skilltext	Burns twice as fast
 skill	Falling Hammer
 skilltext	A great hammer falls from the sky and stuns
+skilltext	Longer stun, +#% damage
 skill	Sun Shield
 skilltext	Light stops one hit, then bursts
 skilltext	Returns faster
@@ -302,10 +306,11 @@ skill	Bee Swarm
 skilltext	Bees fly from enemy to enemy and sting
 skilltext	They sting # more enemies
 skilltext	+# swarm
-skilltext	Stings slow down
+skilltext	Stings slow down, +#% damage
 skill	Falling Tree
 skilltext	A tree falls and crushes a long line
 skilltext	Taller tree
+skilltext	Stuns, +#% damage
 skilltext	+# tree
 skill	Warm Rain
 skilltext	A rain cloud that heals you and your friends and slows enemies
@@ -349,7 +354,7 @@ skilltext	Builds three
 skill	Jumping Mines
 skilltext	Lays # mines that jump at enemies and explode
 skilltext	+# mine
-skilltext	They stun
+skilltext	They stun, +#% damage
 skill	Lightning Coil
 skilltext	A coil that shocks and slows everyone near it
 skilltext	Reaches further
@@ -371,6 +376,7 @@ skilltext	+# note
 skill	Power Chord
 skilltext	A wide wave of sound that hurts and pushes
 skilltext	Wider wave
+skilltext	Stuns for a moment, +#% damage
 skilltext	A second wave behind you
 skilltext	Plays faster
 skill	Drum Roll
@@ -380,17 +386,19 @@ skilltext	+# drum
 skill	Wild Dance
 skilltext	Enemies must dance and hit each other
 skilltext	Infects a wider crowd
-skilltext	They dance longer
-skilltext	Dancers hit harder
+skilltext	They dance longer, +#% damage
+skilltext	Dancers hit harder, +#% damage
 skilltext	Calls to dance more often
 skill	Lullaby
 skilltext	Enemies near you fall asleep. The first hit on a sleeper hurts double, and his cry hurts those around him
-skilltext	They sleep longer
+skilltext	Reaches further, +#% damage
+skilltext	They sleep longer, +#% damage
 skilltext	The first hit hurts three times as much
-skilltext	Sings more often
+skilltext	Sings more often, +#% damage
 skill	Heroes' Song
 skilltext	You and your friends run and attack faster for # seconds, and heal a little
 skilltext	Everyone also hits #% harder
+skilltext	Sings more often
 fusion	Sunfire Orbs
 fusion	Your orbs burn. Every hit explodes in flame
 fusion	Shatterstorm

@@ -48,15 +48,16 @@ namespace Spellgrave
 
     public class SkillDef
     {
-        public string name; public int color; public string[] text; public Cls owner;
+        public string name; public int color; public string[] text; public Cls owner; float[] extra; /// <summary>Levels that only stun, slow or reach further also say "+35% damage" on their card. The card is the rule: the number is read from it.</summary>
+        public float Extra(int level) { if (extra == null) { var o = new float[6]; for (int i = 1; i <= 5; i++) { o[i] = o[i - 1]; var m = System.Text.RegularExpressions.Regex.Match(text[i - 1], @"\+(\d+)% damage"); if (i > 1 && m.Success) o[i] += int.Parse(m.Groups[1].Value) / 100f; } extra = o; } return extra[Math.Max(0, Math.Min(5, level))]; }
         static SkillDef S(string n, int c, params string[] t) => new SkillDef { name = n, color = c, text = t };
         public static readonly SkillDef[] All =
         {
             // Mage
             S("Firebolt", 0xff8a3c, "A bolt that bursts and sets enemies alight", "+1 bolt", "Bigger bursts", "+1 bolt", "Bigger bursts, faster casting"),
-            S("Frost Nova", 0x7fdcff, "A ring of ice that freezes everything near you", "Wider ring", "Freezes for longer", "Wider ring", "Casts much faster"),
-            S("Chain Lightning", 0xb9b4ff, "Lightning jumps between 4 enemies", "+2 jumps", "Longer jumps", "+3 jumps", "Strikes twice"),
-            S("Arcane Orbs", 0xe58bff, "2 orbs circle you and batter enemies", "+1 orb", "Wider circle, faster", "+1 orb", "+2 orbs"),
+            S("Frost Nova", 0x7fdcff, "A ring of ice that freezes everything near you", "Wider ring", "Freezes for longer, +35% damage", "Wider ring", "Casts much faster"),
+            S("Chain Lightning", 0xb9b4ff, "Lightning jumps between 4 enemies", "+2 jumps", "Longer jumps, +35% damage", "+3 jumps", "Strikes twice"),
+            S("Arcane Orbs", 0xe58bff, "2 orbs circle you and batter enemies", "+1 orb, +35% damage", "Wider circle, faster", "+1 orb", "+2 orbs"),
             S("Meteor", 0xff5f4a, "A burning rock lands on the thickest crowd", "Bigger impact", "+1 meteor", "Falls more often", "+1 meteor"),
             S("Arcane Rift", 0xa04aff, "A rift drags enemies in, then bursts", "Pulls from further away", "Lasts longer", "Bigger burst", "Opens a second rift"),
             // Knight
@@ -75,18 +76,18 @@ namespace Spellgrave
             S("Backstab", 0xff6a6a, "You strike the strongest enemy from the shadows: always critical", "Strikes 2 enemies", "Strikes more often", "Strikes 3 enemies", "Whoever it kills throws six knives around him"),
             // Warlock
             S("Creeping Curse", 0xe0457a, "Curses 3 enemies. When one dies, the curse jumps on", "+2 enemies", "Longer jumps", "Jumps to one more enemy", "Cursed enemies are slowed"),
-            S("Life Drain", 0xff6a8a, "While the beam holds an enemy you regain 1% of your health a second", "Longer reach", "A second beam", "Drains faster", "Heals twice as much"),
+            S("Life Drain", 0xff6a8a, "While the beam holds an enemy you regain 1% of your health a second", "Longer reach, +35% damage", "A second beam", "Drains faster", "Heals twice as much"),
             S("Black Flame", 0xa05aff, "A burning skull hunts an enemy and explodes", "+1 skull", "Bigger explosion", "+1 skull", "Leaves fire behind"),
             S("Hex Circle", 0xc03aa0, "A circle on the ground that slows and hurts", "Bigger circle", "Curses everyone inside", "Lasts longer", "Draws two circles"),
             S("Little Demons", 0xff7a4a, "Calls 2 small demons that explode when they fall", "+1 demon", "Bigger explosions", "+1 demon", "Calls them more often"),
-            S("Dread Mark", 0xff3a5a, "Marks the strongest enemy. After 2 seconds it erupts", "Bigger eruption", "Marks 2 enemies", "Erupts sooner", "Marks 3 enemies"),
+            S("Dread Mark", 0xff3a5a, "Marks the strongest enemy. After 2 seconds it erupts", "Bigger eruption", "Marks 2 enemies", "Erupts sooner, +35% damage", "Marks 3 enemies"),
             // Barbarian
             S("Spinning Axes", 0xffa860, "An axe flies out and comes back", "+1 axe", "Bigger axes", "+1 axe", "+1 axe"),
             S("Earthsplitter", 0xd89a5a, "Splits the ground in a long line", "Longer line", "Stuns", "A second line", "Splits in three"),
             S("Thrown Boulder", 0xb0a090, "Throws a rock that crushes a crowd", "Bigger rock", "It rolls on after landing", "+1 boulder", "Throws more often"),
             S("Cyclone", 0xffd0a0, "You spin with both axes and hit everyone close", "Spins longer", "Wider", "Spins longer", "Pulls enemies in"),
             S("War Cry", 0xff6a3a, "Throws enemies back. You hit 30% harder for 4 seconds", "Lasts longer", "Heals 8% of your health", "Louder: reaches further", "Enemies who hear it take 25% more damage"),
-            S("Iron Hooks", 0xb8c0c8, "Hooks drag 3 far enemies to you", "+2 hooks", "Stuns them", "+2 hooks", "Hooks explode on arrival"),
+            S("Iron Hooks", 0xb8c0c8, "Hooks drag 3 far enemies to you", "+2 hooks", "Stuns them, +35% damage", "+2 hooks", "Hooks explode on arrival"),
             // Ranger
             S("Crossbow Bolts", 0xc8e070, "A long shot that goes through 3 enemies", "Goes through 2 more", "+1 bolt", "Shoots faster", "+1 bolt"),
             S("Arrow Rain", 0xe0d090, "Arrows rain on a crowd", "Bigger area", "Rains longer", "Slows enemies", "Rains in two places"),
@@ -104,7 +105,7 @@ namespace Spellgrave
             // Paladin
             S("Circling Hammers", 0xffd45a, "A holy hammer spirals out from you", "+1 hammer", "Spirals further", "+1 hammer", "+1 hammer"),
             S("Hallowed Ground", 0xfff0a0, "The ground around you burns with light", "Wider", "Heals you slowly", "Wider", "Burns twice as fast"),
-            S("Falling Hammer", 0xffe08a, "A great hammer falls from the sky and stuns", "Bigger impact", "Falls more often", "+1 hammer", "Longer stun"),
+            S("Falling Hammer", 0xffe08a, "A great hammer falls from the sky and stuns", "Bigger impact", "Falls more often", "+1 hammer", "Longer stun, +35% damage"),
             S("Sun Shield", 0xffc85a, "Light stops one hit, then bursts", "Bigger burst", "Returns faster", "Burst heals you", "Holds two hits"),
             S("Sun Lance", 0xfff8d0, "A beam of light cuts through a whole line", "Wider beam", "Sets enemies alight", "A second beam", "Shines more often"),
             S("Seraph Feathers", 0xfff0d8, "4 golden feathers seek out enemies", "+2 feathers", "Each hit heals you a little", "+2 feathers", "+4 feathers"),
@@ -112,29 +113,29 @@ namespace Spellgrave
             S("Thorn Whip", 0x8ad84a, "A thorny vine lashes the nearest enemies in a line", "Longer vine", "The thorns poison", "A second vine behind you", "Lashes faster"),
             S("Grasping Roots", 0xb08a50, "Roots hold a crowd in place and hurt it", "Wider roots", "They hold for longer", "Roots in two places", "They hurt twice as fast"),
             S("Biting Flowers", 0xff7ab0, "A big flower grows and bites everyone near it", "Bites faster", "Bites further", "+1 flower", "Every bite heals you a little"),
-            S("Bee Swarm", 0xffd040, "Bees fly from enemy to enemy and sting", "They sting 3 more enemies", "+1 swarm", "Stings slow down", "+1 swarm"),
-            S("Falling Tree", 0x6ab86a, "A tree falls and crushes a long line", "Taller tree", "Stuns", "+1 tree", "Falls more often"),
+            S("Bee Swarm", 0xffd040, "Bees fly from enemy to enemy and sting", "They sting 3 more enemies", "+1 swarm", "Stings slow down, +35% damage", "+1 swarm"),
+            S("Falling Tree", 0x6ab86a, "A tree falls and crushes a long line", "Taller tree", "Stuns, +35% damage", "+1 tree", "Falls more often"),
             S("Warm Rain", 0x7ac8ff, "A rain cloud that heals you and your friends and slows enemies", "Rains longer", "The rain hurts enemies more", "Wider cloud", "Heals twice as much"),
             // Monk
             S("Rapid Fists", 0xffc860, "Very fast punches at the nearest enemies", "Longer reach", "Punches faster", "Hits wider", "Punches with both fists"),
             S("Whirling Kick", 0xff8a4a, "Kicks everyone around you and pushes them away", "Wider kick", "Stuns for a moment", "Wider kick", "Kicks more often"),
             S("Far Fist", 0xffe070, "A punch so strong that it flies on through a whole line", "Bigger fist", "+1 fist", "Flies further", "+1 fist"),
             S("Temple Bell", 0xe8b040, "A golden bell falls. Its ringing stuns in growing circles", "Wider circles", "Rings for longer", "+1 bell", "Rings faster"),
-            S("Mirror Steps", 0xffd8a0, "You strike 5 enemies in a flash", "+2 enemies", "Stuns them", "+3 enemies", "Strikes more often"),
+            S("Mirror Steps", 0xffd8a0, "You strike 5 enemies in a flash", "+2 enemies", "Stuns them, +35% damage", "+3 enemies", "Strikes more often"),
             S("Deep Breath", 0x9ae8d0, "Heals you a little, and your next 8 hits are critical", "+4 critical hits", "Heals more", "+6 critical hits", "Breathes more often"),
             // Engineer
             S("Rivet Gun", 0xffa860, "Shoots hot rivets very fast. They pass through an enemy", "+1 rivet", "They pass through 2 more enemies", "+1 rivet", "Shoots faster"),
             S("Gun Tower", 0xe06a4a, "Builds a tower that shoots", "Shoots faster", "Builds two", "Its shots go through 2 more enemies", "Builds three"),
-            S("Jumping Mines", 0xff6a4a, "Lays 3 mines that jump at enemies and explode", "+1 mine", "Bigger explosions", "+1 mine", "They stun"),
+            S("Jumping Mines", 0xff6a4a, "Lays 3 mines that jump at enemies and explode", "+1 mine", "Bigger explosions", "+1 mine", "They stun, +35% damage"),
             S("Lightning Coil", 0x7ae0ff, "A coil that shocks and slows everyone near it", "Reaches further", "Lasts longer", "Shocks more enemies at once", "Builds a second coil"),
             S("Rolling Saw", 0xc8d0d8, "A saw blade rolls through the crowd and turns back", "Bigger blade", "+1 saw", "Rolls further", "+1 saw"),
             S("Steam Blast", 0xe0e8f0, "Hot steam burns enemies close to you and throws them back", "Wider blast", "Burns hotter", "Wider blast", "Blasts more often"),
             // Bard
             S("Flying Notes", 0xffd86a, "A note flies out and bounces between 4 enemies", "+2 bounces", "+1 note", "+2 bounces", "+1 note"),
-            S("Power Chord", 0xff7ab8, "A wide wave of sound that hurts and pushes", "Wider wave", "Stuns for a moment", "A second wave behind you", "Plays faster"),
-            S("Drum Roll", 0xd88a4a, "3 great drums fall one after the other on the crowd", "Bigger drums", "+1 drum", "They stun", "+1 drum"),
-            S("Wild Dance", 0xc08aff, "Enemies must dance and hit each other", "Infects a wider crowd", "They dance longer", "Dancers hit harder", "Calls to dance more often"),
-            S("Lullaby", 0x8ab8ff, "Enemies near you fall asleep. The first hit on a sleeper hurts double, and his cry hurts those around him", "Reaches further", "They sleep longer", "The first hit hurts three times as much", "Sings more often"),
+            S("Power Chord", 0xff7ab8, "A wide wave of sound that hurts and pushes", "Wider wave", "Stuns for a moment, +35% damage", "A second wave behind you", "Plays faster"),
+            S("Drum Roll", 0xd88a4a, "3 great drums fall one after the other on the crowd", "Bigger drums", "+1 drum", "They stun, +35% damage", "+1 drum"),
+            S("Wild Dance", 0xc08aff, "Enemies must dance and hit each other", "Infects a wider crowd", "They dance longer, +25% damage", "Dancers hit harder, +25% damage", "Calls to dance more often"),
+            S("Lullaby", 0x8ab8ff, "Enemies near you fall asleep. The first hit on a sleeper hurts double, and his cry hurts those around him", "Reaches further, +35% damage", "They sleep longer, +35% damage", "The first hit hurts three times as much", "Sings more often, +35% damage"),
             S("Heroes' Song", 0x8af0b0, "You and your friends run and attack faster for 5 seconds, and heal a little", "Lasts longer", "Heals more", "Everyone also hits 20% harder", "Sings more often"),
         };
         static SkillDef() { for (int i = 0; i < All.Length; i++) All[i].owner = (Cls)(i / 6); }
