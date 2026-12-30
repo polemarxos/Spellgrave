@@ -18,7 +18,8 @@ namespace Spellgrave
         public float freeze, stun, slow, slowK = 1, vuln, smoke, burn, burnD, poison, poisonD, curse, curseD, dotT, bladeT = -9, marked, dmg; public float[] orbT; public float touch; public bool hit, p2, still; /// <summary>A champion: 1 swift, 2 armoured, 3 splitting, 4 burning.</summary>
         public int champ; public float ct2; public Seat own; public ushort id; public Glide g; public int seen, sent = -1; public float wx, wz; public object tag;
         public string job, next, last; /// <summary>Seconds left of running faster.</summary>
-        public float rush, lift, dance, sleep, dream, beatT, softD, softT; public Seat dancer; public float jt, cd; public int jn; public float jx, jz;
+        /// <summary>Something stands between him and his target: walk this way instead. wayT = seconds until he looks again, wide = which map of ways.</summary>
+        public bool round; public float wayX, wayZ, wayT; public float rush, lift, dance, sleep, dream, beatT, softD, softT; public Seat dancer; public float jt, cd; public int jn; public float jx, jz;
         public bool Dead => st == St.Die; public bool Boss => T.boss; public bool Solid => !Dead && !(T.boss && st == St.Rise);
         public void Play(Cl k, float f = .16f) { if (c == k) return; p = c; pt = ct; pr = rate; c = k; ct = 0; mix = 0; fade = f; }
     }
@@ -92,14 +93,14 @@ namespace Spellgrave
         }
         void Sit(Cls cls)
         {
-            var d = ClassDef.Of(cls); me.H = new Hero { cls = cls, D = d, charges = d.dashes }; H.sk[(int)d.start] = 1; relics.AddRange(load.relics); info.daily = load.daily != null; Calc(); H.charges = MaxDash; foreach (var (k, l) in S.known) H.sk[(int)k] = Math.Max(H.sk[(int)k], l); foreach (var f in S.freeFu) H.fu[(int)f] = true; H.hp = H.max; H.rerolls = S.rerolls; H.revive = S.revive; for (int i = 0; i < H.cd.Length; i++) H.cd[i] = .8f; queue = S.startLevel; H.lv += S.startLevel; H.need = Need(H.lv);
+            var d = ClassDef.Of(cls); me.H = new Hero { cls = cls, D = d, charges = d.dashes }; H.sk[(int)d.start] = 1; relics.AddRange(load.relics); Calc(); H.charges = MaxDash; foreach (var (k, l) in S.known) H.sk[(int)k] = Math.Max(H.sk[(int)k], l); foreach (var f in S.freeFu) H.fu[(int)f] = true; H.hp = H.max; H.rerolls = S.rerolls; H.revive = S.revive; for (int i = 0; i < H.cd.Length; i++) H.cd[i] = .8f; queue = S.startLevel; H.lv += S.startLevel; H.need = Need(H.lv);
             info.cls = cls; info.map = load.map; info.diff = load.diff; info.charm = CharmDef.All[load.charm].id;
         }
         /// <summary>Hero numbers from bought upgrades, the charm and the talents picked in this run.</summary>
         void Calc()
         {
             S = new Stats { crit = H.D.crit }; for (int i = 0; i < load.ups.Length; i++) for (int k = 0; k < load.ups[i]; k++) UpgradeDef.All[i].add(S); CharmDef.All[load.charm].add(S); var T = TalentDef.All[(int)H.cls]; for (int i = 0; i < 5; i++) for (int k = 0; k < H.tal[i]; k++) T[i].add(S);
-            Gear.Add(S, load.gear); S.power *= 1 + load.mastery * .005f; S.hpK *= 1 + load.mastery * .005f; foreach (int i in relics) RelicDef.All[i].perk.add(S); load.daily?.rule.add(S); S.haste = Math.Max(S.haste, .3f); S.regen = Math.Max(0, S.regen); S.taken = Math.Max(S.taken, .25f); float m = Math.Max(30, (H.D.hp + S.hp) * S.hpK); if (H.max > 0 && m > H.max) H.hp += m - H.max; H.max = m; H.hp = Math.Min(H.hp, H.max);
+            Gear.Add(S, load.gear); S.power *= 1 + load.mastery * .005f; S.hpK *= 1 + load.mastery * .005f; foreach (int i in relics) RelicDef.All[i].perk.add(S); S.haste = Math.Max(S.haste, .3f); S.regen = Math.Max(0, S.regen); S.taken = Math.Max(S.taken, .25f); float m = Math.Max(30, (H.D.hp + S.hp) * S.hpK); if (H.max > 0 && m > H.max) H.hp += m - H.max; H.max = m; H.hp = Math.Min(H.hp, H.max);
         }
 
         // ---------- maps ----------
@@ -246,6 +247,41 @@ namespace Spellgrave
             if (Cheat()) return;
             H.hp = 0; H.dead = .01f; me.help = 0; Tell("You have fallen", Co ? "A friend can bring you back" : ""); fx.Snd("death", .7f);
         }
+        // ---- ways round things ----
+        /// <summary>Half the room an enemy needs between two things.</summary>
+        static float Wide(EnemyDef T) => T.r * .7f;
+        const int WN = 124; const float WC = .75f; static int WCell(float v) => Math.Max(0, Math.Min(WN - 1, (int)((v + WN * WC / 2) / WC))); static float WAt(int i) => (i + .5f) * WC - WN * WC / 2;
+        /// <summary>For one player and one size of enemy: how far every place is from him, walking round trees, walls and tables. Made again a few times a second, and only when somebody asks.</summary>
+        class Ways { public ushort[] far = new ushort[WN * WN]; public float at = -9, x, z; }
+        readonly Dictionary<int, Ways> ways = new Dictionary<int, Ways>(); readonly bool[][] shut = new bool[2][]; int shutN = -1; int[] wq = new int[WN * WN]; static readonly float[] Sizes = { .5f, .95f };
+        Ways WaysTo(int who, int big, float x, float z)
+        {
+            if (shutN != cols.Count) { shutN = cols.Count; ways.Clear(); for (int k = 0; k < 2; k++) { var b = shut[k] = new bool[WN * WN]; for (int i = 0; i < WN; i++) for (int j = 0; j < WN; j++) if (Len(WAt(i), WAt(j)) > Arena + .5f) b[j * WN + i] = true; foreach (var c in cols) { float q = c.r + Sizes[k]; int i0 = WCell(c.x - q), i1 = WCell(c.x + q), j0 = WCell(c.z - q), j1 = WCell(c.z + q); for (int j = j0; j <= j1; j++) for (int i = i0; i <= i1; i++) if (Len(WAt(i) - c.x, WAt(j) - c.z) < q) b[j * WN + i] = true; } } }
+            int key = who * 2 + big; if (!ways.TryGetValue(key, out var w)) ways[key] = w = new Ways(); if (clock - w.at < .3f || clock - w.at < 1 && Len(w.x - x, w.z - z) < .4f) return w; w.at = clock; w.x = x; w.z = z;
+            var f = w.far; Array.Fill(f, ushort.MaxValue); var no = shut[big]; int head = 0, tail = 0, left = 0, start = WCell(z) * WN + WCell(x); f[start] = 0; wq[tail++] = start; left = 1;
+            while (left > 0)
+            {
+                int a = wq[head]; head = (head + 1) % wq.Length; left--; int ai = a % WN, aj = a / WN, fa = f[a]; bool from = no[a]; if (fa > 400) continue; // 60 metres are enough
+                for (int k = 0; k < 8; k++)
+                {
+                    int di = DI[k], dj = DJ[k], i = ai + di, j = aj + dj; if (i < 0 || j < 0 || i >= WN || j >= WN) continue; int b = j * WN + i, v = fa + (k < 4 ? 5 : 7); if (f[b] <= v) continue;
+                    // whoever stands close to a thing himself can be reached, but nobody walks through it
+                    if (no[b] && !(from && fa < 14)) continue; if (k >= 4 && !from && (no[aj * WN + i] || no[j * WN + ai])) continue; f[b] = (ushort)v; if (left < wq.Length) { wq[tail] = b; tail = (tail + 1) % wq.Length; left++; }
+                }
+            }
+            return w;
+        }
+        static readonly int[] DI = { 1, -1, 0, 0, 1, 1, -1, -1 }, DJ = { 0, 0, 1, -1, 1, -1, 1, -1 };
+        /// <summary>Is something between him and his target? Then where to go now: a few steps down the map of ways.</summary>
+        bool Detour(Enemy e, float tx, float tz, float d, float dt)
+        {
+            if ((e.wayT -= dt) > 0) return e.round; e.wayT = .14f + (e.id & 7) * .012f; e.round = false; if (d < 1.2f) return false; float dx = (tx - e.x) / d, dz = (tz - e.z) / d, wide = Wide(e.T) + .06f, stop = d - .3f; bool shutIn = false;
+            foreach (var c in cols) { float ax = c.x - e.x, az = c.z - e.z, on = ax * dx + az * dz, rr = c.r + wide; if (on < 0 || on > stop + rr) continue; float off = ax * dz - az * dx; if (off > rr || off < -rr) continue; if (Len(c.x - tx, c.z - tz) < rr && on > stop - rr) { if (on > stop) continue; } shutIn = true; break; }
+            if (!shutIn) return false; int big = Wide(e.T) > Sizes[0] ? 1 : 0; var w = WaysTo(me.id, big, H.x, H.z); int i = WCell(e.x), j = WCell(e.z), at = j * WN + i;
+            if (w.far[at] == ushort.MaxValue) { int best = -1; for (int r = 1; r < 4 && best < 0; r++) for (int b = -r; b <= r; b++) for (int a = -r; a <= r; a++) { int q = (j + b) * WN + i + a; if (i + a < 0 || j + b < 0 || i + a >= WN || j + b >= WN || w.far[q] == ushort.MaxValue) continue; if (best < 0 || w.far[q] + 6 * (a * a + b * b) < w.far[best]) best = q; } if (best < 0) return false; at = best; }
+            else for (int step = 0; step < 3; step++) { int bi = at % WN, bj = at / WN, best = at; for (int k = 0; k < 8; k++) { int ni = bi + DI[k], nj = bj + DJ[k]; if (ni < 0 || nj < 0 || ni >= WN || nj >= WN) continue; int q = nj * WN + ni; if (w.far[q] < w.far[best]) best = q; } if (best == at) break; at = best; }
+            float gx = WAt(at % WN) - e.x, gz = WAt(at / WN) - e.z, m = Len(gx, gz); if (m < .05f) return false; e.wayX = gx / m; e.wayZ = gz / m; return e.round = true;
+        }
         void StepEnemies(float dt)
         {
             foreach (var l in grid) l.Clear(); foreach (var e in en) if (!e.Dead) grid[Cell(e.x, e.z)].Add(e);
@@ -269,7 +305,7 @@ namespace Spellgrave
                 else if (e.still) { e.Play(Cl.Atk, .2f); if (e.ct > T.dur[(int)Cl.Atk]) e.ct = 0; e.rot += Clamp(Turn(e.rot, e.jx), -4 * dt, 4 * dt); }
                 else if (e.st == St.Move)
                 {
-                    e.Play(Cl.Walk); float s = Sin(aim), c = Cos(aim), sx = 0, sz = 0, sp = e.sp * slow; if (e.rush > 0) { e.rush -= dt; sp *= 1.55f; if (R() < dt * 9) fx.Part(e.x + R(-.5f, .5f), R(.4f, 2.6f), e.z + R(-.5f, .5f), 0, 1.6f, 0, .5f, .6f, 0x4aa8ff, 1.5f, -1); }
+                    e.Play(Cl.Walk); float s = Sin(aim), c = Cos(aim), sx = 0, sz = 0, sp = e.sp * slow; if (!T.fly && e.ty != Ty.Thief && (T.range <= 0 || d > T.range * .85f) && Detour(e, tx, tz, d, dt)) { s = e.wayX; c = e.wayZ; } if (e.rush > 0) { e.rush -= dt; sp *= 1.55f; if (R() < dt * 9) fx.Part(e.x + R(-.5f, .5f), R(.4f, 2.6f), e.z + R(-.5f, .5f), 0, 1.6f, 0, .5f, .6f, 0x4aa8ff, 1.5f, -1); }
                     Near(e.x, e.z, 1.7f, q => { if (q == e) return; float ax = e.x - q.x, az = e.z - q.z, m = Math.Max(Len(ax, az), .01f), w = (T.r + q.T.r) * 1.15f - m; if (w > -.4f) { float f = (w + .4f) / m; sx += ax * f; sz += az * f; } });
                     if (e.ty == Ty.Thief) { float hd = Len(H.x - e.x, H.z - e.z), out1 = Len(e.x, e.z), a = Atan(e.x - H.x, e.z - H.z); if (out1 > 34) { float tan = Atan(e.x, e.z) + e.side * 1.75f; a = tan; } sp *= hd < 9 ? 1.12f : hd > 16 ? .25f : .8f; wx = Sin(a) * sp; wz = Cos(a) * sp; if ((e.jt -= dt) <= 0) { e.jt = .8f; gems.Add(new Gem { x = e.x, z = e.z, v = 2 + (int)(t / 200), a = R(Tau) }); } goto moved; }
                     float cr = Clamp(Len(sx, sz) * .9f, 0, 1.1f), go = body && d < T.r + .5f ? 0 : 1; if (T.range > 0) { go = d > T.range * .85f ? 1 : d < T.range * .45f ? -.7f : 0; cr = Math.Max(cr, go == 0 ? .5f : 0); }
@@ -285,7 +321,11 @@ namespace Spellgrave
                 }
                 moved: if (e.st == St.Boss) { wx = e.wx * slow; wz = e.wz * slow; }
                 float ac = 1 - Exp(-dt * (e.st == St.Move || e.st == St.Boss ? 9 : 14)); e.vx += (wx - e.vx) * ac; e.vz += (wz - e.vz) * ac; float kd = Exp(-dt * 7); e.kx *= kd; e.kz *= kd; if (!e.Dead || e.tm < .5f) { e.x += (e.vx + e.kx) * dt; e.z += (e.vz + e.kz) * dt; }
-                if (!e.Dead && !T.fly && !e.Boss) foreach (var c in cols) { float ax = e.x - c.x, az = e.z - c.z, rr = c.r + T.r * .7f; if (ax > rr || ax < -rr || az > rr || az < -rr) continue; float m = Math.Max(Len(ax, az), .01f), w = rr - m; if (w > 0) { float nx = ax / m, nz = az / m, s = nx * dz - nz * dx >= 0 ? 1 : -1; e.x += nx * w + nz * s * e.sp * dt * .7f; e.z += nz * w - nx * s * e.sp * dt * .7f; } }
+                if (!e.Dead && !T.fly && !e.Boss) foreach (var c in cols)
+                    { // pushed out of things, and what is left of the step goes along the edge, the way he was already going
+                        float ax = e.x - c.x, az = e.z - c.z, rr = c.r + Wide(T); if (ax > rr || ax < -rr || az > rr || az < -rr) continue; float m = Math.Max(Len(ax, az), .01f), w = rr - m; if (w <= 0) continue;
+                        float nx = ax / m, nz = az / m, into = e.vx * nx + e.vz * nz; e.x += nx * w; e.z += nz * w; if (into < 0) { float along = nx * e.vz - nz * e.vx, s = along >= 0 ? 1 : -1; e.x += -nz * s * -into * dt * .8f; e.z += nx * s * -into * dt * .8f; }
+                    }
                 float ar = Len(e.x, e.z); if (ar > Arena) { e.x *= Arena / ar; e.z *= Arena / ar; }
                 float spd = Len(e.vx, e.vz); if (e.c == Cl.Walk) { if (spd > .35f) { bool face = T.range > 0 && d < T.range; e.rot += Clamp(Turn(e.rot, face ? aim : Atan(e.vx, e.vz)) * Math.Min(1, dt * 9), -9 * dt, 9 * dt); } float fs = T.foot[(int)Cl.Walk]; rate = T.fly || fs <= 0 ? 1 : Clamp(spd / (fs * e.sc), .45f, 2); }
                 if (fr) rate = 0; e.rate = rate; e.ct += dt * rate; if (e.mix < 1) { e.mix = Math.Min(1, e.mix + dt / e.fade); e.pt += dt * e.pr; }

@@ -714,22 +714,6 @@ feat	Crab Season
 feat	Defeat # Lantern Crabs in one run
 feat	Man Overboard
 feat	Defeat # Drowned Sailors in one run
-daily	Glass Night
-daily	+#% damage, but half the health
-daily	Swift Night
-daily	+#% speed and your dash returns #% faster, but -#% damage
-daily	Lucky Night
-daily	+#% critical chance, but no healing over time
-daily	Wide Night
-daily	+#% area, but attacks come #% slower
-daily	Hungry Night
-daily	Every # hits heal # health, but # less health
-daily	Loud Night
-daily	Every # enemies defeated call lightning, but you take #% more damage
-daily	Scholar's Night
-daily	+#% experience, but -#% damage
-daily	Echoing Night
-daily	Every skill has a #% chance to come again, but you are #% slower
 relic	Storm Bell
 relic	Falling Star
 relic	Frozen Tear

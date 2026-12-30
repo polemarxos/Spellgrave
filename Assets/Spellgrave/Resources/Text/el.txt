@@ -516,22 +516,6 @@ Quiet Please	Ησυχία Παρακαλώ
 Defeat # Ghost Apprentices in one run	Νίκησε # μαθητευόμενα φαντάσματα σε μία νύχτα
 Nobody Home	Κανείς στο Σπίτι
 Defeat # Empty Armours in one run	Νίκησε # άδειες πανοπλίες σε μία νύχτα
-Glass Night	Γυάλινη Νύχτα
-+#% damage, but half the health	+#% ζημιά, αλλά η μισή ζωή
-Swift Night	Γοργή Νύχτα
-+#% speed and your dash returns #% faster, but -#% damage	+#% ταχύτητα και ο ελιγμός επιστρέφει #% πιο γρήγορα, αλλά -#% ζημιά
-Lucky Night	Τυχερή Νύχτα
-+#% critical chance, but no healing over time	+#% πιθανότητα κρίσιμου, αλλά δεν γιατρεύεσαι με τον χρόνο
-Wide Night	Πλατιά Νύχτα
-+#% area, but attacks come #% slower	+#% εύρος, αλλά οι επιθέσεις έρχονται #% πιο αργά
-Hungry Night	Πεινασμένη Νύχτα
-Every # hits heal # health, but # less health	Κάθε # χτυπήματα γιατρεύουν # ζωή, αλλά έχεις # λιγότερη ζωή
-Loud Night	Βροντερή Νύχτα
-Every # enemies defeated call lightning, but you take #% more damage	Κάθε # εχθροί που νικάς φέρνουν κεραυνό, αλλά δέχεσαι #% περισσότερη ζημιά
-Scholar's Night	Νύχτα της Μελέτης
-+#% experience, but -#% damage	+#% εμπειρία, αλλά -#% ζημιά
-Echoing Night	Νύχτα της Ηχούς
-Every skill has a #% chance to come again, but you are #% slower	Κάθε ικανότητα έχει #% πιθανότητα να ξανάρθει, αλλά είσαι #% πιο αργός
 Storm Bell	Καμπάνα της Καταιγίδας
 Falling Star	Πεφταστέρι
 Frozen Tear	Παγωμένο Δάκρυ
@@ -1118,7 +1102,6 @@ Saving your progress	Η πρόοδός σου αποθηκεύεται
 Version {a}	Έκδοση {a}
 Settings	Ρυθμίσεις
 Quit	Έξοδος
-Daily run	Νύχτα της ημέρας
 Collection	Συλλογή
 Account	Λογαριασμός
 Gear	Εξοπλισμός
@@ -1184,7 +1167,6 @@ You have all fallen	Πέσατε όλοι
 The night was cut short	Η νύχτα διακόπηκε
 You have fallen	Έπεσες
 {a}, level #, {b}, {c}. {d}	{a}, επίπεδο #, {b}, {c}. {d}
-daily run, {a}	νύχτα της ημέρας, {a}
 {a} is defeated.	Νικήθηκε: {a}.
 You fell to {a}.	Σε νίκησε: {a}.
 You lasted {a}.	Άντεξες {a}.
@@ -1347,22 +1329,6 @@ Delete it	Διαγραφή
 Type with the keyboard here	Γράψε εδώ με το πληκτρολόγιο
 Tap to type	Πάτα για να γράψεις
 today at {a}	σήμερα στις {a}
-The same run for everyone in the world, new every day. You have one try, with borrowed gear.	Η ίδια νύχτα για όλο τον κόσμο, καινούρια κάθε μέρα. Έχεις μία προσπάθεια, με δανεικό εξοπλισμό.
-Borrowed gear: all # pieces of {a}, level #	Δανεικός εξοπλισμός: και τα # κομμάτια του σετ «{a}», επίπεδο #
-Borrowed gear: all of {a}, level #	Δανεικός εξοπλισμός: όλο το σετ «{a}», επίπεδο #
-You start with these relics	Ξεκινάς με αυτά τα κειμήλια
-Reward for a win: # souls	Για νίκη: # ψυχές
-A win pays # souls	Μια νίκη δίνει # ψυχές
-Less if you fall, but always something. You also keep the souls and items you find, for this hero.	Λιγότερες αν πέσεις, αλλά πάντα κάτι. Κρατάς και τις ψυχές και τα αντικείμενα που βρίσκεις, για αυτόν τον ήρωα.
-Less if you fall. You keep the souls and items you find.	Λιγότερες αν πέσεις. Κρατάς τις ψυχές και τα αντικείμενα που βρίσκεις.
-Play tomorrow too: every day in a row adds #%, up to double	Παίξε και αύριο: κάθε μέρα στη σειρά δίνει +#%, έως τα διπλά
-Every day in a row adds #%, up to double	Κάθε μέρα στη σειρά δίνει +#%, έως τα διπλά
-Day # in a row: +#%	Μέρα # στη σειρά: +#%
-Won today: +# souls	Κέρδισες σήμερα: +# ψυχές
-Done for today: +# souls	Τέλος για σήμερα: +# ψυχές
-Today's try is used	Έπαιξες τη σημερινή προσπάθεια
-The next run comes in # h # min	Η επόμενη έρχεται σε # ώρ. # λεπ.
-One try. A new run comes in # h # min	Μία προσπάθεια. Νέα νύχτα σε # ώρ. # λεπ.
 One try. New run in # h # min	Μία προσπάθεια. Νέα σε # ώρ. # λεπ.
 Enemies	Εχθροί
 Sets	Σετ
@@ -1432,9 +1398,6 @@ Royal	Βασιλικό
 Win once with this hero	Νίκησε μία φορά με αυτόν τον ήρωα
 Win three times with this hero	Νίκησε τρεις φορές με αυτόν τον ήρωα
 Win on Cruel with this hero	Νίκησε στη δυσκολία Σκληρή με αυτόν τον ήρωα
-Daily run won	Κέρδισες τη νύχτα της ημέρας
-Daily run done	Τέλος η νύχτα της ημέρας
-+# souls. Come back tomorrow for the next one	+# ψυχές. Έλα πάλι αύριο για την επόμενη
 New colours: {a}	Νέα χρώματα: {a}
 For the {a}, in the menu	Στο μενού. Ήρωας: {a}
 New hero: the Necromancer	Νέος ήρωας: ο Νεκρομάντης

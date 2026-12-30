@@ -28,18 +28,6 @@ namespace Spellgrave
         }
         static string When(long t) { var d = DateTimeOffset.FromUnixTimeMilliseconds(t).ToLocalTime(); return d.Date == DateTime.Today ? "today at " + d.ToString("HH:mm") : d.ToString("d MMMM, HH:mm", System.Globalization.CultureInfo.InvariantCulture); }
 
-        // ---------- daily run ----------
-        Daily today; void DailyPage()
-        {
-            if (today == null || today.day != Daily.Today) today = Daily.Of(Daily.Today); var d = today; var D = ClassDef.All[(int)d.cls]; var col = Art.Ui(D.color); Shade(.86f); Txt(X(100, 40, 900, 100), "Daily run", 84, Moon, 2); Txt(X(104, 146, 1100, 40), "The same run for everyone in the world, new every day. You have one try, with borrowed gear.", 25, Dim); if (Btn(X(1640, 62, 180, 64), "Back", false, 28)) { g.page = Page.None; return; }
-            var a = X(100, 220, 840, 600); Fill(a, Plum); Edge(a, col); Icon(X(130, 246, 130, 130), "s_" + D.start.ToString().ToLower(), Color.white); Txt(X(286, 244, 620, 80), D.name, 66, col, 2); var lv = Abyss.Level(d.load.diff); Txt(X(290, 326, 620, 40), $"{MapDef.All[d.load.map].name}, {lv.name}", 28, Moon, 1);
-            Txt(X(130, 404, 760, 40), d.rule.name, 36, Art.Ui(0xffc46a), 1); Txt(X(130, 448, 780, 70), d.rule.text, 26, Moon, 0, TextAnchor.UpperLeft, true); var st = Gear.Sets[(int)d.cls][d.fit - 2]; Txt(X(130, 530, 780, 34), $"Borrowed gear: all 7 pieces of {st.name}, level 25", 24, Dim); for (int s = 0; s < 7; s++) GearIcon(X(130 + s * 112, 574, 100, 100), (int)d.cls, s, d.fit); Txt(X(130, 700, 780, 100), st.perks[2].text, 22, Dim, 0, TextAnchor.UpperLeft, true);
-            var b = X(980, 220, 840, 340); Fill(b, Plum); Edge(b, new Color(1, 1, 1, .16f)); Txt(X(1010, 236, 600, 40), "You start with these relics", 26, Dim); for (int i = 0; i < 2; i++) { var q = RelicDef.All[d.load.relics[i]]; Icon(X(1010, 284 + i * 132, 112, 112), q.icon, Color.white); Txt(X(1142, 288 + i * 132, 650, 40), q.name, 30, Art.Ui(q.color), 1); Txt(X(1142, 328 + i * 132, 650, 70), q.perk.text, 23, Moon, 0, TextAnchor.UpperLeft, true); }
-            var p = X(980, 580, 840, 240); Fill(p, Plum); Edge(p, new Color(1, 1, 1, .16f)); int n = Pref.DailyDone ? Pref.Streak : Pref.Streak + 1; Txt(X(1010, 596, 780, 40), $"Reward for a win: {Pref.DailyPay(true, 900, n):N0} souls", 32, Moon, 1); Txt(X(1010, 640, 780, 60), "Less if you fall, but always something. You also keep the souls and items you find, for this hero.", 22, Dim, 0, TextAnchor.UpperLeft, true); Txt(X(1010, 706, 780, 34), n == 1 ? "Play tomorrow too: every day in a row adds 10%, up to double" : $"Day {n} in a row: +{Mathf.Min(10, n - 1) * 10}%", 24, Art.Ui(0xffc46a), 1); for (int i = 0; i < 11; i++) { Ink = i < n ? Art.Ui(0xffc46a) : new Color(1, 1, 1, .16f); GUI.DrawTexture(X(1010 + i * 70, 760, 60, 16), Texture2D.whiteTexture); Ink = Color.white; }
-            var left = Daily.Left; if (Pref.DailyDone) { Txt(X(360, 850, 1200, 50), Pref.DailyWon ? $"Won today: +{Pref.DailyPaid:N0} souls" : Pref.DailyPaid > 0 ? $"Done for today: +{Pref.DailyPaid:N0} souls" : "Today's try is used", 36, Moon, 1, TextAnchor.UpperCenter); Txt(X(360, 904, 1200, 40), $"The next run comes in {(int)left.TotalHours} h {left.Minutes} min", 26, Dim, 0, TextAnchor.UpperCenter); }
-            else { if (Btn(X(780, 850, 360, 96), "Play", true, 42)) { g.PlayDaily(d); return; } Txt(X(360, 954, 1200, 40), $"One try. A new run comes in {(int)left.TotalHours} h {left.Minutes} min", 23, Dim, 0, TextAnchor.UpperCenter); }
-        }
-
         // ---------- collection ----------
         public int tab, half; void CollectionPage()
         {
