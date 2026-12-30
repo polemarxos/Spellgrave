@@ -1,6 +1,11 @@
 # Spellgrave 1.0: the beta is over
 
 **New in this update**
+- 300 achievements instead of 30. Every hero has 20 of his own: for his fusions, his skills, the way he fights and the long road. 30 more are for everybody
+- The achievements have a page for each hero, and they pay souls
+- For a night with friends everybody needs this version
+
+**New in 1.0.59**
 - Monsters no longer get stuck on trees, walls and other things: they find their way round
 - The daily run is gone
 
