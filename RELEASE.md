@@ -1,6 +1,10 @@
 # Spellgrave 1.0: the beta is over
 
 **New in this update**
+- Monsters no longer get stuck on trees, walls and other things: they find their way round
+- The daily run is gone
+
+**New in 1.0.57**
 - Friends now form a group that stays together: after every night everybody can see to his gear and spend his souls, and then you play on together. Everybody sees who is ready and who is still at the gear
 - The code of a group has five digits, no letters
 - Gamepads: PlayStation as well as Xbox, on the computer and on the phone. The pad shakes when you are hurt, types the code of a group, slides the lists on the phone and pauses the night when it is unplugged

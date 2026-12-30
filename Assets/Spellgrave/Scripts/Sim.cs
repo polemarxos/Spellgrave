@@ -272,13 +272,19 @@ namespace Spellgrave
             return w;
         }
         static readonly int[] DI = { 1, -1, 0, 0, 1, 1, -1, -1 }, DJ = { 0, 0, 1, -1, 1, -1, 1, -1 };
+        readonly List<Col> by = new List<Col>(); /// <summary>Can he go this far this way without walking into something near?</summary>
+        bool Past(Enemy e, float dx, float dz, float far) { float wide = Wide(e.T); foreach (var c in by) { float ax = c.x - e.x, az = c.z - e.z, on = ax * dx + az * dz, now = Len(ax, az), rr = Math.Min(c.r + wide, now) - .12f; if (on <= 0) continue; on = Math.Min(on, far); if (Len(ax - dx * on, az - dz * on) < rr) return false; } return true; }
         /// <summary>Is something between him and his target? Then where to go now: a few steps down the map of ways.</summary>
         bool Detour(Enemy e, float tx, float tz, float d, float dt)
         {
-            if ((e.wayT -= dt) > 0) return e.round; e.wayT = .14f + (e.id & 7) * .012f; e.round = false; if (d < 1.2f) return false; float dx = (tx - e.x) / d, dz = (tz - e.z) / d, wide = Wide(e.T) + .06f, stop = d - .3f; bool shutIn = false;
+            if ((e.wayT -= dt) > 0) return e.round; e.wayT = .14f + (e.id & 7) * .012f; bool was = e.round; e.round = false; if (d < 1.2f) return false; float dx = (tx - e.x) / d, dz = (tz - e.z) / d, wide = Wide(e.T) + (was ? .4f : .06f) /* who is on his way round goes on until the road is really free */, stop = d - .3f; bool shutIn = false;
             foreach (var c in cols) { float ax = c.x - e.x, az = c.z - e.z, on = ax * dx + az * dz, rr = c.r + wide; if (on < 0 || on > stop + rr) continue; float off = ax * dz - az * dx; if (off > rr || off < -rr) continue; if (Len(c.x - tx, c.z - tz) < rr && on > stop - rr) { if (on > stop) continue; } shutIn = true; break; }
             if (!shutIn) return false; int big = Wide(e.T) > Sizes[0] ? 1 : 0; var w = WaysTo(me.id, big, H.x, H.z); int i = WCell(e.x), j = WCell(e.z), at = j * WN + i;
-            if (w.far[at] == ushort.MaxValue) { int best = -1; for (int r = 1; r < 4 && best < 0; r++) for (int b = -r; b <= r; b++) for (int a = -r; a <= r; a++) { int q = (j + b) * WN + i + a; if (i + a < 0 || j + b < 0 || i + a >= WN || j + b >= WN || w.far[q] == ushort.MaxValue) continue; if (best < 0 || w.far[q] + 6 * (a * a + b * b) < w.far[best]) best = q; } if (best < 0) return false; at = best; }
+            if (w.far[at] == ushort.MaxValue)
+            { // he leans on something: the shortest way out and on, and no turning round halfway
+                by.Clear(); foreach (var c in cols) if (Len(c.x - e.x, c.z - e.z) < c.r + 4.5f) by.Add(c); int best = -1; float bs = 1e9f; for (int b = -4; b <= 4; b++) for (int a = -4; a <= 4; a++) { if (i + a < 0 || j + b < 0 || i + a >= WN || j + b >= WN) continue; int q = (j + b) * WN + i + a; if (w.far[q] == ushort.MaxValue) continue; float qx = WAt(i + a) - e.x, qz = WAt(j + b) - e.z, ql = Math.Max(Len(qx, qz), .01f), sc = w.far[q] + ql * 5 / WC - (was ? 6 * (qx * e.wayX + qz * e.wayZ) / ql : 0); if (sc < bs && Past(e, qx / ql, qz / ql, ql)) { bs = sc; best = q; } }
+                if (best < 0) return false; at = best;
+            }
             else for (int step = 0; step < 3; step++) { int bi = at % WN, bj = at / WN, best = at; for (int k = 0; k < 8; k++) { int ni = bi + DI[k], nj = bj + DJ[k]; if (ni < 0 || nj < 0 || ni >= WN || nj >= WN) continue; int q = nj * WN + ni; if (w.far[q] < w.far[best]) best = q; } if (best == at) break; at = best; }
             float gx = WAt(at % WN) - e.x, gz = WAt(at / WN) - e.z, m = Len(gx, gz); if (m < .05f) return false; e.wayX = gx / m; e.wayZ = gz / m; return e.round = true;
         }
@@ -305,12 +311,12 @@ namespace Spellgrave
                 else if (e.still) { e.Play(Cl.Atk, .2f); if (e.ct > T.dur[(int)Cl.Atk]) e.ct = 0; e.rot += Clamp(Turn(e.rot, e.jx), -4 * dt, 4 * dt); }
                 else if (e.st == St.Move)
                 {
-                    e.Play(Cl.Walk); float s = Sin(aim), c = Cos(aim), sx = 0, sz = 0, sp = e.sp * slow; if (!T.fly && e.ty != Ty.Thief && (T.range <= 0 || d > T.range * .85f) && Detour(e, tx, tz, d, dt)) { s = e.wayX; c = e.wayZ; } if (e.rush > 0) { e.rush -= dt; sp *= 1.55f; if (R() < dt * 9) fx.Part(e.x + R(-.5f, .5f), R(.4f, 2.6f), e.z + R(-.5f, .5f), 0, 1.6f, 0, .5f, .6f, 0x4aa8ff, 1.5f, -1); }
+                    e.Play(Cl.Walk); float s = Sin(aim), c = Cos(aim), sx = 0, sz = 0, sp = e.sp * slow; if (!T.fly && e.ty != Ty.Thief && (T.range <= 0 || d > T.range * .85f)) { if (Detour(e, tx, tz, d, dt)) { s = e.wayX; c = e.wayZ; } } else e.round = false; if (e.rush > 0) { e.rush -= dt; sp *= 1.55f; if (R() < dt * 9) fx.Part(e.x + R(-.5f, .5f), R(.4f, 2.6f), e.z + R(-.5f, .5f), 0, 1.6f, 0, .5f, .6f, 0x4aa8ff, 1.5f, -1); }
                     Near(e.x, e.z, 1.7f, q => { if (q == e) return; float ax = e.x - q.x, az = e.z - q.z, m = Math.Max(Len(ax, az), .01f), w = (T.r + q.T.r) * 1.15f - m; if (w > -.4f) { float f = (w + .4f) / m; sx += ax * f; sz += az * f; } });
                     if (e.ty == Ty.Thief) { float hd = Len(H.x - e.x, H.z - e.z), out1 = Len(e.x, e.z), a = Atan(e.x - H.x, e.z - H.z); if (out1 > 34) { float tan = Atan(e.x, e.z) + e.side * 1.75f; a = tan; } sp *= hd < 9 ? 1.12f : hd > 16 ? .25f : .8f; wx = Sin(a) * sp; wz = Cos(a) * sp; if ((e.jt -= dt) <= 0) { e.jt = .8f; gems.Add(new Gem { x = e.x, z = e.z, v = 2 + (int)(t / 200), a = R(Tau) }); } goto moved; }
                     float cr = Clamp(Len(sx, sz) * .9f, 0, 1.1f), go = body && d < T.r + .5f ? 0 : 1; if (T.range > 0) { go = d > T.range * .85f ? 1 : d < T.range * .45f ? -.7f : 0; cr = Math.Max(cr, go == 0 ? .5f : 0); }
                     // spread round the target instead of queueing behind the first row
-                    wx = s * sp * go + (c * e.side * .9f * (T.range > 0 ? 2.4f : 1) + sx * 1.7f) * cr; wz = c * sp * go + (-s * e.side * .9f * (T.range > 0 ? 2.4f : 1) + sz * 1.7f) * cr; float v = Len(wx, wz); if (v > sp) { wx *= sp / v; wz *= sp / v; }
+                    wx = s * sp * go + (c * e.side * .9f * (e.round ? 0 : T.range > 0 ? 2.4f : 1) + sx * 1.7f) * cr; wz = c * sp * go + (-s * e.side * .9f * (e.round ? 0 : T.range > 0 ? 2.4f : 1) + sz * 1.7f) * cr; float v = Len(wx, wz); if (v > sp) { wx *= sp / v; wz *= sp / v; }
                     if (H.dead <= 0 && (T.range > 0 ? d < T.range && e.cd <= 0 : !body && d < T.reach)) { e.st = St.Atk; e.tm = 0; e.hit = false; e.Play(Cl.Atk, .12f); }
                 }
                 else if (e.st == St.Atk)
