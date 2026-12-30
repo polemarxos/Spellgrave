@@ -48,7 +48,7 @@ namespace Spellgrave
 
         // ---------- Monk ----------
         public const int FullRow = 100; int punches;
-        void MonkHit(Enemy e, ref float d, ref bool crit, bool quiet) { if (quiet || src == "Gear and relics") return; H.combo = Math.Min(FullRow, H.combo + 1); H.comboT = 3; if (H.focus > 0) { H.focus--; crit = true; } }
+        void MonkHit(Enemy e, ref float d, ref bool crit, bool quiet) { if (quiet || src == "Gear and relics") return; me.row = H.combo > 0 ? me.row + 1 : 1; Most(Ta.Row, me.row); H.combo = Math.Min(FullRow, H.combo + 1); H.comboT = 3; if (H.focus > 0) { H.focus--; crit = true; } }
         void Fist(float a, float d, bool own, float x, float z) { bool g = own && PA(Sk.FarFist); var s = Shoot(Look.Fist, a, own ? 17 : 19, (At(Sk.FarFist, 4) ? 1.05f : .75f) * (own ? 1 : .6f), d, "Far Fist", x, z); s.pierce = 999; s.r = (At(Sk.FarFist, 2) ? 1.15f : .8f) * (g ? 2 : 1); s.big = (At(Sk.FarFist, 2) ? 1.25f : 1) * (g ? 2.2f : own && PB(Sk.FarFist) ? .85f : own ? 1 : .6f); s.kb = g ? 12 : 4; s.col = 0xffe8a0; if (own && BA(Sk.FarFist)) s.boomerang = true; }
         void Monk(float dt)
         {

@@ -295,9 +295,11 @@ namespace Spellgrave
         };
     }
 
+    /// <summary>What is counted for each player during a night, for the achievements: critical hits, the hardest hit, blows stopped, health won back, dashes, the longest time unhurt, the most enemies within five seconds, seconds of the boss fight, big enemies, how close to falling (1001 less the health left, of 1000), metres run, hits in a row, enemies defeated in a dash, own kills, champions, mini-bosses.</summary>
+    public enum Ta { Crits, Hard, Stopped, Healed, Dashes, Calm, Spree, Boss, Big, Low, Run, Row, DashKills, Kills, Champs, Minis, Count }
     /// <summary>What a run did, for achievements.</summary>
     public class RunInfo { /// <summary>How much health each kind of enemy took from the hero. The last place is for everything without a name.</summary>
-        public float[] hurt = new float[(int)Ty.Count + 1]; public int last = -1; public int[] by = new int[(int)Ty.Count]; public HashSet<int> relics = new HashSet<int>(); public Cls cls; public int map, diff, kills, level, fusions, souls, events; public float time, hp; public bool win, untouched, opened, ended; public int players = 1; public HashSet<int> kinds = new HashSet<int>(); public int allies; public string charm; }
+        public float[] hurt = new float[(int)Ty.Count + 1]; public int last = -1; public int[] by = new int[(int)Ty.Count]; public HashSet<int> relics = new HashSet<int>(); public Cls cls; public int map, diff, kills, level, fusions, souls, events; public float time, hp; public bool win, untouched, opened, ended; public int players = 1; public HashSet<int> kinds = new HashSet<int>(); public int allies; public string charm; public float[] tally = new float[(int)Ta.Count]; public float this[Ta k] => tally[(int)k]; }
     public class FeatDef
     {
         public string name, text, charm; public int souls; public Func<RunInfo, bool> test;
@@ -311,6 +313,16 @@ namespace Spellgrave
             F("Close Call", "Win with 10 health or less", 150, null, r => r.win && r.hp <= 10), F("No Lucky Charms", "Win without a charm", 150, null, r => r.win && r.charm == "none"), F("Full House", "Have 12 allies at the same time", 100, null, r => r.allies >= 12), F("Greedy", "Bring home 400 souls from one run", 100, null, r => r.souls >= 400),
             F("Class Dismissed", "Defeat the Runaway", 400, null, r => r.win && r.map == 3), F("Quiet Please", "Defeat 1,500 Ghost Apprentices in one run", 200, null, r => r.by[(int)Ty.Ghost] >= 1500), F("Nobody Home", "Defeat 400 Empty Armours in one run", 200, null, r => r.by[(int)Ty.Armour] >= 400),
             F("Safe Crossing", "Defeat the Ferrywoman", 500, null, r => r.win && r.map == 4), F("Crab Season", "Defeat 1,500 Lantern Crabs in one run", 200, null, r => r.by[(int)Ty.Crab] >= 1500), F("Man Overboard", "Defeat 400 Drowned Sailors in one run", 200, null, r => r.by[(int)Ty.Sailor] >= 400),
+            F("Not a Scratch", HeroFeat.Say(Ta.Calm, 180), 200, null, r => r[Ta.Calm] >= 180), F("Nobody Saw Me", HeroFeat.Say(Ta.Calm, 300), 600, null, r => r[Ta.Calm] >= 300), F("Clean Sweep", HeroFeat.Say(Ta.Spree, 200), 200, null, r => r[Ta.Spree] >= 200),
+            F("The Big Bang", HeroFeat.Say(Ta.Spree, 350), 800, null, r => r[Ta.Spree] >= 350), F("That Hurt", HeroFeat.Say(Ta.Hard, 1000), 100, null, r => r[Ta.Hard] >= 1000), F("Overkill", HeroFeat.Say(Ta.Hard, 50000), 800, null, r => r[Ta.Hard] >= 50000),
+            F("Right on Target", HeroFeat.Say(Ta.Crits, 10000), 150, null, r => r[Ta.Crits] >= 10000), F("Every Time", HeroFeat.Say(Ta.Crits, 60000), 800, null, r => r[Ta.Crits] >= 60000), F("Still Standing", HeroFeat.Say(Ta.Healed, 5000), 300, null, r => r[Ta.Healed] >= 5000),
+            F("Dancing Feet", HeroFeat.Say(Ta.Dashes, 100), 200, null, r => r[Ta.Dashes] >= 100), F("Both Feet on the Ground", "Survive 10 minutes without a dash", 300, null, r => r.time >= 600 && r[Ta.Dashes] == 0), F("Champion of Champions", HeroFeat.Say(Ta.Champs, 20), 250, null, r => r[Ta.Champs] >= 20),
+            F("Double Trouble", "Defeat both mini-bosses in one run", 200, null, r => r[Ta.Minis] >= 2), F("Giant Slayer", HeroFeat.Say(Ta.Big, 1400), 300, null, r => r[Ta.Big] >= 1400), F("Short Goodbye", "Defeat the boss within 20 seconds", 1000, null, r => r.win && r[Ta.Boss] > 0 && r[Ta.Boss] <= 20),
+            F("Long Way Up", "Reach level 40", 300, null, r => r.level >= 40), F("Nothing Left to Learn", "Reach level 45", 800, null, r => r.level >= 45), F("Empty Graveyard", "Defeat 18,000 enemies in one run", 500, null, r => r.kills >= 18000),
+            F("Never Sits Down", "Finish 14 events in one run", 400, null, r => r.events >= 14), F("Old School", "Win without a fusion", 1200, null, r => r.win && r.fusions == 0), F("Better Together", "Win together with a friend", 500, null, r => r.win && r.players >= 2),
+            F("Four of a Kind", "Win as a group of four", 1000, null, r => r.win && r.players >= 4), F("Long Arm of the Law", "Catch 3 thieves in one run", 300, null, r => r.by[(int)Ty.Thief] >= 3), F("Heavy Pockets", "Bring home 5,000 souls from one run", 500, null, r => r.souls >= 5000),
+            F("The Price of Night", "Bring home 15,000 souls from one run", 1500, null, r => r.souls >= 15000), F("Wanderer", HeroFeat.Say(Ta.Run, 5000), 200, null, r => r[Ta.Run] >= 5000), F("The Last Word", "Free the First Mage", 3000, null, r => r.ended),
+            F("Halfway Down", "Win on Abyss 5", 4000, null, r => r.win && r.diff >= 9), F("Where Light Ends", "Win on Abyss 15", 15000, null, r => r.win && r.diff >= 19), F("So Close", "Fall in the fight with the boss", 100, null, r => !r.win && r[Ta.Boss] > 0),
         };
     }
 

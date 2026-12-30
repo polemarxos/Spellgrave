@@ -73,7 +73,7 @@ namespace Spellgrave
             if (pad && (mode == Mode.Menu || mode == Mode.Pause || settings || mode == Mode.End && modeT > .8f))
             {
                 if (hx != 0) hy = 0; if (hx != held1 || hy != held2) { again = .42f; if (hx != 0 || hy != 0) hud.Move(hx, hy); } else if ((hx != 0 || hy != 0) && (again -= Time.unscaledDeltaTime) < 0) { again = .13f; hud.Move(hx, hy); } held1 = hx; held2 = hy; if (ok) hud.Press(); if (settings && Pad.Down(Pad.B.B)) { settings = false; return; }
-                int lr = Pad.Down(Pad.B.RB) ? 1 : Pad.Down(Pad.B.LB) ? -1 : 0; if (lr != 0 && mode == Mode.Menu && !settings) { if (page == Page.Gear) hud.Turn(lr); else if (page == Page.None || page == Page.Mastery) Select(sel + lr); else if (page == Page.Coop && room != null && room.state == Room.State.Lobby) CoHero(lr); }
+                int lr = Pad.Down(Pad.B.RB) ? 1 : Pad.Down(Pad.B.LB) ? -1 : 0; if (lr != 0 && mode == Mode.Menu && !settings) { if (page == Page.Gear) hud.Turn(lr); else if (page == Page.Feats) hud.FeatTurn(lr); else if (page == Page.None || page == Page.Mastery) Select(sel + lr); else if (page == Page.Coop && room != null && room.state == Room.State.Lobby) CoHero(lr); }
             } else { held1 = hx; held2 = hy; }
             if (page == Page.Coop && mode == Mode.Menu) { if (back) { page = Page.None; coopWhy = ""; } return; }
             if (page == Page.Account && mode == Mode.Menu) { if (back && Cloud.I.step != Cloud.Step.Key && !Cloud.I.busy) page = Page.None; return; }

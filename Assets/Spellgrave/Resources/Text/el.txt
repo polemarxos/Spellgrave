@@ -2079,6 +2079,307 @@ Beta #	Beta #
 Beta: everything is open	Beta: όλα ανοιχτά
 The beta is over. Everyone starts from zero one last time, so that the beginning is fair for all.	Η beta τελείωσε. Ξεκινάνε όλοι από το μηδέν για τελευταία φορά, για να είναι η αρχή δίκαιη για όλους.
 From now on your progress stays for good, with every update. Your account and your settings are still here.	Από εδώ και πέρα η πρόοδός σου μένει για πάντα, σε κάθε ενημέρωση. Ο λογαριασμός και οι ρυθμίσεις σου είναι ακόμα εδώ.
+Noon at Midnight	Μεσημέρι τα Μεσάνυχτα
+Broken Ice	Σπασμένοι Πάγοι
+Playing with Fire	Παιχνίδι με τη Φωτιά
+Cold Shoulder	Παγερή Υποδοχή
+Out of the Blue	Κεραυνός εν Αιθρία
+Round and Round	Γύρω Γύρω Όλοι
+The Sky Is Falling	Ο Ουρανός Πέφτει
+Mind the Gap	Προσοχή στο Κενό
+Now You See Me	Τώρα με Βλέπεις
+Hot Footprints	Καυτά Ίχνη
+A Full Classroom	Γεμάτη Τάξη
+One Good Spell	Ένα Καλό Ξόρκι
+Straight to the Point	Κατευθείαν στο Θέμα
+Field Trip	Σχολική Εκδρομή
+The Forbidden Page	Η Απαγορευμένη Σελίδα
+Deep Reading	Μελέτη σε Βάθος
+Dressed for the Exam	Ντυμένος για Εξετάσεις
+Archmage	Αρχιμάγος
+Homework Done	Τα Μαθήματα Τελείωσαν
+Storm of Steel	Χαλύβδινη Θύελλα
+A Small Earthquake	Μικρός Σεισμός
+The Last Charge	Η Τελευταία Έφοδος
+A Clean Cut	Καθαρή Κοπή
+Back to Sender	Επιστροφή στον Αποστολέα
+Full Circle	Πλήρης Κύκλος
+Watch Your Step	Πρόσεχε πού Πατάς
+Under One Flag	Κάτω από μία Σημαία
+Old Comrades	Παλιοί Συμπολεμιστές
+Coming Through	Κάντε στην Άκρη
+Out of My Way	Φύγετε από Μπροστά μου
+Not Today	Όχι Σήμερα
+The Wall	Το Τείχος
+Bigger They Are	Όσο πιο Μεγάλοι
+A Knight's Errand	Ιπποτική Αποστολή
+Oath Remembered	Ο Όρκος Κρατάει
+Honour Below	Τιμή ως τον Βυθό
+Shining Armour	Λαμπερή Πανοπλία
+Lord Commander	Μέγας Αρχηγός
+The Longest Watch	Η πιο Μεγάλη Βάρδια
+Poison Ivy	Δηλητηριασμένος Κήπος
+Death by Numbers	Χίλια Μαχαίρια
+Gone in Smoke	Έγινε Καπνός
+Handle with Care	Προσοχή, Κόβει
+No Smoking	Απαγορεύεται το Κάπνισμα
+Twice the Fun	Διπλή Διασκέδαση
+Sore Feet	Πονεμένα Πόδια
+Pinball	Φλιπεράκι
+Nothing Personal	Τίποτα Προσωπικό
+Never Stand Still	Ούτε Στιγμή Ακίνητος
+Hit and Run	Χτύπα και Φύγε
+Where It Hurts	Εκεί που Πονάει
+One Is Enough	Μία Φτάνει
+By a Thread	Από μία Κλωστή
+Five Finger Tour	Περιοδεία με Ξένα Έξοδα
+Steal the Dark	Κλέβει το Σκοτάδι
+Pickpocket of the Deep	Άδειασε την Άβυσσο
+Best Dressed Thief	Ο πιο Κομψός Κλέφτης
+King of Shadows	Βασιλιάς των Σκιών
+No Witnesses	Χωρίς Μάρτυρες
+It Spreads	Κολλάει
+Reap What You Sow	Ό,τι Σπείρεις
+Leave the Gate Open	Άσε την Πύλη Ανοιχτή
+Bad Words	Βαριές Κουβέντες
+A Little Sip	Μια Γουλίτσα
+Burning Question	Καυτό Ερώτημα
+Wrong Circle	Λάθος Κύκλος
+Little Helpers	Μικροί Βοηθοί
+Marked for Later	Σημαδεμένοι
+Through the Dark	Μέσα από το Σκοτάδι
+Cold Shiver	Ρίγος στην Πλάτη
+Paid in Blood	Πληρωμή με Αίμα
+Best Friend	Ο Καλύτερος Φίλος
+Terms and Conditions	Τα Ψιλά Γράμματα
+House Calls	Κατ' Οίκον Επισκέψεις
+Nameless Things	Πράγματα χωρίς Όνομα
+Down Where They Live	Εκεί που Μένουν
+Dressed to Curse	Ντυμένος για Κατάρες
+Master of the Pact	Κύριος του Συμβολαίου
+Soul Collector	Συλλέκτης Ψυχών
+Eye of the Storm	Στο Μάτι του Κυκλώνα
+Moving Mountains	Μετακινεί Βουνά
+Come Here	Έλα Εδώ
+Axe to Grind	Ανοιχτοί Λογαριασμοί
+Groundbreaking	Σκάβει Βαθιά
+Rock and Roll	Κυλάει ο Βράχος
+Dizzy Yet	Ζαλίστηκες;
+Use Your Inside Voice	Πιο Σιγά, Κοιμούνται
+Gone Fishing	Πάμε για Ψάρεμα
+Heavy Landing	Βαριά Προσγείωση
+Jump First	Πρώτα Πήδα
+Only a Scratch	Μια Γρατζουνιά
+Hard to Kill	Σκληρό Καρύδι
+See Red	Τα Βλέπει Κόκκινα
+Far from Home	Μακριά από το Σπίτι
+Louder Than Night	Πιο Δυνατά από τη Νύχτα
+Fight at the Bottom	Καβγάς στον Πάτο
+Fancy for Once	Κομψός για μία Φορά
+Chief of Chiefs	Αρχηγός των Αρχηγών
+Still Angry	Ακόμα Θυμωμένος
+Arrows Like Rain	Βέλη Σαν Βροχή
+Do Not Walk Here	Μην Περπατάτε Εδώ
+The Pack Hunts	Κυνήγι με Παρέα
+Straight and Far	Ίσια και Μακριά
+Bring an Umbrella	Πάρε Ομπρέλα
+Surprise	Έκπληξη
+Heavy Machinery	Βαριά Μηχανήματα
+Four for One	Τέσσερα σε Τιμή Ενός
+Bird of Prey	Αρπακτικό Πουλί
+Rolling Along	Κουτρουβάλα
+Parting Gift	Δώρο Αποχωρισμού
+Long Legs	Μακριά Πόδια
+Between the Eyes	Ανάμεσα στα Μάτια
+The Perfect Shot	Η Τέλεια Βολή
+Off the Map	Έξω από τον Χάρτη
+Night Hunter	Κυνηγός της Νύχτας
+Tracks Going Down	Ίχνη προς τα Κάτω
+Dressed for Any Weather	Ντυμένος για Κάθε Καιρό
+Warden of the Wild	Φύλακας της Άγριας Γης
+End of the Season	Τέλος της Σεζόν
+Behind Bars	Πίσω από τα Κάγκελα
+Haunted House	Στοιχειωμένο Σπίτι
+An Army Below	Στρατός από Κάτω
+Bone to Pick	Έχουμε Λογαριασμό
+Bones in Orbit	Κόκαλα σε Τροχιά
+Pop Goes the Corpse	Σκάνε Σαν Μπαλόνια
+Quiet Voices	Χαμηλές Φωνές
+Bad Air	Κακός Αέρας
+Big Boned	Χοντρό Κόκαλο
+Your Place or Mine	Αλλαγή Θέσης
+A Fair Trade	Δίκαιη Ανταλλαγή
+Up You Get	Σήκω Πάνω
+Family Gathering	Οικογενειακό Τραπέζι
+Large Coffins	Μεγάλα Φέρετρα
+Graves of the World	Τάφοι του Κόσμου
+Late Bloomer	Ανθίζει Αργά
+Six Feet and More	Έξι Πόδια και Βάλε
+Funeral Best	Τα Καλά του για Κηδεία
+Lord of the Silent	Άρχοντας των Σιωπηλών
+Full Cemetery	Γεμάτο Νεκροταφείο
+Early Morning	Πρωί Πρωί
+Hammer Time	Η Ώρα του Σφυριού
+It Comes Around	Όλα Γυρίζουν
+Holy Floor	Ιερό Πάτωμα
+Special Delivery	Παράδοση από Ψηλά
+Bright Idea	Λαμπρή Ιδέα
+Let There Be Light	Ας Γίνει Φως
+Light as a Feather	Ελαφρύ Σαν Φτερό
+Walk of Light	Βήματα Φωτός
+Clear the Path	Ανοίξτε Δρόμο
+Nothing Gets In	Δεν Περνάει Τίποτα
+Blessed Health	Ευλογημένη Υγεία
+Pick on Your Own Size	Βρες Κάποιον στα Μέτρα σου
+Pilgrimage	Προσκύνημα
+Faith in the Dark	Πίστη στο Σκοτάδι
+Light at the Bottom	Φως στον Πάτο
+Sunday Clothes	Τα Κυριακάτικα
+High Protector	Μέγας Προστάτης
+Endless Vigil	Ατέλειωτη Αγρύπνια
+Do Not Feed	Μην τα Ταΐζετε
+Busy as a Bee	Εργατική Σαν Μέλισσα
+Every Rose	Κάθε Ρόδο
+Whipping Up a Garden	Κηπουρική με Μαστίγιο
+Deep Roots	Βαθιές Ρίζες
+Say It with Flowers	Πες το με Λουλούδια
+Do Not Bother the Bees	Μην Ενοχλείς τις Μέλισσες
+Timber	Προσοχή στο Δέντρο
+Good for the Garden	Κάνει Καλό στον Κήπο
+Running Wild	Τρέχει Ελεύθερος
+Big Bad Wolf	Ο Κακός ο Λύκος
+Do Not Poke the Bear	Μην Πειράζεις την Αρκούδα
+Do Not Touch	Μην Αγγίζετε
+The Forest Strikes	Χτυπάει το Δάσος
+Seeds in Every Land	Σπόροι σε Κάθε Τόπο
+Flowers at Night	Νυχτολούλουδα
+Down to the Roots	Ως τις Ρίζες
+Dressed in Green	Ντυμένος στα Πράσινα
+Father of the Forest	Πατέρας του Δάσους
+Good Compost	Καλό Λίπασμα
+Too Many Hands	Χέρια Παντού
+Ring Again	Ξαναχτύπα την Καμπάνα
+Breathe In	Πάρε Ανάσα
+Quick Hands	Γρήγορα Χέρια
+Kick It	Με μία Κλοτσιά
+Long Distance	Εξ Αποστάσεως
+Wake-Up Call	Εγερτήριο
+In Five Places	Σε Πέντε Μέρη Μαζί
+Inner Peace	Εσωτερική Γαλήνη
+Feet First	Με τα Πόδια Μπροστά
+Flying Lesson	Μάθημα Πτήσης
+Never Lose Count	Μη Χάσεις το Μέτρημα
+Pressure Points	Σημεία Πίεσης
+One Punch	Μία Γροθιά
+The Long Path	Το Μακρύ Μονοπάτι
+Calm in the Dark	Ηρεμία στο Σκοτάδι
+Empty Cup	Άδειο Φλιτζάνι
+Simple Clothes	Απλά Ρούχα
+Grandmaster	Μεγάλος Δάσκαλος
+Ten Thousand Lessons	Αμέτρητα Μαθήματα
+Live Wire	Προσοχή, Ρεύμα
+Raining Rivets	Βρέχει Πριτσίνια
+Full Steam Ahead	Με Πλήρη Ατμό
+Riveting	Καρφωμένοι
+Home Security	Σύστημα Ασφαλείας
+Jumpy	Χοροπηδάνε
+High Voltage	Υψηλή Τάση
+Sawdust	Πριονίδι
+Letting Off Steam	Βγάζει Ατμούς
+Ready for Take-Off	Έτοιμος για Απογείωση
+Hot Exhaust	Καυτή Εξάτμιση
+Employee of the Month	Υπάλληλος του Μήνα
+Let the Tools Work	Άσε τα Εργαλεία να Δουλέψουν
+Well Oiled	Καλά Λαδωμένα
+On-Site Service	Επισκευές σε Όλο τον Κόσμο
+Night Shift Bonus	Νυχτερινό Επίδομα
+Deep Drilling	Γεώτρηση
+Safety First	Πρώτα η Ασφάλεια
+Chief Engineer	Αρχιμηχανικός
+Mass Production	Μαζική Παραγωγή
+May I Have This Dance	Χορεύουμε;
+Greatest Hits	Οι Μεγάλες Επιτυχίες
+Nighty Night	Όνειρα Γλυκά
+On a High Note	Σε Ψηλό Τόνο
+Turn It Up	Δυνάμωσέ το
+Drum Solo	Σόλο Ντραμς
+Dance Floor	Πίστα Χορού
+Shh	Σσσ
+Everybody Sing	Όλοι Μαζί
+One More Song	Άλλο Ένα Τραγούδι
+Stage Dive	Βουτιά από τη Σκηνή
+Broken Glass	Σπάει Ποτήρια
+Sold Out	Εξαντλημένα Εισιτήρια
+Perfect Pitch	Τέλειο Αυτί
+World Tour	Παγκόσμια Περιοδεία
+Dark Ballad	Σκοτεινή Μπαλάντα
+Bass Notes	Μπάσες Νότες
+Stage Costume	Κοστούμι Σκηνής
+Living Legend	Ζωντανός Θρύλος
+A Tough Crowd	Δύσκολο Κοινό
+Not a Scratch	Ούτε Γρατζουνιά
+Nobody Saw Me	Δεν με Είδε Κανείς
+Clean Sweep	Γενική Καθαριότητα
+The Big Bang	Η Μεγάλη Έκρηξη
+That Hurt	Αυτό Πόνεσε
+Overkill	Υπερβολή
+Right on Target	Διάνα
+Every Time	Κάθε Φορά
+Still Standing	Ακόμα Όρθιος
+Dancing Feet	Πόδια που Χορεύουν
+Both Feet on the Ground	Με τα Δύο Πόδια στη Γη
+Champion of Champions	Πρωταθλητής των Πρωταθλητών
+Double Trouble	Διπλός Μπελάς
+Giant Slayer	Γιγαντοκτόνος
+Short Goodbye	Σύντομος Αποχαιρετισμός
+Long Way Up	Μεγάλος Ανήφορος
+Nothing Left to Learn	Δεν Έχει Άλλο να Μάθει
+Empty Graveyard	Άδειο Νεκροταφείο
+Never Sits Down	Δεν Κάθεται Ποτέ
+Old School	Παλιά Σχολή
+Better Together	Μαζί Καλύτερα
+Four of a Kind	Καρέ
+Long Arm of the Law	Το Μακρύ Χέρι του Νόμου
+Heavy Pockets	Βαριές Τσέπες
+The Price of Night	Η Τιμή της Νύχτας
+Wanderer	Περιπλανώμενος
+The Last Word	Η Τελευταία Λέξη
+Halfway Down	Στα Μισά του Δρόμου
+Where Light Ends	Εκεί που Τελειώνει το Φως
+So Close	Παρά Τρίχα
+Win with the fusion {a}	Νίκησε με την ένωση «{a}»
+Deal # damage in one run with {a} and its fusions	Κάνε # ζημιά σε μία νύχτα με την ικανότητα «{a}» και τις ενώσεις της
+Deal # damage in one run with: {a}	Κάνε # ζημιά σε μία νύχτα με: {a}
+Win with {a} at level #	Νίκησε με την ικανότητα «{a}» στο επίπεδο #
+Win after your health fell below #%	Νίκησε αφού η ζωή σου πέσει κάτω από #%
+Win after running less than # metres	Νίκησε τρέχοντας λιγότερο από # μέτρα
+Win in all five worlds	Νίκησε και στους πέντε κόσμους
+Win with all seven pieces of one set	Νίκησε φορώντας και τα επτά κομμάτια ενός σετ
+Reach mastery #	Φτάσε στη μαεστρία #
+Defeat # enemies over all runs	Νίκησε # εχθρούς σε όλες τις νύχτες μαζί
+Dash # times in one run	Κάνε # ελιγμούς σε μία νύχτα
+Defeat # enemies while dashing, in one run	Νίκησε # εχθρούς την ώρα που κάνεις ελιγμό, σε μία νύχτα
+Deal # damage with a single hit	Κάνε # ζημιά με ένα μόνο χτύπημα
+Land # critical hits in one run	Κάνε # κρίσιμα χτυπήματα σε μία νύχτα
+Block # hits in one run	Απόκρουσε # χτυπήματα σε μία νύχτα
+Go # minutes without being hurt	Άντεξε # λεπτά χωρίς να σε χτυπήσουν
+Defeat # big enemies in one run	Νίκησε # μεγάλους εχθρούς σε μία νύχτα
+Run # metres in one run	Τρέξε # μέτρα σε μία νύχτα
+Win back # health in one run	Πάρε πίσω # ζωή σε μία νύχτα
+Defeat # enemies within # seconds	Νίκησε # εχθρούς μέσα σε # δευτερόλεπτα
+Defeat # champions in one run	Νίκησε # πρωταθλητές σε μία νύχτα
+Land # hits in a row	Κάνε # χτυπήματα στη σειρά
+Win # times with one hero	Νίκησε # φορές με έναν ήρωα
+Survive # minutes without a dash	Άντεξε # λεπτά χωρίς ελιγμό
+Defeat both mini-bosses in one run	Νίκησε και τα δύο μίνι-boss σε μία νύχτα
+Defeat the boss within # seconds	Νίκησε το boss μέσα σε # δευτερόλεπτα
+Win without a fusion	Νίκησε χωρίς καμία ένωση
+Win together with a friend	Νίκησε μαζί με έναν φίλο
+Win as a group of four	Νίκησε με ομάδα τεσσάρων
+Catch # thieves in one run	Πιάσε # κλέφτες σε μία νύχτα
+Free the First Mage	Ελευθέρωσε τον Πρώτο Μάγο
+Fall in the fight with the boss	Πέσε στη μάχη με το boss
+General	Γενικά
 Every cursed enemy that dies explodes, even without Hellfire Plague	Κάθε καταραμένος εχθρός που πεθαίνει σκάει, ακόμα και χωρίς την Πανούκλα της Κόλασης
 Every minute you turn into a demon for # seconds: you hit #% harder and spells cost no health	Κάθε λεπτό γίνεσαι δαίμονας για # δευτερόλεπτα: χτυπάς #% πιο δυνατά και τα ξόρκια δεν κοστίζουν ζωή
 Every skill has a #% chance to come again at once	Κάθε ικανότητα έχει #% πιθανότητα να ξανάρθει αμέσως

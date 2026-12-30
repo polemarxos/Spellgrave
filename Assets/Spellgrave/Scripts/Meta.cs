@@ -38,6 +38,8 @@ namespace Spellgrave
         public static bool Cross { get => G("cross", 0) == 1; set => S("cross", value ? 1 : 0); }
         // ---- achievements, charms, hero colours ----
         public static bool Feat(int i) => G("feat" + i, 0) == 1; public static int Feats { get { int n = 0; for (int i = 0; i < FeatDef.All.Length; i++) if (Feat(i)) n++; return n; } }
+        /// <summary>The twenty of each hero: one bit each. Worlds: the maps he has won, one bit each.</summary>
+        public static bool Deed(int c, int i) => (G("hf" + c, 0) >> i & 1) == 1; public static int DeedsOf(int c) { int n = 0; for (int i = 0; i < HeroFeat.Each; i++) if (Deed(c, i)) n++; return n; } public static int AllFeats { get { int n = Feats; for (int c = 0; c < ClassDef.All.Length; c++) n += DeedsOf(c); return n; } } public static int FeatTotal => FeatDef.All.Length + ClassDef.All.Length * HeroFeat.Each; public static int Worlds(int c) => G("hw" + c, 0);
         public static bool CharmOpen(int i) { if (i == 0 || All) return true; for (int k = 0; k < FeatDef.All.Length; k++) if (FeatDef.All[k].charm == CharmDef.All[i].id) return Feat(k); return false; } public static int Charm { get { int c = Mathf.Clamp(G("charm", 0), 0, CharmDef.All.Length - 1); return CharmOpen(c) ? c : 0; } set => S("charm", value); }
         public static int Wins(int c) => G("w2_" + c, 0); public static int Best(int c) => G("d2_" + c, -1); public static int Skin(int c) => G("skin" + c, 0); public static void SetSkin(int c, int v) => S("skin" + c, v);
         /// <summary>Dusk: one win. Verdant: three wins. Royal: a win on Cruel or above.</summary>
@@ -51,7 +53,7 @@ namespace Spellgrave
         public static IEnumerable<string> Keys()
         {
             foreach (var k in new[] { "cls", "souls", "map", "diff", "charm", "tips", "paid", "story", "ended", "page", "cross" }) yield return k; for (int i = 0; i < UpgradeDef.All.Length; i++) yield return "up" + i; for (int i = 0; i < MapDef.All.Length; i++) yield return "open" + i; for (int i = 0; i < FeatDef.All.Length; i++) yield return "feat" + i; for (int i = 0; i < (int)Ty.Count; i++) yield return "by" + i; for (int i = 0; i < RelicDef.All.Length; i++) yield return "rel" + i;
-            for (int c = 0; c < ClassDef.All.Length; c++) { foreach (var k in new[] { "own", "k", "t", "w2_", "d2_", "skin", "dust", "pity", "gnew", "fit", "runs", "sum", "lv", "ts", "gear", "mast", "wlook" }) yield return k + c; for (int s = 0; s < 7; s++) for (int f = 0; f < Bag.Outfits; f++) yield return "worn" + c + "_" + s + (f > 0 ? "_" + f : ""); }
+            for (int c = 0; c < ClassDef.All.Length; c++) { foreach (var k in new[] { "own", "k", "t", "w2_", "d2_", "skin", "dust", "pity", "gnew", "fit", "runs", "sum", "lv", "ts", "gear", "mast", "wlook", "hf", "hw" }) yield return k + c; for (int s = 0; s < 7; s++) for (int f = 0; f < Bag.Outfits; f++) yield return "worn" + c + "_" + s + (f > 0 ? "_" + f : ""); }
         }
         public static Loadout Load() { var l = new Loadout { map = Map, diff = Mathf.Min(Diff, Mathf.Max(0, Top(Map))), charm = Charm, gear = Bag.Worn(Class) }; l.mastery = Mastery.Level(Class) - 1; l.last = l.map == 0 && l.diff >= Seal && Seals == 3; for (int i = 0; i < l.ups.Length; i++) l.ups[i] = Up(i); return l; }
         /// <summary>Banks a finished run and returns what it opened.</summary>
@@ -61,11 +63,12 @@ namespace Spellgrave
             Mastery.Finish(r, o); S("runs" + c, Runs(c) + 1); S("sum" + c, AllKills(c) + r.kills); if (r.level > TopLevel(c)) S("lv" + c, r.level); if (r.souls > TopSouls(c)) S("ts" + c, r.souls); for (int i = 0; i < r.by.Length; i++) if (r.by[i] > 0) S("by" + i, Slain(i) + r.by[i]); foreach (int i in r.relics) S("rel" + i, 1);
             if (r.win)
             {
-                bool[] had = { SkinOpen(c, 1), SkinOpen(c, 2), SkinOpen(c, 3) }; S("w2_" + c, Wins(c) + 1); if (r.diff > Best(c)) S("d2_" + c, r.diff); for (int k = 1; k < 4; k++) if (!had[k - 1] && SkinOpen(c, k)) o.Add(("x_paint", "New colours: " + SkinName[k], "For the " + ClassDef.All[c].name + ", in the menu", SkinCol[k]));
+                bool[] had = { SkinOpen(c, 1), SkinOpen(c, 2), SkinOpen(c, 3) }; S("w2_" + c, Wins(c) + 1); S("hw" + c, Worlds(c) | 1 << r.map); if (r.diff > Best(c)) S("d2_" + c, r.diff); for (int k = 1; k < 4; k++) if (!had[k - 1] && SkinOpen(c, k)) o.Add(("x_paint", "New colours: " + SkinName[k], "For the " + ClassDef.All[c].name + ", in the menu", SkinCol[k]));
                 if (r.map < MapDef.All.Length - 1 && (All || Open(r.map) >= 0) && Open(r.map + 1) < 0) { S("open" + (r.map + 1), 0); if (!All) o.Add(("m_" + (r.map + 1), "New map: " + MapDef.All[r.map + 1].name, MapDef.All[r.map + 1].text, 0x8ac8ff)); }
                 if (r.diff == Open(r.map) || r.players < 2 && r.diff > Open(r.map)) { S("open" + r.map, r.diff + 1); var d = Abyss.Level(r.diff + 1); if (!All || r.diff >= Seal) o.Add(("s_dread", (r.diff >= 4 ? "Deeper: " : "New difficulty: ") + d.name, $"On {MapDef.All[r.map].name}. {d.souls:0.#} times the souls", d.color)); }
             }
             for (int i = 0; i < FeatDef.All.Length; i++) { var f = FeatDef.All[i]; if (Feat(i) || !f.test(r)) continue; S("feat" + i, 1); Souls += f.souls; CharmDef ch = null; foreach (var q in CharmDef.All) if (f.charm == q.id) ch = q; o.Add((ch != null ? ch.icon : (Resources.Load<Texture2D>("Icons/a_" + i) != null ? "a_" + i : "feat"), "Achievement: " + f.name, $"+{f.souls} souls" + (ch != null ? $" and the charm {ch.name}" : ""), 0xffc46a)); }
+            var deeds = new Deeds { worlds = Worlds(c), mastery = Mastery.Level(c), kills = AllKills(c) }; for (int i = 0; i < HeroFeat.Each; i++) { var f = HeroFeat.All[c][i]; if (Deed(c, i) || !f.test(s, deeds)) continue; S("hf" + c, G("hf" + c, 0) | 1 << i); Souls += f.souls; o.Add((f.icon, "Achievement: " + f.name, $"+{f.souls} souls", ClassDef.All[c].color)); }
             Save(); return o;
         }
         public static void Apply(Game g)

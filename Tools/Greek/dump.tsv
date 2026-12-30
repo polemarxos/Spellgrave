@@ -714,8 +714,423 @@ feat	Crab Season
 feat	Defeat # Lantern Crabs in one run
 feat	Man Overboard
 feat	Defeat # Drowned Sailors in one run
+feat	Not a Scratch
+feat	Go # minutes without being hurt
+feat	Nobody Saw Me
+feat	Clean Sweep
+feat	Defeat # enemies within # seconds
+feat	The Big Bang
+feat	That Hurt
+feat	Deal # damage with a single hit
+feat	Overkill
+feat	Right on Target
+feat	Land # critical hits in one run
+feat	Every Time
+feat	Still Standing
+feat	Win back # health in one run
+feat	Dancing Feet
+feat	Dash # times in one run
+feat	Both Feet on the Ground
+feat	Survive # minutes without a dash
+feat	Champion of Champions
+feat	Defeat # champions in one run
+feat	Double Trouble
+feat	Defeat both mini-bosses in one run
+feat	Giant Slayer
+feat	Defeat # big enemies in one run
+feat	Short Goodbye
+feat	Defeat the boss within # seconds
+feat	Long Way Up
+feat	Nothing Left to Learn
+feat	Empty Graveyard
+feat	Never Sits Down
+feat	Old School
+feat	Win without a fusion
+feat	Better Together
+feat	Win together with a friend
+feat	Four of a Kind
+feat	Win as a group of four
+feat	Long Arm of the Law
+feat	Catch # thieves in one run
+feat	Heavy Pockets
+feat	The Price of Night
+feat	Wanderer
+feat	Run # metres in one run
+feat	The Last Word
+feat	Free the First Mage
+feat	Halfway Down
+feat	Where Light Ends
+feat	So Close
+feat	Fall in the fight with the boss
+feat	Noon at Midnight
+feat	Win with the fusion Sunfire Orbs
+feat	Broken Ice
+feat	Win with the fusion Shatterstorm
+feat	Falling Star
+feat	Win with the fusion Comet
+feat	Playing with Fire
+feat	Deal # damage in one run with Firebolt and its fusions
+feat	Cold Shoulder
+feat	Deal # damage in one run with Frost Nova and its fusions
+feat	Out of the Blue
+feat	Deal # damage in one run with Chain Lightning and its fusions
+feat	Round and Round
+feat	Deal # damage in one run with Arcane Orbs and its fusions
+feat	The Sky Is Falling
+feat	Deal # damage in one run with Meteor and its fusions
+feat	Mind the Gap
+feat	Deal # damage in one run with Arcane Rift and its fusions
+feat	Now You See Me
+feat	Hot Footprints
+feat	Deal # damage in one run with: Blink fire
+feat	A Full Classroom
+feat	One Good Spell
+feat	Straight to the Point
+feat	Field Trip
+feat	Win in all five worlds
+feat	The Forbidden Page
+feat	Deep Reading
+feat	Dressed for the Exam
+feat	Win with all seven pieces of one set
+feat	Archmage
+feat	Reach mastery #
+feat	Homework Done
+feat	Defeat # enemies over all runs
+feat	Storm of Steel
+feat	Win with the fusion Steel Tempest
+feat	A Small Earthquake
+feat	Win with the fusion Rebound Quake
+feat	The Last Charge
+feat	Win with the fusion Last Stand
+feat	A Clean Cut
+feat	Deal # damage in one run with Sword Sweep and its fusions
+feat	Back to Sender
+feat	Deal # damage in one run with Shield Toss and its fusions
+feat	Full Circle
+feat	Deal # damage in one run with Ring of Blades and its fusions
+feat	Watch Your Step
+feat	Deal # damage in one run with Ground Slam and its fusions
+feat	Under One Flag
+feat	Deal # damage in one run with War Banner and its fusions
+feat	Old Comrades
+feat	Deal # damage in one run with Ghost Charge and its fusions
+feat	Coming Through
+feat	Out of My Way
+feat	Defeat # enemies while dashing, in one run
+feat	Not Today
+feat	Block # hits in one run
+feat	The Wall
+feat	Bigger They Are
+feat	A Knight's Errand
+feat	Oath Remembered
+feat	Honour Below
+feat	Shining Armour
+feat	Lord Commander
+feat	The Longest Watch
+feat	Poison Ivy
+feat	Win with the fusion Venom Garden
+feat	Death by Numbers
+feat	Win with the fusion Thousand Cuts
+feat	Gone in Smoke
+feat	Win with the fusion Vanishing Act
+feat	Handle with Care
+feat	Deal # damage in one run with Poison Daggers and its fusions
+feat	No Smoking
+feat	Deal # damage in one run with Smoke Bomb and its fusions
+feat	Twice the Fun
+feat	Deal # damage in one run with Shadow Twin and its fusions
+feat	Sore Feet
+feat	Deal # damage in one run with Caltrops and its fusions
+feat	Pinball
+feat	Deal # damage in one run with Bouncing Star and its fusions
+feat	Nothing Personal
+feat	Deal # damage in one run with Backstab and its fusions
+feat	Never Stand Still
+feat	Hit and Run
+feat	Where It Hurts
+feat	One Is Enough
+feat	By a Thread
+feat	Win after your health fell below #%
+feat	Five Finger Tour
+feat	Steal the Dark
+feat	Pickpocket of the Deep
+feat	Best Dressed Thief
+feat	King of Shadows
+feat	No Witnesses
+feat	It Spreads
+feat	Win with the fusion Hellfire Plague
+feat	Reap What You Sow
+feat	Win with the fusion Soul Harvest
+feat	Leave the Gate Open
+feat	Win with the fusion Open Gate
+feat	Bad Words
+feat	Deal # damage in one run with Creeping Curse and its fusions
+feat	A Little Sip
+feat	Deal # damage in one run with Life Drain and its fusions
+feat	Burning Question
+feat	Deal # damage in one run with Black Flame and its fusions
+feat	Wrong Circle
+feat	Deal # damage in one run with Hex Circle and its fusions
+feat	Little Helpers
+feat	Deal # damage in one run with Little Demons and its fusions
+feat	Marked for Later
+feat	Deal # damage in one run with Dread Mark and its fusions
+feat	Through the Dark
+feat	Cold Shiver
+feat	Paid in Blood
+feat	Best Friend
+feat	Deal # damage in one run with: Demon
+feat	Terms and Conditions
+feat	House Calls
+feat	Nameless Things
+feat	Down Where They Live
+feat	Dressed to Curse
+feat	Master of the Pact
+feat	Soul Collector
+feat	Eye of the Storm
+feat	Win with the fusion Storm of Axes
+feat	Moving Mountains
+feat	Win with the fusion Earthbreaker
+feat	Come Here
+feat	Win with the fusion No Escape
+feat	Axe to Grind
+feat	Deal # damage in one run with Spinning Axes and its fusions
+feat	Groundbreaking
+feat	Deal # damage in one run with Earthsplitter and its fusions
+feat	Rock and Roll
+feat	Deal # damage in one run with Thrown Boulder and its fusions
+feat	Dizzy Yet
+feat	Deal # damage in one run with Cyclone and its fusions
+feat	Use Your Inside Voice
+feat	Deal # damage in one run with War Cry and its fusions
+feat	Gone Fishing
+feat	Deal # damage in one run with Iron Hooks and its fusions
+feat	Heavy Landing
+feat	Jump First
+feat	Deal # damage in one run with: Leap
+feat	Only a Scratch
+feat	Hard to Kill
+feat	See Red
+feat	Far from Home
+feat	Louder Than Night
+feat	Fight at the Bottom
+feat	Fancy for Once
+feat	Chief of Chiefs
+feat	Still Angry
+feat	Arrows Like Rain
+feat	Win with the fusion Storm Volley
+feat	Do Not Walk Here
+feat	Win with the fusion Minefield
+feat	The Pack Hunts
+feat	Win with the fusion Hunting Party
+feat	Straight and Far
+feat	Deal # damage in one run with Crossbow Bolts and its fusions
+feat	Bring an Umbrella
+feat	Deal # damage in one run with Arrow Rain and its fusions
+feat	Surprise
+feat	Deal # damage in one run with Explosive Traps and its fusions
+feat	Heavy Machinery
+feat	Deal # damage in one run with Ballista and its fusions
+feat	Four for One
+feat	Deal # damage in one run with Splitting Arrow and its fusions
+feat	Bird of Prey
+feat	Deal # damage in one run with Hawk and its fusions
+feat	Rolling Along
+feat	Parting Gift
+feat	Long Legs
+feat	Between the Eyes
+feat	The Perfect Shot
+feat	Off the Map
+feat	Night Hunter
+feat	Tracks Going Down
+feat	Dressed for Any Weather
+feat	Warden of the Wild
+feat	End of the Season
+feat	Behind Bars
+feat	Win with the fusion Bone Prison
+feat	Haunted House
+feat	Win with the fusion Haunting
+feat	An Army Below
+feat	Win with the fusion Legion of Graves
+feat	Bone to Pick
+feat	Deal # damage in one run with Bone Spikes and its fusions
+feat	Bones in Orbit
+feat	Deal # damage in one run with Bone Circle and its fusions
+feat	Pop Goes the Corpse
+feat	Deal # damage in one run with Bursting Corpses and its fusions
+feat	Quiet Voices
+feat	Deal # damage in one run with Wailing Spirits and its fusions
+feat	Bad Air
+feat	Deal # damage in one run with Grave Mist and its fusions
+feat	Big Boned
+feat	Deal # damage in one run with Bone Golem and its fusions
+feat	Your Place or Mine
+feat	A Fair Trade
+feat	Deal # damage in one run with: Grave Swap
+feat	Up You Get
+feat	Deal # damage in one run with: Raised skeletons
+feat	Family Gathering
+feat	Large Coffins
+feat	Graves of the World
+feat	Late Bloomer
+feat	Six Feet and More
+feat	Funeral Best
+feat	Lord of the Silent
+feat	Full Cemetery
+feat	Early Morning
+feat	Win with the fusion Dawnfall
+feat	Hammer Time
+feat	Win with the fusion Hammer of the Sun
+feat	Wings of Light
+feat	Win with the fusion Archangel
+feat	It Comes Around
+feat	Deal # damage in one run with Circling Hammers and its fusions
+feat	Holy Floor
+feat	Deal # damage in one run with Hallowed Ground and its fusions
+feat	Special Delivery
+feat	Deal # damage in one run with Falling Hammer and its fusions
+feat	Bright Idea
+feat	Deal # damage in one run with Sun Shield and its fusions
+feat	Let There Be Light
+feat	Deal # damage in one run with Sun Lance and its fusions
+feat	Light as a Feather
+feat	Deal # damage in one run with Seraph Feathers and its fusions
+feat	Walk of Light
+feat	Clear the Path
+feat	Nothing Gets In
+feat	Blessed Health
+feat	Pick on Your Own Size
+feat	Pilgrimage
+feat	Faith in the Dark
+feat	Light at the Bottom
+feat	Sunday Clothes
+feat	High Protector
+feat	Endless Vigil
+feat	Do Not Feed
+feat	Win with the fusion Hungry Garden
+feat	Busy as a Bee
+feat	Win with the fusion The Queen's Nest
+feat	Every Rose
+feat	Win with the fusion Thorn Season
+feat	Whipping Up a Garden
+feat	Deal # damage in one run with Thorn Whip and its fusions
+feat	Deep Roots
+feat	Deal # damage in one run with Grasping Roots and its fusions
+feat	Say It with Flowers
+feat	Deal # damage in one run with Biting Flowers and its fusions
+feat	Do Not Bother the Bees
+feat	Deal # damage in one run with Bee Swarm and its fusions
+feat	Timber
+feat	Deal # damage in one run with Falling Tree and its fusions
+feat	Good for the Garden
+feat	Deal # damage in one run with Warm Rain and its fusions
+feat	Running Wild
+feat	Big Bad Wolf
+feat	Deal # damage in one run with: Wolf
+feat	Do Not Poke the Bear
+feat	Deal # damage in one run with: Bear
+feat	Do Not Touch
+feat	Deal # damage in one run with: Thorny skin
+feat	The Forest Strikes
+feat	Seeds in Every Land
+feat	Flowers at Night
+feat	Down to the Roots
+feat	Dressed in Green
+feat	Father of the Forest
+feat	Good Compost
+feat	Too Many Hands
+feat	Win with the fusion Storm of Fists
+feat	Ring Again
+feat	Win with the fusion Struck Bell
+feat	Breathe In
+feat	Win with the fusion One Breath
+feat	Quick Hands
+feat	Deal # damage in one run with Rapid Fists and its fusions
+feat	Kick It
+feat	Deal # damage in one run with Whirling Kick and its fusions
+feat	Long Distance
+feat	Deal # damage in one run with Far Fist and its fusions
+feat	Wake-Up Call
+feat	Deal # damage in one run with Temple Bell and its fusions
+feat	In Five Places
+feat	Deal # damage in one run with Mirror Steps and its fusions
+feat	Inner Peace
+feat	Deal # damage in one run with Deep Breath and its fusions
+feat	Feet First
+feat	Flying Lesson
+feat	Never Lose Count
+feat	Land # hits in a row
+feat	Pressure Points
+feat	One Punch
+feat	The Long Path
+feat	Calm in the Dark
+feat	Empty Cup
+feat	Simple Clothes
+feat	Grandmaster
+feat	Ten Thousand Lessons
+feat	Live Wire
+feat	Win with the fusion Storm Fortress
+feat	Raining Rivets
+feat	Win with the fusion Rivet Rain
+feat	Full Steam Ahead
+feat	Win with the fusion Steam Saws
+feat	Riveting
+feat	Deal # damage in one run with Rivet Gun and its fusions
+feat	Home Security
+feat	Deal # damage in one run with Gun Tower and its fusions
+feat	Jumpy
+feat	Deal # damage in one run with Jumping Mines and its fusions
+feat	High Voltage
+feat	Deal # damage in one run with Lightning Coil and its fusions
+feat	Sawdust
+feat	Deal # damage in one run with Rolling Saw and its fusions
+feat	Letting Off Steam
+feat	Deal # damage in one run with Steam Blast and its fusions
+feat	Ready for Take-Off
+feat	Deal # damage in one run with: Rocket Boots
+feat	Hot Exhaust
+feat	Employee of the Month
+feat	Deal # damage in one run with: Robot
+feat	Let the Tools Work
+feat	Win after running less than # metres
+feat	Well Oiled
+feat	On-Site Service
+feat	Night Shift Bonus
+feat	Deep Drilling
+feat	Safety First
+feat	Chief Engineer
+feat	Mass Production
+feat	May I Have This Dance
+feat	Win with the fusion Grand Ball
+feat	Greatest Hits
+feat	Win with the fusion Thunder Band
+feat	Nighty Night
+feat	Win with the fusion Sweet Dreams
+feat	On a High Note
+feat	Deal # damage in one run with Flying Notes and its fusions
+feat	Turn It Up
+feat	Deal # damage in one run with Power Chord and its fusions
+feat	Drum Solo
+feat	Deal # damage in one run with Drum Roll and its fusions
+feat	Dance Floor
+feat	Deal # damage in one run with Wild Dance and its fusions
+feat	Shh
+feat	Deal # damage in one run with Lullaby and its fusions
+feat	Everybody Sing
+feat	Win with Heroes' Song at level #
+feat	One More Song
+feat	Deal # damage in one run with: Encore
+feat	Stage Dive
+feat	Broken Glass
+feat	Sold Out
+feat	Perfect Pitch
+feat	World Tour
+feat	Dark Ballad
+feat	Bass Notes
+feat	Stage Costume
+feat	Living Legend
+feat	A Tough Crowd
 relic	Storm Bell
-relic	Falling Star
 relic	Frozen Tear
 relic	Restless Skull
 relic	Ghost Horn
@@ -940,7 +1355,6 @@ path	High Noon
 path	Rays of Dawn
 pathtext	One enormous beam
 pathtext	Eight beams, in every direction
-path	Wings of Light
 path	Feather Storm
 pathtext	Bigger feathers, and each time you get a small shield
 pathtext	Twice as many feathers, each a little lighter

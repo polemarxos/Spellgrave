@@ -357,6 +357,50 @@ add('m_4',0x6ad8e8,'moon',async()=>G(at(fit(await scen('lighthouse_lantern',{em:
 add('a_28',0xffb040,'moon',async()=>G(at(fit(await posed('crab','crab','Raise',.7,'props6',{em:0x403020}),2.3,.15,.2),0,.35,.4),at(fit(await posed('crab','crab','Snap',.3,'props6',{em:0x403020}),1.9,.15,.7),-1.15,-.95,.9),at(fit(await posed('crab','crab','Idle',.3,'props6',{em:0x403020}),1.9,.15,-.6),1.15,-.95,.9)),sp(14,0xffb040),'skill');
 add('a_29',0x7af4ff,'swirl',async()=>fit(await scen('big_anchor',{em:0x404850}),3.8,.2,.5,.2),sp(14,0x7af4ff),'skill');
 add('a_27',0x9af0e8,'rays',async()=>fit(await scen('ferry_mask',{em:0x506060}),3.7,.05,.25,-.08),sp(18,0x8af4ff),'skill');}
+// achievements of 1.0.61: the general ones from number 30 on, and the six that every hero has (h_)
+{const star5=(k,c=0xffe080,e=0x9a6400)=>O_(mesh(slab(Array.from({length:10},(_,i)=>{const q=i%2?.48:1;return[Math.sin(i*.628)*q,Math.cos(i*.628)*q]}),.3,.1),flat(c,e)),k,0,-.2,.1);
+const bomb=()=>{const b=orb(0x3a4248,0x080a0c,1.05);b.position.y=-.25;const f=new T.Mesh(new T.CylinderGeometry(.24,.28,.3,8),steel(0xa8a090));f.position.set(.3,.85,0);f.rotation.z=-.3;const w=new T.Mesh(new T.CylinderGeometry(.05,.05,.6,5),flat(0xc8a060));w.position.set(.52,1.2,0);w.rotation.z=-.5;return G(b,f,w)};
+const heap=async(n,k)=>{const g=G();for(let i=0;i<n;i++){const row=i<4?0:i<7?1:2,j=i-[0,4,7][row];g.add(at(await skull(k),-1.35+row*.45+j*.9,-1.1+row*.85,row*-.2+(j%2)*.15))}return g};
+[
+[0x8ac8ff,'rays',async()=>G(at(O_(laurel(met(0xffd45a)),3.8),0,0,-.4),at(fit(await piece(K,'Badge_Shield'),2.3,.05,-.3,.05),0,.1,.4)),'skill'],
+[0xffe08a,'sun',async()=>G(wings2(met(0xfff4dc),1.45,-.4,.45),at(fit(await piece(K,'Round_Shield'),2.2,.05,-.25,0),0,-.1,.4),at(O_(halo(1,flat(0xfff0a0,0xc88a10),.15),1.5,1.2,.1),0,1.45,.2)),'skill'],
+[0xff8a4a,'slash',async()=>G(at(await skull(1.5),-.95,-.75,.2),at(await skull(1.5),.95,-.75,.2),at(await skull(1.7),0,.75,.4)),'skill'],
+[0xff6a2a,'fire',async()=>O_(bomb(),3.1,0,-.2),'skill'],
+[0xffc24a,'crack',async()=>fit(await holy(),3.8,.1,.5,2.5),'skill'],
+[0xffe0a0,'fire',async()=>G(fit(await piece(B,'2H_Axe'),4.1,0,.4,.7)),'skill'],
+[0xff6a5a,'rings',async()=>O_(target(),3.4,0,.3,0),'skill'],
+[0xff4a6a,'rays',async()=>G(fit(target(),3.3,0,.3,0),at(fit(arrow(0xd8e4f0,wood,0xffd050),2.7,-.5,-.6,-2.35),-.7,.7,.9),at(fit(arrow(0xd8e4f0,wood,0x50d0ff),2.7,-.5,.7,2.35),.75,.65,.9)),'skill'],
+[0x8affa0,'rays',async()=>G(at(O_(vial(0xe02038,GOLD()),2.5,.1,-.2,.15),-.75,-.2,0),at(O_(heartO(flat(0xf0304a,0x5a0612)),1.9,0,-.3,-.1),.85,.3,.5)),'skill'],
+[0x70e0b0,'streak',async()=>{const L=look(0,1);return G(at(boot(2,look(2,1)),.15,0,0),at(O_(wing(met(0xf0f4ff),-1.3),1.9),-1.05,.2,1.4))},'skill'],
+[0xb0a088,'crack',async()=>G(at(boot(1,look(1,1)),0,.35,.3),at(fit(await prop('rock_single_E'),2.4,.3,.5,0),0,-1.6,-.3)),'skill'],
+[0xffb040,'pent',async()=>G(at(await skull(2.2),0,-.55,0),at(O_(crown(GOLD(),gem(0xe0304a)),2.1,.3,.2,.1),0,1.05,.3)),'skill'],
+[0xff5a4a,'moon',async()=>G(at(O_(await horned(0xffb04a,1),2.3),-.8,.45,-.3),at(O_(await horned(0x6ac0ff,2),2.3),.8,-.5,.5)),'skill'],
+[0xd0b090,'slash',async()=>G(at(await skull(2.9),-.2,-.2,-.4),at(fit(await piece(B,'1H_Axe'),2.9,0,.3,-.6),.65,.55,1.2)),'skill'],
+[0x9ad0ff,'wind',async()=>O_(hourglass(0xff7a5a),3.4,.12,-.3,-.2),'skill'],
+[0x7ab8ff,'stars',async()=>G(at(fit(await openBook(),2.9,0,-.2,0),0,-.75,0),at(star5(1.6),0,1.0,.4)),'skill'],
+[0xffd45a,'sun',async()=>G(at(star5(2.1),0,.55,.3),at(star5(1.3),-1.25,-.7,.2),at(star5(1.3),1.25,-.7,.2)),'gold'],
+[0xc8a0ff,'moon',async()=>fit(await prop('crypt'),3.5,.18,-.45),'skill'],
+[0xffb050,'rays',async()=>G(at(fit(await prop('lantern_standing'),2.8,.1,-.5),-.55,-.1,.3),at(O_(clock(),2,0,-.3,.12),.85,.3,.2)),'skill'],
+[0xe0c890,'leaf',async()=>O_(scrollO(0xf0dcb0,0x6a4020),3.6,.1,-.25,-.15),'skill'],
+[0xffc06a,'rays',async()=>G(at(O_(chalice(GOLD(),0xe0304a),2.6,.1,0,.32),-.8,0,.1),at(O_(chalice(met(0xd0d8e8),0x40a0ff),2.6,.1,0,-.32),.8,0,.1)),'skill'],
+[0x9affc0,'rings',async()=>G(...[[0xff5a4a,-.85,.8],[0x4aa8ff,.85,.8],[0x5ae06a,-.85,-.8],[0xffd04a,.85,-.8]].map(([c,x,y],i)=>at(O_(mesh(oct(1),flat(c,mul(c,.35))),1.6,.2,i),x,y,0))),'skill'],
+[0xffd23a,'moon',async()=>G(at(O_(padlock(),3,0,-.25),-.1,.1,0),at(coin(.42,0,0,0,1.1,.5),-1.35,-1.1,.8),at(coin(.38,0,0,0,1.5,1.5),1.2,-1.2,.9)),'skill'],
+[0xc8b0ff,'swirl',async()=>O_(purse(),3.3,.1,-.25),'skill'],
+[0xc060ff,'sun',async()=>G(at(fit(await prop('chest_gold'),3.1,.25,-.5),0,-.45,0),at(fit(await ghost(0xe4d8ff,0x5a48b8),1.6),0,1.15,.5)),'gold'],
+[0x8ae0c0,'stars',async()=>O_(compass(),3.4,.1,-.25),'skill'],
+[0xc0a8ff,'pent',async()=>fit(await openBook(),3.7,.1,-.25,-.05),'gold'],
+[0xc05aff,'swirl',async()=>O_(await horned(0xa040ff,3),3.2),'skill'],
+[0xff3a7a,'moon',async()=>O_(candleO(),3.3,.2,0,0),'gold'],
+[0xa0a8b8,'smoke',async()=>fit(await prop('coffin'),3.7,.3,-.5,.1),'skill'],
+].forEach(([c,b,o,f],i)=>add('a_'+(30+i),c,b,o,sp(14,c),f));
+[
+[0x8ad8ff,'stars',async()=>G(at(fit(await prop('crypt'),1.7,.18,-.45),0,1,-.3),at(fit(dye(await prop('building_home_B_blue'),0xc8e8ff,.45),1.7,.35,-.5),-1.05,-.6,.2),at(fit(await prop('building_blacksmith_red'),1.7,.35,-.5),1.05,-.6,.2)),'gold'],
+[0xff3a7a,'slash',async()=>O_(await horned(0xff3a7a,4,0xffb0c8),3.3),'skill'],
+[0xb06aff,g=>{glow(g,256,256,240,0x8a2aff,.5);swirl(g,0xb060ff,5,4.6,30,250,.92,12);g.fillStyle='rgba(8,2,14,.95)';g.beginPath();g.arc(256,256,130,0,7);g.fill()},async()=>O_(await horned(0xb06aff,4,0x9a80d0),2.6),'gold'],
+[0xc88aff,'sun',async()=>{const L=look(1,1);return O_(armour(1,L),3.5,.05,-.25)},'gold'],
+[0xffd45a,'rays',async()=>G(at(O_(laurel(met(0xffd45a)),3.8),0,0,-.3),at(star5(2),0,.1,.4)),'gold'],
+[0xe8dcc0,'bones',async()=>heap(8,1.25),'gold'],
+].forEach(([c,b,o,f],i)=>add('h_'+i,c,b,o,sp(14,c),f));}
 const SYM={i_souls:[0xb8a0ff,async()=>fit(await ghost(0xe4d8ff,0x5a48b8),3.7)],i_dust:[0x70f0c0,async()=>{const g=G(mesh(lathe([[0,-1.3],[.85,-1.2],[1.25,-.5],[1.0,.2],[.45,.65],[.72,1.1],[.66,1.12],[.35,.7]],10),cloth(0x4a4460)),mesh(tor(.5,.12,6,12),GOLD(),0,.62,0,1.571),mesh(oct(.42),flat(0x90ffd8,0x1a9a70),0,-.4,1.1,0,0,0,1,1.25,.5));for(const[x,y,r]of[[-.3,1.45,.24],[.3,1.6,.3],[0,1.2,.3],[.95,1.2,.16],[-1,1.05,.14]])g.add(mesh(oct(r),flat(0xa0ffe0,0x2ab088),x,y,0));return O_(g,3.8,.1)}],i_lock:[0xffc850,async()=>O_(padlock(),3.7,0,-.25)],i_revive:[0xffe08a,async()=>G(wings2(met(0xfff4dc),1.55,-.55,.4),at(O_(heartO(flat(0xff5a6a,0x6a0a1a)),1.9,0,-.2),0,-.35,.4),at(O_(halo(1,flat(0xfff0a0,0xc88a10),.17),1.7,1.2,.1),0,1.35,.2))]};
 const pick=new URLSearchParams(location.search).get('pick')?.split(',');const ok=n=>!pick||pick.some(p=>n.startsWith(p));let z=0;const small=c=>{const o=document.createElement('canvas');o.width=o.height=256;const g=o.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,256,256);return o};const out=(c,n)=>{const q=small(c);q.title=n;document.body.append(q);OUT[n]=q.toDataURL().split(',')[1]};
 for(const p of P){z++;if(!ok(p.n))continue;sd=501+z*53;let ob;try{ob=await p.o()}catch(e){console.log('BAD',p.n,e.message);continue}const im=await shot(ob,p.c),c=cv(),g=c.getContext('2d');open(g);ground(g,mul(p.c,.86));g.save();g.globalAlpha=.85;p.back(g,p.c);g.restore();const v=g.createRadialGradient(256,256,60,256,256,270);v.addColorStop(0,'rgba(10,4,20,.4)');v.addColorStop(1,'rgba(10,4,20,0)');g.fillStyle=v;g.fillRect(0,0,N,N);draw3(g,im,p.c);g.save();g.globalCompositeOperation='lighter';p.front?.(g);g.restore();close(g,p.c,p.f);out(c,p.n)}

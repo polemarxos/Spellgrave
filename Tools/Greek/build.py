@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Writes Resources/Text/el.txt. names.tsv, paths.tsv, menus.tsv, heroes.tsv: English, tab, Greek. dump.tsv: every text of the rules, written by Program.cs.
+"""Writes Resources/Text/el.txt. names.tsv, paths.tsv, menus.tsv, heroes.tsv, feats.tsv: English, tab, Greek. dump.tsv: every text of the rules, written by Program.cs.
 The sentences about gear powers and the names of items are put together here by rules. Says what is missing."""
 import re, os, sys
 here = os.path.dirname(os.path.abspath(__file__)); rd = lambda n: open(os.path.join(here, n), encoding='utf-8').read().split('\n')
 dump = [l.split('\t', 1) for l in rd('dump.tsv') if l]; el = {}; order = {}; bad = []
-for f in ('names.tsv', 'paths.tsv', 'menus.tsv', 'heroes.tsv'):
+for f in ('names.tsv', 'paths.tsv', 'menus.tsv', 'heroes.tsv', 'feats.tsv'):
     for l in rd(f):
         if l: a, g = l.split('\t'); el[a] = g
 T = lambda s: el[s]
