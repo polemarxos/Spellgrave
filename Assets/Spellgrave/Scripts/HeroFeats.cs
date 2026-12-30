@@ -43,18 +43,18 @@ namespace Spellgrave
         /// <summary>The five for the way he fights. D dashes, K defeated while dashing, X damage of something, H one hit, C critical hits, S blows stopped, M seconds unhurt, L nearly fallen, B big enemies, R metres, W health won back, A allies, P defeated within five seconds, N hits in a row, F a win with few metres.</summary>
         static readonly string[][] Way =
         {
-            new[] { "D 80", "X Blink fire 2000", "P 300", "H 5000", "C 30000" },
-            new[] { "D 80", "K 100", "S 100", "M 300", "B 1200" },
-            new[] { "D 150", "K 300", "C 40000", "H 100000", "L 0" },
-            new[] { "D 80", "K 200", "W 2500", "X Demon 300000", "L 0" },
-            new[] { "K 1200", "X Leap 100000", "L 0", "W 8000", "C 50000" },
-            new[] { "D 100", "K 200", "R 5500", "C 30000", "H 5000" },
-            new[] { "D 80", "X Grave Swap 2000", "X Raised skeletons 500000", "A 30", "B 1200" },
-            new[] { "D 120", "K 800", "S 350", "W 8000", "B 1400" },
+            new[] { "D 150", "X Blink fire 2000", "P 300", "H 5000", "C 30000" },
+            new[] { "D 150", "K 200", "S 100", "M 300", "B 1200" },
+            new[] { "D 250", "K 600", "C 40000", "H 100000", "L 5" },
+            new[] { "D 150", "K 300", "W 2500", "X Demon 300000", "L 5" },
+            new[] { "K 1200", "X Leap 100000", "L 10", "W 8000", "C 50000" },
+            new[] { "D 200", "K 300", "R 5500", "C 30000", "H 5000" },
+            new[] { "D 150", "X Grave Swap 2000", "X Raised skeletons 500000", "A 16", "B 1200" },
+            new[] { "D 200", "K 1000", "S 350", "W 8000", "B 1400" },
             new[] { "K 500", "X Wolf 500000", "X Bear 500000", "X Thorny skin 15000", "H 100000" },
-            new[] { "D 100", "K 200", "N 100000", "C 60000", "H 5000" },
-            new[] { "X Rocket Boots 3000", "K 100", "X Robot 300000", "F 4000", "C 20000" },
-            new[] { "X Encore 5000", "K 100", "H 25000", "P 350", "C 30000" },
+            new[] { "D 200", "K 300", "N 100000", "C 60000", "H 5000" },
+            new[] { "X Rocket Boots 3000", "K 200", "X Robot 300000", "F 4000", "C 20000" },
+            new[] { "X Encore 5000", "K 200", "H 25000", "P 350", "C 30000" },
         };
         public static readonly HeroFeat[][] All = Make();
         static float Dealt(Sim s, string k) => s.dealt.TryGetValue(k, out var v) ? v : 0;
@@ -69,7 +69,7 @@ namespace Spellgrave
                 for (int k = 0; k < 5; k++)
                 {
                     string w = Way[c][k]; char t = w[0]; int cut = w.LastIndexOf(' '), n = int.Parse(w.Substring(cut + 1)); string what = cut > 1 ? w.Substring(2, cut - 2) : ""; string icon = "t_" + c + "_" + k; int pay = 500;
-                    if (t == 'X') F($"Deal {N(n)} damage in one run with: {what}", pay, icon, (s, d) => Dealt(s, what) >= n); else if (t == 'A') F($"Have {n} allies at the same time", pay, icon, (s, d) => s.info.allies >= n); else if (t == 'L') F("Win after your health fell below 5%", pay, icon, (s, d) => s.info.win && s.info[Ta.Low] >= 951); else if (t == 'F') F($"Win after running less than {N(n)} metres", pay, icon, (s, d) => s.info.win && s.info[Ta.Run] < n);
+                    if (t == 'X') F($"Deal {N(n)} damage in one run with: {what}", pay, icon, (s, d) => Dealt(s, what) >= n); else if (t == 'A') F($"Have {n} allies at the same time", pay, icon, (s, d) => s.info.allies >= n); else if (t == 'L') F($"Win after your health fell below {n}%", pay, icon, (s, d) => s.info.win && s.info[Ta.Low] >= 1001 - n * 10); else if (t == 'F') F($"Win after running less than {N(n)} metres", pay, icon, (s, d) => s.info.win && s.info[Ta.Run] < n);
                     else { var a = t == 'D' ? Ta.Dashes : t == 'K' ? Ta.DashKills : t == 'H' ? Ta.Hard : t == 'C' ? Ta.Crits : t == 'S' ? Ta.Stopped : t == 'M' ? Ta.Calm : t == 'B' ? Ta.Big : t == 'R' ? Ta.Run : t == 'W' ? Ta.Healed : t == 'P' ? Ta.Spree : Ta.Row; F(Say(a, n), pay, icon, (s, d) => s.info[a] >= n); }
                 }
                 F("Win in all five worlds", 1500, "h_0", (s, d) => d.worlds == (1 << MapDef.All.Length) - 1); F("Win on Oblivion", 2000, "h_1", (s, d) => s.info.win && s.info.diff >= 4); F("Win on Abyss 10", 4000, "h_2", (s, d) => s.info.win && s.info.diff >= 14);
