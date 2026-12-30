@@ -2371,7 +2371,7 @@ Defeat # champions in one run	Νίκησε # πρωταθλητές σε μία 
 Land # hits in a row	Κάνε # χτυπήματα στη σειρά
 Win # times with one hero	Νίκησε # φορές με έναν ήρωα
 Survive # minutes without a dash	Άντεξε # λεπτά χωρίς ελιγμό
-Defeat both mini-bosses in one run	Νίκησε και τα δύο μίνι-boss σε μία νύχτα
+Defeat both mini-bosses in one run	Νίκησε και τα δύο mini-boss σε μία νύχτα
 Defeat the boss within # seconds	Νίκησε το boss μέσα σε # δευτερόλεπτα
 Win without a fusion	Νίκησε χωρίς καμία ένωση
 Win together with a friend	Νίκησε μαζί με έναν φίλο
