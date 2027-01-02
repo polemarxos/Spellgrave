@@ -94,6 +94,12 @@ namespace Spellgrave
             if (Btn(X(x + w / 2 - 170, y + h - (ph ? 82 : 96), 340, ph ? 62 : 70), "Start", true, ph ? 28 : 32)) Pref.Fresh = false;
         }
         /// <summary>What only this hero has: the next animal, the row of hits, the beat of the music.</summary>
+        /// <summary>The shield above the health bar, as long as its part of the whole health, with its number. The Paladin's Sun Shield stops whole blows, so it says how many.</summary>
+        void ShieldBar(Sim s, Rect r, int font)
+        {
+            int w = Mathf.CeilToInt(s.ward), n = s.H.shield; if (s.H.dead > 0 || w <= 0 && n <= 0) return; string stops = n == 1 ? "stops 1 blow" : $"stops {n} blows";
+            Bar(r, w > 0 ? s.ward / s.H.max : 1, Art.Ui(w > 0 ? 0x3f9fd8 : 0xc08a2a), new Color(0, 0, 0, .65f)); Txt(r, w > 0 ? n > 0 ? $"Shield {w}, {stops}" : $"Shield {w}" : $"Shield {stops}", font, Moon, 1, TextAnchor.MiddleCenter);
+        }
         void Own(Hero H, float x, float y, float k)
         {
             var c = Art.Ui(H.D.color); if (H.cls == Cls.Druid) { bool on = H.form > 0; string n = on ? H.form == 1 ? "Wolf" : "Bear" : H.next == 1 ? "Next: wolf" : "Next: bear"; Txt(X(x - 260 * k, y - 3, 250 * k, 32 * k), n, Mathf.RoundToInt(22 * k), on ? c : Moon, 1, TextAnchor.UpperRight); if (on) Bar(X(x - 170 * k, y + 28 * k, 160 * k, 7 * k), H.formT / (Sim.FormTime * g.sim.S.form), c, new Color(0, 0, 0, .6f)); }
@@ -143,8 +149,8 @@ namespace Spellgrave
             var list = new List<(string i, Color c, string b, int k)>(); for (int i = 0; i < H.sk.Length; i++) if (H.sk[i] > 0) list.Add((SkillIcon(H, i), Art.Ui(SkillDef.All[i].color), H.sk[i].ToString(), i)); for (int i = 0; i < H.fu.Length; i++) if (H.fu[i]) list.Add(("f_" + ((Fu)i).ToString().ToLower(), Art.Ui(FusionDef.All[i].color), "Fused", -1));
             float w = list.Count * 82, x = 960 - w / 2 + 5; foreach (var q in list) { bool f = q.b == "Fused"; Icon(X(x - 2, 900, 76, 76), q.i, q.c); if (q.k >= 0) Cooldown(X(x - 2, 900, 76, 76), H, q.k); var b = X(f ? x + 8 : x + 50, 958, f ? 56 : 24, 24); Ink = q.c; GUI.DrawTexture(b, Texture2D.whiteTexture); Ink = Color.white; Txt(b, q.b, 19, Deep, 1, TextAnchor.MiddleCenter, false, false); x += 82; }
             Buffs(960, 838, 50, 22); if (Pref.Meter > 0 && g.mode != Mode.End) Damage(left + 26, 1052, 330, 29, 20, 8, true);
-            float hp = H.hp / H.max; Bar(X(675, 994, 570, 30), hp, hp < .3f ? Art.Ui(0xff3a3a) : Art.Ui(0xd8505a), new Color(0, 0, 0, .65f)); Txt(X(675, 994, 570, 30), $"{Mathf.Min(Mathf.CeilToInt(H.hp), Mathf.RoundToInt(H.max))} / {Mathf.RoundToInt(H.max)}", 21, Moon, 1, TextAnchor.MiddleCenter);
-            Own(H, 665, 994, 1); if (s.ward > 0) { Bar(X(675, 994, 570, 9), s.ward / s.wardMax, Art.Ui(0x9fe4ff), Color.clear); } int n2 = s.MaxDash; for (int i = 0; i < n2; i++) { float ww = (570 - (n2 - 1) * 8) / n2, v = i < H.charges ? 1 : i == H.charges ? 1 - H.dcd / s.DashMax : 0; Bar(X(675 + i * (ww + 8), 1030, ww, 9), v, v >= 1 ? Moon : Dim, new Color(0, 0, 0, .65f)); } for (int i = 0; i < H.revive; i++) Icon(X(1258 + i * 40, 990, 36, 36), "i_revive", Art.Ui(0xffd27a));
+            float hp = H.hp / H.max; Bar(X(675, 1012, 570, 28), hp, hp < .3f ? Art.Ui(0xff3a3a) : Art.Ui(0xd8505a), new Color(0, 0, 0, .65f)); Txt(X(675, 1012, 570, 28), $"{Mathf.Min(Mathf.CeilToInt(H.hp), Mathf.RoundToInt(H.max))} / {Mathf.RoundToInt(H.max)}", 21, Moon, 1, TextAnchor.MiddleCenter);
+            Own(H, 665, 1008, 1); ShieldBar(s, X(675, 986, 570, 23), 19); int n2 = s.MaxDash; for (int i = 0; i < n2; i++) { float ww = (570 - (n2 - 1) * 8) / n2, v = i < H.charges ? 1 : i == H.charges ? 1 - H.dcd / s.DashMax : 0; Bar(X(675 + i * (ww + 8), 1045, ww, 9), v, v >= 1 ? Moon : Dim, new Color(0, 0, 0, .65f)); } for (int i = 0; i < H.revive; i++) Icon(X(1258 + i * 40, 1006, 36, 36), "i_revive", Art.Ui(0xffd27a));
             for (int i = 0; i < s.relics.Count; i++) { var q = RelicDef.All[s.relics[i]]; Icon(X(right - 94 - i * 74, 140, 66, 66), q.icon, Art.Ui(q.color)); } int mb = 0; foreach (var e in new[] { s.mini, s.mini2 }) if (e != null && !e.Dead && s.boss == null) { Txt(X(660, 126 + mb * 56, 600, 36), e.T.name, 27, Moon, 1, TextAnchor.UpperCenter); Bar(X(710, 162 + mb * 56, 500, 13), e.hp / e.max, Art.Ui(0xf07a3a), new Color(0, 0, 0, .6f)); mb++; }
             if (g.mode == Mode.Play) { Loot(left); Tip(); } if (g.msgT > 0 && g.mode == Mode.Play) { float a = Mathf.Clamp01(g.msgT / .5f) * Mathf.Clamp01((2.8f - g.msgT) / .2f); var c = Moon; c.a = a; Txt(X(360, 230, 1200, 90), g.MsgA, 76, c, 2, TextAnchor.UpperCenter); Txt(X(360, 322, 1200, 50), g.MsgB, 28, c, 0, TextAnchor.UpperCenter); }
         }

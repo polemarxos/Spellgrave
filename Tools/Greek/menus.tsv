@@ -683,3 +683,8 @@ Xbox	Xbox
 PlayStation	PlayStation
 Bosses on {a}: #% Epic, #% Rare	Boss σε {a}: #% Επικό, #% Σπάνιο
 Bosses on {a}: #% Legendary, #% Epic, #% Rare	Boss σε {a}: #% Θρυλικό, #% Επικό, #% Σπάνιο
+Shield #	Ασπίδα #
+Shield stops # blow	Η ασπίδα σταματά # χτύπημα
+Shield stops # blows	Η ασπίδα σταματά # χτυπήματα
+Shield #, stops # blow	Ασπίδα #, σταματά # χτύπημα
+Shield #, stops # blows	Ασπίδα #, σταματά # χτυπήματα

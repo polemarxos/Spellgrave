@@ -1676,6 +1676,11 @@ Xbox	Xbox
 PlayStation	PlayStation
 Bosses on {a}: #% Epic, #% Rare	Boss σε {a}: #% Επικό, #% Σπάνιο
 Bosses on {a}: #% Legendary, #% Epic, #% Rare	Boss σε {a}: #% Θρυλικό, #% Επικό, #% Σπάνιο
+Shield #	Ασπίδα #
+Shield stops # blow	Η ασπίδα σταματά # χτύπημα
+Shield stops # blows	Η ασπίδα σταματά # χτυπήματα
+Shield #, stops # blow	Ασπίδα #, σταματά # χτύπημα
+Shield #, stops # blows	Ασπίδα #, σταματά # χτυπήματα
 Druid	Δρυΐδης
 Thorns, roots and two wild shapes	Αγκάθια, ρίζες και δύο άγριες μορφές
 Thorny skin: whoever hits you gets hurt	Αγκαθωτό δέρμα: όποιος σε χτυπάει, πληγώνεται
