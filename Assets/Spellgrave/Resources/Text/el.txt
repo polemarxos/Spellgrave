@@ -1681,6 +1681,8 @@ Shield stops # blow	Η ασπίδα σταματά # χτύπημα
 Shield stops # blows	Η ασπίδα σταματά # χτυπήματα
 Shield #, stops # blow	Ασπίδα #, σταματά # χτύπημα
 Shield #, stops # blows	Ασπίδα #, σταματά # χτυπήματα
+Skills: point to read, click to raise	Ικανότητες: δείξε για να διαβάσεις, κλικ για επίπεδο
+Every level after the first also brings +#% damage	Κάθε επίπεδο μετά το πρώτο δίνει και +#% ζημιά
 Druid	Δρυΐδης
 Thorns, roots and two wild shapes	Αγκάθια, ρίζες και δύο άγριες μορφές
 Thorny skin: whoever hits you gets hurt	Αγκαθωτό δέρμα: όποιος σε χτυπάει, πληγώνεται
