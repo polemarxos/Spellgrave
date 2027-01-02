@@ -1,6 +1,12 @@
 # Spellgrave 1.0: the beta is over
 
 **New in this update**
+- Practice: point at a skill or a fusion to read what it does, what every level brings and both of its paths. On a phone, the line at the bottom tells about the skill you tapped last
+- Your shield has its own bar above your health, with its number. The Paladin sees how many blows his Sun Shield stops
+- Main menu: no button covers the heroes any more, and screens less wide than 16:9 show all twelve
+- "Every 100 hits heal" now says that only direct hits count: curses, burning, poison and other lasting damage do not
+
+**New in 1.0.61**
 - 300 achievements instead of 30. Every hero has 20 of his own: for his fusions, his skills, the way he fights and the long road. 30 more are for everybody
 - The achievements have a page for each hero, and they pay souls
 - For a night with friends everybody needs this version

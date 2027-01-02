@@ -504,7 +504,7 @@ talent	Dash returns #% faster, +# health
 talent	Dark Bargain
 talent	+#% damage, but -# health
 talent	Blood Tithe
-talent	Every # hits heal # health
+talent	Every # direct hits heal # health
 talent	Lasting Torment
 talent	Effects and zones last #% longer
 talent	Master of Demons

@@ -344,7 +344,7 @@ Dash returns #% faster, +# health	Ο ελιγμός επιστρέφει #% πι
 Dark Bargain	Σκοτεινή Συμφωνία
 +#% damage, but -# health	+#% ζημιά, αλλά -# ζωή
 Blood Tithe	Φόρος Αίματος
-Every # hits heal # health	Κάθε # χτυπήματα γιατρεύουν # ζωή
+Every # direct hits heal # health	Κάθε # άμεσα χτυπήματα γιατρεύουν # ζωή
 Lasting Torment	Μακρύ Μαρτύριο
 Effects and zones last #% longer	Οι επιδράσεις και οι ζώνες κρατούν #% περισσότερο
 Master of Demons	Κύριος των Δαιμόνων
